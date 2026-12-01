@@ -10,8 +10,10 @@ android {
         applicationId 'com.abudana.tv'
         minSdk 23
         targetSdk 34
-        versionCode 4
-        versionName '3.0'
+        // matches the release tag (v1.0.<run>) so the settings screen shows which build is installed
+        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '0') as Integer
+        versionCode 100 + run
+        versionName "1.0.${run}"
     }
 
     buildTypes {

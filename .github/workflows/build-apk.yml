@@ -34,7 +34,7 @@ jobs:
           find $d -type f -size -2k -delete
           ls -l $d
 
-      # Amiri (for adhkar) and Amiri Quran (for the mushaf text), from the font's own releases
+      # Amiri (naskh text) and Amiri Quran (for the mushaf text), from the font's own releases
       - name: Amiri fonts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,9 +53,13 @@ jobs:
           find $d -type f -size -2k -delete
           ls -l $d
 
-      # Exact Uthmani text for the verse of the day and the adhkar (nothing typed by hand)
+      # Exact Uthmani text for the verse of the day (nothing typed by hand)
       - name: Quran text
         run: python3 tools/build_quran.py app/src/main/assets/quran.js
+
+      # Recipe videos: the cooking channels' latest videos, and a how-to video for each built-in recipe
+      - name: Recipes
+        run: python3 tools/build_recipes.py app/src/main/assets/recipes_seed.js app/src/main/assets/index.html build/preview-stills
 
       - name: Build
         run: gradle assembleRelease --no-daemon
@@ -75,3 +79,12 @@ jobs:
             AbuDanaTV.apk
             tv.apk
           make_latest: true
+
+      # video stills, only for checking the screens; not part of the app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-stills
+          path: build/preview-stills
+          retention-days: 3
+          if-no-files-found: ignore
