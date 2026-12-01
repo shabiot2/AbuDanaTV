@@ -12,7 +12,11 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.util.Base64;
@@ -21,11 +25,13 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +46,7 @@ import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private UploadServer upload;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -217,6 +224,112 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** Starts the "send a photo from your phone" receiver and returns its address and QR code. */
+        @JavascriptInterface
+        public String startUpload() {
+            try {
+                if (upload == null) {
+                    upload = new UploadServer(new File(getFilesDir(), "bg"), f -> {
+                        final String u = Uri.fromFile(f).toString();
+                        runOnUiThread(() -> {
+                            if (web != null) web.evaluateJavascript("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(u) + ")", null);
+                        });
+                    });
+                }
+                String url = upload.start();
+                JSONObject o = new JSONObject();
+                if (url == null) {
+                    o.put("ok", false);
+                    o.put("err", "noip");
+                } else {
+                    o.put("ok", true);
+                    o.put("url", url);
+                    o.put("qr", UploadServer.qrPng(url));
+                }
+                return o.toString();
+            } catch (Exception e) {
+                return "{\"ok\":false,\"err\":\"port\"}";
+            }
+        }
+
+        @JavascriptInterface
+        public void stopUpload() {
+            if (upload != null) upload.stop();
+        }
+
+        /** The photos sent from the phone, newest first. */
+        @JavascriptInterface
+        public String listPhotos() {
+            JSONArray arr = new JSONArray();
+            File[] fs = new File(getFilesDir(), "bg").listFiles();
+            if (fs != null) {
+                Arrays.sort(fs, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+                for (File f : fs) {
+                    if (!f.getName().endsWith(".jpg")) continue;
+                    try {
+                        JSONObject o = new JSONObject();
+                        o.put("name", f.getName());
+                        o.put("url", Uri.fromFile(f).toString());
+                        arr.put(o);
+                    } catch (Exception ignored) { }
+                }
+            }
+            return arr.toString();
+        }
+
+        @JavascriptInterface
+        public void deletePhoto(String name) {
+            if (name == null || name.contains("/") || name.contains("..")) return;
+            File f = new File(new File(getFilesDir(), "bg"), name);
+            if (f.exists()) //noinspection ResultOfMethodCallIgnored
+                f.delete();
+        }
+
+        /** Connection type (wifi / ethernet / none), Wi-Fi signal level 0–4, and whether the internet is reachable. */
+        @JavascriptInterface
+        public String getNetwork() {
+            JSONObject o = new JSONObject();
+            try {
+                String type = "none";
+                int level = -1;
+                boolean ok = false;
+                ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                Network n = cm != null ? cm.getActiveNetwork() : null;
+                NetworkCapabilities nc = n != null ? cm.getNetworkCapabilities(n) : null;
+                if (nc != null) {
+                    ok = nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+                    if (nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) {
+                        type = "ethernet";
+                    } else if (nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                        type = "wifi";
+                        try {
+                            WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                            if (wm != null) level = WifiManager.calculateSignalLevel(wm.getConnectionInfo().getRssi(), 5);
+                        } catch (Exception ignored) { }
+                    } else {
+                        type = "other";
+                    }
+                }
+                o.put("type", type);
+                o.put("level", level);
+                o.put("ok", ok);
+            } catch (Exception ignored) { }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public void openNetSettings() {
+            runOnUiThread(() -> {
+                String[] actions = {Settings.ACTION_WIFI_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS, Settings.ACTION_SETTINGS};
+                for (String a : actions) {
+                    try {
+                        startActivity(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
         @JavascriptInterface
         public void openSettings() {
             runOnUiThread(() -> {
@@ -278,6 +391,12 @@ public class MainActivity extends Activity {
         super.onResume();
         web.onResume();
         web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged()", null);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (upload != null) upload.stop();
+        super.onDestroy();
     }
 
     @Override

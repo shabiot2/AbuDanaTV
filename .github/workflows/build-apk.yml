@@ -34,6 +34,29 @@ jobs:
           find $d -type f -size -2k -delete
           ls -l $d
 
+      # Amiri (for adhkar) and Amiri Quran (for the mushaf text), from the font's own releases
+      - name: Amiri fonts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=app/src/main/assets/fonts
+          mkdir -p $d /tmp/amiri/x
+          gh release download -R aliftype/amiri --pattern '*.zip' -D /tmp/amiri || echo "amiri release not downloaded"
+          for z in /tmp/amiri/*.zip; do [ -f "$z" ] && unzip -o -q "$z" -d /tmp/amiri/x || true; done
+          q=$(find /tmp/amiri/x \( -iname 'AmiriQuran.ttf' -o -iname 'AmiriQuran-Regular.ttf' \) | head -1)
+          r=$(find /tmp/amiri/x -iname 'Amiri-Regular.ttf' | head -1)
+          if [ -n "$q" ]; then cp "$q" $d/AmiriQuran.ttf; fi
+          if [ -n "$r" ]; then cp "$r" $d/Amiri-Regular.ttf; fi
+          base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          [ -f $d/AmiriQuran.ttf ] || curl -fsSL "$base/amiriquran/AmiriQuran-Regular.ttf" -o $d/AmiriQuran.ttf || true
+          [ -f $d/Amiri-Regular.ttf ] || curl -fsSL "$base/amiri/Amiri-Regular.ttf" -o $d/Amiri-Regular.ttf || true
+          find $d -type f -size -2k -delete
+          ls -l $d
+
+      # Exact Uthmani text for the verse of the day and the adhkar (nothing typed by hand)
+      - name: Quran text
+        run: python3 tools/build_quran.py app/src/main/assets/quran.js
+
       - name: Build
         run: gradle assembleRelease --no-daemon
 
