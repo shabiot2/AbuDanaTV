@@ -14,6 +14,9 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.media.tv.TvContract;
+import android.media.tv.TvInputInfo;
+import android.media.tv.TvInputManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -112,7 +115,74 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException ignored) { }
     }
 
+    /** The TV's own live-TV app (MediaTek/TCL TV center, Google Live Channels…), for when an input can't be opened directly. */
+    private void openTvApp() {
+        PackageManager pm = getPackageManager();
+        String[] pkgs = {"com.mediatek.wwtv.tvcenter", "com.tcl.tv", "com.tcl.livetv", "com.google.android.tv", "com.android.tv", "com.droidlogic.tvinput"};
+        for (String p : pkgs) {
+            try {
+                Intent i = pm.getLeanbackLaunchIntentForPackage(p);
+                if (i == null) i = pm.getLaunchIntentForPackage(p);
+                if (i != null) {
+                    startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    return;
+                }
+            } catch (Exception ignored) { }
+        }
+    }
+
     public class Bridge {
+        /** The TV's inputs (HDMI ports, the devices on them, the built-in tuner) as [{id,label,type,pass,parent}]. */
+        @JavascriptInterface
+        public String getInputs() {
+            JSONArray out = new JSONArray();
+            try {
+                TvInputManager tim = (TvInputManager) getSystemService(Context.TV_INPUT_SERVICE);
+                if (tim == null) return "[]";
+                for (TvInputInfo info : tim.getTvInputList()) {
+                    try {
+                        if (info.isHidden(MainActivity.this)) continue;
+                        CharSequence custom = info.loadCustomLabel(MainActivity.this);
+                        CharSequence label = info.loadLabel(MainActivity.this);
+                        String name = custom != null && custom.length() > 0 ? custom.toString() : (label != null ? label.toString() : "");
+                        JSONObject o = new JSONObject();
+                        o.put("id", info.getId());
+                        o.put("label", name);
+                        o.put("type", info.getType());
+                        o.put("pass", info.isPassthroughInput());
+                        o.put("parent", info.getParentId() == null ? "" : info.getParentId());
+                        out.put(o);
+                    } catch (Exception ignored) { }
+                }
+            } catch (Exception ignored) { }
+            return out.toString();
+        }
+
+        /** Switches the TV to one of its inputs with the TV's own player (HDMI directly, the tuner through its
+         *  channels); if the TV refuses both, opens its live-TV app. */
+        @JavascriptInterface
+        public void openInput(final String id) {
+            if (id == null || id.isEmpty()) return;
+            runOnUiThread(() -> {
+                boolean pass = true;
+                try {
+                    TvInputManager tim = (TvInputManager) getSystemService(Context.TV_INPUT_SERVICE);
+                    TvInputInfo info = tim != null ? tim.getTvInputInfo(id) : null;
+                    if (info != null) pass = info.isPassthroughInput();
+                } catch (Exception ignored) { }
+                List<Uri> tries = new ArrayList<>();
+                if (!pass) tries.add(TvContract.buildChannelsUriForInput(id));
+                tries.add(TvContract.buildChannelUriForPassthroughInput(id));
+                for (Uri u : tries) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+                openTvApp();
+            });
+        }
+
         @JavascriptInterface
         public void openUrl(final String url) {
             runOnUiThread(() -> openExternal(url));
