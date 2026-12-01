@@ -32,6 +32,11 @@ try:
     mm = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/watch\?v=([\w-]{11})"', h)
           or re.search(r'"videoId":"([\w-]{11})"', h))
     print("haram live id:", mm.group(1) if mm else None, "page", len(h))
+    canon = re.search(r'<link rel="canonical" href="([^"]+)"', h)
+    title = re.search(r'<meta name="title" content="([^"]*)"', h) or re.search(r"<title>([^<]*)</title>", h)
+    owner = re.search(r'"ownerChannelName":"([^"]*)"', h) or re.search(r'<link itemprop="name" content="([^"]*)"', h)
+    print("live page | canonical:", canon and canon.group(1), "| title:", title and title.group(1),
+          "| channel:", owner and owner.group(1), "| live:", '"isLiveContent":true' in h)
     if mm:
         d = get(f"https://i.ytimg.com/vi/{mm.group(1)}/maxresdefault_live.jpg")
         print("haram still", len(d)); emit("HARAMLIVE01", d)
