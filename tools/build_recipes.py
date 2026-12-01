@@ -6,10 +6,11 @@
 The app refreshes (1) by itself and can look up (2) on its own; this copy is what it shows on first
 run or with no internet. The build never fails here: with no network it writes empty lists.
 
-usage: build_recipes.py <out recipes_seed.js> <index.html> [preview stills dir]
+usage: build_recipes.py <out recipes_seed.js> <index.html>
+       build_recipes.py --stills-to-log <recipes_seed.js>   (video stills as base64 lines, for checking the screens)
 """
+import base64
 import json
-import os
 import re
 import sys
 import time
@@ -23,6 +24,9 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 RENDERER = re.compile(r'videoRenderer(?:\\x22|")\s*:\s*(?:\{|\\x7b)\s*(?:\\x22|")videoId(?:\\x22|")\s*:\s*(?:\\x22|")([\w-]{11})')
 TITLE = re.compile(r'"title"\s*:\s*\{\s*"runs"\s*:\s*\[\s*\{\s*"text"\s*:\s*"((?:[^"\\]|\\.)*)"')
+# newer result layout
+LOCKUP = re.compile(r'"contentId"\s*:\s*"([\w-]{11})"\s*,\s*"contentType"\s*:\s*"LOCKUP_CONTENT_TYPE_VIDEO"')
+LOCKUP_TITLE = re.compile(r'"title"\s*:\s*\{\s*"content"\s*:\s*"((?:[^"\\]|\\.)*)"')
 
 
 def get(url, tries=3):
@@ -73,11 +77,14 @@ def search(dish):
         {"search_query": "طريقة عمل " + dish, "sp": "EgQQARgD", "hl": "ar", "gl": "SA"})
     html = get(url, tries=2).decode("utf-8", "replace")
     found = []
-    for m in RENDERER.finditer(html):
-        t = TITLE.search(html, m.end(), m.end() + 4000)
-        title = json.loads('"' + t.group(1) + '"') if t else ""
-        found.append((m.group(1), title))
-        if len(found) >= 6:
+    for rx, trx in ((RENDERER, TITLE), (LOCKUP, LOCKUP_TITLE)):
+        for m in rx.finditer(html):
+            t = trx.search(html, m.end(), m.end() + 6000)
+            title = json.loads('"' + t.group(1) + '"') if t else ""
+            found.append((m.group(1), title))
+            if len(found) >= 6:
+                break
+        if found:
             break
     if not found:
         return None, ""
@@ -88,7 +95,7 @@ def search(dish):
     return found[0]
 
 
-def main(out_path, page_path, stills=None):
+def main(out_path, page_path):
     items = []
     for cid, name in SOURCES:
         items += channel(cid, name)
@@ -117,15 +124,21 @@ def main(out_path, page_path, stills=None):
         f.write("window.RECIPES_SEED=" + json.dumps(seed, ensure_ascii=False) + ";\n")
     print(f"wrote {out_path}: {len(items)} channel videos, {len(cls)}/{len(dishes)} built-in recipes with a video")
 
-    if stills:  # stills for local preview screenshots only; not part of the app
-        os.makedirs(stills, exist_ok=True)
-        for v in [x["v"] for x in items] + list(cls.values()):
-            try:
-                with open(os.path.join(stills, v + ".jpg"), "wb") as f:
-                    f.write(get(f"https://i.ytimg.com/vi/{v}/hqdefault.jpg", tries=2))
-            except Exception as e:
-                print("still", v, e)
+
+def stills_to_log(seed_path):
+    """Small video stills printed as base64 lines (STILL <id> <data>), to check the screens with real pictures."""
+    text = open(seed_path, encoding="utf-8").read()
+    seed = json.loads(text[text.index("=") + 1:].strip().rstrip(";"))
+    ids = list(dict.fromkeys([x["v"] for x in seed.get("items", [])] + list(seed.get("cls", {}).values())))
+    for v in ids:
+        try:
+            print("STILL", v, base64.b64encode(get(f"https://i.ytimg.com/vi/{v}/mqdefault.jpg", tries=2)).decode())
+        except Exception as e:
+            print("still", v, "failed:", e)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None)
+    if sys.argv[1] == "--stills-to-log":
+        stills_to_log(sys.argv[2])
+    else:
+        main(sys.argv[1], sys.argv[2])

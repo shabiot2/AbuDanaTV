@@ -204,6 +204,9 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .src{margin-top:auto;font-size:17px;color:var(--faint);line-height:1.55}
 .rec-col{min-width:0;min-height:0;display:flex;flex-direction:column}
 .rec-col.wide{grid-column:2 / 4}
+.rec-col.wide ul{display:block;columns:2;column-gap:56px}
+.rec-col.wide ul li{break-inside:avoid;margin-bottom:10px}
+.rec-col.wide ul li.sub{break-after:avoid}
 .rec-col h4{margin:0 0 12px;color:var(--accent);font-family:var(--disp);font-weight:500;font-size:28px;flex:none}
 .scr{overflow-y:auto;scrollbar-width:none;border-radius:18px;padding:6px 12px 26px 8px;margin:-6px -12px 0 -8px;outline:none}
 .scr::-webkit-scrollbar{display:none}
@@ -216,10 +219,10 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .rec-desc{margin:0;font-size:23px;line-height:1.8;white-space:pre-line}
 .rec-hint{flex:none;color:var(--faint);font-size:17px;margin-top:10px}
 .panel.libp{display:flex;flex-direction:column;overflow:hidden}
-.lib{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:18px -14px 0;padding:14px;overflow-y:auto;scrollbar-width:none;align-content:start;min-height:0}
+.lib{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;gap:22px;margin:18px -14px 0;padding:14px;overflow-y:auto;scrollbar-width:none;align-content:start;min-height:0}
 .lib::-webkit-scrollbar{display:none}
 .lib-it{all:unset;cursor:pointer;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid var(--edge);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.lib-it .th{position:relative;display:block;aspect-ratio:16/9;isolation:isolate;background:linear-gradient(160deg,rgba(255,172,64,.34),rgba(112,52,6,.56))}
+.lib-it .th{position:relative;display:block;flex:none;aspect-ratio:16/9;isolation:isolate;background:linear-gradient(160deg,rgba(255,172,64,.34),rgba(112,52,6,.56))}
 .lib-it .th .ph-ic svg{width:80px;height:80px}
 .lib-it .pb{position:absolute;left:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;color:#fff}
 .lib-it .pb svg{width:16px;height:16px;margin-left:3px}
@@ -1023,7 +1026,7 @@ R.s=[
 ];
 const MEAL={b:"فطور",l:"غداء",d:"عشاء",s:"حلى"};
 const MINE={b:"فطور من مختارات أبو دانة",l:"من مختارات أبو دانة",d:"عشاء من مختارات أبو دانة",s:"حلى من مختارات أبو دانة"};
-const SRC=[{id:"UCMM7pqZRzJIWk-YZiH5eKIg",n:"منال العالم"},{id:"UCccDaIZNgWu8HLKK8kCZTTw",n:"أطيب طبخة"}];
+const SRC=[{id:"UCMM7pqZRzJIWk-YZiH5eKIg",n:"منال العالم",site:"manalonline.com"},{id:"UCccDaIZNgWu8HLKK8kCZTTw",n:"أطيب طبخة",site:"atyabtabkha.com"}];
 const dayIndex=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
 const mealNow=()=>{const h=new Date().getHours();return h<11?"b":h<17?"l":"d"};
 const FOOD_SVG='<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/></g></svg>';
@@ -1035,21 +1038,29 @@ const escT=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const normAr=t=>String(t||"").replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 const AL="\\u0621-\\u064A";
 const kw=(stems,words)=>new RegExp(stems+(words?`|(?<![${AL}])(?:و|ف)?(?:بال|لل|ال|ب|ل)?(?:${words})(?![${AL}])`:""));
-const KW_S=kw("كيك|حلويات|حلاو|بسبوس|كنافه|كوكيز|بسكويت|شوكولا|شوكلا|مهلبي|بودن|بودين|تارت|دونات|لقيمات|معمول|قطايف|ايس ?كريم|سينابون|براوني|مافن|كاسترد|جيلي|ترايفل|تيراميسو|كراميل|بقلاو|غريبه|سابليه|ميلفاي|رز بال?حليب|عصيده|بلح الشام|زلابي|عوامه|عصير|سموذي|ميلك ?شيك|قهوه|لاتيه|موهيتو|موكتيل|مشروب|ليموناضه|تمريه","حلي|حلا|حلو|حلوي|شاي|موس|كريمه");
-const KW_D=kw("رمضان|سحور|افطار|شوربه|حساء|سلطه|برجر|برقر|بيتزا|شاورما|معكرونه|مكرونه|باستا|لازانيا|سندو?تش|سندويش|ساندو?يتش|كريب|تاكو|ناجتس|فاهيتا|زنجر|كبده|سمبوس|مقبلات|كاساديا|بروستد|نودلز|اندومي|هوت ?دوج|عشاء","عشا|رول|سوشي");
+const KW_S=kw("كيك|حلويات|حلاو|بسبوس|كنافه|كوكيز|بسكويت|شوكولا|شوكلا|مهلبي|بودن|بودين|تارت|دونات|لقيمات|معمول|قطايف|ايس ?كريم|سينابون|براوني|مافن|كاسترد|جيلي|ترايفل|تيراميسو|كراميل|بقلاو|غريبه|سابليه|ميلفاي|رز بال?حليب|عصيده|بلح الشام|زلابي|عوامه|عصير|سموذي|ميلك ?شيك|قهوه|لاتيه|موهيتو|موكتيل|مشروب|ليموناضه|تمريه|عصائر|مشروبات|تفاح|فراول|توت|مانجو|مانجا|اناناس|فواكه|مشغوث|صفوف|محلبي|جلاش الحلو","حلي|حلا|حلو|حلوي|شاي|موس|كريمه");
+const KW_D=kw("رمضان|سحور|افطار|شوربه|حساء|سلطه|برجر|برقر|بيتزا|شاورما|معكرونه|مكرونه|باستا|لازانيا|سندو?تش|سندويش|ساندو?يتش|كريب|تاكو|ناجتس|فاهيتا|زنجر|كبده|سمبوس|مقبلات|كاساديا|بروستد|نودلز|اندومي|هوت ?دوج|ستربس|استربس|عشاء","عشا|رول|سوشي");
 const KW_B=kw("فطور|ريوق|شكشوك|فلافل|فطاير|فطائر|فطيره|معجنات|توست|بان ?كيك|مناقيش|منقوشه|شوفان|كرواسون|اومليت|لبنه|مسبحه|بلاليط|معصوب|عريكه|بريوش|صامولي|كعك|تميس|مطبق|براتا|خبز","بيض|فول|حمص|عجه|قرص");
 function mealOf(t){const s=normAr(t);return KW_S.test(s)?"s":KW_D.test(s)?"d":KW_B.test(s)?"b":"l"}
 
 /* a dish name from a video title: drop hashtags, emoji, the channel's name and "how to make" */
 function cleanTitle(t){
-  const s=String(t||"").replace(/#[^\s#]+/g," ").replace(/\p{Extended_Pictographic}|️|‍/gu,"").replace(/\s{2,}/g," ").trim();
+  const s=String(t||"").replace(/#[^\s#]+/g," ").replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s{2,}/g," ").trim();
   const parts=s.split(/\s+[|•–—-]\s+|\s*[|｜]\s*/).map(x=>x.trim()).filter(Boolean);
   const ar=x=>/[ء-ي]/.test(x),own=x=>/منال العالم|manal|اطيب طبخه|أطيب طبخة|atyab|tabkha/i.test(x);
   let p=parts.find(x=>ar(x)&&!own(x))||parts.find(x=>!own(x))||s;
   const q=p.replace(/^(?:(?:أسهل|اسهل|أسرع|اسرع|أطيب|اطيب|ألذ|الذ|أفضل|افضل)\s+)?طريق[ةه]\s+(?:عمل|تحضير|لعمل)\s+/,"").trim();
   return q.length>=3?q:p;
 }
-const dishName=r=>r.t?cleanTitle(r.t):r.n;
+/* a short dish name: the title without the praise after the dish ("... the easy, tasty way") */
+const FILLER=/[،,!؟?…]|\s(?:طبق\s|وصف[ةه]\s|و?ب?(?:أسهل|اسهل|أسرع|اسرع)\s|و?بطريق[ةه]|بخطوات|بمكونات|بأي\s|بطعم|والطعم|على طريق[ةه]|على أصول|ال?لذيذ|ولذيذ|لذيذ|الرائع|رائع|مميز|من اول|من أول|سريع[ةه]? التحضير|في [\d٠-٩])/;
+function shortName(t){
+  let s=cleanTitle(t).replace(/^(?:(?:أسهل|اسهل|أسرع|اسرع|أطيب|اطيب|ألذ|الذ)\s+)?طريق[ةه]\s+(?:(?:عمل|تحضير|لعمل)\s+)?/,"").replace(/^لل(?=[ء-ي])/,"ال");
+  const m=s.match(FILLER);if(m&&m.index>=6)s=s.slice(0,m.index);
+  s=s.replace(/[\s،,.!؟?…:-]+$/,"").trim();
+  return s.length>=3?s:cleanTitle(t);
+}
+const dishName=r=>r.t?shortName(r.t):r.n;
 const plural=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?`${AR(n)} ${few}`:`${AR(n)} ${many}`;
 function ago(p){const t=Date.parse(p);if(!t)return"";const d=Math.floor((Date.now()-t)/864e5);
   if(d<1)return"اليوم";if(d<2)return"أمس";if(d<7)return"قبل "+plural(d,"يوم","يومين","أيام","يوماً");
@@ -1058,20 +1069,28 @@ function ago(p){const t=Date.parse(p);if(!t)return"";const d=Math.floor((Date.no
   return"قبل "+plural(Math.max(1,Math.round(d/365)),"سنة","سنتين","سنوات","سنة")}
 
 /* ingredients and steps out of a video description; links, hashtags and "subscribe" lines are dropped */
-const NOISE=/اشترك|تابع|حساب|انستقرام|انستغرام|instagram|facebook|فيسبوك|فيس بوك|تيك ?توك|tiktok|سناب|snapchat|twitter|تويتر|يوتيوب|youtube|قناتي|القناة|قناه|للتواصل|الاعلان|الإعلان|للاعلان|للإعلان|mail|ايميل|إيميل|متجر|كود|code|www|\.com|حقوق|©|subscribe|follow|لايك|شير|التعليق|الجرس|واتس|whatsapp|موقعي|telegram|تلغرام|تيليجرام|رابط/i;
-function parseDesc(d){
-  const out={intro:[],i:[],s:[]};let mode="intro";
+const NOISE=/منال العالم|manal|مطبخ منال|الطبخ شغف|الموقع الأول|لعشاق|اشترك|تابع|حساب|انستقرام|انستغرام|instagram|facebook|فيسبوك|فيس بوك|تيك ?توك|tiktok|سناب|snapchat|twitter|تويتر|يوتيوب|youtube|قناتي|القناة|قناه|للتواصل|الاعلان|الإعلان|للاعلان|للإعلان|mail|ايميل|إيميل|متجر|كود|code|www|\.com|حقوق|©|subscribe|follow|لايك|شير|التعليق|الجرس|واتس|whatsapp|موقعي|telegram|تلغرام|تيليجرام|رابط/i;
+function parseDesc(d,title){
+  const out={intro:[],i:[],s:[]},heads=[cleanTitle(title||""),String(title||"")].map(x=>normAr(x).slice(0,18)).filter(x=>x.length>=6);
+  let mode="intro",stop=false;
   String(d||"").split(/\r?\n/).forEach(raw=>{
+    if(stop)return;
     let l=raw.replace(/https?:\/\/\S+/g,"").replace(/#[^\s#]+/g,"").replace(/\p{Extended_Pictographic}|️|‍/gu,"").replace(/^[\s\-–—•*·●▪◦○✓✔➖➕=_]+/,"").replace(/\s{2,}/g," ").trim();
-    if(l.length<2||NOISE.test(l))return;
-    const h=l.replace(/[:：.\s]+$/,"");
-    if(h.length<34&&/^(?:ال)?(?:مقادير|مكونات)/.test(h)){mode="i";const rest=h.replace(/^(?:ال)?(?:مقادير|مكونات)\s*/,"");if(rest)out.i.push({sub:rest});return}
-    if(h.length<34&&/^(?:ال)?(?:طريق[ةه]|تحضير|خطوات)/.test(h)){mode="s";return}
+    if(l.length<2||!/[ء-ي]/.test(l))return;
+    // the channel's own blurb comes after the recipe: stop there
+    if(NOISE.test(l)){if(out.i.length||out.s.length)stop=true;return}
+    const n=normAr(l);
+    if(mode==="intro"&&heads.some(h=>n.startsWith(h)))return; // the title again
+    const colon=/[:：]\s*$/.test(l),h=l.replace(/[:：.!\s]+$/,"");
+    if(/^(?:ال)?(?:مقادير|مكونات)/.test(h)&&(colon||h.length<24)){mode="i";const rest=h.replace(/^(?:ال)?(?:مقادير|مكونات)\s*/,"");if(rest&&rest.length<=14)out.i.push({sub:rest});return}
+    if(/^(?:ال)?(?:طريق[ةه](?:\s+ال?(?:تحضير|عمل))?|تحضير|خطوات(?:\s+ال?تحضير)?|الخطوات)$/.test(h)||(colon&&h.length<30&&/^(?:ال)?(?:طريق[ةه]|تحضير|خطوات|الخطوات)/.test(h))){mode="s";return}
+    if(mode==="intro"&&((colon&&h.length<30)||/^[\d٠-٩]/.test(l)))mode="i"; // a list starts without a heading
+    if(mode==="i"&&colon&&h.length<30){out.i.push({sub:h});return}
     l=l.replace(/^[\d٠-٩]{1,2}\s*[-.)–]\s*/,"");if(!l)return;
-    if(mode==="i"&&/[:：]$/.test(l)&&l.length<34){out.i.push({sub:l.replace(/[:：]$/,"")});return}
     out[mode].push(l);
   });
   out.i=out.i.slice(0,30);out.s=out.s.slice(0,24);out.intro=out.intro.slice(0,10);
+  if(out.i.length&&!out.i.some(x=>typeof x!=="object"))out.i=[]; // only headings, no items
   return out;
 }
 
@@ -1117,9 +1136,10 @@ const OFF={b:0,l:3,d:5,s:1};
 let picks=jget("abudana_picks",{});
 function todays(k){
   const day=dayIndex();if(picks.day!==day)picks={day};
-  const pool=vids.filter(x=>x.k===k&&!x.sh),id=picks[k];
-  if(id&&(id[0]==="v"||!pool.length)){const hit=id[0]==="v"?vids.find(x=>x.v===id.slice(2)):R[k].find(x=>x.n===id.slice(2));if(hit)return hit}
-  const r=pool.length?pool[(day+OFF[k])%Math.min(pool.length,14)]:R[k][(day+OFF[k])%R[k].length];
+  // the channels' videos for this meal, joined by the built-in recipes while there are few of them
+  const ch=vids.filter(x=>x.k===k&&!x.sh).slice(0,14),pool=ch.length>=7?ch:[...ch,...R[k]],id=picks[k];
+  if(id&&(id[0]==="v"||!ch.length)){const hit=id[0]==="v"?vids.find(x=>x.v===id.slice(2)):R[k].find(x=>x.n===id.slice(2));if(hit)return hit}
+  const r=pool[(day+OFF[k])%pool.length];
   picks[k]=r.t?"v:"+r.v:"n:"+r.n;store.set("abudana_picks",JSON.stringify(picks));return r;
 }
 
@@ -1131,7 +1151,7 @@ const vidOf=r=>r.t?r.v:(ytc[r.n]&&ytc[r.n].v)||null;
 async function videoFor(r){
   if(r.t)return r.v;const c=ytc[r.n];if(c&&okId(c.v)&&Date.now()-c.at<30*864e5)return c.v;
   const html=await httpText("https://www.youtube.com/results?hl=ar&gl=SA&sp=EgQQARgD&search_query="+encodeURIComponent("طريقة عمل "+r.n),25000);
-  const m=html.match(YT_RX);if(!m)throw new Error("none");
+  const m=html.match(YT_RX)||html.match(/"contentId"\s*:\s*"([\w-]{11})"\s*,\s*"contentType"\s*:\s*"LOCKUP_CONTENT_TYPE_VIDEO"/);if(!m)throw new Error("none");
   ytc[r.n]={v:m[1],at:Date.now()};store.set("abudana_ytq",JSON.stringify(ytc));return m[1];
 }
 function playVideo(v,title){
@@ -1175,11 +1195,12 @@ function showRecipe(k,r,daily){
   const meta=$("#rMeta");meta.innerHTML="";
   const chip=(t,cls)=>{if(!t)return;const s=document.createElement("span");s.textContent=t;if(cls)s.className=cls;meta.appendChild(s)};
   if(r.t){chip(r.c,"src-chip");chip(ago(r.p));if(r.sh)chip("فيديو قصير")}else{chip("⏱ "+r.tm);chip("🍽 "+r.sv)}
-  $("#rSrc").textContent=r.t?`المصدر: قناة ${r.c} على يوتيوب`:MINE[k]+" · الفيديو من يوتيوب";
+  const src=SRC.find(x=>x.n===r.c);
+  $("#rSrc").textContent=r.t?`المصدر: ${r.c}${src?" · "+src.site:""} · يوتيوب`:MINE[k]+" · الفيديو من يوتيوب";
   posterFor(vidOf(r),r.sh);
   if(!vidOf(r))videoFor(r).then(v=>{if(recCur&&recCur.r===r)posterFor(v,false)}).catch(()=>{});
   let ing=r.i||[],steps=r.s||[],desc="";
-  if(r.t){const p=parseDesc(r.d);ing=p.i;steps=p.s;desc=p.intro.join("\n")}
+  if(r.t){const p=parseDesc(r.d,r.t);ing=p.i;steps=p.s;desc=p.intro.join("\n")}
   const hasI=ing.length>0,hasS=steps.length>0;
   $("#rIngW").hidden=!hasI;$("#rStepsW").hidden=!hasS;$("#rDescW").hidden=hasI||hasS;
   $("#rIngW").classList.toggle("wide",hasI&&!hasS);$("#rStepsW").classList.toggle("wide",hasS&&!hasI);

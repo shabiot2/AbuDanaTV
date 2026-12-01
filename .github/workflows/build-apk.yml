@@ -59,7 +59,12 @@ jobs:
 
       # Recipe videos: the cooking channels' latest videos, and a how-to video for each built-in recipe
       - name: Recipes
-        run: python3 tools/build_recipes.py app/src/main/assets/recipes_seed.js app/src/main/assets/index.html build/preview-stills
+        run: python3 tools/build_recipes.py app/src/main/assets/recipes_seed.js app/src/main/assets/index.html
+
+      # small video stills in the log, only when the commit message asks for them with [stills]
+      - name: Stills for checking the screens
+        if: contains(github.event.head_commit.message, '[stills]')
+        run: python3 tools/build_recipes.py --stills-to-log app/src/main/assets/recipes_seed.js
 
       - name: Build
         run: gradle assembleRelease --no-daemon
@@ -79,12 +84,3 @@ jobs:
             AbuDanaTV.apk
             tv.apk
           make_latest: true
-
-      # video stills, only for checking the screens; not part of the app
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: preview-stills
-          path: build/preview-stills
-          retention-days: 3
-          if-no-files-found: ignore
