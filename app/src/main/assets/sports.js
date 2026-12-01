@@ -11,9 +11,12 @@
   const LIST_URL = KOOORA + "/tv-guide-and-streaming/1g5ur1rolvxsy10zop276pqcmi";
   const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   const RIYADH = 180; // UTC+3 all year
-  const espnUrl = (slug, y, m, d) => {
-    const a = ymd(y, m, d), b = ymd(y, m, d + 1);
-    return `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${a}-${b}`;
+  // one calendar day per request (ESPN refuses date ranges for football)
+  const espnUrl = (slug, y, m, d) => `https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/scoreboard?dates=${ymd(y, m, d)}`;
+  // ESPN's logos are 500 px; its resizer serves them small
+  const logoUrl = u => {
+    const m = /^https?:\/\/a\.espncdn\.com(\/i\/teamlogos\/[\w/.-]+\.png)$/i.exec(String(u || ""));
+    return m ? `https://a.espncdn.com/combiner/i?img=${m[1]}&w=80&h=80` : (/^https?:\/\//.test(String(u || "")) ? u : "");
   };
 
   /* ---- text helpers ---- */
@@ -105,7 +108,7 @@
   const COMPS = [
     [/دوري روشن|الدوري السعودي للمحترفين|^الدوري السعودي$/, "ksa.1", "دوري روشن", "ثمانية"],
     [/كاس (?:خادم الحرمين|الملك السعودي|الملك)/, "ksa.kings.cup", "كأس الملك", "ثمانية"],
-    [/السوبر السعودي/, "ksa.super_cup", "السوبر السعودي", "ثمانية"],
+    [/السوبر السعودي/, "", "السوبر السعودي", "ثمانية"],
     [/ابطال اسيا للنخبه|ابطال اسيا النخبه/, "afc.champions", "أبطال آسيا للنخبة", "beIN SPORTS"],
     [/ابطال اسيا 2|ابطال اسيا الثاني/, "afc.cup", "أبطال آسيا 2", ""],
     [/كاس اسيا/, "afc.asian.cup", "كأس آسيا", ""],
@@ -119,7 +122,7 @@
     [/السوبر الاسباني/, "esp.super_cup", "السوبر الإسباني", ""],
     [/الدوري الاسباني/, "esp.1", "الدوري الإسباني", "beIN SPORTS"],
     [/كاس ايطاليا/, "ita.coppa_italia", "كأس إيطاليا", ""],
-    [/الدوري الايطالي/, "ita.1", "الدوري الإيطالي", "STARZPLAY"],
+    [/الدوري الايطالي/, "ita.1", "الدوري الإيطالي", "stc tv"],
     [/كاس المانيا/, "ger.dfb_pokal", "كأس ألمانيا", ""],
     [/الدوري الالماني/, "ger.1", "الدوري الألماني", ""],
     [/كاس فرنسا/, "fra.coupe_de_france", "كأس فرنسا", ""],
@@ -134,8 +137,8 @@
   ];
   function compOf(name) { const f = fold(name); return COMPS.find(c => c[0].test(f)) || null; }
   function slugOf(name) { const c = compOf(name); return c ? c[1] : ""; }
-  const labelOf = slug => { const c = COMPS.find(x => x[1] === slug); return c ? c[2] : ""; };
-  const broadcasterOf = slug => { const c = COMPS.find(x => x[1] === slug); return c ? c[3] : ""; };
+  const labelOf = slug => { const c = slug && COMPS.find(x => x[1] === slug); return c ? c[2] : ""; };
+  const broadcasterOf = slug => { const c = slug && COMPS.find(x => x[1] === slug); return c ? c[3] : ""; };
   // what to show when kooora's table is not available
   const KEY_SLUGS = ["ksa.1", "ksa.kings.cup", "afc.champions", "uefa.champions", "uefa.europa", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
 
@@ -243,7 +246,7 @@
     ["bein", /bein|بي ان/i], ["thmanyah", /thmanyah|thamaniya|thmanya|thamanya|ثمانيه/i], ["ssc", /\bssc\b/i],
     ["shahid", /shahid|شاهد/i], ["ad", /abu ?dhabi|ابو ?ظبي|\bad ?sports?\b/i], ["onsport", /\bon ?(?:time ?)?sports?\b/i],
     ["alkass", /alkass|al kass|الكاس/i], ["dubai", /dubai ?sports?|دبي الرياضيه/i], ["starz", /starz/i],
-    ["ksa", /ksa ?sports?|السعوديه الرياضيه/i], ["mbc", /\bmbc\b/i]
+    ["ksa", /ksa ?sports?|السعوديه الرياضيه/i], ["stc", /\bstc ?tv\b|jawwy/i], ["mbc", /\bmbc\b/i]
   ];
   function channelQueries(ch) {
     return String(ch || "").split(/[،,\/|+]|\s[-–]\s|\sو(?=\s)/).map(p => {
@@ -270,6 +273,6 @@
     return out.sort((a, b) => b.s - a.s).map(x => x.it);
   }
 
-  root.SPORTS = { LIST_URL, MONTHS, KEY_SLUGS, fold, text, dayOf, riyadhMinutes, espnUrl, findDayLink, parseDay, parseEspn, merge,
+  root.SPORTS = { LIST_URL, MONTHS, KEY_SLUGS, fold, text, dayOf, riyadhMinutes, espnUrl, logoUrl, findDayLink, parseDay, parseEspn, merge,
     fromEspn, compOf, slugOf, labelOf, broadcasterOf, skelAr, skelLa, dice, teamSim, channelQueries, iptvPick };
 })(typeof window !== "undefined" ? window : globalThis);

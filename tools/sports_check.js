@@ -55,12 +55,22 @@ async function day(offset) {
     let evs = [];
     try { evs = S.parseEspn(r.body, slug); } catch (e) { /* not JSON */ }
     console.log(`espn ${slug}: ${r.status}, ${evs.length} events`);
-    if (offset === 0) sample("espn-" + slug, r.body);
+    sample(`espn-${slug}-${d.y}${String(d.m + 1).padStart(2, "0")}${String(d.d).padStart(2, "0")}`, r.body);
     events = events.concat(evs);
   }
   const list2 = rows.length ? S.merge(rows, events, d) : S.fromEspn(events, d);
   console.log(`merged: ${list2.length} matches, ${list2.filter(x => x.live).length} with live data`);
   list2.forEach(x => console.log(`  ${x.t ? hhmm(x.t) : "--:--"} ${x.live ? "✓" : "·"} ${x.comp} | ${x.home.ar} ${x.home.score}-${x.away.score} ${x.away.ar} | ${x.state} ${x.detail} | ${x.ch}`));
+  if (SAMPLES && offset === 0) { // team logos, as the TV asks for them
+    const urls = [...new Set(list2.flatMap(x => [x.home.logo, x.away.logo]).filter(Boolean).map(S.logoUrl))];
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { headers: { "User-Agent": UA } });
+        if (r.ok) console.log("LOGO " + encodeURIComponent(u) + " " + Buffer.from(await r.arrayBuffer()).toString("base64"));
+        else console.log("logo", r.status, u);
+      } catch (e) { console.log("logo failed", u); }
+    }
+  }
 }
 
 (async () => {
