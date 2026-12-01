@@ -526,6 +526,108 @@ body.atv .mt.live{border-color:rgba(239,75,82,.55)}
 #lyBtns .btn.pri{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
 #ovIn{z-index:36}
 .pick-l .btn small{margin-inline-start:auto;color:var(--muted);font-size:20px;font-weight:500}
+/* ---------- from the phone ---------- */
+.a-phone{--tv:linear-gradient(160deg,#d8664a,#46150a)}
+.panel.md{display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px;width:1500px;height:820px;padding:40px 44px}
+.md-side{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:6px}
+.md-side .up-qr{width:300px;height:300px}
+.md-side .up-qr img{width:100%;height:100%}
+.md-side .up-url{text-align:center;word-break:break-all;font-size:19px}
+.md-main{display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
+.md-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px;gap:18px;padding:8px;margin:-8px;scrollbar-width:none}
+.md-it{all:unset;cursor:pointer;position:relative;border-radius:16px;overflow:hidden;background:#0b0f1c;transition:transform .16s ease-out}
+.md-it img{width:100%;height:100%;object-fit:cover}
+.md-it:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff;z-index:2}
+.md-pl{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.md-pl svg{width:58px;height:58px;color:#fff;background:rgba(0,0,0,.45);border-radius:50%;padding:12px 10px 12px 14px;box-sizing:border-box}
+.md-empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:25px;line-height:1.6;padding:60px 40px}
+/* the viewer: photos crossfade with a slow zoom; a video shows its still until OK plays it */
+.ov.view{background:#000;display:block;padding:0}
+.vw-bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45) saturate(1.2)}
+.vw-i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
+.vw-i.on{opacity:1;animation:kbv 9s ease-out both}
+.vw-play{position:absolute;inset:0;display:none}
+.ov.view.is-v .vw-play{display:block}
+.vw-play .md-pl svg{width:120px;height:120px;padding:26px 22px 26px 30px}
+.vw-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:60px 70px 34px;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0));font-size:23px;color:rgba(255,255,255,.8);opacity:0;transition:opacity .4s}
+.ov.view.cap .vw-cap{opacity:1}
+.vw-cap b{font-size:26px;color:#fff}
+.vw-f{all:unset;position:absolute;inset:0}
+/* ---------- results ticker ---------- */
+.ticker{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:6;display:flex;align-items:stretch;background:linear-gradient(180deg,rgba(6,8,16,.8),rgba(6,8,16,.94));border-top:1px solid rgba(255,255,255,.12);transition:opacity .4s ease,translate .4s ease}
+.ticker.off{opacity:0;translate:0 100%;pointer-events:none}
+.ticker.off .tk-t{animation-play-state:paused}
+.tk-l{flex:none;display:flex;align-items:center;gap:10px;padding:0 26px 0 30px;background:var(--live);color:#fff;font-size:24px;font-weight:700}
+.tk-l i{width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+.tk-w{position:relative;flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tk-t{position:absolute;top:0;bottom:0;right:0;display:flex;align-items:center;white-space:nowrap;animation:tk var(--tkd,90s) linear infinite}
+.tk-g{display:flex;align-items:center;flex:none}
+.tk-i{display:inline-flex;align-items:center;gap:12px;padding:0 24px;font-size:25px;font-weight:500}
+.tk-i small{font-size:20px;color:var(--muted)}
+.tk-i em{font-style:normal;font-family:var(--disp);font-weight:700;color:var(--accent);font-size:28px}
+.tk-i b{background:var(--live);color:#fff;border-radius:99px;padding:1px 12px;font-size:20px;font-weight:600}
+.tk-i .up{color:var(--accent);font-weight:600}
+.tk-s{font-style:normal;color:var(--accent);opacity:.55;font-size:15px}
+body.has-tk #home{padding-bottom:110px}
+body.has-tk #home .sg,body.has-tk #home .mt,body.has-tk #home .app-t{scroll-margin-bottom:104px}
+/* ---------- suggestions ---------- */
+.sgrow{gap:30px}
+.sg{all:unset;cursor:pointer;position:relative;flex:0 0 436px;height:246px;border-radius:22px;overflow:hidden;background:#141a2c;box-shadow:0 14px 30px -18px rgba(0,0,0,.8);isolation:isolate;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.sg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.sg.po .sg-bg{filter:blur(18px) brightness(.55) saturate(1.3);transform:scale(1.25)}
+.sg-po{position:absolute;top:16px;left:16px;height:calc(100% - 32px);aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.sg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.84),rgba(0,0,0,.3) 55%,rgba(0,0,0,0) 82%)}
+.sg-x{position:absolute;right:22px;bottom:18px;left:22px;display:grid;gap:3px}
+.sg.po .sg-x{left:180px}
+.sg-why{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600;color:var(--accent)}
+.sg-why i{width:9px;height:9px;border-radius:50%;background:var(--live);animation:pulse 1.4s ease-in-out infinite}
+.sg-why.live{color:#fff}
+.sg-t{font-size:28px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sg-s{font-size:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-art{position:absolute;inset:0;z-index:-2}
+.sg-art.match{display:flex;justify-content:center;align-items:flex-start;gap:30px;padding-top:30px;background:radial-gradient(120% 95% at 50% 0%,#1f7a4b,#06261a)}
+.sg-art.match .tl{width:76px;height:76px;font-size:30px}
+.sg-art.match b{font-family:var(--disp);font-size:44px;line-height:76px}
+.sg-art.haram{background:linear-gradient(165deg,#0c1834,#1a2b58 55%,#33285a)}
+.sg-art.haram svg{position:absolute;inset:0;width:100%;height:100%}
+.sg-art.logo{display:grid;place-items:center;padding-bottom:70px;background:linear-gradient(160deg,#2a1f4a,#0b0a1c)}
+.sg-art.logo img{max-width:46%;max-height:46%;object-fit:contain}
+.sg:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 30px 56px -20px rgba(0,0,0,.9);z-index:3}
+/* ---------- motion ----------
+   one entrance when the launcher opens, the shelf text slides in for each tile, its picture and photo wallpapers
+   drift slowly, a light sweeps across the focused tile, live dots pulse. Only transform and opacity move. */
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes rise{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes shIn{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes kb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.13) translate(-1.6%,-1.2%)}}
+@keyframes kbv{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes sheen{from{opacity:1;transform:translateX(0) skewX(-18deg)}to{opacity:0;transform:translateX(-560%) skewX(-18deg)}}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
+body.intro .top{animation:fadein .9s ease both}
+body.intro .shelf>*,body.intro .widgets>*,body.intro .widgets2>*,body.intro .cards>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+body.intro .shelf>:nth-child(2),body.intro .widgets>:nth-child(2),body.intro .cards>:nth-child(2){animation-delay:.07s}
+body.intro .shelf>:nth-child(3),body.intro .widgets>:nth-child(3),body.intro .cards>:nth-child(3){animation-delay:.14s}
+body.intro .shelf>:nth-child(4),body.intro .cards>:nth-child(4){animation-delay:.21s}
+body.intro .shelf>:nth-child(5),body.intro .cards>:nth-child(5){animation-delay:.28s}
+body.intro .widgets2>*{animation-delay:.2s}
+body.intro .tv-t{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+body.intro .tv-t:nth-child(1){animation-delay:.3s}body.intro .tv-t:nth-child(2){animation-delay:.36s}
+body.intro .tv-t:nth-child(3){animation-delay:.42s}body.intro .tv-t:nth-child(4){animation-delay:.48s}
+body.intro .tv-t:nth-child(5){animation-delay:.54s}body.intro .tv-t:nth-child(6){animation-delay:.6s}
+body.intro .tv-t:nth-child(7){animation-delay:.66s}body.intro .tv-t:nth-child(8){animation-delay:.72s}
+body.intro .tv-t:nth-child(9){animation-delay:.78s}body.intro .tv-t:nth-child(10){animation-delay:.84s}
+body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.8,.2,1) both}
+.shelf.swap>*{animation:shIn .5s cubic-bezier(.2,.8,.2,1) both}
+.shelf.swap>:nth-child(2){animation-delay:.03s}.shelf.swap>:nth-child(3){animation-delay:.07s}
+.shelf.swap>:nth-child(4){animation-delay:.1s}.shelf.swap>:nth-child(5){animation-delay:.13s}
+#shelfBg img{animation:kb 28s ease-in-out infinite alternate;animation-play-state:paused}
+#shelfBg img.on{animation-play-state:running}
+body.atv #wallImg{animation:kb 50s ease-in-out infinite alternate}
+body.atv #sky{animation:kb 70s ease-in-out infinite alternate}
+.tv-a::before{content:"";position:absolute;top:-20%;bottom:-20%;right:-45%;width:38%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));transform:skewX(-18deg)}
+.tv-t:focus .tv-a::before{animation:sheen 1.15s .08s ease-out}
+.tv-badge i{animation:pulse 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -553,6 +655,7 @@ body.atv .mt.live{border-color:rgba(239,75,82,.55)}
     </div>
     <div class="actions" data-row>
       <div class="st-now" id="stNow"><span class="st-pr" id="stP"></span><span class="st-wx" id="stWx"></span><b id="stT"></b></div>
+      <button class="netchip glass io-chip" id="bPhone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg><span>من جوالك</span></button>
       <button class="netchip glass io-chip" id="bXbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg><span>إكس بوكس</span></button>
       <button class="netchip glass io-chip" id="bDish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg><span>الدش</span></button>
       <button class="netchip glass" id="bNet" aria-label="الشبكة" hidden><span id="netIc"></span><span id="netT"></span></button>
@@ -671,9 +774,15 @@ body.atv .mt.live{border-color:rgba(239,75,82,.55)}
       <button class="tv-t" id="tMovies" data-sh="movies"><span class="tv-a a-movies"></span><span class="tv-l">الأفلام</span></button>
       <button class="tv-t" id="tSeries" data-sh="series"><span class="tv-a a-series"></span><span class="tv-l">المسلسلات</span></button>
       <button class="tv-t" id="tFood" data-sh="food"><span class="tv-a a-food"><img class="thumb" id="tFoodImg" alt="" hidden></span><span class="tv-l">طبخة اليوم</span></button>
+      <button class="tv-t" id="tPhone" data-sh="phone"><span class="tv-a a-phone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg></span><span class="tv-l">من جوالك</span></button>
       <button class="tv-t" id="tXbox" data-sh="xbox"><span class="tv-a a-xbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg></span><span class="tv-l">إكس بوكس</span></button>
       <button class="tv-t" id="tDish" data-sh="dish"><span class="tv-a a-dish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg></span><span class="tv-l">الدش</span></button>
     </div>
+  </section>
+
+  <section class="sec" id="sugSec" hidden>
+    <div class="sec-h"><h2>اقتراحات للمشاهدة</h2><span id="sugSub"></span></div>
+    <div class="apps sgrow" id="sugRow" data-row></div>
   </section>
 
   <section class="sec" id="matchSec" hidden>
@@ -833,6 +942,32 @@ body.atv .mt.live{border-color:rgba(239,75,82,.55)}
     <div class="m-top"><h3 class="pt" id="pickT">اختر القناة</h3><button class="btn" data-close>رجوع</button></div>
     <div class="pick-l" id="pickL"></div>
   </div>
+</div>
+
+<!-- results ticker: today's games scroll along the bottom like a news band -->
+<div class="ticker off" id="ticker" hidden aria-hidden="true"><div class="tk-l"><i></i>النتائج</div><div class="tk-w" id="tkW"><div class="tk-t" id="tkT"></div></div></div>
+
+<div class="ov" id="ovMedia" hidden>
+  <div class="panel glass md">
+    <div class="md-side">
+      <div class="up-qr"><img id="mdQr" alt=""></div>
+      <div class="up-url" id="mdUrl"></div>
+      <div class="lg-msg" id="mdMsg"></div>
+    </div>
+    <div class="md-main">
+      <div class="rec-top" style="margin:0"><div><h3 class="pt">من جوالك</h3><p class="set-note">صوّر الرمز بكاميرا الجوال وافتح الرابط، واختر صور أو فيديو وتطلع هنا على طول. وصفحة الجوال تصير ريموت للعرض.</p></div><button class="btn" data-close>رجوع</button></div>
+      <div class="md-grid" id="mdGrid"></div>
+      <div class="row-g"><button class="btn pri" id="mdShow">اعرض الكل</button><button class="btn" id="mdClear">امسح الكل</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov view" id="ovView" hidden>
+  <div class="vw-bg" id="vwBg"></div>
+  <img class="vw-i" id="vwA" alt=""><img class="vw-i" id="vwB" alt="">
+  <div class="vw-play"><span class="md-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></div>
+  <div class="vw-cap"><b id="vwN"></b><span id="vwH">◀ ▶ للتنقل · OK للإيقاف أو التشغيل · رجوع للخروج</span></div>
+  <button class="vw-f" id="vwF" aria-label="عرض الصور"></button>
 </div>
 
 <div class="ov" id="ovIn" hidden>
@@ -1779,8 +1914,8 @@ const layers=[];
 function vis(e){return!!e&&e.offsetParent!==null}
 function focusEl(e){if(!e)return;try{e.focus({preventScroll:true})}catch(x){e.focus()}e.scrollIntoView({block:"nearest",inline:"nearest"});stage.scrollTop=0;stage.scrollLeft=0;wrap.scrollTop=0;wrap.scrollLeft=0}
 function focusablesIn(root){return[...root.querySelectorAll("button,input,.scr")].filter(e=>vis(e)&&!e.disabled)}
-function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0])}
-function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovUpload")stopUpload();
+function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0]);syncTicker()}
+function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovUpload"&&!mediaOn)stopUpload();if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
 function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
@@ -2163,6 +2298,7 @@ document.addEventListener("keydown",e=>{
   const k=e.key,c=e.keyCode,ae=document.activeElement,inInput=!!ae&&ae.tagName==="INPUT";
   const isBack=k==="Escape"||k==="GoBack"||k==="BrowserBack"||c===10009||c===461||(k==="Backspace"&&!inInput);
   if(isBack){if(goBack())e.preventDefault();return}
+  {const top=layers[layers.length-1];if(top&&top.el.onKey&&top.el.onKey(k)){e.preventDefault();return}}
   const d={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[k];
   if(d){if(inInput&&(d==="left"||d==="right")&&ae.value)return;e.preventDefault();navigate(d);return}
   if(k==="Enter"&&ae&&ae.classList&&(ae.classList.contains("it")||ae.classList.contains("ph"))){
@@ -2244,7 +2380,8 @@ function matchShelf(){
     s:list.length?"":"اضغط OK لنتائج اليوم وجدول بكرة",m:list.map(row).join("")};
 }
 function setShelf(mode,bg){
-  shelfMode=mode;const sh=$("#shelf");sh.dataset.mode=mode;$("#home").classList.toggle("m-haram",mode==="haram");
+  const sh=$("#shelf");if(mode!==shelfMode){sh.classList.remove("swap");void sh.offsetWidth;sh.classList.add("swap")}
+  shelfMode=mode;sh.dataset.mode=mode;$("#home").classList.toggle("m-haram",mode==="haram");
   let k="",t="",s="",img=null,tint=null,m="";
   const txt=sel=>{const e=$(sel);return e?e.textContent.trim():""};
   if(mode==="haram"){k=esc([txt("#cityName"),txt("#gDate"),txt("#hDate")].filter(Boolean).join(" · "))}
@@ -2252,6 +2389,8 @@ function setShelf(mode,bg){
   else if(mode==="live"||mode==="movies"||mode==="series"){const n={live:"Live",movies:"Movies",series:"Series"}[mode];k="IPTV";t=txt(`#c${n} .c-t`);s=txt(`#c${n}S`);tint=TINT[mode]}
   else if(mode==="food"){const im=$("#tFoodImg");k=esc(txt("#cFoodK"));t=txt("#cFoodT");s=[txt("#cFoodS"),"اضغط OK لمشاهدة الطريقة"].filter(Boolean).join(" · ");
     img=im&&!im.hidden&&im.naturalWidth>120?im.currentSrc||im.src:null;if(!img)tint="linear-gradient(120deg,rgba(150,86,16,.55),rgba(0,0,0,0) 70%)"}
+  else if(mode==="phone"){k="مشاركة الوسائط";t="من جوالك";const n=media.length;
+    s=(n?`${AR(n)} ${n>2&&n<11?"ملفات":"ملف"} وصلت من جوالك · `:"")+"صور وفيديو من جوالك تطلع على الشاشة على طول";tint="linear-gradient(120deg,rgba(180,70,40,.55),rgba(0,0,0,0) 70%)"}
   else if(mode==="xbox"||mode==="dish"){const R=IN_ROLE[mode],i=canInputs()?inputFor(mode):null;k="المصادر";t=R.name;
     s=!canInputs()?"التحويل يشتغل على التلفزيون":i?`${i.label} · اضغط OK للتحويل`:"اضغط OK واختر المدخل اللي عليه "+R.name;tint=TINT[mode]}
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html){e.innerHTML=v;wireLogos(e)}else e.textContent=v}};
@@ -2286,7 +2425,141 @@ function applyLayout(){
 }
 function renderLayoutBtns(){$$("#lyBtns .btn").forEach(b=>b.classList.toggle("pri",b.dataset.ly===LAYOUT))}
 $$("#lyBtns .btn").forEach(b=>b.onclick=()=>{if(LAYOUT===b.dataset.ly)return;LAYOUT=b.dataset.ly;store.set("abudana_layout",LAYOUT);applyLayout();renderLayoutBtns();toast(LAYOUT==="atv"?"صارت الواجهة على طريقة Apple TV":"رجعت لوحة الأدوات الزجاجية")});
-applyLayout();setInterval(syncTop,1000);
+applyLayout();
+
+/* ---------- from the phone: photos and videos shared from the phone show on the TV at once ----------
+   The phone page (same QR as the wallpaper one) uploads photos and videos; photos open in a slideshow that
+   crossfades with a slow zoom, a video plays in the player. The phone page also steps through them. */
+var media=[],mediaOn=false,vwI=0,vwT=0,vwRun=true,vwFlip=false,capT=0;
+const PLAY_ICON='<span class="md-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>';
+const mediaOk=()=>isApp&&typeof window.Android.listMedia==="function";
+function loadMedia(){try{const l=JSON.parse(A("listMedia")||"[]");media=Array.isArray(l)?l:[]}catch(e){media=[]}return media}
+function mdMsg(t,c){const m=$("#mdMsg");m.textContent=t;m.className="lg-msg"+(c?" "+c:"")}
+function startShare(){
+  if(!(isApp&&window.Android.startUpload)){mdMsg("هذي الميزة تشتغل داخل تطبيق التلفزيون.","err");return}
+  let r=null;try{r=JSON.parse(window.Android.startUpload())}catch(e){}
+  if(r&&r.ok){$("#mdQr").src="data:image/png;base64,"+r.qr;$("#mdUrl").textContent=r.url;mediaOn=upOn=true;mdMsg("الجوال والتلفزيون لازم يكونون على نفس الواي فاي")}
+  else mdMsg(r&&r.err==="noip"?"التلفزيون مو متصل بالشبكة. وصّله بالواي فاي وجرّب.":"تعذّر تشغيل الاستقبال. جرّب مرة ثانية.","err");
+}
+function renderMedia(){
+  const g=$("#mdGrid");g.innerHTML="";
+  if(!media.length){g.innerHTML='<div class="md-empty">لسا ما وصل شي.<br>افتح الرابط في جوالك واختر صور أو فيديو.</div>';return}
+  media.forEach((m,i)=>{const b=document.createElement("button");b.className="md-it";
+    b.innerHTML=`<img alt="" src="${esc(m.thumb||m.url)}">${m.type==="video"?PLAY_ICON:""}`;b.onclick=()=>openViewer(i);g.appendChild(b)});
+}
+function openMedia(){loadMedia();startShare();renderMedia();openOv($("#ovMedia"),media.length?"#mdGrid .md-it":"[data-close]")}
+function playShared(m){if(isApp&&window.Android.playList)window.Android.playList(JSON.stringify([{t:"من الجوال",u:m.url,l:""}]),0,false);else toast("الفيديو يشتغل على التلفزيون")}
+function showCap(){const v=$("#ovView");v.classList.add("cap");clearTimeout(capT);capT=setTimeout(()=>v.classList.remove("cap"),3500)}
+function openViewer(i){vwI=Math.max(0,Math.min(i,media.length-1));vwRun=true;if($("#ovView").hidden)openOv($("#ovView"),"#vwF");showMedia()}
+function showMedia(){
+  clearTimeout(vwT);const m=media[vwI];if(!m)return;
+  const v=$("#ovView");v.classList.toggle("is-v",m.type==="video");$("#vwN").textContent=`${AR(vwI+1)} من ${AR(media.length)}`;showCap();
+  const a=vwFlip?$("#vwB"):$("#vwA"),b=vwFlip?$("#vwA"):$("#vwB"),src=m.type==="video"?(m.thumb||""):m.url;
+  a.onload=()=>{a.classList.remove("on");void a.offsetWidth;a.classList.add("on");b.classList.remove("on");vwFlip=!vwFlip;
+    $("#vwBg").style.backgroundImage=`url("${m.thumb||m.url}")`;if(vwRun&&m.type!=="video"&&media.length>1)vwT=setTimeout(()=>step(1,true),7000)};
+  a.onerror=()=>{if(vwRun&&media.length>1)vwT=setTimeout(()=>step(1,true),1500)};
+  if(src)a.src=src;else a.onerror();
+}
+function step(d,auto){const n=media.length;if(!n)return;let i=vwI;for(let k=0;k<n;k++){i=(i+d+n)%n;if(!auto||media[i].type!=="video")break}vwI=i;showMedia()}
+$("#ovView").onKey=k=>{
+  if(k==="ArrowLeft"){step(1);return true}
+  if(k==="ArrowRight"){step(-1);return true}
+  if(k==="ArrowUp"||k==="ArrowDown"){showCap();return true}
+  if(k==="Enter"){const m=media[vwI];if(m&&m.type==="video"){playShared(m);return true}
+    vwRun=!vwRun;clearTimeout(vwT);toast(vwRun?"تشغيل العرض":"إيقاف العرض");if(vwRun)vwT=setTimeout(()=>step(1,true),3000);return true}
+  return false};
+$("#tPhone").onclick=$("#bPhone").onclick=openMedia;
+$("#mdShow").onclick=()=>{if(media.length)openViewer(0)};
+$("#mdClear").onclick=()=>{if(!media.length)return;A("clearMedia");media=[];renderMedia();toast("انمسحت الصور والفيديو");focusEl($("#mdShow"))};
+window.abuDanaMedia=j=>{let m=null;try{m=JSON.parse(j)}catch(e){}if(!m||!m.url)return;
+  media=[m,...media.filter(x=>x.name!==m.name)];if(!$("#ovMedia").hidden)renderMedia();
+  if(m.type==="video"){toast("وصل فيديو من الجوال");playShared(m);return}
+  toast("وصلت صورة من الجوال");openViewer(0);
+};
+window.abuDanaCmd=c=>{
+  if(c==="close"){if(!$("#ovView").hidden&&layers[layers.length-1].el.id==="ovView")goBack();return}
+  if($("#ovView").hidden){if(media.length||loadMedia().length)openViewer(0);return}
+  if(c==="next")step(1);else if(c==="prev")step(-1);else if(c==="play")$("#ovView").onKey("Enter");
+};
+if(mediaOk())loadMedia();
+
+/* ---------- results ticker ---------- */
+var tkSig="";
+function tickerItems(){
+  const D=sp.days[0];if(!D||!D.list||!D.list.length)return[];
+  const now=Date.now(),L=D.list,nm=x=>escT(x.ar),sc=m=>`<em>${scoreHtml(m.home,m)} - ${scoreHtml(m.away,m)}</em>`,out=[];
+  L.filter(m=>m.state==="in").forEach(m=>out.push(`<span class="tk-i"><b>${escT(mState(m)[0])}</b><small>${escT(m.comp)}</small>${nm(m.home)} ${sc(m)} ${nm(m.away)}</span>`));
+  L.filter(m=>m.state==="pre"&&m.t>now-6e5).sort((a,b)=>a.t-b.t).slice(0,8).forEach(m=>out.push(`<span class="tk-i"><span class="up">${escT(mState(m)[0])}</span><small>${escT(m.comp)}</small>${nm(m.home)} × ${nm(m.away)}${m.ch?`<small>· ${escT(m.ch)}</small>`:""}</span>`));
+  L.filter(m=>m.state==="post"&&played(m)).slice(-10).reverse().forEach(m=>out.push(`<span class="tk-i"><small>${escT(mState(m)[0])} · ${escT(m.comp)}</small>${nm(m.home)} ${sc(m)} ${nm(m.away)}</span>`));
+  return out;
+}
+function syncTicker(){try{
+  const tk=$("#ticker");if(!tk)return;
+  const items=tickerItems(),show=items.length>0;
+  tk.hidden=!show;document.body.classList.toggle("has-tk",show);if(!show){tkSig="";return}
+  tk.classList.toggle("off",layers.length>0||!$("#iptv").hidden);
+  const sig=items.join("|");if(sig===tkSig)return;tkSig=sig;
+  const t=$("#tkT"),one=`<span class="tk-g">${items.join('<i class="tk-s">◆</i>')}<i class="tk-s">◆</i></span>`;
+  t.innerHTML=one;const w1=t.firstChild.getBoundingClientRect().width||1,band=$("#tkW").clientWidth||1600,reps=Math.max(1,Math.ceil(band/w1));
+  const half=one.repeat(reps);t.innerHTML=half+half;t.style.setProperty("--tkd",Math.max(20,Math.round(w1*reps/75))+"s");
+}catch(e){}}
+
+/* ---------- suggestions: what to watch right now ---------- */
+let sugSig="",sugKeys="",newMovies=jget("abudana_new",null),newAt=0;
+async function fetchNewMovies(){
+  if(!XT||!XT.u||Date.now()-newAt<36e5)return;newAt=Date.now();const day=new Date().toDateString();
+  if(newMovies&&newMovies.day===day&&newMovies.who===XT.u)return;
+  try{
+    const cats=await getJSON(api("get_vod_categories"));if(!Array.isArray(cats)||!cats.length)return;
+    const pick=cats.filter(c=>/new|recent|latest|جديد|حديث|أحدث|2026|2025/i.test(String(c.category_name||""))).slice(0,2),use=pick.length?pick:cats.slice(0,1);
+    let all=[];for(const c of use){const j=await getJSON(api("get_vod_streams","&category_id="+encodeURIComponent(c.category_id)));if(Array.isArray(j))all=all.concat(j)}
+    const items=all.filter(x=>x&&x.stream_icon).sort((a,b)=>(+b.added||0)-(+a.added||0)).slice(0,8)
+      .map(x=>({sec:"movie",id:x.stream_id,name:String(x.name||""),icon:x.stream_icon||"",ext:x.container_extension,rating:x.rating}));
+    newMovies={day,who:XT.u,items};store.set("abudana_new",JSON.stringify(newMovies));sugSig="";
+  }catch(e){}
+}
+function matchArt(m){return`<span class="sg-art match">${logoHtml(m.home)}<b>${played(m)?`${scoreHtml(m.home,m)} - ${scoreHtml(m.away,m)}`:"×"}</b>${logoHtml(m.away)}</span>`}
+let haramSvg="";
+function haramArt(){if(!haramSvg){const a=$("#cHaram .art");haramSvg=a?a.outerHTML.replace('preserveAspectRatio="xMinYMid slice"','preserveAspectRatio="xMidYMid slice"').replace(/id="(hgl|kfr|ksd)"/g,'id="$1S"').replace(/url\(#(hgl|kfr|ksd)\)/g,"url(#$1S)"):""}return`<span class="sg-art haram">${haramSvg}</span>`}
+function buildSug(){
+  const S=[],now=Date.now(),D=sp.days[0],L=D&&D.list||[],vs=x=>`${escT(x.home.ar)} × ${escT(x.away.ar)}`;
+  const pr=(today||[]).filter(p=>!p.sun),nx=pr.find(p=>p.t>now),lastP=[...pr].reverse().find(p=>p.t<=now);
+  if(nx&&nx.t-now<30*60e3)S.push({k:"haram",why:`الأذان بعد ${AR(Math.max(1,Math.round((nx.t-now)/60e3)))} د`,t:"الحرم المكي مباشر",s:`صلاة ${escT(nx.n)} · قناة القرآن الكريم`,art:haramArt(),go:()=>$("#cHaram").click()});
+  else if(lastP&&now-lastP.t<20*60e3)S.push({k:"haram",why:`صلاة ${escT(lastP.n)} الحين`,t:"الحرم المكي مباشر",s:"قناة القرآن الكريم",art:haramArt(),go:()=>$("#cHaram").click()});
+  L.filter(m=>m.state==="in"&&m.ch).slice(0,3).forEach(m=>S.push({k:"m:"+m.key,live:true,why:`<i></i>مباشر · ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
+  L.filter(m=>m.state==="pre"&&m.ch&&m.t>now&&m.t-now<90*60e3).sort((a,b)=>a.t-b.t).slice(0,2).forEach(m=>S.push({k:"m:"+m.key,why:`يبدأ ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
+  recent.filter(x=>x.sec!=="live").slice(0,2).forEach(it=>S.push({k:"r:"+keyOf(it),why:"كمّل المشاهدة",t:escT(it.name),s:it.sec==="movie"?"فيلم":"مسلسل",po:it.icon,go:()=>playList([it],0,false)}));
+  const lc=recent.find(x=>x.sec==="live");
+  if(lc)S.push({k:"r:"+keyOf(lc),why:"قناتك الأخيرة",t:escT(lc.name),s:"IPTV · بث مباشر",logo:lc.icon,go:()=>{const l=recent.filter(x=>x.sec==="live");playList(l,l.indexOf(lc),true)}});
+  (newMovies&&newMovies.items||[]).slice(0,6).forEach(it=>{const r=parseFloat(it.rating);S.push({k:"n:"+it.id,why:"أضيف حديثاً",t:escT(it.name),s:r>0?`فيلم · ★ ${AR(r.toFixed(1))}`:"فيلم",po:it.icon,go:()=>playList([it],0,false)})});
+  const fi=$("#cFoodImg"),ft=txtOf("#cFoodT");
+  if(ft)S.push({k:"food",why:escT(txtOf("#cFoodK")),t:escT(ft),s:"شاهد الطريقة بالفيديو",img:fi&&!fi.hidden&&fi.naturalWidth>120?(fi.currentSrc||fi.src):"",go:()=>$("#cFood").click()});
+  return S;
+}
+function sugCard(x){
+  const b=document.createElement("button");b.className="sg"+(x.po?" po":"");b.dataset.k=x.k;
+  b.innerHTML=(x.img?`<img class="sg-bg" alt="" src="${esc(x.img)}">`:"")+(x.po?`<img class="sg-bg" alt="" src="${esc(x.po)}"><img class="sg-po" alt="" src="${esc(x.po)}">`:"")
+    +(x.logo?`<span class="sg-art logo"><img alt="" src="${esc(x.logo)}"></span>`:"")+(x.art||"")
+    +`<span class="sg-x"><span class="sg-why${x.live?" live":""}">${x.why}</span><b class="sg-t">${x.t}</b><span class="sg-s">${x.s||""}</span></span>`;
+  b.onclick=x.go;
+  b.querySelectorAll("img").forEach(i=>i.onerror=()=>{const c=i.closest(".sg");i.remove();if(c&&!c.querySelector(".sg-po"))c.classList.remove("po")});
+  return b;
+}
+function renderSug(){
+  const S=buildSug(),sec=$("#sugSec"),row=$("#sugRow");sec.hidden=!S.length;if(!S.length){sugSig=sugKeys="";row.innerHTML="";return}
+  const keys=S.map(x=>x.k).join("~"),sig=S.map(x=>x.k+"|"+x.why+"|"+x.t+"|"+x.s+"|"+(x.img||"")).join("~");if(sig===sugSig)return;sugSig=sig;
+  $("#sugSub").textContent=S.some(x=>x.live)?"مباريات شغالة الحين على قنواتك":"على حسب وقتك ومشاهداتك";
+  if(keys===sugKeys){[...row.children].forEach((b,i)=>{const x=S[i];b.onclick=x.go;const w=b.querySelector(".sg-why"),t=b.querySelector(".sg-t"),z=b.querySelector(".sg-s");
+    if(w&&w.innerHTML!==x.why)w.innerHTML=x.why;if(t&&t.innerHTML!==x.t)t.innerHTML=x.t;if(z&&z.innerHTML!==(x.s||""))z.innerHTML=x.s||"";
+    const sc=b.querySelector(".sg-art.match b");if(sc&&x.art){const m=/<b>(.*?)<\/b>/.exec(x.art);if(m&&sc.innerHTML!==m[1])sc.innerHTML=m[1]}});return}
+  sugKeys=keys;const fk=row.contains(document.activeElement)?document.activeElement.dataset.k:null;
+  row.innerHTML="";S.forEach(x=>row.appendChild(sugCard(x)));wireLogos(row);
+  if(fk){const f=[...row.children].find(b=>b.dataset.k===fk);if(f)focusEl(f)}
+}
+
+let tkN=0;
+setInterval(()=>{syncTop();syncTicker();if(++tkN%5===1){renderSug();fetchNewMovies()}},1000);
+document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),2600);
 $("#cHaram").onclick=openLive;
 $("#cLive").onclick=()=>openIptv("live");
 $("#cMovies").onclick=()=>openIptv("movie");
