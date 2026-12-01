@@ -47,7 +47,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    /** YouTube serves its plain web pages (search results, feeds) to a desktop browser. */
+    /** YouTube, kooora and ESPN serve their plain web pages to a desktop browser. */
     static final String DESKTOP_UA =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
     private WebView web;
@@ -281,10 +281,11 @@ public class MainActivity extends Activity {
                         c.setConnectTimeout(15000);
                         c.setReadTimeout(30000);
                         String host = Uri.parse(target).getHost();
-                        boolean yt = host != null && (host.equals("youtube.com") || host.endsWith(".youtube.com"));
-                        c.setRequestProperty("User-Agent", yt ? DESKTOP_UA : PlayerActivity.UA);
+                        boolean desk = host != null && (host.equals("youtube.com") || host.endsWith(".youtube.com")
+                                || host.endsWith("kooora.com") || host.endsWith("espn.com"));
+                        c.setRequestProperty("User-Agent", desk ? DESKTOP_UA : PlayerActivity.UA);
                         c.setRequestProperty("Accept", "*/*");
-                        if (yt) c.setRequestProperty("Accept-Language", "ar,en;q=0.8");
+                        if (desk) c.setRequestProperty("Accept-Language", "ar,en;q=0.8");
                         code = c.getResponseCode();
                         if (code >= 300 && code < 400) {
                             String loc = c.getHeaderField("Location");

@@ -71,6 +71,13 @@ jobs:
         continue-on-error: true
         run: node tools/sports_check.js ${{ contains(github.event.head_commit.message, '[samples]') && '--samples' || '' }}
 
+      # the same signing key from build to build (kept in the Actions cache while builds are less than
+      # a week apart), so an update installs over the app on the TV and keeps its settings
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
+
       # a commit marked [probe] only runs the checks above: no APK, no release
       - name: Build
         if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
@@ -81,6 +88,7 @@ jobs:
         run: |
           cp app/build/outputs/apk/release/app-release.apk AbuDanaTV.apk
           cp AbuDanaTV.apk tv.apk
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android 2>/dev/null | grep -m1 "SHA256" || echo "no debug keystore at ~/.android"
 
       # Publishes the APK as a GitHub Release so it gets a fixed direct link:
       # https://github.com/<user>/<repo>/releases/latest/download/AbuDanaTV.apk
