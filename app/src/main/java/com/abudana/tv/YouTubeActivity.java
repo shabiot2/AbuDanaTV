@@ -12,6 +12,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -100,8 +101,25 @@ public class YouTubeActivity extends Activity {
         });
         web.addJavascriptInterface(new Host(), "Host");
         web.setFocusable(false);
+        // the player sits in an iframe from youtube.com; let it keep its own cookies like a normal embed
+        try { CookieManager.getInstance().setAcceptThirdPartyCookies(web, true); } catch (Exception ignored) { }
         setContentView(web);
+        load(title);
+    }
+
+    private void load(String title) {
         web.loadUrl("https://" + HOST + "/player.html?v=" + vid + "&t=" + Uri.encode(title == null ? "" : title));
+    }
+
+    /** Another video while this one is open (a second press on "watch"): play that one here. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String v = intent.getStringExtra("v");
+        if (web == null || v == null || !v.matches("[A-Za-z0-9_-]{11}") || v.equals(vid)) return;
+        setIntent(intent);
+        vid = v;
+        load(intent.getStringExtra("t"));
     }
 
     private static WebResourceResponse missing() {
