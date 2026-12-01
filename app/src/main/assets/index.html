@@ -102,13 +102,13 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .wd svg{width:32px;height:32px;color:var(--text)}
 .wd b{font-weight:500;color:var(--text);font-size:17px}
 .wd small{color:var(--muted);font-size:15px;font-weight:400}
-.widgets2{display:grid;grid-template-columns:2.25fr 1fr 1fr;gap:22px;height:132px;margin-bottom:24px}
+.widgets2{display:grid;grid-template-columns:2.25fr 1fr 1fr;gap:22px;height:142px;margin-bottom:24px}
 .w2{padding:16px 28px}
 .w-verse{display:flex;align-items:center;gap:24px}
 .vs-k{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);font-family:var(--disp);font-size:18px;text-align:center;line-height:1.2}
 .vs-k svg{width:42px;height:42px}
 .vs-b{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;height:100%}
-.vs-t{font-family:var(--quran);font-size:34px;line-height:1.7;max-height:80px;overflow:hidden}
+.vs-t{font-family:var(--quran);font-size:34px;line-height:1.6}
 .vs-t.dh{font-family:var(--naskh)}
 .vs-r{font-size:15px;color:var(--muted);margin-top:2px}
 .am{font-family:var(--quran);color:var(--accent);margin-inline:.15em;white-space:nowrap}
@@ -125,7 +125,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .sec-h h2{margin:0;font-family:var(--disp);font-weight:600;font-size:30px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .sec-h span{color:var(--muted);font-size:18px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 
-.cards{display:grid;grid-template-columns:1.78fr repeat(4,minmax(0,1fr));gap:24px;height:244px}
+.cards{display:grid;grid-template-columns:1.78fr repeat(4,minmax(0,1fr));gap:24px;height:236px}
 .card{all:unset;cursor:pointer;position:relative;isolation:isolate;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:26px 28px;border:1px solid rgba(255,255,255,.16);min-width:0;color:#fff}
 .card .ic{position:absolute;top:24px;left:24px;width:96px;height:96px;opacity:.92;color:#fff}
 .card .bg{position:absolute;left:-40px;bottom:-56px;width:270px;height:270px;opacity:.08;z-index:-1;color:#fff}
@@ -285,7 +285,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .adk-title{flex:1;text-align:center;font-family:var(--disp);font-size:38px;color:var(--accent)}
 .adk-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;min-height:0;padding:16px 40px}
 .adk-note{font-size:22px;color:var(--accent);min-height:1.4em}
-.adk-txt{font-family:var(--naskh);font-size:52px;line-height:1.95;max-width:1560px;max-height:640px;overflow:hidden;text-wrap:pretty}
+.adk-txt{font-family:var(--naskh);font-size:52px;line-height:1.95;max-width:1560px;text-wrap:pretty}
 .adk-txt.q{font-family:var(--quran)}
 .adk-bsm{display:block;font-size:.82em;color:var(--accent);margin-bottom:.15em}
 .adk-foot{display:flex;align-items:center;gap:40px}
@@ -967,14 +967,15 @@ const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function refKeys(ref){const[s,r]=ref.split(":"),[a,b]=r.split("-").map(Number),out=[];for(let i=a;i<=(b||a);i++)out.push(s+":"+i);return out}
 const hasQ=keys=>!!QT&&keys.every(k=>typeof QT[k]==="string"&&QT[k]);
 const ayahHtml=keys=>keys.map(k=>`${esc(QT[k])}<span class="am">۝${AR(+k.split(":")[1])}</span>`).join(" ");
-function fitText(el,max,min){let s=max;el.style.fontSize=s+"px";while(s>min&&el.scrollHeight>el.clientHeight+2){s-=2;el.style.fontSize=s+"px"}}
-function fitLater(el,max,min){const go=()=>fitText(el,max,min);requestAnimationFrame(go);try{document.fonts.ready.then(()=>requestAnimationFrame(go))}catch(e){}}
+/* shrink text until its laid-out height fits; offsetHeight ignores the tall ink of Quranic marks */
+function fitText(el,max,min,maxH){let s=max;el.style.fontSize=s+"px";while(s>min&&el.offsetHeight>maxH){s-=1;el.style.fontSize=s+"px"}}
+function fitLater(el,max,min,maxH){const go=()=>fitText(el,max,min,maxH);requestAnimationFrame(go);try{document.fonts.ready.then(()=>requestAnimationFrame(go))}catch(e){}}
 function renderVerse(){
   const t=$("#vsT"),r=$("#vsR"),ref=VERSES[dayIndex()%VERSES.length],keys=refKeys(ref),[s,a]=ref.split(":");
   if(hasQ(keys)){$("#vsK").textContent="آية اليوم";t.className="vs-t";t.innerHTML=keys.length>1?ayahHtml(keys):esc(QT[keys[0]]);
     r.textContent=`سورة ${SURA[+s]||""} · ${keys.length>1?"الآيات":"الآية"} ${a.split("-").map(n=>AR(+n)).join("–")}`}
   else{$("#vsK").textContent="ذكر اليوم";t.className="vs-t dh";t.textContent="سبحان الله وبحمده، سبحان الله العظيم";r.textContent="كلمتان خفيفتان على اللسان، ثقيلتان في الميزان"}
-  fitLater(t,36,22);
+  fitLater(t,36,22,90);
 }
 
 /* ---------- next occasion (Umm al-Qura calendar) ---------- */
@@ -1081,7 +1082,7 @@ function renderAdk(){
   $("#adkRing").setAttribute("stroke-dashoffset",String(Math.round(1000*adkLeft/it.c)));
   $("#adkBar").style.width=((adkIdx+(adkLeft===0?1:0))/items.length*100)+"%";
   $("#adkPos").textContent=`${AR(adkIdx+1)} / ${AR(items.length)}`;
-  fitLater(tx,it.t&&it.t.length<40?72:56,28);
+  fitLater(tx,it.t&&it.t.length<40?72:58,28,600);
   adkSave();
 }
 function adkOpen(set){adkRestore(set||adkNow());renderAdk();openOv($("#ovAdk"),"#adkCnt")}
