@@ -4,8 +4,10 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
@@ -45,6 +47,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
+    /** YouTube serves its plain web pages (search results, feeds) to a desktop browser. */
+    static final String DESKTOP_UA =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
     private WebView web;
     private UploadServer upload;
 
@@ -176,7 +181,90 @@ public class MainActivity extends Activity {
         /** Brings this screen back in front of the player so the adhan alert is seen. */
         @JavascriptInterface
         public void adhanFront() {
-            runOnUiThread(PlayerActivity::closeIfOpen);
+            runOnUiThread(() -> {
+                PlayerActivity.closeIfOpen();
+                YouTubeActivity.closeIfOpen();
+            });
+        }
+
+        /** Plays a YouTube video (a recipe's method) inside the app. */
+        @JavascriptInterface
+        public void playYouTube(final String id, final String title) {
+            if (id == null || !id.matches("[A-Za-z0-9_-]{11}")) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(MainActivity.this, YouTubeActivity.class)
+                            .putExtra("v", id).putExtra("t", title == null ? "" : title));
+                } catch (Exception e) {
+                    openExternal("https://www.youtube.com/watch?v=" + id);
+                }
+            });
+        }
+
+        /** Auto-launch state for the settings screen: {on, boot, home, ver}. */
+        @JavascriptInterface
+        public String getAutoStatus() {
+            JSONObject o = new JSONObject();
+            try {
+                SharedPreferences p = HomeWatchService.prefs(MainActivity.this);
+                o.put("on", HomeWatchService.isEnabled(MainActivity.this));
+                o.put("boot", p.getBoolean("on_boot", true));
+                o.put("home", p.getBoolean("on_home", true));
+                o.put("ver", getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
+            } catch (Exception ignored) { }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public void setPref(String key, boolean value) {
+            if (!"on_boot".equals(key) && !"on_home".equals(key)) return;
+            HomeWatchService.prefs(MainActivity.this).edit().putBoolean(key, value).apply();
+        }
+
+        /** The TV's accessibility settings, where the auto-launch service is switched on or off. */
+        @JavascriptInterface
+        public void openAccessibility(boolean enabling) {
+            SharedPreferences.Editor e = HomeWatchService.prefs(MainActivity.this).edit();
+            if (enabling) e.putLong("await_enable", System.currentTimeMillis()); else e.remove("await_enable");
+            e.apply();
+            runOnUiThread(() -> {
+                String[] actions = {Settings.ACTION_ACCESSIBILITY_SETTINGS, Settings.ACTION_SETTINGS};
+                for (String a : actions) {
+                    try {
+                        startActivity(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** This app's page in the TV settings (where restricted settings can be allowed). */
+        @JavascriptInterface
+        public void openAppInfo() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                    catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** The TV's original home screen; the auto-launch leaves it alone for three minutes. */
+        @JavascriptInterface
+        public void openStockHome() {
+            HomeWatchService.prefs(MainActivity.this).edit()
+                    .putLong("pause_until", System.currentTimeMillis() + 3 * 60_000L).apply();
+            runOnUiThread(() -> {
+                ComponentName c = HomeWatchService.stockHome(MainActivity.this);
+                if (c == null) return;
+                try {
+                    startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                            .setComponent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception ignored) { }
+            });
         }
 
         /** Fetches a URL natively (no browser CORS limits) and hands the text back to the page. */
@@ -192,8 +280,11 @@ public class MainActivity extends Activity {
                         c.setInstanceFollowRedirects(false);
                         c.setConnectTimeout(15000);
                         c.setReadTimeout(30000);
-                        c.setRequestProperty("User-Agent", PlayerActivity.UA);
+                        String host = Uri.parse(target).getHost();
+                        boolean yt = host != null && (host.equals("youtube.com") || host.endsWith(".youtube.com"));
+                        c.setRequestProperty("User-Agent", yt ? DESKTOP_UA : PlayerActivity.UA);
                         c.setRequestProperty("Accept", "*/*");
+                        if (yt) c.setRequestProperty("Accept-Language", "ar,en;q=0.8");
                         code = c.getResponseCode();
                         if (code >= 300 && code < 400) {
                             String loc = c.getHeaderField("Location");
@@ -390,7 +481,19 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
-        web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged()", null);
+        web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged();"
+                + "window.abuDanaSettingsRefresh&&window.abuDanaSettingsRefresh()", null);
+    }
+
+    /** Home key / auto-launch / launcher icon while already running: back to the home screen. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        // right after the auto-launch is switched on, stay on the settings screen to show it worked
+        if (web != null && !"enabled".equals(intent.getStringExtra("why"))) {
+            web.evaluateJavascript("window.abuDanaHome&&window.abuDanaHome()", null);
+        }
     }
 
     @Override

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>فيديو الطريقة</title>
+<style>
+/* Full-screen YouTube player for a recipe video, driven by the TV remote (keys arrive from the app as K(...)) */
+@font-face{font-family:"AD Readex";src:url("fonts/ReadexPro.ttf") format("truetype");font-weight:160 700}
+@font-face{font-family:"AD Kufi";src:url("fonts/ReemKufi.ttf") format("truetype");font-weight:400 700}
+:root{--accent:#f6c76e;--ink:#1b1406;--text:#f8f4ea;--muted:rgba(248,244,234,.74);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--text);overflow:hidden;font-family:"AD Readex",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+#p,#p iframe,iframe#p{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+#poster{position:fixed;inset:0;background:#000 center/cover no-repeat;transition:opacity .6s}
+#poster::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.35),rgba(0,0,0,.82))}
+#poster.off{opacity:0;pointer-events:none}
+.spin{position:absolute;left:50%;top:50%;z-index:1;width:11vh;height:11vh;margin:-5.5vh 0 0 -5.5vh;border-radius:50%;border:.7vh solid rgba(255,255,255,.18);border-top-color:var(--accent);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.load{position:absolute;left:0;right:0;top:calc(50% + 9vh);z-index:1;text-align:center;font-size:2.6vh;color:var(--muted)}
+#osd{position:fixed;left:0;right:0;bottom:0;padding:12vh 6vw 5vh;display:grid;gap:1.5vh;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6) 45%,rgba(0,0,0,.88));transition:opacity .4s}
+#osd.off{opacity:0}
+.k{font-size:2.2vh;color:var(--accent)}
+.t{font-family:"AD Kufi","AD Readex",Tahoma,sans-serif;font-size:4.8vh;font-weight:700;line-height:1.25;max-width:80vw;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bar{direction:ltr;height:.75vh;border-radius:1vh;background:rgba(255,255,255,.22);overflow:hidden;margin-top:1vh}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .45s linear}
+.row{display:flex;justify-content:space-between;align-items:center;gap:3vw;font-size:2.2vh;color:var(--muted)}
+.tm{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--text);font-size:2.4vh}
+.keys{display:flex;gap:2.4vw;white-space:nowrap}
+.keys b{display:inline-block;min-width:3.4vh;padding:.2vh .9vh;margin-inline-end:.7vh;border-radius:.8vh;border:1px solid rgba(255,255,255,.35);color:var(--text);font-weight:500;text-align:center;direction:ltr}
+#st{position:fixed;left:50%;top:50%;width:16vh;height:16vh;margin:-8vh 0 0 -8vh;border-radius:50%;background:rgba(0,0,0,.5);border:.3vh solid rgba(255,255,255,.85);display:grid;place-items:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#st.on{opacity:1}
+#st svg{width:6vh;height:6vh}
+#msg{position:fixed;left:50%;top:9vh;transform:translateX(-50%);background:rgba(10,12,22,.9);border:1px solid rgba(255,255,255,.16);padding:1.5vh 3.4vh;border-radius:99px;font-size:2.5vh;opacity:0;transition:opacity .3s;white-space:nowrap;pointer-events:none}
+#msg.on{opacity:1}
+</style></head><body>
+<div id="p"></div>
+<div id="poster"><div class="spin"></div><div class="load">جاري تشغيل الفيديو…</div></div>
+<div id="st" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></div>
+<div id="osd">
+  <div class="k">طريقة التحضير بالفيديو</div>
+  <div class="t" id="t"></div>
+  <div class="bar"><i id="bi"></i></div>
+  <div class="row"><span class="tm" id="tm">0:00 / 0:00</span>
+    <span class="keys"><span><b>OK</b>إيقاف وتشغيل</span><span><b>◀ ▶</b>عشر ثوانٍ</span><span><b>↩</b>رجوع للخروج</span></span></div>
+</div>
+<div id="msg" role="status"></div>
+<script>
+(function(){
+"use strict";
+var q=new URLSearchParams(location.search),VID=q.get("v")||"",TITLE=q.get("t")||"";
+var $=function(id){return document.getElementById(id)};
+var H=function(){return window.Host||{}};
+$("t").textContent=TITLE;
+if(/^[\w-]{11}$/.test(VID))$("poster").style.backgroundImage="url(https://i.ytimg.com/vi/"+VID+"/hqdefault.jpg)";
+else{if(H().failed)H().failed(2);return}
+
+var P=null,ready=false,started=false,readyAt=0,hideT=0,msgT=0,adHint=false;
+function msg(t,ms){var m=$("msg");m.textContent=t;m.classList.add("on");clearTimeout(msgT);msgT=setTimeout(function(){m.classList.remove("on")},ms||2400)}
+function fmt(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x}
+function st(){try{return P&&P.getPlayerState?P.getPlayerState():-1}catch(e){return-1}}
+function now(){try{return P&&P.getCurrentTime?P.getCurrentTime()||0:0}catch(e){return 0}}
+/* the info bar shows on any key and fades out while the video plays */
+function showOsd(){var o=$("osd");o.classList.remove("off");clearTimeout(hideT);hideT=setTimeout(function(){if(st()===1)o.classList.add("off")},4000)}
+function tickBar(){
+  if(!P||!ready)return;var d=0;try{d=P.getDuration()||0}catch(e){}var c=now();
+  $("bi").style.width=(d?Math.min(100,c/d*100):0)+"%";$("tm").textContent=fmt(c)+" / "+fmt(d);
+  // a pre-roll advert keeps the video at its start: say how to skip it
+  if(!adHint&&Date.now()-readyAt>6000&&c<0.5&&st()!==2){adHint=true;msg("إذا ظهر زر «Skip» للإعلان اضغط OK",5000)}
+}
+/* likely an advert: the player is up but our video has not moved yet */
+function adLikely(){return ready&&Date.now()-readyAt>2500&&now()<0.5&&st()!==2}
+
+window.onYouTubeIframeAPIReady=function(){
+  P=new YT.Player("p",{videoId:VID,host:"https://www.youtube.com",width:"100%",height:"100%",
+    playerVars:{autoplay:1,controls:0,rel:0,playsinline:1,iv_load_policy:3,fs:0,disablekb:1,modestbranding:1,hl:"en",cc_load_policy:0},
+    events:{
+      onReady:function(e){ready=true;readyAt=Date.now();try{e.target.playVideo()}catch(x){}showOsd();setInterval(tickBar,500)},
+      onStateChange:function(e){var s=e.data;
+        if(s===1){started=true;$("poster").classList.add("off");$("st").classList.remove("on");showOsd()}
+        else if(s===2){$("st").classList.add("on");$("osd").classList.remove("off");clearTimeout(hideT)}
+        else if(s===0){$("st").classList.remove("on");$("osd").classList.remove("off");clearTimeout(hideT);msg("انتهى الفيديو · OK للإعادة · رجوع للخروج",6000)}},
+      onError:function(e){if(H().failed)H().failed(e.data|0)}
+    }});
+};
+/* no answer from YouTube at all: tell the app */
+setTimeout(function(){if(!ready&&H().failed)H().failed(-1)},20000);
+
+/* remote keys, sent by the app */
+window.K=function(k){
+  showOsd();
+  if(!P||!ready)return;
+  var s=st();
+  if(k==="ok"){
+    if(adLikely()){if(H().tap)H().tap(0.94,0.875);return}
+    if(s===1)P.pauseVideo();else if(s===0){P.seekTo(0,true);P.playVideo()}else P.playVideo();
+  }else if(k==="play")P.playVideo();
+  else if(k==="pause")P.pauseVideo();
+  else if(k==="left"||k==="right"){
+    if(!started)return;var t=Math.max(0,now()+(k==="left"?-10:10));P.seekTo(t,true);msg(k==="left"?"رجوع ١٠ ثوانٍ":"تقديم ١٠ ثوانٍ",900);
+  }
+};
+})();
+</script>
+<script src="https://www.youtube.com/iframe_api" onerror="window.Host&&Host.failed(-1)"></script>
+</body></html>

@@ -102,7 +102,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .wd svg{width:32px;height:32px;color:var(--text)}
 .wd b{font-weight:500;color:var(--text);font-size:17px}
 .wd small{color:var(--muted);font-size:15px;font-weight:400}
-.widgets2{display:grid;grid-template-columns:2.25fr 1fr 1fr;gap:22px;height:142px;margin-bottom:24px}
+.widgets2{display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 44px) * 1.05 / 3.5);gap:22px;height:142px;margin-bottom:24px}
 .w2{padding:16px 28px}
 .w-verse{display:flex;align-items:center;gap:24px}
 .vs-k{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);font-family:var(--disp);font-size:18px;text-align:center;line-height:1.2}
@@ -116,9 +116,6 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .occ-t{font-family:var(--disp);font-size:32px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .occ-s{font-size:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .occ-s b{color:var(--accent);font-weight:500}
-.card.c-adhkar{--tint-a:rgba(60,210,160,.44);--tint-b:rgba(4,74,58,.62);padding:18px 26px;justify-content:center}
-.c-adhkar .ic{top:50%;left:22px;width:74px;height:74px;margin-top:-37px}
-.c-adhkar .c-t{font-size:30px}
 
 .sec{margin-bottom:26px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 12px}
@@ -143,6 +140,14 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .card.c-movies{--tint-a:rgba(146,98,255,.5);--tint-b:rgba(44,16,116,.62)}
 .card.c-series{--tint-a:rgba(44,196,206,.44);--tint-b:rgba(4,62,80,.62)}
 .card.c-food{--tint-a:rgba(255,172,64,.5);--tint-b:rgba(112,52,6,.62)}
+/* the day's dish shows its video still, darkened at the foot so the name stays readable */
+.card .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.card.has-img::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.84) 100%)}
+.card.has-img .ic,.card.has-img .bg{display:none}
+.card .play-b{display:none;position:absolute;top:20px;left:20px;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.42);border:2px solid rgba(255,255,255,.8);place-items:center}
+.card .play-b svg{width:24px;height:24px;margin-left:4px}
+.card.has-img .play-b{display:grid}
+.c-food .c-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 .apps{display:flex;gap:22px;overflow-x:auto;padding:14px 12px 18px;margin:-14px -12px -18px;scrollbar-width:none}
 .apps::-webkit-scrollbar{display:none}
@@ -174,19 +179,83 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .bar{width:640px;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width 1s linear}
 
-.rec-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:26px}
-.rec h3{margin:6px 0 0;font-family:var(--disp);font-size:58px;line-height:1.1}
-.meta{display:flex;gap:10px;margin-top:12px}
-.meta span{border:1px solid var(--edge);border-radius:99px;padding:5px 16px;color:var(--muted);font-size:19px}
-.rec-body{display:grid;grid-template-columns:1fr 1.6fr;gap:52px;margin-top:30px}
-.rec-body h4{margin:0 0 14px;color:var(--accent);font-family:var(--disp);font-weight:500;font-size:28px}
-.rec-body ul,.rec-body ol{margin:0;padding-inline-start:1.2em;display:grid;gap:10px;font-size:24px;line-height:1.6}
-.rec-body ol{list-style:arabic-indic}
-.rec-body li::marker{color:var(--accent)}
-.lib{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
-.lib-it{all:unset;cursor:pointer;padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--edge);display:grid;gap:6px}
-.lib-it b{font-family:var(--disp);font-size:27px;font-weight:600}
-.lib-it small{color:var(--muted);font-size:18px}
+/* ---------- recipes: video still + the method, ingredients and steps beside it ---------- */
+.rec-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}
+.panel.rec,.panel.libp{width:1680px;padding:40px 52px}
+.rec-grid{display:grid;grid-template-columns:560px minmax(0,1fr) minmax(0,1.35fr);gap:48px;height:780px}
+.rec-side{display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+.poster{all:unset;cursor:pointer;position:relative;flex:none;width:560px;height:315px;border-radius:26px;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,rgba(255,172,64,.42),rgba(112,52,6,.62));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 50px -24px rgba(0,0,0,.75);transition:transform .14s ease-out}
+.poster img,.lib-it .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.poster img.sh,.lib-it .th img.sh{object-fit:contain;background:#000}
+.ph-ic{position:absolute;inset:0;display:grid;place-items:center;z-index:-2;color:rgba(255,255,255,.5);overflow:hidden}
+.ph-ic svg{width:140px;height:140px}
+.poster .ph-ic{place-items:end start}
+.poster .ph-ic svg{width:250px;height:250px;margin:0 -34px -46px 0;opacity:.3}
+.poster .pp{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85);color:#fff;transition:background .14s,transform .14s}
+.poster .pp svg{width:42px;height:42px;margin-left:7px}
+.poster:focus{outline:none;transform:scale(1.03);box-shadow:0 0 0 4px var(--accent),0 24px 50px -24px rgba(0,0,0,.75)}
+.poster:focus .pp{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:scale(1.08)}
+.rec h3{margin:0;font-family:var(--disp);font-size:42px;font-weight:700;line-height:1.22;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta span{border:1px solid var(--edge);border-radius:99px;padding:5px 16px;color:var(--muted);font-size:18px;white-space:nowrap}
+.meta span.src-chip{color:var(--text);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.rec-side .btn.pri{align-self:flex-start;margin-top:6px;padding:16px 32px;font-size:23px}
+.btn svg{width:24px;height:24px;flex:none}
+.src{margin-top:auto;font-size:17px;color:var(--faint);line-height:1.55}
+.rec-col{min-width:0;min-height:0;display:flex;flex-direction:column}
+.rec-col.wide{grid-column:2 / 4}
+.rec-col h4{margin:0 0 12px;color:var(--accent);font-family:var(--disp);font-weight:500;font-size:28px;flex:none}
+.scr{overflow-y:auto;scrollbar-width:none;border-radius:18px;padding:6px 12px 26px 8px;margin:-6px -12px 0 -8px;outline:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.more{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 70px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 70px),transparent)}
+.scr:focus{box-shadow:inset 0 0 0 3px var(--accent);background:rgba(255,255,255,.04)}
+.rec-col ul,.rec-col ol{margin:0;padding-inline-start:1.2em;display:grid;gap:10px;font-size:22px;line-height:1.6}
+.rec-col ol{list-style:arabic-indic}
+.rec-col li::marker{color:var(--accent)}
+.rec-col li.sub{list-style:none;margin-inline-start:-1.2em;color:var(--accent);font-family:var(--disp);margin-top:6px}
+.rec-desc{margin:0;font-size:23px;line-height:1.8;white-space:pre-line}
+.rec-hint{flex:none;color:var(--faint);font-size:17px;margin-top:10px}
+.panel.libp{display:flex;flex-direction:column;overflow:hidden}
+.lib{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:18px -14px 0;padding:14px;overflow-y:auto;scrollbar-width:none;align-content:start;min-height:0}
+.lib::-webkit-scrollbar{display:none}
+.lib-it{all:unset;cursor:pointer;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid var(--edge);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.lib-it .th{position:relative;display:block;aspect-ratio:16/9;isolation:isolate;background:linear-gradient(160deg,rgba(255,172,64,.34),rgba(112,52,6,.56))}
+.lib-it .th .ph-ic svg{width:80px;height:80px}
+.lib-it .pb{position:absolute;left:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;color:#fff}
+.lib-it .pb svg{width:16px;height:16px;margin-left:3px}
+.lib-it .tx{display:grid;gap:4px;padding:14px 18px 18px}
+.lib-it b{font-family:var(--disp);font-size:22px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.lib-it small{color:var(--muted);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-sec{grid-column:1/-1;font-family:var(--disp);font-size:24px;color:var(--accent);margin:8px 4px -4px}
+.lib-sec:first-child{margin-top:0}
+
+/* ---------- settings ---------- */
+.panel.setp{width:1240px;display:grid;gap:26px}
+.set-card{border-radius:28px;padding:30px 34px;background:rgba(255,255,255,.05);border:1px solid var(--edge);display:grid;gap:22px}
+.set-h{display:flex;align-items:center;gap:22px}
+.set-sub{display:grid;gap:20px}
+.set-h>svg{width:62px;height:62px;color:var(--accent);flex:none}
+.set-h>div{flex:1;min-width:0;display:grid;gap:4px}
+.set-h b{font-family:var(--disp);font-size:34px;font-weight:700}
+.set-h>div>span{color:var(--muted);font-size:20px;line-height:1.5}
+.st{flex:none;display:flex;align-items:center;gap:10px;padding:9px 20px;border-radius:99px;font-size:20px;border:1px solid var(--edge);color:var(--muted);white-space:nowrap}
+.st i{width:11px;height:11px;border-radius:50%;background:currentColor}
+.st.on{color:var(--ok);border-color:rgba(79,209,139,.45);background:rgba(79,209,139,.1)}
+.set-steps{margin:0;padding-inline-start:1.3em;display:grid;gap:10px;font-size:22px;line-height:1.55;list-style:arabic-indic}
+.set-steps li::marker{color:var(--accent)}
+.set-note{margin:0;color:var(--muted);font-size:18px;line-height:1.6}
+.tg-list{display:grid;gap:12px}
+.tg{all:unset;cursor:pointer;display:flex;align-items:center;gap:20px;padding:18px 24px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--edge);transition:transform .14s ease-out}
+.tg>span{flex:1;display:grid;gap:3px}
+.tg b{font-size:23px;font-weight:500}
+.tg small{font-size:18px;color:var(--muted)}
+.tg i{flex:none;width:74px;height:40px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;transition:background .2s}
+.tg i::after{content:"";position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;background:#fff;transition:right .2s}
+.tg[aria-pressed="true"] i{background:var(--ok)}
+.tg[aria-pressed="true"] i::after{right:39px}
+.tg:focus{outline:none;transform:scale(1.025);box-shadow:0 0 0 3px var(--accent)}
+.set-foot{align-items:center}
+.ver{margin-inline-start:auto;color:var(--faint);font-size:18px;direction:ltr;unicode-bidi:isolate}
 .panel h3.pt{margin:0;font-family:var(--disp);font-size:46px}
 .allapps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:26px}
 .allapps .app-t{flex:none;width:100%}
@@ -279,31 +348,6 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .up ol{margin:0 0 22px;padding-inline-start:1.3em;display:grid;gap:10px;font-size:24px;line-height:1.5;list-style:arabic-indic}
 .up ol li::marker{color:var(--accent)}
 .up-url{direction:ltr;text-align:right;font-size:22px;color:var(--accent);margin-bottom:8px;word-break:break-all}
-/* ---------- adhkar reader ---------- */
-#ovAdk{padding:0;place-items:stretch;background:radial-gradient(90% 80% at 50% 40%,rgba(10,36,34,.8),rgba(3,8,10,.92)),var(--blur,none) 0 0/1920px 1080px no-repeat,#03080a}
-.adk{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:40px 80px 44px;box-sizing:border-box}
-.adk-top{display:flex;align-items:center;gap:24px}
-.adk-title{flex:1;text-align:center;font-family:var(--disp);font-size:38px;color:var(--accent)}
-.adk-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;min-height:0;padding:16px 40px}
-.adk-note{font-size:22px;color:var(--accent);min-height:1.4em}
-.adk-txt{font-family:var(--naskh);font-size:52px;line-height:1.95;max-width:1560px;text-wrap:pretty}
-.adk-txt.q{font-family:var(--quran)}
-.adk-bsm{display:block;font-size:.82em;color:var(--accent);margin-bottom:.15em}
-.adk-foot{display:flex;align-items:center;gap:40px}
-.adk-cnt{all:unset;cursor:pointer;flex:none;width:156px;height:156px;border-radius:50%;position:relative;display:grid;place-items:center;transition:transform .14s ease-out}
-.adk-cnt svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.adk-cnt circle{fill:none;stroke-width:9}
-.adk-cnt .bgc{stroke:rgba(255,255,255,.14)}
-.adk-cnt .fgc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .25s}
-.adk-cnt b{font-size:56px;font-weight:500;line-height:1}
-.adk-cnt small{position:absolute;bottom:28px;font-size:14px;color:var(--muted)}
-.adk-cnt:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px var(--accent)}
-.adk-cnt.done b{color:var(--ok);font-size:40px}
-.adk-mid{flex:1;display:grid;gap:12px}
-.adk-prog{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
-.adk-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.adk-hint{font-size:17px;color:var(--faint)}
-.adk-pos{font-size:24px;color:var(--muted);min-width:120px;text-align:left}
 /* ---------- glass ----------
    Each panel shows a frosted copy of the wallpaper (blurred once, not live), smoked with a tint,
    with a glossy sheen, fine grain and a bright top edge. */
@@ -352,7 +396,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
       <button class="round glass" id="bWall" aria-label="الخلفية">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>
       </button>
-      <button class="round glass" id="bSettings" aria-label="إعدادات التلفزيون" hidden>
+      <button class="round glass" id="bSettings" aria-label="الإعدادات" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
     </div>
@@ -387,10 +431,6 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
       <div class="vs-b"><div class="vs-t" id="vsT"></div><div class="vs-r" id="vsR"></div></div>
     </div>
     <div class="w glass w2 w-occ" id="wOcc"><div class="eyebrow" id="occK">المناسبة القادمة</div><div class="occ-t" id="occT">…</div><div class="occ-s" id="occS"></div></div>
-    <button class="card glass c-adhkar" id="cAdhkar">
-      <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="60" cy="50" r="30" stroke-width="11" stroke-dasharray="0.01 13.6"/><path d="M60 84v14" stroke-width="5"/><path d="M52 106l8-8 8 8" stroke-width="5" stroke-linejoin="round"/></g></svg>
-      <span class="c-t" id="adkT">أذكار الصباح</span><span class="c-s" id="adkS"></span>
-    </button>
   </section>
 
   <section class="sec">
@@ -442,6 +482,8 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
         <span class="c-k">IPTV</span><span class="c-t">المسلسلات</span><span class="c-s" id="cSeriesS">مواسم وحلقات</span>
       </button>
       <button class="card glass c-food" id="cFood">
+        <img class="thumb" id="cFoodImg" alt="" hidden>
+        <span class="play-b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         <svg class="bg" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96"/></g></svg>
         <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/></g></svg>
         <span class="c-k" id="cFoodK">طبخة اليوم</span><span class="c-t" id="cFoodT">…</span><span class="c-s" id="cFoodS"></span>
@@ -525,23 +567,33 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 <div class="ov" id="ovRec" hidden>
   <div class="panel glass rec">
     <div class="rec-top">
-      <div class="tabs" id="recTabs"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button></div>
+      <div class="tabs" id="recTabs"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button><button class="tab" data-m="s">حلى</button></div>
       <div class="row-g"><button class="btn" id="recLib">كل الوصفات</button><button class="btn" data-close>رجوع</button></div>
     </div>
-    <div class="eyebrow" id="rMeal"></div>
-    <h3 id="rName"></h3>
-    <div class="meta" id="rMeta"></div>
-    <div class="rec-body">
-      <div><h4>المقادير</h4><ul id="rIng"></ul></div>
-      <div><h4>طريقة التحضير</h4><ol id="rSteps"></ol></div>
+    <div class="rec-grid">
+      <div class="rec-side">
+        <button class="poster" id="rPoster" aria-label="شاهد الطريقة بالفيديو">
+          <img id="rImg" alt="" hidden>
+          <span class="ph-ic" id="rPh"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/></g></svg></span>
+          <span class="pp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </button>
+        <div class="eyebrow" id="rMeal"></div>
+        <h3 id="rName"></h3>
+        <div class="meta" id="rMeta"></div>
+        <button class="btn pri" id="rPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>شاهد الطريقة بالفيديو</button>
+        <div class="src" id="rSrc"></div>
+      </div>
+      <div class="rec-col" id="rIngW"><h4>المقادير</h4><div class="scr" tabindex="0" id="rIngS"><ul id="rIng"></ul></div></div>
+      <div class="rec-col" id="rStepsW"><h4>طريقة التحضير</h4><div class="scr" tabindex="0" id="rStepsS"><ol id="rSteps"></ol></div></div>
+      <div class="rec-col wide" id="rDescW" hidden><h4>عن الوصفة</h4><div class="scr" tabindex="0" id="rDescS"><p class="rec-desc" id="rDesc"></p></div><div class="rec-hint">المقادير والطريقة بالتفصيل في الفيديو</div></div>
     </div>
   </div>
 </div>
 
 <div class="ov" id="ovLib" hidden>
-  <div class="panel glass">
-    <div class="rec-top"><h3 class="pt">مكتبة الوصفات</h3><button class="btn" data-close>رجوع</button></div>
-    <div class="tabs" id="libTabs" style="display:inline-flex"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button></div>
+  <div class="panel glass libp">
+    <div class="rec-top"><h3 class="pt">كل الوصفات</h3><button class="btn" data-close>رجوع</button></div>
+    <div class="tabs" id="libTabs" style="display:inline-flex;align-self:flex-start"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button><button class="tab" data-m="s">حلى</button></div>
     <div class="lib" id="libList"></div>
   </div>
 </div>
@@ -576,19 +628,33 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
   </div>
 </div>
 
-<div class="ov" id="ovAdk" hidden>
-  <div class="adk">
-    <div class="adk-top" id="adkTop">
-      <div class="tabs" id="adkTabs"><button class="tab" data-s="m">الصباح</button><button class="tab" data-s="e">المساء</button><button class="tab" data-s="p">بعد الصلاة</button><button class="tab" data-s="s">النوم</button></div>
-      <div class="adk-title" id="adkTitle"></div>
-      <button class="btn" id="adkClose" data-close>رجوع</button>
-    </div>
-    <div class="adk-body"><div class="adk-note" id="adkNote"></div><div class="adk-txt" id="adkTxt"></div></div>
-    <div class="adk-foot">
-      <button class="adk-cnt" id="adkCnt" aria-label="عدّ"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bgc" cx="80" cy="80" r="72"/><circle class="fgc" id="adkRing" cx="80" cy="80" r="72" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></svg><b id="adkNum"></b><small>OK</small></button>
-      <div class="adk-mid"><div class="adk-prog"><i id="adkBar"></i></div><div class="adk-hint">OK للعدّ · ◀ ▶ للتنقّل بين الأذكار · ▲ لاختيار نوع الأذكار</div></div>
-      <span class="adk-pos" id="adkPos"></span>
-    </div>
+<div class="ov" id="ovSet" hidden>
+  <div class="panel glass setp">
+    <div class="rec-top" style="margin:0"><h3 class="pt">الإعدادات</h3><button class="btn" data-close>رجوع</button></div>
+    <section class="set-card">
+      <div class="set-h">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+        <div><b>التشغيل التلقائي</b><span>يفتح «أبو دانة» أول ما يشتغل التلفزيون، وزر الهوم يرجّعك له</span></div>
+        <span class="st" id="stAuto"><i></i><span id="stAutoT">غير مفعّل</span></span>
+      </div>
+      <div class="set-sub" id="autoOff">
+        <ol class="set-steps">
+          <li>اضغط «تفعيل» وتنفتح إعدادات «سهولة الاستخدام»</li>
+          <li>اختر «أبو دانة – التشغيل التلقائي» وشغّله، ثم اضغط «موافق»</li>
+          <li>ارجع بزر الرجوع، وتتغيّر الحالة هنا إلى «مفعّل»</li>
+        </ol>
+        <div class="row-g"><button class="btn pri" id="sEnable">تفعيل</button><button class="btn" id="sAppInfo">معلومات التطبيق</button></div>
+        <p class="set-note">إذا كان الخيار مقفول أو رمادي: افتح «معلومات التطبيق» واسمح بالإعدادات المقيّدة، ثم ارجع وفعّله.</p>
+      </div>
+      <div class="set-sub" id="autoOn" hidden>
+        <div class="tg-list">
+          <button class="tg" id="tgBoot" aria-pressed="true"><span><b>عند تشغيل التلفزيون</b><small>يفتح بعد التشغيل وبعد الخروج من وضع الاستعداد</small></span><i></i></button>
+          <button class="tg" id="tgHome" aria-pressed="true"><span><b>زر الهوم</b><small>يرجّعك لأبو دانة بدل الواجهة الأصلية للتلفزيون</small></span><i></i></button>
+        </div>
+        <div class="row-g"><button class="btn" id="sStock">افتح الواجهة الأصلية</button><button class="btn" id="sDisable">إيقاف التشغيل التلقائي</button></div>
+      </div>
+    </section>
+    <div class="row-g set-foot"><button class="btn" id="sTv">إعدادات التلفزيون</button><button class="btn" id="sNet">الشبكة</button><span class="ver" id="sVer"></span></div>
   </div>
 </div>
 
@@ -596,6 +662,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 </div></div>
 
 <script src="quran.js"></script>
+<script src="recipes_seed.js"></script>
 <script>
 (function(){
 "use strict";
@@ -918,7 +985,6 @@ function applyWall(sel,save){
 }
 
 
-/* ---------- recipes ---------- */
 const R={
 b:[
  {n:"شكشوكة",tm:"15 دقيقة",sv:"3 أشخاص",i:["4 بيضات","2 حبة طماطم مفرومة","بصلة صغيرة","فلفل أخضر","ملعقة معجون طماطم","ملح وكمون وفلفل أسود","زيت زيتون"],s:["شوّح البصل والفلفل بالزيت حتى يذبل","أضف الطماطم والمعجون والبهارات واتركها 5 دقائق حتى تتسبك","اعمل حفر صغيرة واكسر البيض فيها","غطّ المقلاة على نار هادئة 4 دقائق حتى يستوي البياض","قدمها مع خبز تميس"]},
@@ -947,22 +1013,196 @@ d:[
  {n:"معكرونة بالبشاميل",tm:"ساعة",sv:"6 أشخاص",i:["نصف كغ معكرونة قلم","نصف كغ لحم مفروم","بصلة ومعجون طماطم","بشاميل: زبدة ودقيق وحليب","جبن موزاريلا"],s:["اسلق المعكرونة وصفّها","اطبخ اللحم مع البصل والمعجون","سوِّ البشاميل: زبدة ودقيق ثم الحليب مع التحريك","رتب طبقة معكرونة ثم لحم ثم معكرونة","غطّها بالبشاميل والجبن واخبزها حتى تتحمر"]},
  {n:"مطازيز",tm:"ساعة ونص",sv:"5 أشخاص",i:["نصف كغ لحم","كوسة وباذنجان وقرع","طماطم ومعجون","بصلة","عجينة بر","بهارات وكركم"],s:["اطبخ اللحم مع البصل والبهارات بالماء","أضف الخضار والطماطم","شكّل العجين أقراص صغيرة مفرودة","أضفها للمرق واتركها 15 دقيقة","قدمها حارة"]}
 ]};
-const MEAL={b:"فطور",l:"غداء",d:"عشاء"};
+/* ---------- recipes: the day's dish from cooking channels, with the method on video in the app ---------- */
+R.s=[
+ {n:"لقيمات",tm:"ساعة ونص",sv:"6 أشخاص",i:["2 كوب دقيق","ملعقة كبيرة نشا","ملعقة خميرة فورية","ملعقة سكر ورشة ملح","ماء دافئ حسب الحاجة","زيت للقلي","دبس تمر أو شيرة","سمسم محمص"],s:["اخلط الدقيق والنشا والخميرة والسكر والملح","أضف الماء الدافئ تدريجياً حتى تصير عجينة لينة سائلة","غطّها واتركها تتخمر ساعة حتى يتضاعف حجمها","سخّن الزيت وشكّل كرات صغيرة بيدك أو بملعقة واقلها حتى تتحمّر","صفّها واسكب عليها الدبس أو الشيرة ورش السمسم"]},
+ {n:"بسبوسة",tm:"50 دقيقة",sv:"8 أشخاص",i:["2 كوب سميد","كوب سكر","كوب زبادي","نصف كوب زبدة مذابة","ملعقة بيكنج باودر","لوز للتزيين","شيرة: كوب سكر ونصف كوب ماء وعصرة ليمون"],s:["اغلِ مقادير الشيرة 10 دقائق واتركها تبرد","اخلط السميد والسكر والبيكنج باودر","أضف الزبادي والزبدة وقلّب حتى يتجانس الخليط","افرده في صينية مدهونة وقطّعه مربعات وزيّنه باللوز","اخبزه في فرن 180° نص ساعة حتى يتحمّر","اسكب الشيرة الباردة على البسبوسة وهي حارة"]},
+ {n:"مهلبية",tm:"20 دقيقة",sv:"6 أشخاص",i:["4 أكواب حليب","نصف كوب نشا","نصف كوب سكر","ملعقة ماء ورد","فستق حلبي مطحون"],s:["ذوّب النشا في كوب من الحليب البارد","سخّن باقي الحليب مع السكر","أضف النشا المذاب مع التحريك المستمر حتى يثخن","أضف ماء الورد وصبّها في أكواب","بردها في الثلاجة ساعتين وزيّنها بالفستق"]},
+ {n:"كنافة بالقشطة",tm:"ساعة",sv:"8 أشخاص",i:["نصف كغ عجينة كنافة","كوب زبدة مذابة","2 كوب قشطة","شيرة باردة","فستق مطحون"],s:["فرّك عجينة الكنافة بالزبدة جيداً","افرد نصفها في صينية واضغطها بيدك","وزّع القشطة ثم غطّها بباقي العجينة","اخبزها في فرن 200° حتى يتحمّر وجهها","اسكب الشيرة وزيّنها بالفستق"]},
+ {n:"حلى التمر بالبسكويت",tm:"25 دقيقة",sv:"6 أشخاص",i:["نصف كغ تمر منزوع النوى","ملعقتان زبدة","علبة بسكويت شاي","هيل مطحون","مكسرات وسمسم للتزيين"],s:["سخّن التمر مع الزبدة والهيل على نار هادئة حتى يلين","اهرسه حتى يصير عجينة","أضف البسكويت المكسّر وقلّب","افرده في صحن واضغطه وزيّنه بالمكسرات والسمسم","برّده وقطّعه مربعات مع القهوة"]}
+];
+const MEAL={b:"فطور",l:"غداء",d:"عشاء",s:"حلى"};
+const MINE={b:"فطور من مختارات أبو دانة",l:"من مختارات أبو دانة",d:"عشاء من مختارات أبو دانة",s:"حلى من مختارات أبو دانة"};
+const SRC=[{id:"UCMM7pqZRzJIWk-YZiH5eKIg",n:"منال العالم"},{id:"UCccDaIZNgWu8HLKK8kCZTTw",n:"أطيب طبخة"}];
 const dayIndex=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
-const todays=k=>R[k][(dayIndex()+{b:0,l:3,d:5}[k])%R[k].length];
 const mealNow=()=>{const h=new Date().getHours();return h<11?"b":h<17?"l":"d"};
-function renderMeal(){const k=mealNow(),r=todays(k);$("#cFoodK").textContent=MEAL[k]+" اليوم";$("#cFoodT").textContent=r.n;$("#cFoodS").textContent="⏱ "+r.tm+" · "+r.sv}
-function showRecipe(k,r){
-  $$("#recTabs .tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.m===k));
-  $("#rMeal").textContent=MEAL[k]+" اليوم";$("#rName").textContent=r.n;
-  $("#rMeta").innerHTML=`<span>⏱ ${r.tm}</span><span>🍽 ${r.sv}</span>`;
-  $("#rIng").innerHTML=r.i.map(x=>`<li>${x}</li>`).join("");$("#rSteps").innerHTML=r.s.map(x=>`<li>${x}</li>`).join("");
+const FOOD_SVG='<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/></g></svg>';
+const PLAY_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const thumb=v=>`https://i.ytimg.com/vi/${v}/hqdefault.jpg`;
+const escT=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+
+/* which meal a dish suits, read from its name (letters normalised first) */
+const normAr=t=>String(t||"").replace(/[ً-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const AL="\\u0621-\\u064A";
+const kw=(stems,words)=>new RegExp(stems+(words?`|(?<![${AL}])(?:و|ف)?(?:بال|لل|ال|ب|ل)?(?:${words})(?![${AL}])`:""));
+const KW_S=kw("كيك|حلويات|حلاو|بسبوس|كنافه|كوكيز|بسكويت|شوكولا|شوكلا|مهلبي|بودن|بودين|تارت|دونات|لقيمات|معمول|قطايف|ايس ?كريم|سينابون|براوني|مافن|كاسترد|جيلي|ترايفل|تيراميسو|كراميل|بقلاو|غريبه|سابليه|ميلفاي|رز بال?حليب|عصيده|بلح الشام|زلابي|عوامه|عصير|سموذي|ميلك ?شيك|قهوه|لاتيه|موهيتو|موكتيل|مشروب|ليموناضه|تمريه","حلي|حلا|حلو|حلوي|شاي|موس|كريمه");
+const KW_D=kw("رمضان|سحور|افطار|شوربه|حساء|سلطه|برجر|برقر|بيتزا|شاورما|معكرونه|مكرونه|باستا|لازانيا|سندو?تش|سندويش|ساندو?يتش|كريب|تاكو|ناجتس|فاهيتا|زنجر|كبده|سمبوس|مقبلات|كاساديا|بروستد|نودلز|اندومي|هوت ?دوج|عشاء","عشا|رول|سوشي");
+const KW_B=kw("فطور|ريوق|شكشوك|فلافل|فطاير|فطائر|فطيره|معجنات|توست|بان ?كيك|مناقيش|منقوشه|شوفان|كرواسون|اومليت|لبنه|مسبحه|بلاليط|معصوب|عريكه|بريوش|صامولي|كعك|تميس|مطبق|براتا|خبز","بيض|فول|حمص|عجه|قرص");
+function mealOf(t){const s=normAr(t);return KW_S.test(s)?"s":KW_D.test(s)?"d":KW_B.test(s)?"b":"l"}
+
+/* a dish name from a video title: drop hashtags, emoji, the channel's name and "how to make" */
+function cleanTitle(t){
+  const s=String(t||"").replace(/#[^\s#]+/g," ").replace(/\p{Extended_Pictographic}|️|‍/gu,"").replace(/\s{2,}/g," ").trim();
+  const parts=s.split(/\s+[|•–—-]\s+|\s*[|｜]\s*/).map(x=>x.trim()).filter(Boolean);
+  const ar=x=>/[ء-ي]/.test(x),own=x=>/منال العالم|manal|اطيب طبخه|أطيب طبخة|atyab|tabkha/i.test(x);
+  let p=parts.find(x=>ar(x)&&!own(x))||parts.find(x=>!own(x))||s;
+  const q=p.replace(/^(?:(?:أسهل|اسهل|أسرع|اسرع|أطيب|اطيب|ألذ|الذ|أفضل|افضل)\s+)?طريق[ةه]\s+(?:عمل|تحضير|لعمل)\s+/,"").trim();
+  return q.length>=3?q:p;
 }
+const dishName=r=>r.t?cleanTitle(r.t):r.n;
+const plural=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?`${AR(n)} ${few}`:`${AR(n)} ${many}`;
+function ago(p){const t=Date.parse(p);if(!t)return"";const d=Math.floor((Date.now()-t)/864e5);
+  if(d<1)return"اليوم";if(d<2)return"أمس";if(d<7)return"قبل "+plural(d,"يوم","يومين","أيام","يوماً");
+  if(d<30)return"قبل "+plural(Math.max(1,Math.round(d/7)),"أسبوع","أسبوعين","أسابيع","أسبوعاً");
+  if(d<365)return"قبل "+plural(Math.max(1,Math.round(d/30)),"شهر","شهرين","أشهر","شهراً");
+  return"قبل "+plural(Math.max(1,Math.round(d/365)),"سنة","سنتين","سنوات","سنة")}
+
+/* ingredients and steps out of a video description; links, hashtags and "subscribe" lines are dropped */
+const NOISE=/اشترك|تابع|حساب|انستقرام|انستغرام|instagram|facebook|فيسبوك|فيس بوك|تيك ?توك|tiktok|سناب|snapchat|twitter|تويتر|يوتيوب|youtube|قناتي|القناة|قناه|للتواصل|الاعلان|الإعلان|للاعلان|للإعلان|mail|ايميل|إيميل|متجر|كود|code|www|\.com|حقوق|©|subscribe|follow|لايك|شير|التعليق|الجرس|واتس|whatsapp|موقعي|telegram|تلغرام|تيليجرام|رابط/i;
+function parseDesc(d){
+  const out={intro:[],i:[],s:[]};let mode="intro";
+  String(d||"").split(/\r?\n/).forEach(raw=>{
+    let l=raw.replace(/https?:\/\/\S+/g,"").replace(/#[^\s#]+/g,"").replace(/\p{Extended_Pictographic}|️|‍/gu,"").replace(/^[\s\-–—•*·●▪◦○✓✔➖➕=_]+/,"").replace(/\s{2,}/g," ").trim();
+    if(l.length<2||NOISE.test(l))return;
+    const h=l.replace(/[:：.\s]+$/,"");
+    if(h.length<34&&/^(?:ال)?(?:مقادير|مكونات)/.test(h)){mode="i";const rest=h.replace(/^(?:ال)?(?:مقادير|مكونات)\s*/,"");if(rest)out.i.push({sub:rest});return}
+    if(h.length<34&&/^(?:ال)?(?:طريق[ةه]|تحضير|خطوات)/.test(h)){mode="s";return}
+    l=l.replace(/^[\d٠-٩]{1,2}\s*[-.)–]\s*/,"");if(!l)return;
+    if(mode==="i"&&/[:：]$/.test(l)&&l.length<34){out.i.push({sub:l.replace(/[:：]$/,"")});return}
+    out[mode].push(l);
+  });
+  out.i=out.i.slice(0,30);out.s=out.s.slice(0,24);out.intro=out.intro.slice(0,10);
+  return out;
+}
+
+/* the videos: newest first, kept between visits; the build ships a first copy so it works offline too */
+let vids=[];
+const okId=v=>/^[\w-]{11}$/.test(String(v||""));
+const normV=x=>({v:x.v,t:String(x.t||""),d:String(x.d||"").slice(0,3000),c:x.c||"",p:x.p||"",sh:!!x.sh,k:mealOf(x.t)});
+function mergeVids(list){
+  const by=new Map(vids.map(x=>[x.v,x]));
+  (list||[]).forEach(x=>{if(!x||!okId(x.v))return;const n=normV(x),o=by.get(n.v);by.set(n.v,o?Object.assign(o,n):n)});
+  vids=[...by.values()].sort((a,b)=>String(b.p).localeCompare(String(a.p))).slice(0,160);
+}
+mergeVids(jget("abudana_vids",[]));
+try{const S=window.RECIPES_SEED;if(S&&Array.isArray(S.items))mergeVids(S.items)}catch(e){}
+const NS_A="http://www.w3.org/2005/Atom",NS_Y="http://www.youtube.com/xml/schemas/2015",NS_M="http://search.yahoo.com/mrss/";
+function parseFeed(xml,c){
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  if(doc.getElementsByTagName("parsererror").length)throw new Error("xml");
+  return[...doc.getElementsByTagNameNS(NS_A,"entry")].map(e=>{
+    const one=(ns,n)=>{const x=e.getElementsByTagNameNS(ns,n)[0];return x?x.textContent.trim():""};
+    const links=[...e.getElementsByTagNameNS(NS_A,"link")].map(l=>l.getAttribute("href")||"").join(" ");
+    return{v:one(NS_Y,"videoId"),t:one(NS_A,"title"),d:one(NS_M,"description"),p:one(NS_A,"published"),c,sh:/\/shorts\//.test(links)};
+  }).filter(x=>okId(x.v));
+}
+async function fetchSrc(src){
+  // long videos only first (the channel's UULF list), then the whole channel
+  for(const q of["playlist_id=UULF"+src.id.slice(2),"channel_id="+src.id]){
+    try{const list=parseFeed(await httpText("https://www.youtube.com/feeds/videos.xml?"+q,20000),src.n);if(list.length)return list}catch(e){}
+  }
+  return[];
+}
+let vidsAt=+(store.get("abudana_vids_at")||0),vidsBusy=false;
+async function refreshRecipes(force){
+  if(vidsBusy||(!force&&vids.length&&Date.now()-vidsAt<6*3600e3))return;
+  vidsBusy=true;
+  try{const got=(await Promise.all(SRC.map(fetchSrc))).flat();if(!got.length)return;
+    mergeVids(got);vidsAt=Date.now();store.set("abudana_vids_at",String(vidsAt));store.set("abudana_vids",JSON.stringify(vids));renderMeal()}
+  finally{vidsBusy=false}
+}
+
+/* today's dish per meal: a channel video when there is one, else one of the built-in recipes; fixed for the day */
+const OFF={b:0,l:3,d:5,s:1};
+let picks=jget("abudana_picks",{});
+function todays(k){
+  const day=dayIndex();if(picks.day!==day)picks={day};
+  const pool=vids.filter(x=>x.k===k&&!x.sh),id=picks[k];
+  if(id&&(id[0]==="v"||!pool.length)){const hit=id[0]==="v"?vids.find(x=>x.v===id.slice(2)):R[k].find(x=>x.n===id.slice(2));if(hit)return hit}
+  const r=pool.length?pool[(day+OFF[k])%Math.min(pool.length,14)]:R[k][(day+OFF[k])%R[k].length];
+  picks[k]=r.t?"v:"+r.v:"n:"+r.n;store.set("abudana_picks",JSON.stringify(picks));return r;
+}
+
+/* a video for a built-in recipe: the top YouTube result for "how to make <dish>", remembered for a month */
+const ytc=jget("abudana_ytq",{});
+try{const C=window.RECIPES_SEED&&window.RECIPES_SEED.cls;if(C)Object.keys(C).forEach(n=>{if(okId(C[n]))ytc[n]={v:C[n],at:Date.now()}})}catch(e){}
+const YT_RX=/videoRenderer(?:\\x22|")\s*:\s*(?:\{|\\x7b)\s*(?:\\x22|")videoId(?:\\x22|")\s*:\s*(?:\\x22|")([\w-]{11})/;
+const vidOf=r=>r.t?r.v:(ytc[r.n]&&ytc[r.n].v)||null;
+async function videoFor(r){
+  if(r.t)return r.v;const c=ytc[r.n];if(c&&okId(c.v)&&Date.now()-c.at<30*864e5)return c.v;
+  const html=await httpText("https://www.youtube.com/results?hl=ar&gl=SA&sp=EgQQARgD&search_query="+encodeURIComponent("طريقة عمل "+r.n),25000);
+  const m=html.match(YT_RX);if(!m)throw new Error("none");
+  ytc[r.n]={v:m[1],at:Date.now()};store.set("abudana_ytq",JSON.stringify(ytc));return m[1];
+}
+function playVideo(v,title){
+  if(isApp&&window.Android.playYouTube){window.Android.playYouTube(v,title||"");return}
+  const a=document.createElement("a");a.href="https://www.youtube.com/watch?v="+v;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+}
+let watchBusy=false;
+async function watch(r){
+  if(watchBusy)return;watchBusy=true;
+  try{let v=vidOf(r);if(!v){toast("جاري تجهيز فيديو الطريقة…");v=await videoFor(r)}playVideo(v,dishName(r))}
+  catch(e){toast("ما قدرت أجيب الفيديو الحين — تأكد من الإنترنت")}
+  finally{watchBusy=false}
+}
+
+/* the food card on the home screen */
+function setThumb(im,v,sh,onFail){
+  if(!v){im.hidden=true;im.removeAttribute("src");im.dataset.v="";return}
+  im.classList.toggle("sh",!!sh);im.onerror=()=>{im.hidden=true;im.dataset.v="";onFail&&onFail()};
+  if(im.dataset.v!==v){im.dataset.v=v;im.src=thumb(v)}im.hidden=false;
+}
+function renderMeal(){
+  const k=mealNow(),r=todays(k),card=$("#cFood"),T=$("#cFoodT"),v=vidOf(r);
+  $("#cFoodK").textContent=MEAL[k]+" اليوم";T.textContent=dishName(r);
+  $("#cFoodS").textContent=r.t?r.c:"⏱ "+r.tm+" · "+r.sv;
+  card.classList.toggle("has-img",!!v);setThumb($("#cFoodImg"),v,r.sh,()=>card.classList.remove("has-img"));
+  fitLater(T,36,24,94);
+}
+
+/* the recipe panel */
+let recCur=null;
+function posterFor(v,sh){
+  const im=$("#rImg"),ph=$("#rPh");
+  if(!v){im.hidden=true;im.removeAttribute("src");ph.hidden=false;return}
+  ph.hidden=false;im.classList.toggle("sh",!!sh);im.onload=()=>{ph.hidden=true};im.onerror=()=>{im.hidden=true;ph.hidden=false};im.hidden=false;im.src=thumb(v);
+}
+function markMore(e){e.classList.toggle("more",e.scrollHeight-e.scrollTop-e.clientHeight>6)}
+function showRecipe(k,r,daily){
+  recCur={k,r};
+  $$("#recTabs .tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.m===k));
+  $("#rMeal").textContent=daily?MEAL[k]+" اليوم":MEAL[k];$("#rName").textContent=dishName(r);
+  const meta=$("#rMeta");meta.innerHTML="";
+  const chip=(t,cls)=>{if(!t)return;const s=document.createElement("span");s.textContent=t;if(cls)s.className=cls;meta.appendChild(s)};
+  if(r.t){chip(r.c,"src-chip");chip(ago(r.p));if(r.sh)chip("فيديو قصير")}else{chip("⏱ "+r.tm);chip("🍽 "+r.sv)}
+  $("#rSrc").textContent=r.t?`المصدر: قناة ${r.c} على يوتيوب`:MINE[k]+" · الفيديو من يوتيوب";
+  posterFor(vidOf(r),r.sh);
+  if(!vidOf(r))videoFor(r).then(v=>{if(recCur&&recCur.r===r)posterFor(v,false)}).catch(()=>{});
+  let ing=r.i||[],steps=r.s||[],desc="";
+  if(r.t){const p=parseDesc(r.d);ing=p.i;steps=p.s;desc=p.intro.join("\n")}
+  const hasI=ing.length>0,hasS=steps.length>0;
+  $("#rIngW").hidden=!hasI;$("#rStepsW").hidden=!hasS;$("#rDescW").hidden=hasI||hasS;
+  $("#rIngW").classList.toggle("wide",hasI&&!hasS);$("#rStepsW").classList.toggle("wide",hasS&&!hasI);
+  $("#rIng").innerHTML=ing.map(x=>typeof x==="object"?`<li class="sub">${escT(x.sub)}</li>`:`<li>${escT(x)}</li>`).join("");
+  $("#rSteps").innerHTML=steps.map(x=>`<li>${escT(x)}</li>`).join("");
+  $("#rDesc").textContent=desc||"شاهد الفيديو لمعرفة المقادير وطريقة التحضير خطوة بخطوة.";
+  $$("#ovRec .scr").forEach(e=>{e.scrollTop=0});requestAnimationFrame(()=>$$("#ovRec .scr").forEach(markMore));
+}
+
+/* all recipes: the channels' videos for that meal, then the built-in ones */
 function renderLib(k){
   $$("#libTabs .tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.m===k));
-  const box=$("#libList");box.innerHTML="";
-  R[k].forEach(r=>{const b=document.createElement("button");b.className="lib-it";b.innerHTML=`<b></b><small>${r.tm} · ${r.sv}</small>`;b.querySelector("b").textContent=r.n;
-    b.onclick=()=>{closeOv();showRecipe(k,r);openOv($("#ovRec"),"[data-close]")};box.appendChild(b)});
+  const box=$("#libList");box.innerHTML="";box.scrollTop=0;
+  const vs=vids.filter(x=>x.k===k),list=[...vs.filter(x=>!x.sh),...vs.filter(x=>x.sh)];
+  const sec=t=>{const d=document.createElement("div");d.className="lib-sec";d.textContent=t;box.appendChild(d)};
+  const card=r=>{const b=document.createElement("button"),v=vidOf(r);b.className="lib-it";
+    b.innerHTML=`<span class="th"><span class="ph-ic">${FOOD_SVG}</span>${v?`<img alt="" src="${thumb(v)}"${r.sh?' class="sh"':""}>`:""}<span class="pb">${PLAY_SVG}</span></span><span class="tx"><b></b><small></small></span>`;
+    const im=b.querySelector("img");if(im)im.onerror=()=>im.remove();
+    b.querySelector("b").textContent=dishName(r);
+    b.querySelector("small").textContent=r.t?[r.c,ago(r.p),r.sh?"قصير":""].filter(Boolean).join(" · "):`⏱ ${r.tm} · ${r.sv}`;
+    b.onclick=()=>{closeOv();showRecipe(k,r,false);openOv($("#ovRec"),"#rPlay")};box.appendChild(b)};
+  if(list.length){sec("أحدث فيديوهات "+[...new Set(list.map(x=>x.c))].join(" و"));list.forEach(card)}
+  sec("مختارات أبو دانة");R[k].forEach(card);
 }
 
 /* ---------- weather (now + 4 days) ---------- */
@@ -992,7 +1232,6 @@ async function loadWeather(){
 /* ---------- Quran text (bundled at build time from the Uthmani mushaf text) ---------- */
 const QT=window.QURAN||null;
 const SURA={2:"البقرة",3:"آل عمران",9:"التوبة",11:"هود",12:"يوسف",13:"الرعد",14:"إبراهيم",16:"النحل",17:"الإسراء",18:"الكهف",20:"طه",23:"المؤمنون",25:"الفرقان",26:"الشعراء",28:"القصص",29:"العنكبوت",33:"الأحزاب",40:"غافر",50:"ق",51:"الذاريات",55:"الرحمن",93:"الضحى",94:"الشرح",112:"الإخلاص",113:"الفلق",114:"الناس"};
-const SURA_LEN={112:4,113:5,114:6};
 const VERSES=["13:28","94:5-6","2:152","2:153","2:201","3:139","11:115","14:7","16:128","20:25-26","25:74","17:24","26:80","33:41-42","40:60","50:16","51:56","55:13","93:5","29:69","2:45","3:8","14:40","18:10","23:118","28:24","12:86","9:51"];
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 function refKeys(ref){const[s,r]=ref.split(":"),[a,b]=r.split("-").map(Number),out=[];for(let i=a;i<=(b||a);i++)out.push(s+":"+i);return out}
@@ -1026,110 +1265,6 @@ function renderOcc(){
     if(f.i===0){K.textContent="اليوم";T.textContent=f.o.n;S.textContent=OCC_TODAY[f.o.n]||"";return}
     K.textContent="المناسبة القادمة";T.textContent=f.o.n+(f.o.y?" "+AR(f.h.y):"");S.innerHTML=`<b>${daysAr(f.i)}</b> · ${gd(f.d)}`;
   }catch(e){box.hidden=true}
-}
-
-/* ---------- adhkar ---------- */
-const ADK={
- m:{n:"أذكار الصباح",t:"الصباح",items:[
-  {q:"2:255",c:1,note:"آية الكرسي"},{s:112,c:3},{s:113,c:3},{s:114,c:3},
-  {t:"أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، ربِّ أعوذ بك من الكسل وسوء الكبر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",c:1},
-  {t:"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور",c:1},
-  {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",c:1,note:"سيد الاستغفار"},
-  {t:"اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك",c:4},
-  {t:"اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
-  {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت",c:3},
-  {t:"حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",c:7},
-  {t:"اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي",c:1},
-  {t:"اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجرّه إلى مسلم",c:1},
-  {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
-  {t:"رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً",c:3},
-  {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",c:1},
-  {t:"أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين",c:1},
-  {t:"سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته",c:3},
-  {t:"اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً",c:1},
-  {t:"سبحان الله وبحمده",c:100},
-  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",c:10},
-  {t:"أستغفر الله وأتوب إليه",c:100},
-  {t:"اللهم صلّ وسلّم على نبينا محمد",c:10}]},
- e:{n:"أذكار المساء",t:"المساء",items:[
-  {q:"2:255",c:1,note:"آية الكرسي"},{s:112,c:3},{s:113,c:3},{s:114,c:3},
-  {t:"أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، ربِّ أعوذ بك من الكسل وسوء الكبر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",c:1},
-  {t:"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",c:1},
-  {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",c:1,note:"سيد الاستغفار"},
-  {t:"اللهم إني أمسيت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك",c:4},
-  {t:"اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
-  {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت",c:3},
-  {t:"حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",c:7},
-  {t:"اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي",c:1},
-  {t:"اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجرّه إلى مسلم",c:1},
-  {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
-  {t:"رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً",c:3},
-  {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",c:1},
-  {t:"أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين",c:1},
-  {t:"أعوذ بكلمات الله التامات من شر ما خلق",c:3},
-  {t:"سبحان الله وبحمده",c:100},
-  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",c:10},
-  {t:"اللهم صلّ وسلّم على نبينا محمد",c:10}]},
- p:{n:"أذكار بعد الصلاة",t:"بعد الصلاة",items:[
-  {t:"أستغفر الله",c:3},
-  {t:"اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",c:1},
-  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد",c:1},
-  {t:"سبحان الله",c:33},{t:"الحمد لله",c:33},{t:"الله أكبر",c:33},
-  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1,note:"تمام المئة"},
-  {q:"2:255",c:1,note:"آية الكرسي"},
-  {s:112,c:1,note:"ثلاث مرات بعد الفجر والمغرب"},{s:113,c:1,note:"ثلاث مرات بعد الفجر والمغرب"},{s:114,c:1,note:"ثلاث مرات بعد الفجر والمغرب"}]},
- s:{n:"أذكار النوم",t:"النوم",items:[
-  {q:"2:255",c:1,note:"آية الكرسي"},
-  {r:["2:285","2:286"],c:1,note:"آخر آيتين من سورة البقرة"},
-  {s:112,c:3,note:"يجمع كفيه وينفث فيهما ويقرأ ثم يمسح بهما جسده"},{s:113,c:3},{s:114,c:3},
-  {t:"باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين",c:1},
-  {t:"اللهم قني عذابك يوم تبعث عبادك",c:3},
-  {t:"باسمك اللهم أموت وأحيا",c:1},
-  {t:"سبحان الله",c:33},{t:"الحمد لله",c:33},{t:"الله أكبر",c:34}]}
-};
-const adkKeys=it=>it.q?[it.q]:it.r?it.r:it.s?Array.from({length:SURA_LEN[it.s]},(_,i)=>it.s+":"+(i+1)):[];
-const adkItems=set=>ADK[set].items.filter(it=>it.t||hasQ(adkKeys(it)));
-const countAr=n=>({3:"ثلاث مرات",4:"أربع مرات",7:"سبع مرات",10:"عشر مرات",100:"مئة مرة"}[n]||`${AR(n)} مرة`);
-const dhikrCount=n=>n>=11?`${AR(n)} ذكراً`:`${AR(n)} أذكار`;
-function adkNow(){if(!today)return"m";const n=new Date();if(n>=today[0].t&&n<today[2].t)return"m";if(n>=today[2].t&&n<today[3].t)return"p";if(n>=today[3].t&&n<today[5].t)return"e";return"s"}
-let adkSet="m",adkIdx=0,adkLeft=-1,adkT=null;
-function adkSave(){store.set("abudana_adk",JSON.stringify({day:new Date().toDateString(),set:adkSet,i:adkIdx,left:adkLeft}))}
-function adkRestore(set){adkSet=set;const st=jget("abudana_adk",null);if(st&&st.day===new Date().toDateString()&&st.set===set){adkIdx=st.i|0;adkLeft=st.left|0}else{adkIdx=0;adkLeft=-1}}
-function renderAdkTile(){const set=adkNow(),n=adkItems(set).length,st=jget("abudana_adk",null);
-  $("#adkT").textContent=ADK[set].n;
-  $("#adkS").textContent=st&&st.day===new Date().toDateString()&&st.set===set&&st.i>0?`وصلت ${AR(Math.min(st.i+1,n))} من ${AR(n)}`:`${dhikrCount(n)} · اضغط للبدء`}
-function renderAdk(){
-  const items=adkItems(adkSet);adkIdx=Math.max(0,Math.min(adkIdx,items.length-1));const it=items[adkIdx];
-  if(adkLeft<0||adkLeft>it.c)adkLeft=it.c;
-  $$("#adkTabs .tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.s===adkSet));
-  $("#adkTitle").textContent=ADK[adkSet].n;
-  const tx=$("#adkTxt");
-  if(it.t){tx.className="adk-txt";tx.textContent=it.t}
-  else{tx.className="adk-txt q";tx.innerHTML=(it.s&&QT._basmala?`<span class="adk-bsm">${esc(QT._basmala)}</span>`:"")+ayahHtml(adkKeys(it))}
-  const note=it.note||(it.s?"سورة "+SURA[it.s]:"");
-  $("#adkNote").textContent=[note,it.c>1?"تُقال "+countAr(it.c):""].filter(Boolean).join(" · ");
-  $("#adkNum").textContent=adkLeft===0?"تم":AR(adkLeft);
-  $("#adkCnt").classList.toggle("done",adkLeft===0);
-  $("#adkRing").setAttribute("stroke-dashoffset",String(Math.round(1000*adkLeft/it.c)));
-  $("#adkBar").style.width=((adkIdx+(adkLeft===0?1:0))/items.length*100)+"%";
-  $("#adkPos").textContent=`${AR(adkIdx+1)} / ${AR(items.length)}`;
-  fitLater(tx,it.t&&it.t.length<40?72:58,28,600);
-  adkSave();
-}
-function adkOpen(set){adkRestore(set||adkNow());renderAdk();openOv($("#ovAdk"),"#adkCnt")}
-function adkCount(){
-  const items=adkItems(adkSet);if(adkLeft<=0)return;adkLeft--;renderAdk();
-  if(adkLeft===0){clearTimeout(adkT);adkT=setTimeout(()=>{if($("#ovAdk").hidden)return;
-    if(adkIdx<items.length-1){adkIdx++;adkLeft=-1;renderAdk()}else toast("تقبّل الله · أكملت "+ADK[adkSet].n)},550)}
-}
-function adkStep(d){const items=adkItems(adkSet),j=adkIdx+d;if(j<0||j>=items.length)return;clearTimeout(adkT);adkIdx=j;adkLeft=-1;renderAdk()}
-$("#adkCnt").onclick=adkCount;
-$$("#adkTabs .tab").forEach(t=>t.onclick=()=>{adkRestore(t.dataset.s);renderAdk()});
-function adkNav(dir){
-  const el=document.activeElement,top=$("#adkTop");
-  if(el===$("#adkCnt")){if(dir==="left")adkStep(1);else if(dir==="right")adkStep(-1);else if(dir==="up")focusEl($("#adkTabs .tab[aria-selected='true']"));return}
-  if(top.contains(el)){if(dir==="down")focusEl($("#adkCnt"));else geoMove(top,dir);return}
-  focusEl($("#adkCnt"));
 }
 
 /* ---------- network status ---------- */
@@ -1205,9 +1340,9 @@ window.abuDanaPhoto=url=>{
 const layers=[];
 function vis(e){return!!e&&e.offsetParent!==null}
 function focusEl(e){if(!e)return;try{e.focus({preventScroll:true})}catch(x){e.focus()}e.scrollIntoView({block:"nearest",inline:"nearest"});stage.scrollTop=0;stage.scrollLeft=0;wrap.scrollTop=0;wrap.scrollLeft=0}
-function focusablesIn(root){return[...root.querySelectorAll("button,input")].filter(e=>vis(e)&&!e.disabled)}
+function focusablesIn(root){return[...root.querySelectorAll("button,input,.scr")].filter(e=>vis(e)&&!e.disabled)}
 function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0])}
-function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovUpload")stopUpload();if(top.el.id==="ovAdk"){clearTimeout(adkT);renderAdkTile()}
+function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovUpload")stopUpload();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
 function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else focusEl($("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
@@ -1230,6 +1365,17 @@ function rowsNav(root,dir){
   const r0=el.getBoundingClientRect(),cx=r0.left+r0.width/2;let best=null,bd=1e9;
   rowItems(nr).forEach(e=>{const r=e.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cx);if(d<bd){bd=d;best=e}});
   focusEl(best);
+}
+/* recipe panel: top row (meal tabs, buttons) / still + play button / text columns, read right to left */
+function recNav(dir){
+  const ae=document.activeElement,cols=$$("#ovRec .scr").filter(vis),poster=$("#rPoster"),play=$("#rPlay");
+  const topRow=[...$$("#recTabs .tab"),$("#recLib"),$("#ovRec [data-close]")],selTab=()=>$("#recTabs .tab[aria-selected='true']")||topRow[0];
+  const ti=topRow.indexOf(ae),ci=cols.indexOf(ae);
+  if(ti>=0){if(dir==="down")focusEl(poster);else if(dir!=="up"){const n=topRow[ti+(dir==="left"?1:-1)];if(n)focusEl(n)}return}
+  if(ae===poster){if(dir==="down")focusEl(play);else if(dir==="up")focusEl(selTab());else if(dir==="left"&&cols[0])focusEl(cols[0]);return}
+  if(ae===play){if(dir==="up")focusEl(poster);else if(dir==="left"&&cols[0])focusEl(cols[0]);return}
+  if(ci>=0){if(dir==="left"){if(cols[ci+1])focusEl(cols[ci+1])}else if(dir==="right")focusEl(ci>0?cols[ci-1]:play);else if(dir==="up")focusEl(selTab());return}
+  focusEl(play);
 }
 function homeNav(dir){
   const rows=$$("#home [data-row]").filter(r=>vis(r)&&rowItems(r).length),el=document.activeElement;
@@ -1554,9 +1700,12 @@ function ivNav(dir){
 
 /* ---------- remote keys ---------- */
 function navigate(dir){
+  const ae=document.activeElement;
+  // a focused text column scrolls with up/down, and hands focus on once it reaches its end
+  if(ae&&ae.classList&&ae.classList.contains("scr")&&(dir==="up"||dir==="down")){const b=ae.scrollTop;ae.scrollTop+=dir==="down"?190:-190;markMore(ae);if(ae.scrollTop!==b)return}
   if(layers.length){const top=layers[layers.length-1].el;
     if(top.dataset.nav==="rows"){rowsNav(top,dir);return}
-    if(top.id==="ovAdk"){adkNav(dir);return}
+    if(top.id==="ovRec"){recNav(dir);return}
     geoMove(top,dir);return}
   if(!$("#iptv").hidden){
     if(!$("#ivSeries").hidden){geoMove($("#ivSeries"),dir);return}
@@ -1593,16 +1742,41 @@ document.addEventListener("pointerdown",enableSound,{once:true});
 /* ---------- home actions ---------- */
 $("#bWall").onclick=openSheet;
 $("#bNet").onclick=()=>{if(isApp&&window.Android.openNetSettings)window.Android.openNetSettings()};
-$("#cAdhkar").onclick=()=>adkOpen();
-if(isApp&&window.Android.openSettings){$("#bSettings").hidden=false;$("#bSettings").onclick=()=>window.Android.openSettings()}
+if(isApp){$("#bSettings").hidden=false;$("#bSettings").onclick=openSettingsPanel}
 $("#cHaram").onclick=openLive;
 $("#cLive").onclick=()=>openIptv("live");
 $("#cMovies").onclick=()=>openIptv("movie");
 $("#cSeries").onclick=()=>openIptv("series");
-$("#cFood").onclick=()=>{const k=mealNow();showRecipe(k,todays(k));openOv($("#ovRec"),"[data-close]")};
-$$("#recTabs .tab").forEach(t=>t.onclick=()=>showRecipe(t.dataset.m,todays(t.dataset.m)));
+$("#cFood").onclick=()=>{const k=mealNow();showRecipe(k,todays(k),true);openOv($("#ovRec"),"#rPlay")};
+$$("#recTabs .tab").forEach(t=>t.onclick=()=>showRecipe(t.dataset.m,todays(t.dataset.m),true));
+$("#rPlay").onclick=$("#rPoster").onclick=()=>{if(recCur)watch(recCur.r)};
+$$("#ovRec .scr").forEach(e=>e.addEventListener("scroll",()=>markMore(e),{passive:true}));
 $("#recLib").onclick=()=>{const k=($("#recTabs .tab[aria-selected='true']")||{dataset:{m:"l"}}).dataset.m;closeOv();renderLib(k);openOv($("#ovLib"),"#libTabs .tab[aria-selected='true']")};
 $$("#libTabs .tab").forEach(t=>t.onclick=()=>renderLib(t.dataset.m));
+
+/* ---------- settings: auto-launch, through the TV's accessibility service ---------- */
+const A=(fn,...a)=>{try{if(isApp&&typeof window.Android[fn]==="function")return window.Android[fn](...a)}catch(e){}return null};
+function renderSettings(){
+  let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}
+  const on=!!(st&&st.on);
+  $("#stAuto").classList.toggle("on",on);$("#stAutoT").textContent=on?"مفعّل":"غير مفعّل";
+  $("#autoOff").hidden=on;$("#autoOn").hidden=!on;
+  $("#tgBoot").setAttribute("aria-pressed",String(!st||st.boot!==false));
+  $("#tgHome").setAttribute("aria-pressed",String(!st||st.home!==false));
+  $("#sVer").textContent=st&&st.ver?"الإصدار "+st.ver:"";
+  const ae=document.activeElement;if(!$("#ovSet").hidden&&!(ae&&$("#ovSet").contains(ae)&&vis(ae)))focusEl(on?$("#tgBoot"):$("#sEnable"));
+}
+function openSettingsPanel(){renderSettings();openOv($("#ovSet"),$("#autoOn").hidden?"#sEnable":"#tgBoot")}
+window.abuDanaSettingsRefresh=()=>{if(!$("#ovSet").hidden)renderSettings()};
+$("#sEnable").onclick=()=>A("openAccessibility",true);
+$("#sDisable").onclick=()=>A("openAccessibility",false);
+$("#sAppInfo").onclick=()=>A("openAppInfo");
+$("#sStock").onclick=()=>A("openStockHome");
+$("#sTv").onclick=()=>A("openSettings");
+$("#sNet").onclick=()=>A("openNetSettings");
+$$("#ovSet .tg").forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(v));A("setPref",b.id==="tgBoot"?"on_boot":"on_home",v)});
+/* the Home button (or the auto-launch) brings the home screen back, with nothing left open */
+window.abuDanaHome=()=>{try{while(layers.length)closeOv();if(!$("#iptv").hidden){$("#ivSeries").hidden=true;closeIptv()}$("#home").scrollTop=0;focusEl($("#cHaram"))}catch(e){}};
 
 /* ---------- clock tick ---------- */
 function tick(force){
@@ -1617,7 +1791,6 @@ function tick(force){
   if(force||now.getMinutes()!==lastMin){
     lastMin=now.getMinutes();renderClock(now);updateArc(now,next);$("#cityName").textContent=l.name;
     if(now.getMinutes()===0)renderMeal();
-    renderAdkTile();
     if(force||(wallSel==="w:sky"&&now.getMinutes()%2===0))redrawWall();
   }
   const dk=now.toDateString();
@@ -1634,7 +1807,7 @@ let gsT=0;$("#home").addEventListener("scroll",()=>{if(!gsT)gsT=requestAnimation
 if(isApp)enableSound();
 tick(true);loadPhotos();applyWall(wallSel,false);renderHomeCards();renderRecent();loadWeather();renderNet();glassSync();
 try{document.fonts.ready.then(()=>glassSync())}catch(e){}
-setTimeout(loadApps,250);detectLocation();
+setTimeout(loadApps,250);detectLocation();setTimeout(refreshRecipes,2500);setInterval(refreshRecipes,3600e3);
 setInterval(tick,1000);setInterval(detectLocation,6*3600e3);setInterval(loadWeather,30*60e3);setInterval(renderNet,15000);wake();
 setTimeout(()=>focusEl($("#cHaram")),150);
 })();
