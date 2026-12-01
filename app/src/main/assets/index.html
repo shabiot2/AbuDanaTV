@@ -42,7 +42,7 @@ body.web #stage{border-radius:28px}
 
 /* shared focus language: lift + accent ring */
 .round,.netchip,.wt,.card,.app-t,.chip,.tab,.cat,.it,.btn,.ep,.lib-it{transition:transform .14s ease-out;will-change:transform}
-.round:focus,.netchip:focus,.wt:focus,.card:focus,.app-t:focus,.chip:focus,.tab:focus,.cat:focus,.it:focus,.btn:focus,.ep:focus,.lib-it:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px var(--accent),0 0 0 9px rgba(0,0,0,.28);z-index:3}
+.round:focus,.netchip:focus,.wt:focus,.card:focus,.app-t:focus,.chip:focus,.tab:focus,.cat:focus,.it:focus,.btn:focus,.ep:focus,.lib-it:focus{outline:none;transform:scale(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 3px rgba(255,255,255,.95),0 0 0 7px rgba(255,255,255,.14),0 26px 60px -12px rgba(0,0,0,.7),0 0 56px -4px var(--accent);z-index:3}
 .cat:focus,.ep:focus{transform:scale(1.025)}
 input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent)}
 
@@ -108,15 +108,15 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .vs-k{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);font-family:var(--disp);font-size:18px;text-align:center;line-height:1.2}
 .vs-k svg{width:42px;height:42px}
 .vs-b{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;height:100%}
-.vs-t{font-family:var(--quran);font-size:34px;line-height:1.6}
+.vs-t{font-family:var(--quran);font-size:34px;line-height:1.75}
 .vs-t.dh{font-family:var(--naskh)}
-.vs-r{font-size:15px;color:var(--muted);margin-top:2px}
+.vs-r{font-size:15px;color:var(--muted);margin-top:8px}
 .am{font-family:var(--quran);color:var(--accent);margin-inline:.15em;white-space:nowrap}
 .w-occ{display:flex;flex-direction:column;justify-content:center;gap:2px}
 .occ-t{font-family:var(--disp);font-size:32px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .occ-s{font-size:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .occ-s b{color:var(--accent);font-weight:500}
-.c-adhkar{background:linear-gradient(160deg,#0b3a33 0%,#1d7a66 100%);padding:18px 26px;justify-content:center}
+.card.c-adhkar{--tint-a:rgba(60,210,160,.44);--tint-b:rgba(4,74,58,.62);padding:18px 26px;justify-content:center}
 .c-adhkar .ic{top:50%;left:22px;width:74px;height:74px;margin-top:-37px}
 .c-adhkar .c-t{font-size:30px}
 
@@ -136,12 +136,13 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .pill-live{position:absolute;top:22px;right:24px;display:flex;align-items:center;gap:8px;background:var(--live);color:#fff;font-size:17px;font-weight:600;padding:5px 14px 5px 16px;border-radius:99px}
 .pill-live i{width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.2}}
-.c-haram{background:linear-gradient(165deg,#0c1834 0%,#1a2b58 55%,#33285a 100%)}
+.c-haram{background:linear-gradient(165deg,#0c1834 0%,#1a2b58 55%,#33285a 100%);border:1px solid rgba(255,255,255,.22);border-top-color:rgba(255,255,255,.46);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 50px -22px rgba(0,0,0,.65)}
+.c-haram::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 36%,rgba(255,255,255,0) 60%)}
 .c-haram .c-t{font-size:46px}
-.c-live{background:linear-gradient(160deg,#4d0f25 0%,#a12b4c 100%)}
-.c-movies{background:linear-gradient(160deg,#22104b 0%,#5d35aa 100%)}
-.c-series{background:linear-gradient(160deg,#08303d 0%,#1d8088 100%)}
-.c-food{background:linear-gradient(160deg,#47270b 0%,#ae6c1f 100%)}
+.card.c-live{--tint-a:rgba(236,70,116,.52);--tint-b:rgba(96,12,46,.62)}
+.card.c-movies{--tint-a:rgba(146,98,255,.5);--tint-b:rgba(44,16,116,.62)}
+.card.c-series{--tint-a:rgba(44,196,206,.44);--tint-b:rgba(4,62,80,.62)}
+.card.c-food{--tint-a:rgba(255,172,64,.5);--tint-b:rgba(112,52,6,.62)}
 
 .apps{display:flex;gap:22px;overflow-x:auto;padding:14px 12px 18px;margin:-14px -12px -18px;scrollbar-width:none}
 .apps::-webkit-scrollbar{display:none}
@@ -155,7 +156,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .note{color:var(--muted);font-size:20px;padding:24px 28px;border-radius:22px;background:var(--glass);border:1px solid var(--edge)}
 
 /* ---------- overlays ---------- */
-.ov{position:absolute;inset:0;z-index:30;background:rgba(4,6,12,.8);display:grid;place-items:center;padding:60px}
+.ov{position:absolute;inset:0;z-index:30;background:rgba(4,6,12,.55);display:grid;place-items:center;padding:60px}
 .panel{background:rgba(13,17,31,.95);border:1px solid var(--edge);border-radius:36px;padding:44px 52px;width:1460px;max-width:100%;max-height:100%;overflow:auto;scrollbar-width:none}
 .btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid var(--edge);font-size:22px;font-weight:500;white-space:nowrap}
 .btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
@@ -164,7 +165,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .tab{all:unset;cursor:pointer;padding:12px 30px;border-radius:99px;font-size:22px;font-weight:500;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 
-#ovAdhan{background:radial-gradient(80% 70% at 50% 42%,rgba(28,38,78,.9),rgba(3,5,10,.97));z-index:40}
+#ovAdhan{background:radial-gradient(80% 70% at 50% 42%,rgba(28,38,78,.72),rgba(3,5,10,.9)),var(--blur,none) 0 0/1920px 1080px no-repeat,#03050a;z-index:40}
 .adhan{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
 .adhan svg{width:170px;color:var(--accent)}
 .adhan .t1{font-size:34px;color:var(--accent)}
@@ -194,7 +195,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 #toast.on{opacity:1}
 
 /* ---------- IPTV ---------- */
-#iptv{z-index:5;background:linear-gradient(180deg,rgba(4,6,13,.9),rgba(4,6,13,.96))}
+#iptv{z-index:5;background:linear-gradient(180deg,rgba(4,6,13,.74),rgba(4,6,13,.86)),var(--blur,none) 0 0/1920px 1080px no-repeat,#04060d}
 .iv-wrap{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;gap:22px;padding:32px 56px 22px}
 .iv-top{display:flex;align-items:center;gap:16px}
 .chip{all:unset;cursor:pointer;padding:15px 28px;border-radius:99px;background:var(--glass-2);border:1px solid var(--edge);font-size:21px;white-space:nowrap}
@@ -243,7 +244,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .lg-msg.ok{color:var(--ok)}
 .lg-act{display:flex;gap:14px}
 
-.iv-series{position:absolute;inset:0;z-index:8;background:rgba(4,6,12,.96);display:grid;grid-template-columns:420px minmax(0,1fr);gap:52px;padding:56px 72px}
+.iv-series{position:absolute;inset:0;z-index:8;background:linear-gradient(180deg,rgba(4,6,13,.82),rgba(4,6,13,.9)),var(--blur,none) 0 0/1920px 1080px no-repeat,#04060d;display:grid;grid-template-columns:420px minmax(0,1fr);gap:52px;padding:56px 72px}
 .ser-cover{width:420px;height:630px;border-radius:28px;object-fit:cover;background:var(--glass-2);border:1px solid var(--edge)}
 .ser-info{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
 .ser-info h3{margin:6px 0 0;font-family:var(--disp);font-size:56px;line-height:1.1}
@@ -259,7 +260,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .ep .ed{color:var(--faint);font-size:18px}
 
 /* ---------- wallpaper sheet ---------- */
-.sheet{position:absolute;left:0;right:0;bottom:0;z-index:25;padding:84px 64px 40px;display:grid;gap:20px;background:linear-gradient(180deg,rgba(4,6,12,0) 0,rgba(4,6,12,.95) 66px,rgba(4,6,12,.97) 100%)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:25;padding:34px 64px 40px;display:grid;gap:20px;border-radius:40px 40px 0 0}
 .sh-h{display:flex;align-items:baseline;gap:22px}
 .sh-h b{font-family:var(--disp);font-size:38px}
 .sh-h span{color:var(--muted);font-size:19px}
@@ -279,7 +280,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .up ol li::marker{color:var(--accent)}
 .up-url{direction:ltr;text-align:right;font-size:22px;color:var(--accent);margin-bottom:8px;word-break:break-all}
 /* ---------- adhkar reader ---------- */
-#ovAdk{padding:0;place-items:stretch;background:radial-gradient(90% 80% at 50% 40%,#0c2624,#03080a) #03080a}
+#ovAdk{padding:0;place-items:stretch;background:radial-gradient(90% 80% at 50% 40%,rgba(10,36,34,.8),rgba(3,8,10,.92)),var(--blur,none) 0 0/1920px 1080px no-repeat,#03080a}
 .adk{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:40px 80px 44px;box-sizing:border-box}
 .adk-top{display:flex;align-items:center;gap:24px}
 .adk-title{flex:1;text-align:center;font-family:var(--disp);font-size:38px;color:var(--accent)}
@@ -303,6 +304,25 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .adk-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
 .adk-hint{font-size:17px;color:var(--faint)}
 .adk-pos{font-size:24px;color:var(--muted);min-width:120px;text-align:left}
+/* ---------- glass ----------
+   Each panel shows a frosted copy of the wallpaper (blurred once, not live), smoked with a tint,
+   with a glossy sheen, fine grain and a bright top edge. */
+.glass{--gx:0px;--gy:0px;--tint-a:rgba(20,24,44,.32);--tint-b:rgba(8,10,22,.54);
+  background-color:rgba(10,13,26,.55);
+  background-image:linear-gradient(135deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 34%,rgba(255,255,255,0) 58%),var(--noise,none),linear-gradient(160deg,var(--tint-a),var(--tint-b)),var(--blur,none);
+  background-size:auto,128px 128px,auto,1920px 1080px;
+  background-position:0 0,0 0,0 0,calc(var(--gx) * -1) calc(var(--gy) * -1);
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat;
+  border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.44);border-bottom-color:rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 50px -22px rgba(0,0,0,.65);
+  text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.panel.glass,.login.glass{--tint-a:rgba(14,18,34,.54);--tint-b:rgba(6,8,18,.7)}
+.sheet.glass{--tint-a:rgba(14,18,34,.5);--tint-b:rgba(6,8,18,.66);border-bottom:0}
+.app-t,.iv-cats,.it,.chip,.tabs{box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+/* a light sweep across a card when it takes focus */
+.card::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;z-index:1;pointer-events:none;opacity:0;transform:skewX(-18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.24),rgba(255,255,255,0))}
+.card:focus::before{animation:sweep 1.1s ease-out .05s 1}
+@keyframes sweep{0%{opacity:1;transform:translateX(0) skewX(-18deg)}100%{opacity:0;transform:translateX(420%) skewX(-18deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -328,18 +348,18 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
       <div><b>أبو دانة</b><small>للبرمجة</small></div>
     </div>
     <div class="actions" data-row>
-      <button class="netchip" id="bNet" aria-label="الشبكة" hidden><span id="netIc"></span><span id="netT"></span></button>
-      <button class="round" id="bWall" aria-label="الخلفية">
+      <button class="netchip glass" id="bNet" aria-label="الشبكة" hidden><span id="netIc"></span><span id="netT"></span></button>
+      <button class="round glass" id="bWall" aria-label="الخلفية">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>
       </button>
-      <button class="round" id="bSettings" aria-label="إعدادات التلفزيون" hidden>
+      <button class="round glass" id="bSettings" aria-label="إعدادات التلفزيون" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
     </div>
   </header>
 
   <section class="widgets">
-    <div class="w w-prayer">
+    <div class="w glass w-prayer">
       <div class="wp-top">
         <div>
           <div class="eyebrow">الصلاة القادمة · <b id="cityName">الرياض</b></div>
@@ -349,12 +369,12 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
       </div>
       <svg id="arc" viewBox="0 0 900 170" aria-hidden="true"></svg>
     </div>
-    <div class="w w-clock">
+    <div class="w glass w-clock">
       <div class="clk"><span id="clkT">--:--</span><small id="clkA"></small></div>
       <div class="cdate" id="gDate"></div>
       <div class="hdate" id="hDate"></div>
     </div>
-    <div class="w w-weather">
+    <div class="w glass w-weather">
       <div class="eyebrow">الطقس · <b id="wxC">الرياض</b></div>
       <div class="wx-now"><div class="wx-ic" id="wxI"></div><div><div class="wx-t" id="wxT">—</div><div class="wx-d" id="wxD">جاري جلب الطقس</div></div></div>
       <div class="wx-days" id="wxDays"></div>
@@ -362,12 +382,12 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
   </section>
 
   <section class="widgets2" data-row>
-    <div class="w w2 w-verse" id="wVerse">
+    <div class="w glass w2 w-verse" id="wVerse">
       <div class="vs-k"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-4-3-10-4-18-3v26c8-1 14 0 18 3 4-3 10-4 18-3V9c-8-1-14 0-18 3z"/><path d="M24 12v26"/></svg><span id="vsK">آية اليوم</span></div>
       <div class="vs-b"><div class="vs-t" id="vsT"></div><div class="vs-r" id="vsR"></div></div>
     </div>
-    <div class="w w2 w-occ" id="wOcc"><div class="eyebrow" id="occK">المناسبة القادمة</div><div class="occ-t" id="occT">…</div><div class="occ-s" id="occS"></div></div>
-    <button class="card c-adhkar" id="cAdhkar">
+    <div class="w glass w2 w-occ" id="wOcc"><div class="eyebrow" id="occK">المناسبة القادمة</div><div class="occ-t" id="occT">…</div><div class="occ-s" id="occS"></div></div>
+    <button class="card glass c-adhkar" id="cAdhkar">
       <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="60" cy="50" r="30" stroke-width="11" stroke-dasharray="0.01 13.6"/><path d="M60 84v14" stroke-width="5"/><path d="M52 106l8-8 8 8" stroke-width="5" stroke-linejoin="round"/></g></svg>
       <span class="c-t" id="adkT">أذكار الصباح</span><span class="c-s" id="adkS"></span>
     </button>
@@ -406,22 +426,22 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
         <span class="c-t">الحرم المكي</span>
         <span class="c-s">بث حي على مدار الساعة</span>
       </button>
-      <button class="card c-live" id="cLive">
+      <button class="card glass c-live" id="cLive">
         <svg class="bg" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="34" width="92" height="62" rx="10"/><path d="M44 106h32M60 96v10M46 14l14 18 14-18"/></g></svg>
         <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="34" width="92" height="62" rx="10"/><path d="M44 106h32M60 96v10M46 14l14 18 14-18"/><path d="M54 52v24l20-12z" fill="currentColor"/></g></svg>
         <span class="c-k">IPTV</span><span class="c-t">القنوات</span><span class="c-s" id="cLiveS">سجّل اشتراكك</span>
       </button>
-      <button class="card c-movies" id="cMovies">
+      <button class="card glass c-movies" id="cMovies">
         <svg class="bg" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"><rect x="16" y="46" width="88" height="56" rx="8"/><path d="M16 46l6-22h84l-6 22M38 24l-8 22M60 24l-8 22M82 24l-8 22"/></g></svg>
         <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="46" width="88" height="56" rx="8"/><path d="M16 46l6-22h84l-6 22M38 24l-8 22M60 24l-8 22M82 24l-8 22"/></g></svg>
         <span class="c-k">IPTV</span><span class="c-t">الأفلام</span><span class="c-s" id="cMoviesS">مكتبة اشتراكك</span>
       </button>
-      <button class="card c-series" id="cSeries">
+      <button class="card glass c-series" id="cSeries">
         <svg class="bg" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="40" width="74" height="54" rx="9"/><path d="M22 84V36a8 8 0 0 1 8-8h62"/></g></svg>
         <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="40" width="74" height="54" rx="9"/><path d="M22 84V36a8 8 0 0 1 8-8h62"/><path d="M14 74V28a8 8 0 0 1 8-8h58" opacity=".5"/><path d="M60 56v22l18-11z" fill="currentColor"/></g></svg>
         <span class="c-k">IPTV</span><span class="c-t">المسلسلات</span><span class="c-s" id="cSeriesS">مواسم وحلقات</span>
       </button>
-      <button class="card c-food" id="cFood">
+      <button class="card glass c-food" id="cFood">
         <svg class="bg" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96"/></g></svg>
         <svg class="ic" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/></g></svg>
         <span class="c-k" id="cFoodK">طبخة اليوم</span><span class="c-t" id="cFoodT">…</span><span class="c-s" id="cFoodS"></span>
@@ -465,7 +485,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
   </div>
 
   <div class="iv-login" id="ivLogin" hidden>
-    <form class="login" id="xtForm" autocomplete="off">
+    <form class="login glass" id="xtForm" autocomplete="off">
       <div class="lg-h">
         <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="34" width="92" height="62" rx="10"/><path d="M44 106h32M60 96v10M46 14l14 18 14-18"/><path d="M54 52v24l20-12z" fill="currentColor"/></g></svg>
         <div><h3>اشتراك IPTV</h3><p>أدخل بيانات اشتراكك مرة وحدة وتنحفظ على التلفزيون.</p></div>
@@ -503,7 +523,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 </div>
 
 <div class="ov" id="ovRec" hidden>
-  <div class="panel rec">
+  <div class="panel glass rec">
     <div class="rec-top">
       <div class="tabs" id="recTabs"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button></div>
       <div class="row-g"><button class="btn" id="recLib">كل الوصفات</button><button class="btn" data-close>رجوع</button></div>
@@ -519,7 +539,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 </div>
 
 <div class="ov" id="ovLib" hidden>
-  <div class="panel">
+  <div class="panel glass">
     <div class="rec-top"><h3 class="pt">مكتبة الوصفات</h3><button class="btn" data-close>رجوع</button></div>
     <div class="tabs" id="libTabs" style="display:inline-flex"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button></div>
     <div class="lib" id="libList"></div>
@@ -527,20 +547,20 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 </div>
 
 <div class="ov" id="ovApps" hidden>
-  <div class="panel">
+  <div class="panel glass">
     <div class="rec-top"><h3 class="pt">كل التطبيقات</h3><button class="btn" data-close>رجوع</button></div>
     <div class="allapps" id="allApps"></div>
   </div>
 </div>
 
-<div class="sheet" id="wallSheet" data-nav="rows" hidden>
+<div class="sheet glass" id="wallSheet" data-nav="rows" hidden>
   <div class="sh-h"><b>الخلفية</b><span>تنقّل بالأسهم وتتغير الخلفية مباشرة · OK أو رجوع للإغلاق · اضغط مطولاً على صورتك لحذفها</span></div>
   <div class="sh-row" id="shRow1" data-row></div>
   <div class="sh-row" id="shRow2" data-row></div>
 </div>
 
 <div class="ov" id="ovUpload" hidden>
-  <div class="panel up">
+  <div class="panel glass up">
     <div class="up-qr"><img id="upQr" alt=""></div>
     <div>
       <h3>أرسل صورة من جوالك</h3>
@@ -849,6 +869,17 @@ const WALLS=[
   {id:"annabi",name:"عنّابي",acc:"#f6b8a0",draw:c=>{vgrad(c,["#13070b","#33101c","#5c1a2e"]);glow(c,820,110,480,"rgba(246,184,160,.2)");glow(c,120,520,420,"rgba(120,40,90,.3)")}}
 ];
 const ACC0="#f6c76e";
+/* glass: one blurred copy of the wallpaper, positioned under every panel */
+const blurCv=document.createElement("canvas");blurCv.width=240;blurCv.height=135;
+function makeBlur(src){try{const c=blurCv.getContext("2d");c.save();c.filter="blur(4px) saturate(1.45)";c.drawImage(src,-14,-8,268,151);c.restore();
+  stage.style.setProperty("--blur",`url(${blurCv.toDataURL("image/jpeg",.86)})`)}catch(e){stage.style.setProperty("--blur","none")}}
+function stageXY(el){let x=0,y=0,e=el;while(e&&e!==stage){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}
+  for(let p=el.parentElement;p&&p!==stage;p=p.parentElement){x-=p.scrollLeft;y-=p.scrollTop}return[x,y]}
+function glassSync(root){const list=root?[...root.querySelectorAll(".glass")]:$$(".glass");if(root&&root.classList&&root.classList.contains("glass"))list.push(root);
+  list.forEach(el=>{if(!el.offsetParent)return;const[x,y]=stageXY(el);el.style.setProperty("--gx",x+"px");el.style.setProperty("--gy",y+"px")})}
+(function(){try{const n=document.createElement("canvas");n.width=n.height=128;const c=n.getContext("2d"),d=c.createImageData(128,128),r=rng(99);
+  for(let i=0;i<d.data.length;i+=4){const v=r()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=8+r()*16|0}
+  c.putImageData(d,0,0);stage.style.setProperty("--noise",`url(${n.toDataURL()})`)}catch(e){}})();
 let wallSel=store.get("abudana_wall")||(()=>{const o=store.get("abudana_skin2");return o&&WALLS.some(w=>w.id===o)?"w:"+o:"w:sky"})();
 const wallById=id=>WALLS.find(w=>w.id===id)||WALLS[0];
 function drawWallTo(cv,w){const c=cv.getContext("2d");c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.clearRect(0,0,W,H);try{w.draw(c)}catch(e){}c.setTransform(1,0,0,1,0,0)}
@@ -861,14 +892,14 @@ function accentFrom(img){try{const cv=document.createElement("canvas");cv.width=
     const w=s*Math.max(0,1-Math.abs(l-.55)*1.8);ax+=Math.cos(h*Math.PI/180)*w;ay+=Math.sin(h*Math.PI/180)*w;ws+=w}
   if(ws<20)return null;return hsl2hex((Math.atan2(ay,ax)*180/Math.PI+360)%360,.78,.76)}catch(e){return null}}
 let imgToken=0;
-function showDrawn(w){imgToken++;wallImg.hidden=true;wallImg.removeAttribute("src");shade.hidden=true;sky.hidden=false;drawWallTo(sky,w);setAccent(w.acc)}
+function showDrawn(w){imgToken++;wallImg.hidden=true;wallImg.removeAttribute("src");shade.hidden=true;sky.hidden=false;drawWallTo(sky,w);makeBlur(sky);setAccent(w.acc)}
 function showImage(url,onFail){
   const t=++imgToken,im=new Image();
-  im.onload=()=>{if(t!==imgToken)return;wallImg.src=url;wallImg.hidden=false;shade.hidden=false;sky.hidden=true;setAccent(accentFrom(im)||ACC0)};
+  im.onload=()=>{if(t!==imgToken)return;wallImg.src=url;wallImg.hidden=false;shade.hidden=false;sky.hidden=true;makeBlur(im);setAccent(accentFrom(im)||ACC0)};
   im.onerror=()=>{if(t===imgToken&&onFail)onFail()};
   im.src=url;
 }
-function redrawWall(){if(wallSel.startsWith("w:"))drawWallTo(sky,wallById(wallSel.slice(2)))}
+function redrawWall(){if(wallSel.startsWith("w:")){drawWallTo(sky,wallById(wallSel.slice(2)));makeBlur(sky)}}
 async function loadBing(){
   const day=new Date().toDateString(),c=jget("abudana_bing",null);
   if(c&&c.day===day&&c.url)return c;
@@ -975,7 +1006,7 @@ function renderVerse(){
   if(hasQ(keys)){$("#vsK").textContent="آية اليوم";t.className="vs-t";t.innerHTML=keys.length>1?ayahHtml(keys):esc(QT[keys[0]]);
     r.textContent=`سورة ${SURA[+s]||""} · ${keys.length>1?"الآيات":"الآية"} ${a.split("-").map(n=>AR(+n)).join("–")}`}
   else{$("#vsK").textContent="ذكر اليوم";t.className="vs-t dh";t.textContent="سبحان الله وبحمده، سبحان الله العظيم";r.textContent="كلمتان خفيفتان على اللسان، ثقيلتان في الميزان"}
-  fitLater(t,36,22,90);
+  fitLater(t,36,22,96);
 }
 
 /* ---------- next occasion (Umm al-Qura calendar) ---------- */
@@ -1109,10 +1140,10 @@ const NET_IC={
 function renderNet(){
   if(!(isApp&&window.Android.getNetwork))return;
   let n=null;try{n=JSON.parse(window.Android.getNetwork())}catch(e){return}
-  const b=$("#bNet");b.hidden=false;b.classList.remove("off","warn");let ic,t;
+  const b=$("#bNet"),first=b.hidden;b.hidden=false;b.classList.remove("off","warn");let ic,t;
   if(!n||n.type==="none"){ic=NET_IC.off;t="غير متصل";b.classList.add("off")}
   else{ic=n.type==="ethernet"?NET_IC.eth:NET_IC.wifi(n.level<0?3:Math.round(n.level*3/4));t=n.type==="ethernet"?"إيثرنت":"واي فاي";if(!n.ok){t+=" · بدون إنترنت";b.classList.add("warn")}}
-  $("#netIc").innerHTML=ic;$("#netT").textContent=t;
+  $("#netIc").innerHTML=ic;$("#netT").textContent=t;if(first)glassSync($(".actions"));
 }
 
 /* ---------- wallpaper picker (bottom sheet) ---------- */
@@ -1175,7 +1206,7 @@ const layers=[];
 function vis(e){return!!e&&e.offsetParent!==null}
 function focusEl(e){if(!e)return;try{e.focus({preventScroll:true})}catch(x){e.focus()}e.scrollIntoView({block:"nearest",inline:"nearest"});stage.scrollTop=0;stage.scrollLeft=0;wrap.scrollTop=0;wrap.scrollLeft=0}
 function focusablesIn(root){return[...root.querySelectorAll("button,input")].filter(e=>vis(e)&&!e.disabled)}
-function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0])}
+function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0])}
 function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovUpload")stopUpload();if(top.el.id==="ovAdk"){clearTimeout(adkT);renderAdkTile()}
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
 function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else focusEl($("#cHaram"))}
@@ -1301,7 +1332,7 @@ function playList(list,idx,live){
 }
 
 function openIptv(sec){
-  ivReturn=document.activeElement;$("#iptv").hidden=false;$("#home").style.visibility="hidden";$("#ivSeries").hidden=true;
+  ivReturn=document.activeElement;$("#iptv").hidden=false;requestAnimationFrame(()=>glassSync($("#iptv")));$("#home").style.visibility="hidden";$("#ivSeries").hidden=true;
   if(!XT){showLogin();return}
   $("#ivLogin").hidden=true;$("#ivWrap").hidden=false;renderAcc();
   if(!XTinfo)getJSON(api("")).then(j=>{XTinfo=j&&j.user_info;renderAcc()}).catch(()=>{});
@@ -1597,10 +1628,12 @@ function tick(force){
 async function wake(){try{if(navigator.wakeLock)await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){wake();tick(true);renderRecent()}});
 window.abuDanaAppsChanged=loadApps;
+let gsT=0;$("#home").addEventListener("scroll",()=>{if(!gsT)gsT=requestAnimationFrame(()=>{gsT=0;glassSync($("#home"))})},{passive:true});
 
 /* ---------- start ---------- */
 if(isApp)enableSound();
-tick(true);loadPhotos();applyWall(wallSel,false);renderHomeCards();renderRecent();loadWeather();renderNet();
+tick(true);loadPhotos();applyWall(wallSel,false);renderHomeCards();renderRecent();loadWeather();renderNet();glassSync();
+try{document.fonts.ready.then(()=>glassSync())}catch(e){}
 setTimeout(loadApps,250);detectLocation();
 setInterval(tick,1000);setInterval(detectLocation,6*3600e3);setInterval(loadWeather,30*60e3);setInterval(renderNet,15000);wake();
 setTimeout(()=>focusEl($("#cHaram")),150);
