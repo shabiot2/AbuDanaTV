@@ -179,7 +179,7 @@
     let x = String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z\s]/g, " ");
     x = " " + x + " ";
     x = x.replace(/\s(?:al|el|fc|cf|sc|ac|afc|cd|ud|sd|rc|sv|vfb|vfl|fk|sk|as|ss|us|club|de|del|the)(?=\s)/g, " ");
-    x = x.replace(/sch|sh|ch/g, "s").replace(/ph/g, "f").replace(/th/g, "t").replace(/kh/g, "k").replace(/gh/g, "g")
+    x = x.replace(/tsch|tch|sch|sh|ch/g, "s").replace(/ph/g, "f").replace(/th/g, "t").replace(/kh/g, "k").replace(/gh/g, "g")
       .replace(/ck|qu|q/g, "k").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/x/g, "ks").replace(/j/g, "g")
       .replace(/v/g, "f").replace(/p/g, "b").replace(/[aeiouyw\s]/g, "");
     return squeeze(x);
@@ -203,21 +203,28 @@
 
   /* ---- one list for the day: kooora's rows with ESPN's score where the two agree ---- */
   function merge(rows, events, day) {
-    const evs = events.filter(e => e.t >= day.start && e.t < day.end), used = new Set(), out = [];
-    rows.forEach((r, i) => {
-      const near = evs.filter(e => !used.has(e.id) && (!r.slug || e.slug === r.slug) && (r.hm == null || minuteGap(riyadhMinutes(e.t), r.hm) <= 25));
-      let best = null, bs = -1, swap = false;
-      near.forEach(e => {
+    const evs = events.filter(e => e.t >= day.start && e.t < day.end), used = new Set(), hits = new Array(rows.length).fill(null);
+    const near = r => evs.filter(e => !used.has(e.id) && (!r.slug || e.slug === r.slug) && (r.hm == null || minuteGap(riyadhMinutes(e.t), r.hm) <= 25));
+    const best = (r, cands) => {
+      let b = null, bs = -1, swap = false;
+      cands.forEach(e => {
         const s1 = teamSim(r.home, e.home) + teamSim(r.away, e.away), s2 = teamSim(r.home, e.away) + teamSim(r.away, e.home);
-        const s = Math.max(s1, s2);
-        if (s > bs) { bs = s; best = e; swap = s2 > s1; }
+        if (Math.max(s1, s2) > bs) { bs = Math.max(s1, s2); b = e; swap = s2 > s1; }
       });
-      // the names must agree, unless it is the only game of that competition at that time
-      const ok = best && (bs >= 0.7 || (r.slug && near.length === 1 && bs >= 0.15));
-      if (ok) used.add(best.id);
-      out.push(fromRow(r, ok ? best : null, ok && swap, day, i));
+      return { e: b, s: bs, swap };
+    };
+    // 1) the names agree, or it is the only game of that competition at that time
+    rows.forEach((r, i) => {
+      const c = near(r), b = best(r, c);
+      if (b.e && (b.s >= 0.7 || (r.slug && c.length === 1 && b.s >= 0.15))) { used.add(b.e.id); hits[i] = b; }
     });
-    return out;
+    // 2) what is left: one game left over in that competition at that time is this one
+    rows.forEach((r, i) => {
+      if (hits[i] || !r.slug) return;
+      const c = near(r);
+      if (c.length === 1) { const b = best(r, c); used.add(b.e.id); hits[i] = b; }
+    });
+    return rows.map((r, i) => fromRow(r, hits[i] ? hits[i].e : null, !!(hits[i] && hits[i].swap), day, i));
   }
   function fromRow(r, e, swap, day, i) {
     const t = e ? e.t : (r.hm == null ? null : Date.UTC(day.y, day.m, day.d) + (r.hm - RIYADH) * 60000 + (r.hm < 240 ? 864e5 : 0));
