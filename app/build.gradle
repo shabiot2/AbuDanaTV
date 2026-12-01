@@ -16,10 +16,25 @@ android {
         versionName "1.0.${run}"
     }
 
+    // the build signs with one key kept between builds (ABU_KEYSTORE, set by CI), so updates install
+    // over the app on the TV; without it, the usual debug key
+    def abuKey = System.getenv('ABU_KEYSTORE')
+    signingConfigs {
+        stable {
+            if (abuKey && file(abuKey).exists()) {
+                storeFile file(abuKey)
+                storeType 'pkcs12'
+                storePassword 'abudana-tv'
+                keyAlias 'abudana'
+                keyPassword 'abudana-tv'
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig((abuKey && file(abuKey).exists()) ? signingConfigs.stable : signingConfigs.debug)
         }
     }
 
