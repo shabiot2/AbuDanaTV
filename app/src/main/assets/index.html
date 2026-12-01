@@ -594,13 +594,12 @@ body.has-tk #home .sg,body.has-tk #home .mt,body.has-tk #home .app-t{scroll-marg
 .sg-art.logo img{max-width:46%;max-height:46%;object-fit:contain}
 .sg:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 30px 56px -20px rgba(0,0,0,.9);z-index:3}
 /* ---------- motion ----------
-   one entrance when the launcher opens, the shelf text slides in for each tile, its picture and photo wallpapers
-   drift slowly, a light sweeps across the focused tile, live dots pulse. Only transform and opacity move. */
+   one entrance when the launcher opens, the shelf text slides in for each tile, a light sweeps across the focused
+   tile, live dots pulse. The wallpaper itself stays still. Only transform and opacity move. */
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes rise{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @keyframes shIn{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
-@keyframes kb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.13) translate(-1.6%,-1.2%)}}
 @keyframes kbv{from{transform:scale(1)}to{transform:scale(1.05)}}
 @keyframes sheen{from{opacity:1;transform:translateX(0) skewX(-18deg)}to{opacity:0;transform:translateX(-560%) skewX(-18deg)}}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(50%)}}
@@ -621,10 +620,6 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
 .shelf.swap>*{animation:shIn .5s cubic-bezier(.2,.8,.2,1) both}
 .shelf.swap>:nth-child(2){animation-delay:.03s}.shelf.swap>:nth-child(3){animation-delay:.07s}
 .shelf.swap>:nth-child(4){animation-delay:.1s}.shelf.swap>:nth-child(5){animation-delay:.13s}
-#shelfBg img{animation:kb 28s ease-in-out infinite alternate;animation-play-state:paused}
-#shelfBg img.on{animation-play-state:running}
-body.atv #wallImg{animation:kb 50s ease-in-out infinite alternate}
-body.atv #sky{animation:kb 70s ease-in-out infinite alternate}
 .tv-a::before{content:"";position:absolute;top:-20%;bottom:-20%;right:-45%;width:38%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));transform:skewX(-18deg)}
 .tv-t:focus .tv-a::before{animation:sheen 1.15s .08s ease-out}
 .tv-badge i{animation:pulse 1.4s ease-in-out infinite}
