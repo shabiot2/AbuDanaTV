@@ -20,6 +20,13 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="https" />
         </intent>
+        <!-- the TV's own live-TV app, opened when an input can't be switched to directly -->
+        <package android:name="com.mediatek.wwtv.tvcenter" />
+        <package android:name="com.tcl.tv" />
+        <package android:name="com.tcl.livetv" />
+        <package android:name="com.google.android.tv" />
+        <package android:name="com.android.tv" />
+        <package android:name="com.droidlogic.tvinput" />
         <!-- the TV's own home screen, for the auto-launch -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
