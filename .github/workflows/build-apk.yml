@@ -71,12 +71,23 @@ jobs:
         continue-on-error: true
         run: node tools/sports_check.js ${{ contains(github.event.head_commit.message, '[samples]') && '--samples' || '' }}
 
-      # the same signing key from build to build (kept in the Actions cache while builds are less than
-      # a week apart), so an update installs over the app on the TV and keeps its settings
+      # one signing key from build to build (kept in the Actions cache while builds are less than a week
+      # apart), so an update installs over the app on the TV and keeps its settings
       - uses: actions/cache@v4
         with:
-          path: ~/.android/debug.keystore
-          key: debug-keystore-v1
+          path: ~/.abudana-key
+          key: abudana-signing-v1
+
+      - name: Signing key
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
+        run: |
+          mkdir -p ~/.abudana-key
+          if [ ! -f ~/.abudana-key/release.p12 ]; then
+            keytool -genkeypair -keystore ~/.abudana-key/release.p12 -storetype PKCS12 -storepass abudana-tv \
+              -keypass abudana-tv -alias abudana -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Abu Dana TV"
+          fi
+          echo "ABU_KEYSTORE=$HOME/.abudana-key/release.p12" >> "$GITHUB_ENV"
+          keytool -list -v -keystore ~/.abudana-key/release.p12 -storepass abudana-tv | grep -m1 "SHA256"
 
       # a commit marked [probe] only runs the checks above: no APK, no release
       - name: Build
@@ -88,7 +99,6 @@ jobs:
         run: |
           cp app/build/outputs/apk/release/app-release.apk AbuDanaTV.apk
           cp AbuDanaTV.apk tv.apk
-          keytool -list -v -keystore ~/.android/debug.keystore -storepass android 2>/dev/null | grep -m1 "SHA256" || echo "no debug keystore at ~/.android"
 
       # Publishes the APK as a GitHub Release so it gets a fixed direct link:
       # https://github.com/<user>/<repo>/releases/latest/download/AbuDanaTV.apk
