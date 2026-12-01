@@ -66,10 +66,18 @@ jobs:
         if: contains(github.event.head_commit.message, '[stills]')
         run: python3 tools/build_recipes.py --stills-to-log app/src/main/assets/recipes_seed.js
 
+      # today's matches as the TV will show them (kooora's channels + ESPN's scores); never fails the build
+      - name: Sports check
+        continue-on-error: true
+        run: node tools/sports_check.js ${{ contains(github.event.head_commit.message, '[samples]') && '--samples' || '' }}
+
+      # a commit marked [probe] only runs the checks above: no APK, no release
       - name: Build
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
         run: gradle assembleRelease --no-daemon
 
       - name: Rename
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk AbuDanaTV.apk
           cp AbuDanaTV.apk tv.apk
@@ -77,6 +85,7 @@ jobs:
       # Publishes the APK as a GitHub Release so it gets a fixed direct link:
       # https://github.com/<user>/<repo>/releases/latest/download/AbuDanaTV.apk
       - uses: softprops/action-gh-release@v2
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: AbuDanaTV ${{ github.run_number }}
