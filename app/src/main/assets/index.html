@@ -108,7 +108,7 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 .vs-k{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--accent);font-family:var(--disp);font-size:18px;text-align:center;line-height:1.2}
 .vs-k svg{width:42px;height:42px}
 .vs-b{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;height:100%}
-.vs-t{font-family:var(--quran);font-size:34px;line-height:1.7;height:74px;overflow:hidden;display:flex;align-items:center}
+.vs-t{font-family:var(--quran);font-size:34px;line-height:1.7;max-height:80px;overflow:hidden}
 .vs-t.dh{font-family:var(--naskh)}
 .vs-r{font-size:15px;color:var(--muted);margin-top:2px}
 .am{font-family:var(--quran);color:var(--accent);margin-inline:.15em;white-space:nowrap}
@@ -967,13 +967,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function refKeys(ref){const[s,r]=ref.split(":"),[a,b]=r.split("-").map(Number),out=[];for(let i=a;i<=(b||a);i++)out.push(s+":"+i);return out}
 const hasQ=keys=>!!QT&&keys.every(k=>typeof QT[k]==="string"&&QT[k]);
 const ayahHtml=keys=>keys.map(k=>`${esc(QT[k])}<span class="am">۝${AR(+k.split(":")[1])}</span>`).join(" ");
-function fitText(el,max,min){let s=max;el.style.fontSize=s+"px";while(s>min&&(el.scrollHeight>el.clientHeight+2||el.scrollWidth>el.clientWidth+2)){s-=2;el.style.fontSize=s+"px"}}
+function fitText(el,max,min){let s=max;el.style.fontSize=s+"px";while(s>min&&el.scrollHeight>el.clientHeight+2){s-=2;el.style.fontSize=s+"px"}}
+function fitLater(el,max,min){const go=()=>fitText(el,max,min);requestAnimationFrame(go);try{document.fonts.ready.then(()=>requestAnimationFrame(go))}catch(e){}}
 function renderVerse(){
   const t=$("#vsT"),r=$("#vsR"),ref=VERSES[dayIndex()%VERSES.length],keys=refKeys(ref),[s,a]=ref.split(":");
   if(hasQ(keys)){$("#vsK").textContent="آية اليوم";t.className="vs-t";t.innerHTML=keys.length>1?ayahHtml(keys):esc(QT[keys[0]]);
     r.textContent=`سورة ${SURA[+s]||""} · ${keys.length>1?"الآيات":"الآية"} ${a.split("-").map(n=>AR(+n)).join("–")}`}
   else{$("#vsK").textContent="ذكر اليوم";t.className="vs-t dh";t.textContent="سبحان الله وبحمده، سبحان الله العظيم";r.textContent="كلمتان خفيفتان على اللسان، ثقيلتان في الميزان"}
-  requestAnimationFrame(()=>fitText(t,36,22));
+  fitLater(t,36,22);
 }
 
 /* ---------- next occasion (Umm al-Qura calendar) ---------- */
@@ -1080,7 +1081,7 @@ function renderAdk(){
   $("#adkRing").setAttribute("stroke-dashoffset",String(Math.round(1000*adkLeft/it.c)));
   $("#adkBar").style.width=((adkIdx+(adkLeft===0?1:0))/items.length*100)+"%";
   $("#adkPos").textContent=`${AR(adkIdx+1)} / ${AR(items.length)}`;
-  requestAnimationFrame(()=>fitText(tx,it.t&&it.t.length<40?72:56,28));
+  fitLater(tx,it.t&&it.t.length<40?72:56,28);
   adkSave();
 }
 function adkOpen(set){adkRestore(set||adkNow());renderAdk();openOv($("#ovAdk"),"#adkCnt")}
