@@ -8,6 +8,8 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.media.ExifInterface;
+import android.media.MediaMetadataRetriever;
+import android.net.Uri;
 import android.os.Build;
 import android.util.Base64;
 
@@ -16,6 +18,9 @@ import com.google.zxing.EncodeHintType;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
@@ -30,35 +35,52 @@ import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
 /**
- * A small web server on the home network. The phone opens the link from the QR code,
- * picks a photo, and the photo lands on the TV as a 1920×1080 wallpaper.
- * It only answers on a random path, and only while the "send from phone" screen is open.
+ * A small web server on the home network. The phone opens the link from the QR code and either
+ * shares photos and videos to show on the TV at once, sends one photo as the wallpaper, or steps
+ * through what it shared with the remote buttons. Everything lives under a random path.
  */
 final class UploadServer {
-    interface Listener { void onPhoto(File file); }
+    interface Listener {
+        /** A photo that became the wallpaper (fitted to 1920×1080). */
+        void onPhoto(File file);
+        /** A photo or video shared to show on the TV. */
+        void onMedia(File file);
+        /** A remote button on the phone page: prev, next, play or close. */
+        void onCommand(String cmd);
+    }
 
     private static final int MAX_BYTES = 30 * 1024 * 1024;
+    private static final int MAX_IMAGE = 40 * 1024 * 1024;
+    private static final long MAX_VIDEO = 2L * 1024 * 1024 * 1024;
+    private static final long KEEP_FREE = 300L * 1024 * 1024;
+    private static final long MEDIA_TOTAL = 3L * 1024 * 1024 * 1024;
     private static final int KEEP = 12;
+    private static final int KEEP_MEDIA = 40;
 
     private final File dir;
+    private final File mediaDir;
     private final Listener listener;
     private final String token;
     private volatile ServerSocket server;
     private volatile boolean running;
     private String url;
 
-    UploadServer(File dir, Listener listener) {
+    UploadServer(File dir, File mediaDir, Listener listener) {
         this.dir = dir;
+        this.mediaDir = mediaDir;
         this.listener = listener;
         String abc = "abcdefghjkmnpqrstuvwxyz23456789";
         SecureRandom r = new SecureRandom();
@@ -125,8 +147,12 @@ final class UploadServer {
             if (parts.length < 2) return;
             String method = parts[0];
             String path = parts[1];
+            String query = "";
             int q = path.indexOf('?');
-            if (q >= 0) path = path.substring(0, q);
+            if (q >= 0) {
+                query = path.substring(q + 1);
+                path = path.substring(0, q);
+            }
             Map<String, String> headers = new HashMap<>();
             String line;
             int size = 0;
@@ -136,39 +162,283 @@ final class UploadServer {
                 int c = line.indexOf(':');
                 if (c > 0) headers.put(line.substring(0, c).trim().toLowerCase(Locale.ROOT), line.substring(c + 1).trim());
             }
+            long len = -1;
+            try {
+                String cl = headers.get("content-length");
+                if (cl != null) len = Long.parseLong(cl);
+            } catch (NumberFormatException ignored) { }
             String base = "/u/" + token;
             if ("GET".equals(method) && (path.equals(base) || path.equals(base + "/"))) {
                 send(out, 200, "text/html; charset=utf-8", PAGE.getBytes(StandardCharsets.UTF_8));
             } else if ("POST".equals(method) && path.equals(base + "/img")) {
-                long len = -1;
-                try {
-                    String cl = headers.get("content-length");
-                    if (cl != null) len = Long.parseLong(cl);
-                } catch (NumberFormatException ignored) { }
                 if (len <= 0 || len > MAX_BYTES) {
-                    send(out, 413, "application/json", "{\"ok\":false}".getBytes(StandardCharsets.UTF_8));
+                    json(out, 413);
                     return;
                 }
-                byte[] body = new byte[(int) len];
-                int off = 0;
-                while (off < len) {
-                    int n = in.read(body, off, (int) len - off);
-                    if (n < 0) break;
-                    off += n;
-                }
-                if (off < len) return;
+                byte[] body = readBody(in, (int) len);
+                if (body == null) return;
                 File f = save(body);
                 if (f == null) {
-                    send(out, 415, "application/json", "{\"ok\":false}".getBytes(StandardCharsets.UTF_8));
+                    json(out, 415);
                     return;
                 }
-                send(out, 200, "application/json", "{\"ok\":true}".getBytes(StandardCharsets.UTF_8));
+                json(out, 200);
                 listener.onPhoto(f);
+            } else if ("POST".equals(method) && path.equals(base + "/media")) {
+                Map<String, String> qs = parseQuery(query);
+                File f = receiveMedia(in, out, len, qs.get("n"), qs.get("t"));
+                if (f != null) listener.onMedia(f);
+            } else if ("POST".equals(method) && path.equals(base + "/cmd")) {
+                String c = parseQuery(query).get("c");
+                json(out, 200);
+                if (c != null && c.matches("prev|next|play|close")) listener.onCommand(c);
             } else {
                 send(out, 404, "text/plain; charset=utf-8", "Not found".getBytes(StandardCharsets.UTF_8));
             }
         } catch (Exception ignored) { }
     }
+
+    private static byte[] readBody(InputStream in, int len) throws IOException {
+        byte[] body = new byte[len];
+        int off = 0;
+        while (off < len) {
+            int n = in.read(body, off, len - off);
+            if (n < 0) break;
+            off += n;
+        }
+        return off < len ? null : body;
+    }
+
+    private static Map<String, String> parseQuery(String query) {
+        Map<String, String> m = new HashMap<>();
+        if (query == null || query.isEmpty()) return m;
+        for (String kv : query.split("&")) {
+            int e = kv.indexOf('=');
+            if (e <= 0) continue;
+            try {
+                m.put(kv.substring(0, e), URLDecoder.decode(kv.substring(e + 1), "UTF-8"));
+            } catch (Exception ignored) { }
+        }
+        return m;
+    }
+
+    // ---------- shared photos and videos ----------
+
+    private static final String[][] VIDEO_TYPES = {
+            {"video/mp4", "mp4"}, {"video/quicktime", "mov"}, {"video/x-m4v", "m4v"}, {"video/3gpp", "3gp"},
+            {"video/webm", "webm"}, {"video/x-matroska", "mkv"}};
+
+    private static String videoExt(String type, String name) {
+        String t = type == null ? "" : type.toLowerCase(Locale.ROOT);
+        for (String[] v : VIDEO_TYPES) if (t.startsWith(v[0])) return v[1];
+        String n = name == null ? "" : name.toLowerCase(Locale.ROOT);
+        for (String[] v : VIDEO_TYPES) if (n.endsWith("." + v[1])) return v[1];
+        return null;
+    }
+
+    static boolean isVideo(String name) {
+        String n = name.toLowerCase(Locale.ROOT);
+        for (String[] v : VIDEO_TYPES) if (n.endsWith("." + v[1])) return true;
+        return false;
+    }
+
+    /** Takes one shared file off the wire: photos are turned upright and kept at up to 2560 px, videos are kept as sent. */
+    private File receiveMedia(InputStream in, OutputStream out, long len, String name, String type) throws IOException {
+        if (len <= 0) {
+            json(out, 400);
+            return null;
+        }
+        if (!mediaDir.exists() && !mediaDir.mkdirs()) {
+            json(out, 507);
+            return null;
+        }
+        String ext = videoExt(type, name);
+        String stamp = "m_" + System.currentTimeMillis();
+        if (ext == null) {
+            if (len > MAX_IMAGE) {
+                json(out, 413);
+                return null;
+            }
+            byte[] body = readBody(in, (int) len);
+            if (body == null) return null;
+            File f = saveShared(body, new File(mediaDir, stamp + ".jpg"));
+            json(out, f == null ? 415 : 200);
+            if (f != null) pruneMedia();
+            return f;
+        }
+        if (len > MAX_VIDEO) {
+            json(out, 413);
+            return null;
+        }
+        if (mediaDir.getUsableSpace() < len + KEEP_FREE) {
+            json(out, 507);
+            return null;
+        }
+        File f = new File(mediaDir, stamp + "." + ext);
+        File part = new File(mediaDir, stamp + ".part");
+        long left = len;
+        try (FileOutputStream fo = new FileOutputStream(part)) {
+            byte[] buf = new byte[65536];
+            while (left > 0) {
+                int n = in.read(buf, 0, (int) Math.min(buf.length, left));
+                if (n < 0) break;
+                fo.write(buf, 0, n);
+                left -= n;
+            }
+        }
+        if (left > 0 || !part.renameTo(f)) {
+            //noinspection ResultOfMethodCallIgnored
+            part.delete();
+            return null;
+        }
+        videoThumb(f);
+        json(out, 200);
+        pruneMedia();
+        return f;
+    }
+
+    private static File saveShared(byte[] data, File to) {
+        Bitmap src = null;
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(data, 0, data.length, o);
+            if (o.outWidth <= 0 || o.outHeight <= 0) return null;
+            int sample = 1;
+            while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= 2560) sample *= 2;
+            BitmapFactory.Options o2 = new BitmapFactory.Options();
+            o2.inSampleSize = sample;
+            src = BitmapFactory.decodeByteArray(data, 0, data.length, o2);
+            if (src == null) return null;
+            src = upright(src, data);
+            float k = Math.min(1f, 2560f / Math.max(src.getWidth(), src.getHeight()));
+            if (k < 1f) {
+                Bitmap s = Bitmap.createScaledBitmap(src, Math.round(src.getWidth() * k), Math.round(src.getHeight() * k), true);
+                if (s != src) src.recycle();
+                src = s;
+            }
+            try (FileOutputStream fo = new FileOutputStream(to)) {
+                src.compress(Bitmap.CompressFormat.JPEG, 90, fo);
+            }
+            saveThumb(src, thumbOf(to));
+            return to;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (src != null) src.recycle();
+        }
+    }
+
+    private static File thumbOf(File f) {
+        return new File(f.getParentFile(), f.getName() + ".t.jpg");
+    }
+
+    private static void saveThumb(Bitmap b, File to) {
+        try {
+            int w = 480, h = Math.max(1, Math.round(b.getHeight() * (480f / b.getWidth())));
+            Bitmap s = Bitmap.createScaledBitmap(b, w, h, true);
+            try (FileOutputStream fo = new FileOutputStream(to)) {
+                s.compress(Bitmap.CompressFormat.JPEG, 82, fo);
+            }
+            if (s != b) s.recycle();
+        } catch (Throwable ignored) { }
+    }
+
+    private static void videoThumb(File f) {
+        MediaMetadataRetriever r = new MediaMetadataRetriever();
+        try {
+            r.setDataSource(f.getAbsolutePath());
+            Bitmap b = r.getFrameAtTime(1_000_000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            if (b == null) b = r.getFrameAtTime();
+            if (b != null) {
+                saveThumb(b, thumbOf(f));
+                b.recycle();
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            try {
+                r.release();
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    /** Shared files only (no thumbnails or unfinished uploads), newest first. */
+    private static List<File> mediaFiles(File d) {
+        List<File> l = new ArrayList<>();
+        File[] fs = d.listFiles();
+        if (fs == null) return l;
+        for (File f : fs) {
+            String n = f.getName();
+            if (!n.startsWith("m_") || n.endsWith(".t.jpg") || n.endsWith(".part")) continue;
+            l.add(f);
+        }
+        Collections.sort(l, (a, b) -> b.getName().compareTo(a.getName()));
+        return l;
+    }
+
+    /** Keeps the newest forty shared files and no more than 3 GB of them. */
+    private void pruneMedia() {
+        long total = 0;
+        int i = 0;
+        for (File f : mediaFiles(mediaDir)) {
+            total += f.length();
+            if (++i > KEEP_MEDIA || total > MEDIA_TOTAL) deleteShared(f);
+        }
+    }
+
+    private static void deleteShared(File f) {
+        //noinspection ResultOfMethodCallIgnored
+        thumbOf(f).delete();
+        //noinspection ResultOfMethodCallIgnored
+        f.delete();
+    }
+
+    static String listMedia(File d) {
+        JSONArray arr = new JSONArray();
+        for (File f : mediaFiles(d)) {
+            try {
+                File t = thumbOf(f);
+                boolean video = isVideo(f.getName());
+                JSONObject o = new JSONObject();
+                o.put("name", f.getName());
+                o.put("url", Uri.fromFile(f).toString());
+                o.put("thumb", t.exists() ? Uri.fromFile(t).toString() : "");
+                o.put("type", video ? "video" : "image");
+                o.put("time", f.lastModified());
+                o.put("size", f.length());
+                arr.put(o);
+            } catch (Exception ignored) { }
+        }
+        return arr.toString();
+    }
+
+    static String describe(File f) {
+        try {
+            File t = thumbOf(f);
+            JSONObject o = new JSONObject();
+            o.put("name", f.getName());
+            o.put("url", Uri.fromFile(f).toString());
+            o.put("thumb", t.exists() ? Uri.fromFile(t).toString() : "");
+            o.put("type", isVideo(f.getName()) ? "video" : "image");
+            o.put("time", f.lastModified());
+            o.put("size", f.length());
+            return o.toString();
+        } catch (Exception e) {
+            return "{}";
+        }
+    }
+
+    static void deleteMedia(File d, String name) {
+        if (name == null || !name.startsWith("m_") || name.contains("/") || name.contains("..")) return;
+        File f = new File(d, name);
+        if (f.exists()) deleteShared(f);
+    }
+
+    static void clearMedia(File d) {
+        for (File f : mediaFiles(d)) deleteShared(f);
+    }
+
+    // ---------- plumbing ----------
 
     private static String readLine(InputStream in) throws IOException {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
@@ -184,8 +454,20 @@ final class UploadServer {
         return new String(b.toByteArray(), StandardCharsets.ISO_8859_1);
     }
 
+    private static void json(OutputStream out, int code) throws IOException {
+        send(out, code, "application/json", (code == 200 ? "{\"ok\":true}" : "{\"ok\":false}").getBytes(StandardCharsets.UTF_8));
+    }
+
     private static void send(OutputStream out, int code, String type, byte[] body) throws IOException {
-        String status = code == 200 ? "OK" : code == 404 ? "Not Found" : code == 413 ? "Payload Too Large" : "Unsupported Media Type";
+        String status;
+        switch (code) {
+            case 200: status = "OK"; break;
+            case 400: status = "Bad Request"; break;
+            case 404: status = "Not Found"; break;
+            case 413: status = "Payload Too Large"; break;
+            case 507: status = "Insufficient Storage"; break;
+            default: status = "Unsupported Media Type";
+        }
         String head = "HTTP/1.1 " + code + " " + status + "\r\n"
                 + "Content-Type: " + type + "\r\n"
                 + "Content-Length: " + body.length + "\r\n"
@@ -195,6 +477,8 @@ final class UploadServer {
         out.write(body);
         out.flush();
     }
+
+    // ---------- one photo as the wallpaper ----------
 
     /** Decodes the photo, turns it upright, fits it to 1920×1080 and keeps the newest twelve. */
     private File save(byte[] data) {
@@ -338,43 +622,68 @@ final class UploadServer {
         }
     }
 
-    /** The page the phone sees. It shrinks the photo on the phone before sending it. */
+    /** The page the phone sees: share photos and videos to the TV, step through them, or send one photo as the wallpaper. */
     private static final String PAGE = """
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أبو دانة TV</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1c;color:#f8f4ea;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-.c{width:100%;max-width:440px;text-align:center}
-.b{font-size:15px;letter-spacing:.12em;color:#f6c76e;margin-bottom:10px}
-h1{font-size:26px;margin:0 0 8px}
-p{color:#b9b4a8;margin:0 0 22px;line-height:1.6}
-label{display:block;border:2px dashed #3a4256;border-radius:22px;padding:18px;cursor:pointer;background:#121829;font-size:18px}
-#pv{display:none;width:100%;border-radius:16px;margin-bottom:12px}
-button{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:16px;background:#f6c76e;color:#1b1406;font-size:19px;font-weight:700;font-family:inherit}
-button:disabled{opacity:.45}
-#st{margin-top:16px;min-height:1.6em;font-size:17px;line-height:1.6}
-.ok{color:#4fd18b}.err{color:#ff9a8f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1c;color:#f8f4ea;min-height:100vh;padding:28px 18px 40px}
+.c{max-width:460px;margin:0 auto}
+.b{font-size:15px;color:#f6c76e;margin-bottom:8px;font-weight:700}
+h1{font-size:28px;margin:0 0 6px}
+p{color:#b9b4a8;margin:0 0 20px;line-height:1.6}
+.pick{display:block;text-align:center;border-radius:20px;padding:22px;background:#f6c76e;color:#1b1406;font-size:20px;font-weight:700;cursor:pointer}
+.it{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:16px;background:#121829}
+.it img,.it video{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#000;flex:none}
+.it .m{flex:1;min-width:0}
+.it .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;border-radius:6px;background:#2a3146;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f6c76e;transition:width .2s}
+.it .s{font-size:14px;color:#b9b4a8;margin-top:6px}
+.ok .s{color:#4fd18b}.err .s{color:#ff9a8f}.err .bar i{background:#ff9a8f}
+h2{font-size:17px;color:#b9b4a8;font-weight:500;margin:26px 0 10px}
+.rc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rc button{padding:14px 4px;border:0;border-radius:14px;background:#1b2236;color:#f8f4ea;font-size:15px;font-family:inherit}
+.rc button:active{background:#2a3350}
+.wl{display:block;padding:16px;border:2px dashed #3a4256;border-radius:16px;text-align:center;cursor:pointer;color:#d8d2c4}
+#ws{margin-top:10px;font-size:15px;min-height:1.4em}
 </style></head><body><div class="c">
 <div class="b">أبو دانة TV</div>
-<h1>أرسل صورة للتلفزيون</h1>
-<p>اختر صورة من جوالك، وتصير خلفية الشاشة على طول.</p>
-<label><img id="pv" alt=""><span id="lb">اضغط هنا لاختيار صورة</span><input id="f" type="file" accept="image/*" hidden></label>
-<button id="go" disabled>أرسل للتلفزيون</button>
-<div id="st"></div>
+<h1>شارك مع التلفزيون</h1>
+<p>اختر صور أو فيديو من جوالك، وتطلع على شاشة التلفزيون على طول. خلّ الصفحة مفتوحة وأرسل متى ما بغيت.</p>
+<label class="pick">اختر صور أو فيديو<input id="f" type="file" accept="image/*,video/*" multiple hidden></label>
+<div id="list"></div>
+<h2>تحكّم بالعرض</h2>
+<div class="rc"><button data-c="prev">السابق</button><button data-c="play">إيقاف / تشغيل</button><button data-c="next">التالي</button><button data-c="close">إغلاق</button></div>
+<h2>خلفية الشاشة</h2>
+<label class="wl">اختر صورة تصير خلفية الشاشة<input id="w" type="file" accept="image/*" hidden></label>
+<div id="ws"></div>
 </div>
 <script>
-var f=document.getElementById('f'),go=document.getElementById('go'),st=document.getElementById('st'),pv=document.getElementById('pv'),lb=document.getElementById('lb'),file=null;
-function say(t,c){st.textContent=t;st.className=c||'';}
-f.onchange=function(){file=f.files[0]||null;go.disabled=!file;say('');if(file){pv.src=URL.createObjectURL(file);pv.style.display='block';lb.textContent='اضغط لتغيير الصورة';}};
+var base=location.pathname;while(base.length>1&&base.charAt(base.length-1)==='/')base=base.slice(0,-1);
+var queue=[],busy=false;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
 function shrink(fl){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var k=Math.min(1,2560/Math.max(img.naturalWidth,img.naturalHeight));var cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(function(b){b?res(b):rej(new Error('blob'));},'image/jpeg',0.9);};img.onerror=function(){rej(new Error('img'));};img.src=URL.createObjectURL(fl);});}
-go.onclick=function(){if(!file)return;go.disabled=true;say('جاري الإرسال…');
-var p=location.pathname;while(p.length>1&&p.charAt(p.length-1)==='/')p=p.slice(0,-1);
-shrink(file).catch(function(){return file;}).then(function(body){return fetch(p+'/img',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:body});})
-.then(function(r){if(!r.ok)throw new Error(r.status);say('وصلت ✓ شوف التلفزيون. تقدر ترسل صورة ثانية.','ok');})
-.catch(function(){say('ما وصلت. تأكد إن الجوال والتلفزيون على نفس الواي فاي وجرّب مرة ثانية.','err');})
-.then(function(){go.disabled=!file;});};
+function post(path,body,onp){return new Promise(function(res,rej){var x=new XMLHttpRequest();x.open('POST',path);x.setRequestHeader('Content-Type','application/octet-stream');if(onp)x.upload.onprogress=function(e){if(e.lengthComputable)onp(e.loaded/e.total);};x.onload=function(){x.status===200?res():rej(x.status);};x.onerror=function(){rej(0);};x.send(body);});}
+function add(fl){var isV=(fl.type||'').indexOf('video')===0,it=el('div','it'),pv=el(isV?'video':'img'),m=el('div','m'),bar=el('div','bar'),i=el('i'),s=el('div','s','بالانتظار…');
+ pv.src=URL.createObjectURL(fl);if(isV){pv.muted=true;pv.preload='metadata';}
+ bar.appendChild(i);m.appendChild(el('div','n',fl.name));m.appendChild(bar);m.appendChild(s);it.appendChild(pv);it.appendChild(m);document.getElementById('list').prepend(it);
+ queue.push({fl:fl,isV:isV,i:i,s:s,it:it});next();}
+function next(){if(busy||!queue.length)return;busy=true;var q=queue.shift();q.s.textContent='جاري الإرسال…';
+ var prep=q.isV?Promise.resolve(q.fl):shrink(q.fl).catch(function(){return q.fl;});
+ prep.then(function(body){var t=q.isV?(q.fl.type||'video/mp4'):(body===q.fl?(q.fl.type||'image/jpeg'):'image/jpeg');
+   return post(base+'/media?n='+encodeURIComponent(q.fl.name)+'&t='+encodeURIComponent(t),body,function(p){var v=Math.round(p*100);q.i.style.width=v+'%';q.s.textContent='جاري الإرسال… '+v+'٪';});})
+ .then(function(){q.i.style.width='100%';q.it.className='it ok';q.s.textContent='وصلت ✓ شوف التلفزيون';})
+ .catch(function(c){q.it.className='it err';q.s.textContent=c===413?'الملف كبير مرة':c===507?'مساحة التلفزيون ما تكفي':c===415?'نوع الملف ما ينفع':'ما وصلت. تأكد إن الجوال والتلفزيون على نفس الواي فاي';})
+ .then(function(){busy=false;next();});}
+document.getElementById('f').onchange=function(e){[].slice.call(e.target.files||[]).forEach(add);e.target.value='';};
+[].forEach.call(document.querySelectorAll('.rc button'),function(b){b.onclick=function(){post(base+'/cmd?c='+b.getAttribute('data-c'),'').catch(function(){});};});
+document.getElementById('w').onchange=function(e){var fl=e.target.files&&e.target.files[0];if(!fl)return;var ws=document.getElementById('ws');ws.textContent='جاري الإرسال…';ws.style.color='';
+ shrink(fl).catch(function(){return fl;}).then(function(b){return post(base+'/img',b);})
+ .then(function(){ws.textContent='صارت خلفية الشاشة ✓';ws.style.color='#4fd18b';}).catch(function(){ws.textContent='ما وصلت. جرّب مرة ثانية';ws.style.color='#ff9a8f';});e.target.value='';};
 </script></body></html>
 """;
 }

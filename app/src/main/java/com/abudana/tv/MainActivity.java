@@ -391,11 +391,29 @@ public class MainActivity extends Activity {
         public String startUpload() {
             try {
                 if (upload == null) {
-                    upload = new UploadServer(new File(getFilesDir(), "bg"), f -> {
-                        final String u = Uri.fromFile(f).toString();
-                        runOnUiThread(() -> {
-                            if (web != null) web.evaluateJavascript("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(u) + ")", null);
-                        });
+                    upload = new UploadServer(new File(getFilesDir(), "bg"), new File(getFilesDir(), "media"), new UploadServer.Listener() {
+                        @Override
+                        public void onPhoto(File f) {
+                            final String u = Uri.fromFile(f).toString();
+                            runOnUiThread(() -> {
+                                if (web != null) web.evaluateJavascript("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(u) + ")", null);
+                            });
+                        }
+
+                        @Override
+                        public void onMedia(File f) {
+                            final String j = UploadServer.describe(f);
+                            runOnUiThread(() -> {
+                                if (web != null) web.evaluateJavascript("window.abuDanaMedia&&window.abuDanaMedia(" + JSONObject.quote(j) + ")", null);
+                            });
+                        }
+
+                        @Override
+                        public void onCommand(String c) {
+                            runOnUiThread(() -> {
+                                if (web != null) web.evaluateJavascript("window.abuDanaCmd&&window.abuDanaCmd(" + JSONObject.quote(c) + ")", null);
+                            });
+                        }
                     });
                 }
                 String url = upload.start();
@@ -437,6 +455,22 @@ public class MainActivity extends Activity {
                 }
             }
             return arr.toString();
+        }
+
+        /** The photos and videos shared from the phone, newest first. */
+        @JavascriptInterface
+        public String listMedia() {
+            return UploadServer.listMedia(new File(getFilesDir(), "media"));
+        }
+
+        @JavascriptInterface
+        public void deleteMedia(String name) {
+            UploadServer.deleteMedia(new File(getFilesDir(), "media"), name);
+        }
+
+        @JavascriptInterface
+        public void clearMedia() {
+            UploadServer.clearMedia(new File(getFilesDir(), "media"));
         }
 
         @JavascriptInterface
