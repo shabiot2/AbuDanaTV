@@ -2215,7 +2215,7 @@ $("#sInX").onclick=()=>pickInput("xbox");$("#sInD").onclick=()=>pickInput("dish"
 /* ---------- Apple TV–style home ----------
    One dock of big tiles; the area above it (the top shelf) shows what the focused tile is about, over its picture when it has one.
    The prayer widget and the verse move into the shelf of the Haram tile; time and weather sit as plain type in the top bar. */
-let LAYOUT=store.get("abudana_layout")||"atv",shelfMode="haram",shCur=null,shFlip=false,haramImg=null,haramAt=0;
+let LAYOUT=store.get("abudana_layout")||"atv",shelfMode="haram",shCur=null,shFlip=false;
 const TINT={live:"linear-gradient(120deg,rgba(150,24,62,.55),rgba(0,0,0,0) 70%)",movies:"linear-gradient(120deg,rgba(84,48,180,.55),rgba(0,0,0,0) 70%)",
   series:"linear-gradient(120deg,rgba(10,112,122,.55),rgba(0,0,0,0) 70%)",xbox:"linear-gradient(120deg,rgba(30,96,40,.6),rgba(0,0,0,0) 70%)",
   dish:"linear-gradient(120deg,rgba(30,64,130,.6),rgba(0,0,0,0) 70%)",match:"linear-gradient(120deg,rgba(18,96,60,.5),rgba(0,0,0,0) 70%)"};
@@ -2236,11 +2236,6 @@ function shelfBg(url,tint){
   a.onload=show;a.onerror=()=>{if(shCur===url){b.classList.remove("on")}};
   if(a.getAttribute("src")===url&&a.complete&&a.naturalWidth)show();else a.src=url;
 }
-function haramStill(){
-  if(!isApp||Date.now()-haramAt<20*60e3)return;haramAt=Date.now();
-  httpText(LIVE_URL).then(h=>{const m=/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(h)||/"videoId":"([\w-]{11})"/.exec(h);
-    if(m){haramImg=`https://i.ytimg.com/vi/${m[1]}/maxresdefault_live.jpg?t=${Math.floor(Date.now()/9e5)}`;if(shelfMode==="haram"&&LAYOUT==="atv")setShelf("haram",$("#dock").contains(document.activeElement))}}).catch(()=>{});
-}
 function matchShelf(){
   const D=sp.days[0],list=D&&D.list?stripList(D.list).filter(m=>m.state!=="post").slice(0,3):[],live=D&&D.list?D.list.filter(m=>m.state==="in").length:0;
   const row=m=>{const[st,k]=mState(m),t=(x,h)=>`<span class="shm-t${h?" h":""}">${h?`<span>${escT(x.ar)}</span>${logoHtml(x)}`:`${logoHtml(x)}<span>${escT(x.ar)}</span>`}</span>`;
@@ -2252,7 +2247,7 @@ function setShelf(mode,bg){
   shelfMode=mode;const sh=$("#shelf");sh.dataset.mode=mode;$("#home").classList.toggle("m-haram",mode==="haram");
   let k="",t="",s="",img=null,tint=null,m="";
   const txt=sel=>{const e=$(sel);return e?e.textContent.trim():""};
-  if(mode==="haram"){k=esc([txt("#cityName"),txt("#gDate"),txt("#hDate")].filter(Boolean).join(" · "));img=haramImg;haramStill()}
+  if(mode==="haram"){k=esc([txt("#cityName"),txt("#gDate"),txt("#hDate")].filter(Boolean).join(" · "))}
   else if(mode==="match"){const o=matchShelf();k=esc(o.k);t=o.t;s=o.s;m=o.m;tint=TINT.match}
   else if(mode==="live"||mode==="movies"||mode==="series"){const n={live:"Live",movies:"Movies",series:"Series"}[mode];k="IPTV";t=txt(`#c${n} .c-t`);s=txt(`#c${n}S`);tint=TINT[mode]}
   else if(mode==="food"){const im=$("#tFoodImg");k=esc(txt("#cFoodK"));t=txt("#cFoodT");s=[txt("#cFoodS"),"اضغط OK لمشاهدة الطريقة"].filter(Boolean).join(" · ");
