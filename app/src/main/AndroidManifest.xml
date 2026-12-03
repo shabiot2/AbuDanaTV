@@ -69,6 +69,14 @@
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation" />
 
+        <!-- two channels at once -->
+        <activity
+            android:name=".MultiActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation" />
+
         <!-- recipe videos, played inside the app -->
         <activity
             android:name=".YouTubeActivity"

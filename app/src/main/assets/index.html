@@ -623,6 +623,78 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
 .tv-a::before{content:"";position:absolute;top:-20%;bottom:-20%;right:-45%;width:38%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));transform:skewX(-18deg)}
 .tv-t:focus .tv-a::before{animation:sheen 1.15s .08s ease-out}
 .tv-badge i{animation:pulse 1.4s ease-in-out infinite}
+/* ---------- voice, my teams, alerts, two matches, the quiet screen ---------- */
+.round.mic svg{color:var(--accent)}
+.mt.fav{box-shadow:inset 0 0 0 2px var(--gild)}
+.mr.fav{box-shadow:inset -6px 0 0 var(--accent)}
+.mr.fav:focus{box-shadow:inset -6px 0 0 var(--accent),0 0 0 4px #fff}
+#mList.picking .mr[data-ok="0"]{opacity:.36}
+.mr.mv1{background:rgba(246,199,110,.2);border-color:var(--accent)}
+.mr.mv1 .mr-st .mst{background:var(--accent);color:var(--accent-ink)}
+.m-foot.hl{color:var(--accent);font-size:23px;font-weight:600}
+/* alert card: a goal, a kick-off, a reminder; above everything, the quiet screen included */
+.gl{position:absolute;top:28px;left:50%;z-index:65;display:flex;align-items:center;gap:26px;width:max-content;min-width:860px;max-width:1340px;padding:22px 34px 26px 28px;border-radius:30px;
+  background:rgba(10,13,24,.96);border:1px solid rgba(246,199,110,.5);box-shadow:0 34px 80px -24px rgba(0,0,0,.8);transform:translate(-50%,0);
+  transition:transform .5s cubic-bezier(.2,.9,.3,1.08),opacity .3s ease;overflow:hidden}
+.gl.off{transform:translate(-50%,-150%);opacity:0}
+.gl-ic{flex:none;display:flex;align-items:center;gap:10px}
+.gl-ic .tl{width:86px;height:86px;font-size:34px}
+.gl-ic>svg{width:78px;height:78px;color:var(--accent)}
+.gl-x{flex:1;min-width:0;display:grid;gap:6px}
+.gl-x b{font-family:var(--disp);font-size:42px;font-weight:700;line-height:1.15}
+.gl.goal .gl-x b{color:var(--accent)}
+.gl-x span{font-size:27px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-x span b{color:var(--text);font-size:30px;font-weight:700;margin:0 8px;letter-spacing:1px}
+.gl-x span i{font-style:normal;font-size:22px;font-weight:600;color:#fff;background:var(--live);border-radius:99px;padding:2px 12px;margin-inline-start:10px;vertical-align:2px}
+.gl-k{flex:none;display:flex;align-items:center;gap:12px;font-size:23px;color:var(--muted);padding-inline-start:26px;border-inline-start:1px solid var(--edge);white-space:nowrap}
+.gl-k b{color:var(--text);font-size:26px}
+.gl-k kbd{font:700 21px var(--ui);min-width:58px;text-align:center;padding:8px 12px;border-radius:12px;background:#fff;color:#0b0f1c}
+.gl-bar{position:absolute;right:0;bottom:0;height:6px;width:100%;background:var(--accent);transform-origin:right;transform:scaleX(0)}
+/* my teams */
+.panel.tmp{width:1600px;height:940px;display:flex;flex-direction:column;gap:22px;padding:40px 48px 30px}
+.tm-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:188px;gap:18px;padding:10px;margin:-10px;scrollbar-width:none}
+.tm-grid::-webkit-scrollbar{display:none}
+.tm{all:unset;cursor:pointer;position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 12px;border-radius:24px;
+  background:rgba(255,255,255,.06);border:2px solid transparent;text-align:center;transition:transform .16s ease-out}
+.tm .tl{width:86px;height:86px;font-size:32px}
+.tm b{font-size:24px;font-weight:600;line-height:1.25;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tm i{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:none;place-items:center}
+.tm i svg{width:24px;height:24px}
+.tm[aria-pressed="true"]{background:rgba(246,199,110,.14);border-color:var(--gild)}
+.tm[aria-pressed="true"] i{display:grid}
+.tm:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 24px 50px -20px rgba(0,0,0,.8);z-index:2}
+.tm-msg{grid-column:1/-1;align-self:center;text-align:center;font-size:26px;color:var(--muted);padding:80px 0;line-height:1.6}
+/* the quiet screen: a big clock with the next prayer over family photos, or over the wallpaper */
+.amb{position:absolute;inset:0;z-index:50;opacity:0;transition:opacity 1.2s ease;color:#fff;overflow:hidden}
+.amb.on{opacity:1}
+.amb.photos{background:#000}
+body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb-on .sheet{visibility:hidden}
+.amb-s{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease}
+.amb-s.on{opacity:1}
+.amb-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.amb-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amb-s img.fit{object-fit:contain}
+.amb-dim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 2s ease}
+.amb.night .amb-dim{opacity:.52}
+.amb-x{position:absolute;z-index:2;display:flex;flex-direction:column;gap:12px;transition:opacity 1s ease;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.amb-x::before{content:"";position:absolute;inset:-220px -300px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0));pointer-events:none}
+.amb-x.out{opacity:0}
+.amb-x[data-p="0"]{right:120px;bottom:100px;align-items:flex-start}
+.amb-x[data-p="1"]{left:120px;bottom:100px;align-items:flex-end}
+.amb-x[data-p="2"]{left:120px;top:96px;align-items:flex-end}
+.amb-x[data-p="3"]{right:120px;top:96px;align-items:flex-start}
+.amb-clk{display:flex;align-items:baseline;gap:20px;font-family:var(--ui);font-weight:300;font-size:232px;line-height:.92;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.amb-clk small{font-size:64px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.82)}
+.amb-d{display:flex;gap:24px;font-size:37px;font-weight:500;color:rgba(255,255,255,.94)}
+.amb-d span+span{color:rgba(255,255,255,.74);padding-inline-start:24px;border-inline-start:2px solid rgba(255,255,255,.32)}
+.amb-rule{display:block;width:72px;height:3px;border-radius:3px;background:var(--accent);margin:10px 0 4px}
+.amb-l{display:flex;align-items:center;gap:34px;font-size:33px;font-weight:500}
+.amb-p,.amb-w{display:flex;align-items:center;gap:12px}
+.amb-p{color:var(--accent)}
+.amb-p svg{width:36px;height:36px}
+.amb-w{color:rgba(255,255,255,.9)}
+.amb-w svg{width:46px;height:46px}
+.amb.night .amb-x{filter:brightness(.74)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -650,6 +722,7 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
     </div>
     <div class="actions" data-row>
       <div class="st-now" id="stNow"><span class="st-pr" id="stP"></span><span class="st-wx" id="stWx"></span><b id="stT"></b></div>
+      <button class="round glass mic" id="bMic" aria-label="البحث بالصوت" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button class="netchip glass io-chip" id="bPhone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg><span>من جوالك</span></button>
       <button class="netchip glass io-chip" id="bXbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg><span>إكس بوكس</span></button>
       <button class="netchip glass io-chip" id="bDish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg><span>الدش</span></button>
@@ -925,10 +998,10 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
   <div class="panel glass mpanel">
     <div class="m-top">
       <div class="tabs" id="mTabs"><button class="tab" data-d="-1">أمس</button><button class="tab" data-d="0">اليوم</button><button class="tab" data-d="1">بكرة</button></div>
-      <div class="row-g" style="align-items:center"><span class="m-upd" id="mUpd"></span><button class="btn" data-close>رجوع</button></div>
+      <div class="row-g" style="align-items:center"><span class="m-upd" id="mUpd"></span><button class="btn" id="mMulti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="13" height="10" rx="1.8"/><rect x="11" y="10.5" width="10.5" height="8.5" rx="1.8"/></svg><span>مباراتين مع بعض</span></button><button class="btn" data-close>رجوع</button></div>
     </div>
     <div class="mlist" id="mList"></div>
-    <div class="m-foot">القنوات والمعلّقون من كووورة · النتائج من ESPN · اضغط OK على المباراة لتشغيل قناتها من اشتراك IPTV</div>
+    <div class="m-foot" id="mFoot">القنوات والمعلّقون من كووورة · النتائج من ESPN · اضغط OK على المباراة لتشغيل قناتها من اشتراك IPTV</div>
   </div>
 </div>
 
@@ -950,7 +1023,7 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
       <div class="lg-msg" id="mdMsg"></div>
     </div>
     <div class="md-main">
-      <div class="rec-top" style="margin:0"><div><h3 class="pt">من جوالك</h3><p class="set-note">صوّر الرمز بكاميرا الجوال وافتح الرابط، واختر صور أو فيديو وتطلع هنا على طول. وصفحة الجوال تصير ريموت للعرض.</p></div><button class="btn" data-close>رجوع</button></div>
+      <div class="rec-top" style="margin:0"><div><h3 class="pt">من جوالك</h3><p class="set-note">صوّر الرمز بكاميرا الجوال وافتح الرابط: فيه ريموت كامل للتلفزيون (أسهم، صوت، وكتابة أو أوامر بالصوت)، ومنه ترسل صور وفيديو تطلع هنا على طول. أضف الصفحة لشاشة جوالك الرئيسية وتلقاها كل مرة.</p></div><button class="btn" data-close>رجوع</button></div>
       <div class="md-grid" id="mdGrid"></div>
       <div class="row-g"><button class="btn pri" id="mdShow">اعرض الكل</button><button class="btn" id="mdClear">امسح الكل</button></div>
     </div>
@@ -970,6 +1043,14 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
     <div class="rec-top" style="margin:0"><h3 class="pt" id="inT">اختر المدخل</h3><button class="btn" data-close>رجوع</button></div>
     <p class="set-note" id="inN"></p>
     <div class="pick-l" id="inL"></div>
+  </div>
+</div>
+
+<div class="ov" id="ovTeams" hidden>
+  <div class="panel glass tmp">
+    <div class="rec-top" style="margin:0"><div><h3 class="pt">فرقي</h3><p class="set-note" id="tmN"></p></div><button class="btn pri" data-close>تم</button></div>
+    <div class="tabs" id="tmTabs" style="align-self:flex-start"><button class="tab" data-lg="ksa.1">السعودي</button><button class="tab" data-lg="eng.1">الإنجليزي</button><button class="tab" data-lg="esp.1">الإسباني</button><button class="tab" data-lg="ita.1">الإيطالي</button><button class="tab" data-lg="ger.1">الألماني</button><button class="tab" data-lg="fra.1">الفرنسي</button></div>
+    <div class="tm-grid" id="tmGrid"></div>
   </div>
 </div>
 
@@ -1007,7 +1088,34 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M9 10.5h6M13 8l2.5 2.5L13 13"/></svg><div><b>المصادر</b><span>اختر مدخل إكس بوكس ومدخل الدش مرة وحدة، وبعدها تحوّل لهم بضغطة</span></div></div>
       <div class="row-g"><button class="btn" id="sInX">إكس بوكس: <span id="sInXL">—</span></button><button class="btn" id="sInD">الدش: <span id="sInDL">—</span></button></div>
     </section>
+    <section class="set-card">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.5 3v5.4c0 4.6-3.1 8.4-7.5 10-4.4-1.6-7.5-5.4-7.5-10V5.8z"/><path d="M8.8 12l2.2 2.2 4.4-4.6"/></svg><div><b>فرقي</b><span>تنبيه بالأهداف وبداية المباراة فوق أي شي تشوفه، وتذكير قبلها بعشر دقائق</span></div></div>
+      <div class="row-g"><button class="btn pri" id="sTeams">اختر فرقك</button></div>
+      <div class="tg-list"><button class="tg" id="tgKick" aria-pressed="true"><span><b>انقلني للمباراة أول ما تبدأ</b><small>إذا كنت على الواجهة، تنتقل لقناة المباراة بعد عدّ عشر ثواني، ورجوع يلغيه</small></span><i></i></button></div>
+    </section>
+    <section class="set-card">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M14.6 7a3.6 3.6 0 1 0 2.4 5.3 3 3 0 0 1-2.4-5.3z"/></svg><div><b>الشاشة الهادئة</b><span>إذا تركت التلفزيون على الواجهة: ساعة كبيرة مع الصلاة الجاية والطقس، فوق صور العائلة اللي ترسلها من جوالك، وتخفت بالليل</span></div></div>
+      <div class="row-g" id="ambBtns"><button class="btn" data-amb="5">بعد ٥ دقائق</button><button class="btn" data-amb="10">بعد ١٠ دقائق</button><button class="btn" data-amb="30">بعد ٣٠ دقيقة</button><button class="btn" data-amb="0">إيقاف</button><button class="btn" id="sAmbTry">جرّبها الحين</button></div>
+    </section>
+    <section class="set-card">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><circle cx="12" cy="10" r="2.8"/><path d="M10 16.5h4M12 4.9v.6"/></svg><div><b>ريموت الجوال</b><span>صوّر الرمز بكاميرا جوالك: أسهم وOK ورجوع، والصوت، وتكتب أو تتكلم من كيبورد الجوال مثل «شغّل SSC 1»، وترسل صور وفيديو</span></div></div>
+      <div class="row-g"><button class="btn" id="sRemote">اعرض الرمز</button></div>
+    </section>
     <div class="row-g set-foot"><button class="btn" id="sTv">إعدادات التلفزيون</button><button class="btn" id="sNet">الشبكة</button><span class="ver" id="sVer"></span></div>
+  </div>
+</div>
+
+<div class="gl off" id="glAlert" hidden role="status"><span class="gl-ic" id="glIc"></span><span class="gl-x"><b id="glT"></b><span id="glS"></span></span><span class="gl-k" id="glK"></span><i class="gl-bar" id="glBar"></i></div>
+
+<div class="amb" id="amb" hidden aria-hidden="true">
+  <div class="amb-s" id="ambSA"><div class="amb-bg"></div><img alt=""></div>
+  <div class="amb-s" id="ambSB"><div class="amb-bg"></div><img alt=""></div>
+  <div class="amb-dim"></div>
+  <div class="amb-x" id="ambX" data-p="0">
+    <div class="amb-clk"><span id="ambT"></span><small id="ambAp"></small></div>
+    <div class="amb-d" id="ambD"></div>
+    <i class="amb-rule"></i>
+    <div class="amb-l"><span class="amb-p" id="ambP"></span><span class="amb-w" id="ambW"></span></div>
   </div>
 </div>
 
@@ -1601,6 +1709,7 @@ function renderLib(k){
 const SP=window.SPORTS||null;
 // Arabic names for ESPN's teams, only used if kooora's table cannot be read
 const TEAM_AR={"Al Hilal":"الهلال","Al Nassr":"النصر","Al Ittihad":"الاتحاد","Al Ahli":"الأهلي","Al Shabab":"الشباب","Al Ettifaq":"الاتفاق","Al Taawoun":"التعاون","Al Fateh":"الفتح","Al Fayha":"الفيحاء","Al Khaleej":"الخليج","Al Qadsiah":"القادسية","Al Riyadh":"الرياض","Al Okhdood":"الأخدود","Damac":"ضمك","Al Kholood":"الخلود","Al Hazem":"الحزم","Al Najma":"النجمة","Neom SC":"نيوم","Abha":"أبها","Al Wehda":"الوحدة","Al Raed":"الرائد","Al Faisaly":"الفيصلي","Al Diriyah":"الدرعية","Al Orobah":"العروبة","Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atlético Madrid":"أتلتيكو مدريد","Manchester City":"مانشستر سيتي","Manchester United":"مانشستر يونايتد","Liverpool":"ليفربول","Arsenal":"آرسنال","Chelsea":"تشيلسي","Tottenham Hotspur":"توتنهام","Newcastle United":"نيوكاسل","Aston Villa":"أستون فيلا","Bayern Munich":"بايرن ميونخ","Borussia Dortmund":"دورتموند","Bayer Leverkusen":"ليفركوزن","Paris Saint-Germain":"باريس سان جيرمان","Internazionale":"إنتر ميلان","AC Milan":"ميلان","Juventus":"يوفنتوس","Napoli":"نابولي","AS Roma":"روما","Lazio":"لاتسيو"};
+Object.assign(TEAM_AR,{"AFC Bournemouth":"بورنموث","Bournemouth":"بورنموث","Brentford":"برينتفورد","Brighton & Hove Albion":"برايتون","Brighton":"برايتون","Burnley":"بيرنلي","Crystal Palace":"كريستال بالاس","Everton":"إيفرتون","Fulham":"فولهام","Leeds United":"ليدز يونايتد","Nottingham Forest":"نوتنغهام فورست","Sunderland":"سندرلاند","West Ham United":"وست هام","Wolverhampton Wanderers":"وولفرهامبتون","Ipswich Town":"إيبسويتش","Leicester City":"ليستر سيتي","Southampton":"ساوثهامبتون","Coventry City":"كوفنتري","Alavés":"ألافيس","Athletic Club":"أتلتيك بلباو","Celta Vigo":"سيلتا فيغو","Elche":"إلتشي","Espanyol":"إسبانيول","Getafe":"خيتافي","Girona":"جيرونا","Levante":"ليفانتي","Mallorca":"مايوركا","Osasuna":"أوساسونا","Rayo Vallecano":"رايو فاليكانو","Real Betis":"ريال بيتيس","Real Oviedo":"ريال أوفييدو","Real Sociedad":"ريال سوسيداد","Sevilla":"إشبيلية","Valencia":"فالنسيا","Villarreal":"فياريال","Las Palmas":"لاس بالماس","Leganés":"ليغانيس","Real Valladolid":"بلد الوليد","Racing Santander":"راسينغ سانتاندير","Atalanta":"أتالانتا","Bologna":"بولونيا","Cagliari":"كالياري","Como":"كومو","Cremonese":"كريمونيزي","Fiorentina":"فيورنتينا","Genoa":"جنوى","Hellas Verona":"فيرونا","Lecce":"ليتشي","Parma":"بارما","Pisa":"بيزا","Sassuolo":"ساسولو","Torino":"تورينو","Udinese":"أودينيزي","RB Leipzig":"لايبزيغ","Eintracht Frankfurt":"آينتراخت فرانكفورت","VfB Stuttgart":"شتوتغارت","SC Freiburg":"فرايبورغ","VfL Wolfsburg":"فولفسبورغ","Borussia Mönchengladbach":"مونشنغلادباخ","Werder Bremen":"فيردر بريمن","1. FC Union Berlin":"يونيون برلين","Union Berlin":"يونيون برلين","TSG Hoffenheim":"هوفنهايم","FC Augsburg":"أوغسبورغ","1. FSV Mainz 05":"ماينز","Mainz":"ماينز","1. FC Heidenheim 1846":"هايدنهايم","FC St. Pauli":"سانت باولي","St. Pauli":"سانت باولي","Hamburg SV":"هامبورغ","Hamburger SV":"هامبورغ","1. FC Köln":"كولن","FC Cologne":"كولن","Hertha Berlin":"هيرتا برلين","Holstein Kiel":"هولشتاين كيل","Marseille":"مارسيليا","Monaco":"موناكو","AS Monaco":"موناكو","Lille":"ليل","Lyon":"ليون","Nice":"نيس","Lens":"لانس","Rennes":"رين","Stade Rennais":"رين","Strasbourg":"ستراسبورغ","Nantes":"نانت","Toulouse":"تولوز","Brest":"بريست","Stade Brestois":"بريست","Auxerre":"أوكسير","Angers":"أنجيه","Le Havre AC":"لوهافر","Le Havre":"لوهافر","Lorient":"لوريان","Paris FC":"باريس إف سي","Metz":"ميتز"});
 const TV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="m8 3 4 4 4-4"/></svg>';
 const MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const BALL_SVG='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m24 15 8.6 6.2-3.3 10.1H18.7l-3.3-10.1z"/><path d="M24 15V5.5M32.6 21.2l9-2.9M29.3 31.3l5.6 7.7M18.7 31.3l-5.6 7.7M15.4 21.2l-9-2.9"/></svg>';
@@ -1682,14 +1791,14 @@ function renderStrip(){
   const msg=D.err&&!list.length?"تعذّر جلب المباريات الحين — تتحدّث لحالها أول ما يرجع الاتصال":"ما فيه مباريات مهمة باقية اليوم — شوف «كل المباريات» لنتائج اليوم وجدول بكرة";
   if(keys.join("|")===had.join("|")){ // same games in the same order: update in place, focus stays put
     row.children[0].innerHTML=sum;
-    if(items.length)items.forEach((m,i)=>{const b=row.children[i+1],h=tileHtml(m);if(b._h!==h){b._h=h;b.innerHTML=h;b.classList.toggle("live",m.state==="in");wireLogos(b)}});
+    if(items.length)items.forEach((m,i)=>{const b=row.children[i+1],h=tileHtml(m);if(b._h!==h){b._h=h;b.innerHTML=h;b.classList.toggle("live",m.state==="in");wireLogos(b)}b.classList.toggle("fav",!!favOf(m))});
     return;
   }
   const fk=row.contains(document.activeElement)?document.activeElement.dataset.k:null;
   row.innerHTML="";
   const add=(k,cls,html,fn)=>{const b=document.createElement("button");b.className="mt "+cls;b.dataset.k=k;b._h=html;b.innerHTML=html;b.onclick=fn;row.appendChild(b);wireLogos(b);return b};
   add("sum","sum",sum,()=>openMatches(0));
-  if(items.length)items.forEach(m=>add(m.key,m.state==="in"?"live":"",tileHtml(m),()=>{
+  if(items.length)items.forEach(m=>add(m.key,(m.state==="in"?"live":"")+(favOf(m)?" fav":""),tileHtml(m),()=>{
     if(m.state==="in"||(m.t&&m.state!=="post"&&m.t-Date.now()<30*60e3))watchMatch(m);else openMatches(0,m.key)}));
   else add("msg","msg",escT(msg),()=>openMatches(0));
   if(fk){const b=[...row.children].find(x=>x.dataset.k===fk)||row.children[0];focusEl(b)}
@@ -1717,7 +1826,8 @@ function renderMatches(focusKey){
   list.forEach(m=>{const g=m.comp+"|"+m.round;if(!by.has(g)){by.set(g,{comp:m.comp,round:m.round,items:[]});groups.push(by.get(g))}by.get(g).items.push(m)});
   groups.sort((a,b)=>b.items.some(x=>x.state==="in")-a.items.some(x=>x.state==="in")); // competitions with a live game first
   if(box._sig===mDay+":"+list.map(m=>m.key).join("|")){ // same games: refresh the rows in place
-    $$("#mList .mr").forEach(b=>{const m=list.find(x=>x.key===b.dataset.k);if(!m)return;const h=rowHtml(m);if(b._h!==h){b._h=h;b.innerHTML=h;b.classList.toggle("live",m.state==="in");wireLogos(b)}});
+    $$("#mList .mr").forEach(b=>{const m=list.find(x=>x.key===b.dataset.k);if(!m)return;const h=rowHtml(m);if(b._h!==h){b._h=h;b.innerHTML=h;b.classList.toggle("live",m.state==="in");wireLogos(b)}b.classList.toggle("fav",!!favOf(m));b.dataset.ok=m.ch&&m.state!=="post"?"1":"0"});
+    if(focusKey){const b=$$("#mList .mr").find(x=>x.dataset.k===focusKey);if(b)focusEl(b)}
     return;
   }
   box._sig=mDay+":"+list.map(m=>m.key).join("|");box.innerHTML="";
@@ -1725,7 +1835,7 @@ function renderMatches(focusKey){
     const h=document.createElement("div");h.className="m-g";h.textContent=g.comp;
     if(g.round){const s=document.createElement("small");s.textContent=g.round;h.appendChild(s)}box.appendChild(h);
     g.items.sort((a,b)=>(a.t||0)-(b.t||0)).forEach(m=>{const b=document.createElement("button");b.className="mr"+(m.state==="in"?" live":"");
-      b.dataset.k=m.key;b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>watchMatch(m);box.appendChild(b);wireLogos(b)});
+      b.dataset.k=m.key;b.dataset.ok=m.ch&&m.state!=="post"?"1":"0";if(favOf(m))b.classList.add("fav");if(mvFirst&&mvFirst.key===m.key)b.classList.add("mv1");b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>{const x=curMatch(b.dataset.k)||m;if(mvMode)mvPick(x,b);else watchMatch(x)};box.appendChild(b);wireLogos(b)});
   });
   if(fk){const b=$$("#mList .mr").find(x=>x.dataset.k===fk);if(b)focusEl(b)}
 }
@@ -1739,23 +1849,35 @@ $$("#mTabs .tab").forEach(t=>t.onclick=()=>{const d=+t.dataset.d;if(d===mDay)ret
 /* OK on a match: its channel from the IPTV subscription (beIN Sports 3 -> that channel, ▲▼ for its neighbours) */
 async function iptvLive(){if(!allBy.live){const j=await getJSON(api("get_live_streams"));allBy.live=(Array.isArray(j)?j:[]).map(norm("live"))}return allBy.live}
 const chNum=it=>{const m=SP.fold(it.name).match(/(?:^|\D)(\d{1,2})(?!\d)/);return m?+m[1]:99};
-async function watchMatch(m){
-  if(m.state==="post"){toast("انتهت المباراة"+(m.ch?" · كانت على "+m.ch:""));return}
-  const qs=SP.channelQueries(m.ch);
-  if(!qs.length){toast(m.ch?"تنقل على "+m.ch:"القناة الناقلة غير معروفة");return}
-  if(!XT){toast("تنقل على "+m.ch+" · سجّل اشتراك IPTV لتشغيلها من هنا");return}
-  toast("أدوّر على "+qs[0].label+" في اشتراكك…");
-  let all;try{all=await iptvLive()}catch(e){toast("تعذّر الوصول لقنوات اشتراكك");return}
+/* a match's channel in the subscription: the family in channel order and this one's place ({fam,idx}), a list to choose from ({pick}), or why not ({err}) */
+function chanFor(qs,all){
   for(const q of qs){
     const hit=SP.iptvPick(all,q);if(!hit.length)continue;
-    if(q.num==null){pickChannel(q.label,hit.slice(0,40));return}
+    if(q.num==null)return{pick:hit.slice(0,40),label:q.label};
     // the family in channel order, one per number (the best version of each), starting at this match's channel
     const fam=[],seen=new Set();
     [hit[0],...SP.iptvPick(all,{brand:q.brand,num:null})].forEach(it=>{const n=chNum(it);if(!seen.has(n)){seen.add(n);fam.push(it)}});
     fam.sort((a,b)=>chNum(a)-chNum(b));
-    playList(fam,Math.max(0,fam.indexOf(hit[0])),true);return;
+    return{fam,idx:Math.max(0,fam.indexOf(hit[0])),label:q.label};
   }
-  toast("ما لقيت "+qs[0].label+" في اشتراكك");
+  return null;
+}
+async function matchChannel(m){
+  const qs=SP?SP.channelQueries(m.ch):[];
+  if(!qs.length)return{err:m.ch?"تنقل على "+m.ch:"القناة الناقلة غير معروفة"};
+  if(!XT)return{err:"تنقل على "+m.ch+" · سجّل اشتراك IPTV لتشغيلها من هنا"};
+  let all;try{all=await iptvLive()}catch(e){return{err:"تعذّر الوصول لقنوات اشتراكك"}}
+  return chanFor(qs,all)||{err:"ما لقيت "+qs[0].label+" في اشتراكك"};
+}
+const famOut=r=>r&&r.fam?r.fam.map(x=>({t:x.name,u:streamUrl(x),l:x.icon||""})):[];
+async function watchMatch(m){
+  if(m.state==="post"){toast("انتهت المباراة"+(m.ch?" · كانت على "+m.ch:""));return}
+  const qs=SP?SP.channelQueries(m.ch):[];
+  if(qs.length&&XT)toast("أدوّر على "+qs[0].label+" في اشتراكك…");
+  const r=await matchChannel(m);
+  if(r.err){toast(r.err);return}
+  if(r.pick){pickChannel(r.label,r.pick);return}
+  playList(r.fam,r.idx,true);
 }
 function pickChannel(title,list){
   $("#pickT").textContent=title;const box=$("#pickL");box.innerHTML="";
@@ -1766,10 +1888,11 @@ function pickChannel(title,list){
 /* keep it fresh: every 30 s while a game is on or about to start, every 2 min otherwise; never while hidden */
 async function spTick(){
   clearTimeout(spT);if(!SP)return;
-  try{if(document.visibilityState!=="hidden"){await spLoad(0);renderStrip();if(!$("#ovMatch").hidden&&mDay===0)renderMatches()}}catch(e){}
+  const shown=document.visibilityState!=="hidden",fav=favHot();
+  try{if(shown||fav){await spLoad(0);if(shown){renderStrip();if(!$("#ovMatch").hidden&&mDay===0)renderMatches()}spWatch()}}catch(e){}
   const D=sp.days[0],now=Date.now();
   const hot=D&&D.list.some(m=>m.state==="in"||(m.t&&m.state!=="post"&&Math.abs(m.t-now)<15*60e3));
-  spT=setTimeout(spTick,hot?30e3:120e3);
+  spT=setTimeout(spTick,(shown?hot:fav)?30e3:120e3);
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden")spTick()});
 
@@ -1910,7 +2033,7 @@ function vis(e){return!!e&&e.offsetParent!==null}
 function focusEl(e){if(!e)return;try{e.focus({preventScroll:true})}catch(x){e.focus()}e.scrollIntoView({block:"nearest",inline:"nearest"});stage.scrollTop=0;stage.scrollLeft=0;wrap.scrollTop=0;wrap.scrollLeft=0}
 function focusablesIn(root){return[...root.querySelectorAll("button,input,.scr")].filter(e=>vis(e)&&!e.disabled)}
 function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0]);syncTicker()}
-function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovUpload"&&!mediaOn)stopUpload();if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
+function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
 function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
@@ -1969,6 +2092,7 @@ function openLive(){
 }
 let adTimer=null;
 function adhan(name){
+  hideGl();hideAmbient();
   if(isApp&&window.Android.adhanFront){try{window.Android.adhanFront()}catch(e){}}
   while(layers.length)closeOv();
   $("#adName").textContent=name;openOv($("#ovAdhan"),"#adGo");
@@ -2050,7 +2174,7 @@ function openIptv(sec){
   if(!XT){showLogin();return}
   $("#ivLogin").hidden=true;$("#ivWrap").hidden=false;renderAcc();
   if(!XTinfo)getJSON(api("")).then(j=>{XTinfo=j&&j.user_info;renderAcc()}).catch(()=>{});
-  setSec(sec,true);
+  return setSec(sec,true);
 }
 function closeIptv(){$("#home").style.visibility="";$("#iptv").hidden=true;$("#ivSeries").hidden=true;renderHomeCards();renderRecent();focusEl(vis(ivReturn)?ivReturn:$("#cLive"))}
 function renderAcc(){
@@ -2108,7 +2232,7 @@ async function setSec(sec,focusGrid){
   curSec=sec;$$("#ivTabs .tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.sec===sec));
   $("#ivSearch").value="";$("#ivTitle").textContent="";$("#ivEpg").textContent="";
   $("#ivGrid").className="iv-grid"+(sec==="movie"||sec==="series"?" posters":"");
-  if(sec==="fav"){renderCats([{id:"live",name:"القنوات"},{id:"movie",name:"الأفلام"},{id:"series",name:"المسلسلات"}]);selectCat("live",focusGrid);return}
+  if(sec==="fav"){renderCats([{id:"live",name:"القنوات"},{id:"movie",name:"الأفلام"},{id:"series",name:"المسلسلات"}]);return selectCat("live",focusGrid)}
   renderCats([]);gridMsg("جاري تحميل الأقسام…");
   try{
     if(!catsBy[sec]){const j=await getJSON(api({live:"get_live_categories",movie:"get_vod_categories",series:"get_series_categories"}[sec]));
@@ -2117,7 +2241,7 @@ async function setSec(sec,focusGrid){
     const cs=catsBy[sec];renderCats(cs);
     if(!cs.length){gridMsg("ما فيه أقسام هنا في اشتراكك");return}
     const last=store.get("abudana_cat_"+sec),first=cs.find(c=>c.id===last)||cs[0];
-    selectCat(first.id,focusGrid);
+    return selectCat(first.id,focusGrid);
   }catch(e){gridMsg("تعذّر تحميل الأقسام. تأكد من اتصال الإنترنت ثم اختر القسم مرة ثانية.",true)}
 }
 let catT=null;
@@ -2131,7 +2255,7 @@ async function selectCat(id,focusGrid){
   try{
     if(!cacheBy[key]){const j=await getJSON(api({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec],"&category_id="+encodeURIComponent(id)));
       cacheBy[key]=(Array.isArray(j)?j:[]).map(norm(sec))}
-    if(curCat!==id||curSec!==sec)return;
+    if(curCat!==id||curSec!==sec||$("#ivSearch").value.trim().length>=2)return;
     items=cacheBy[key];renderItems(focusGrid,"هذا القسم فاضي");
   }catch(e){if(curCat===id)gridMsg("تعذّر تحميل المحتوى. جرّب مرة ثانية.",true)}
 }
@@ -2199,12 +2323,13 @@ $("#ivSearch").addEventListener("input",()=>{clearTimeout(searchT);searchT=setTi
 async function runSearch(){
   const q=$("#ivSearch").value.trim().toLowerCase();
   if(q.length<2){if(curCat!=null)selectCat(curCat,false);return}
-  if(curSec==="fav"){items=favs.filter(f=>f.name.toLowerCase().includes(q));renderItems(false,"ما فيه نتائج");return}
+  const fq=foldA(q);
+  if(curSec==="fav"){items=favs.filter(f=>fname(f).includes(fq));renderItems(false,"ما فيه نتائج");return}
   gridMsg("جاري البحث…");const sec=curSec;
   try{
     if(!allBy[sec]){const j=await getJSON(api({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec]));allBy[sec]=(Array.isArray(j)?j:[]).map(norm(sec))}
     if(sec!==curSec||$("#ivSearch").value.trim().toLowerCase()!==q)return;
-    items=allBy[sec].filter(x=>x.name.toLowerCase().includes(q)).slice(0,400);renderItems(false,"ما فيه نتائج لـ «"+q+"»");
+    items=allBy[sec].filter(x=>fname(x).includes(fq)).slice(0,400);renderItems(false,"ما فيه نتائج لـ «"+q+"»");
   }catch(e){gridMsg("تعذّر البحث. جرّب مرة ثانية.",true)}
 }
 
@@ -2282,17 +2407,21 @@ function navigate(dir){
   homeNav(dir);
 }
 function goBack(){
-  if(layers.length){if(layers[layers.length-1].el.id==="ovAdhan")clearInterval(adTimer);closeOv();return true}
+  if(glOn){hideGl();return true}
+  if(ambOn){hideAmbient();return true}
+  if(layers.length){const top=layers[layers.length-1].el;if(top.onBack&&top.onBack())return true;if(top.id==="ovAdhan")clearInterval(adTimer);closeOv();return true}
   if(!$("#iptv").hidden){if(!$("#ivSeries").hidden){closeSeries();return true}closeIptv();return true}
   return false;
 }
 window.abuDanaBack=goBack;
 let enterAt=0,longDone=false;
 document.addEventListener("keydown",e=>{
-  enableSound();
+  enableSound();lastAct=Date.now();
   const k=e.key,c=e.keyCode,ae=document.activeElement,inInput=!!ae&&ae.tagName==="INPUT";
   const isBack=k==="Escape"||k==="GoBack"||k==="BrowserBack"||c===10009||c===461||(k==="Backspace"&&!inInput);
   if(isBack){if(goBack())e.preventDefault();return}
+  if(glOn&&glGo&&k==="Enter"){e.preventDefault();const f=glGo;hideGl();hideAmbient();f();return}
+  if(ambOn&&!/^(?:Audio|Volume)/.test(k)){e.preventDefault();hideAmbient();return}
   {const top=layers[layers.length-1];if(top&&top.el.onKey&&top.el.onKey(k)){e.preventDefault();return}}
   const d={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[k];
   if(d){if(inInput&&(d==="left"||d==="right")&&ae.value)return;e.preventDefault();navigate(d);return}
@@ -2472,6 +2601,8 @@ window.abuDanaMedia=j=>{let m=null;try{m=JSON.parse(j)}catch(e){}if(!m||!m.url)r
   toast("وصلت صورة من الجوال");openViewer(0);
 };
 window.abuDanaCmd=c=>{
+  c=String(c||"");lastAct=Date.now();
+  if(c.startsWith("say:")){sayText(c.slice(4));return}
   if(c==="close"){if(!$("#ovView").hidden&&layers[layers.length-1].el.id==="ovView")goBack();return}
   if($("#ovView").hidden){if(media.length||loadMedia().length)openViewer(0);return}
   if(c==="next")step(1);else if(c==="prev")step(-1);else if(c==="play")$("#ovView").onKey("Enter");
@@ -2521,8 +2652,11 @@ function buildSug(){
   const pr=(today||[]).filter(p=>!p.sun),nx=pr.find(p=>p.t>now),lastP=[...pr].reverse().find(p=>p.t<=now);
   if(nx&&nx.t-now<30*60e3)S.push({k:"haram",why:`الأذان بعد ${AR(Math.max(1,Math.round((nx.t-now)/60e3)))} د`,t:"الحرم المكي مباشر",s:`صلاة ${escT(nx.n)} · قناة القرآن الكريم`,art:haramArt(),go:()=>$("#cHaram").click()});
   else if(lastP&&now-lastP.t<20*60e3)S.push({k:"haram",why:`صلاة ${escT(lastP.n)} الحين`,t:"الحرم المكي مباشر",s:"قناة القرآن الكريم",art:haramArt(),go:()=>$("#cHaram").click()});
-  L.filter(m=>m.state==="in"&&m.ch).slice(0,3).forEach(m=>S.push({k:"m:"+m.key,live:true,why:`<i></i>مباشر · ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
-  L.filter(m=>m.state==="pre"&&m.ch&&m.t>now&&m.t-now<90*60e3).sort((a,b)=>a.t-b.t).slice(0,2).forEach(m=>S.push({k:"m:"+m.key,why:`يبدأ ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
+  const fk=new Set();
+  L.filter(m=>m.ch&&favOf(m)&&(m.state==="in"||(m.state!=="post"&&m.t&&m.t>now-6e5&&m.t-now<8*3600e3))).sort((a,b)=>(b.state==="in")-(a.state==="in")||a.t-b.t).slice(0,2)
+    .forEach(m=>{fk.add(m.key);S.push({k:"m:"+m.key,live:m.state==="in",why:(m.state==="in"?"<i></i>":"")+"فريقك · "+escT(mState(m)[0]),t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)})});
+  L.filter(m=>m.state==="in"&&m.ch&&!fk.has(m.key)).slice(0,3).forEach(m=>S.push({k:"m:"+m.key,live:true,why:`<i></i>مباشر · ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
+  L.filter(m=>m.state==="pre"&&m.ch&&!fk.has(m.key)&&m.t>now&&m.t-now<90*60e3).sort((a,b)=>a.t-b.t).slice(0,2).forEach(m=>S.push({k:"m:"+m.key,why:`يبدأ ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
   recent.filter(x=>x.sec!=="live").slice(0,2).forEach(it=>S.push({k:"r:"+keyOf(it),why:"كمّل المشاهدة",t:escT(it.name),s:it.sec==="movie"?"فيلم":"مسلسل",po:it.icon,go:()=>playList([it],0,false)}));
   const lc=recent.find(x=>x.sec==="live");
   if(lc)S.push({k:"r:"+keyOf(lc),why:"قناتك الأخيرة",t:escT(lc.name),s:"IPTV · بث مباشر",logo:lc.icon,go:()=>{const l=recent.filter(x=>x.sec==="live");playList(l,l.indexOf(lc),true)}});
@@ -2553,7 +2687,7 @@ function renderSug(){
 }
 
 let tkN=0;
-setInterval(()=>{syncTop();syncTicker();if(++tkN%5===1){renderSug();fetchNewMovies()}},1000);
+setInterval(()=>{syncTop();syncTicker();try{ambIdle()}catch(e){}if(++tkN%5===1){renderSug();fetchNewMovies()}},1000);
 document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),2600);
 $("#cHaram").onclick=openLive;
 $("#cLive").onclick=()=>openIptv("live");
@@ -2575,7 +2709,7 @@ function renderSettings(){
   $("#autoOff").hidden=on;$("#autoOn").hidden=!on;
   $("#tgBoot").setAttribute("aria-pressed",String(!st||st.boot!==false));
   $("#tgHome").setAttribute("aria-pressed",String(!st||st.home!==false));
-  renderLayoutBtns();renderInputsUI();
+  renderLayoutBtns();renderInputsUI();renderTeamsSet();renderAmbBtns();
   $("#sVer").textContent=(st&&st.ver?"الإصدار \u2066"+st.ver+"\u2069 · ":"")+"دقة العرض \u2066"+screenRes()+"\u2069";
   const ae=document.activeElement;if(!$("#ovSet").hidden&&!(ae&&$("#ovSet").contains(ae)&&vis(ae)))focusEl(on?$("#tgBoot"):$("#sEnable"));
 }
@@ -2589,7 +2723,354 @@ $("#sTv").onclick=()=>A("openSettings");
 $("#sNet").onclick=()=>A("openNetSettings");
 $$("#ovSet .tg").forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(v));A("setPref",b.id==="tgBoot"?"on_boot":"on_home",v)});
 /* the Home button (or the auto-launch) brings the home screen back, with nothing left open */
-window.abuDanaHome=()=>{try{while(layers.length)closeOv();if(!$("#iptv").hidden){$("#ivSeries").hidden=true;closeIptv()}$("#home").scrollTop=0;focusEl($("#cHaram"))}catch(e){}};
+window.abuDanaHome=()=>{try{hideGl();hideAmbient();while(layers.length)closeOv();if(!$("#iptv").hidden){$("#ivSeries").hidden=true;closeIptv()}$("#home").scrollTop=0;focusDefault()}catch(e){}};
+
+
+/* ---------- say it: the remote's mic key, the mic button, or the phone's keyboard ----------
+   The words become an action: a channel (SSC 1, beIN 3, ثمانية), a team's game today, the matches, the Haram,
+   the Xbox or the dish, a recipe, the weather, a prayer time, photos from the phone, a film or series, an app. */
+function foldA(t){const x=String(t==null?"":t);return(SP&&SP.fold?SP.fold(x):x.normalize("NFC").replace(/[ً-ْـٰ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()).toLowerCase().replace(/ئ/g,"ي").replace(/ؤ/g,"و").replace(/ء/g,"")}
+var FCACHE=new WeakMap();
+function fname(x){let f=FCACHE.get(x);if(f==null){f=foldA(x.name);FCACHE.set(x,f)}return f}
+const NUMW={"واحد":1,"وحده":1,"الاول":1,"الاولي":1,"اثنين":2,"اثنان":2,"ثنين":2,"اتنين":2,"الثاني":2,"الثانيه":2,"ثلاثه":3,"ثلاث":3,"تلاته":3,"الثالث":3,"الثالثه":3,
+  "اربعه":4,"اربع":4,"الرابع":4,"الرابعه":4,"خمسه":5,"خمس":5,"الخامس":5,"الخامسه":5,"سته":6,"السادس":6,"السادسه":6,"سبعه":7,"سبع":7,"السابع":7,"السابعه":7,
+  "ثمانيه":8,"ثمان":8,"الثامن":8,"الثامنه":8,"تسعه":9,"تسع":9,"التاسع":9,"التاسعه":9,"عشره":10,"العاشر":10,"العاشره":10,
+  "one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,"ten":10};
+const SAY_BR=[[/(^|\s)(?:اس ?اس ?سي|اس ?اس ?اس|ssc)(?=\s|$)/g,"$1ssc"],
+  [/(^|\s)(?:بي ?ان(?: ?(?:سبورتس|سبورت|سبورتز|الرياضيه))?|بين ?سبورتس?|bein(?: ?sports?)?)(?=\s|$)/g,"$1bein"],
+  [/(^|\s)(?:ام ?بي ?سي|mbc)(?=\s|$)/g,"$1mbc"],[/(^|\s)اون ?(?:تايم ?)?سبورتس?(?=\s|$)/g,"$1on sports"],
+  [/(^|\s)ستارز(?: ?بلاي)?(?=\s|$)/g,"$1starz"],[/(^|\s)اس ?تي ?سي(?: ?تي ?في)?(?=\s|$)/g,"$1stc tv"],[/(^|\s)ابوظبي(?=\s|$)/g,"$1ابو ظبي"]];
+const SAY_FILL=/^(?:يا ابو دانه|ابو دانه|يا تلفزيون|لو سمحت|الله يخليك|تكفي|ممكن|طيب|يلا|ابي|ابغي|ابغا|بغيت|اريد|ودي|خلنا|نبي|شغل لي|شغللي|شغلي|شغل|افتح لي|افتحي|افتح|حول لي|حولي|حول|حط لي|حطي|حط|روح|ودني|وديني|اعرض لي|اعرض|ورني|وريني|شوف لي|شوف|طلع لي|طلع|خذني|انتقل|علي|الي|عن|لي|قناه|القناه|قنوات|محطه)\s+/;
+const APP_SAY={"يوتيوب":"youtube","يو تيوب":"youtube","نتفلكس":"netflix","نتفليكس":"netflix","شاهد":"shahid","انغامي":"anghami","سبوتيفاي":"spotify","ديزني":"disney",
+  "برايم":"prime","امازون":"prime","جوجل بلاي":"play","المتجر":"play","كروم":"chrome","داونلودر":"downloader","تيك توك":"tiktok","تويتش":"twitch"};
+const BR_NAME={bein:"beIN SPORTS",ssc:"SSC",thmanyah:"ثمانية",shahid:"شاهد",ad:"أبوظبي الرياضية",onsport:"أون سبورت",alkass:"الكأس",dubai:"دبي الرياضية",starz:"STARZ",ksa:"السعودية الرياضية",stc:"stc tv",mbc:"MBC"};
+function sayNorm(t){return foldA(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  .replace(/[؟?!.,،:؛"'«»()]/g," ").replace(/\s+/g," ").trim()}
+function sayBody(x){let b=x;for(let i=0;i<6;i++){const n=b.replace(SAY_FILL,"");if(n===b)break;b=n}
+  return b.replace(/\s+(?:لو سمحت|الله يخليك|تكفي|الحين|الحينه|الان|بسرعه)$/,"").trim()}
+const sayRest=x=>String(x||"").replace(/^(?:اسمه|اسمها|عنوانه|اللي اسمه|عن)\s+/,"").replace(/^(?:جديد|جديده|الجديد|الجديده|حلو|حلوه)$/,"").trim();
+function sayTeam(b){ // a team playing today named in the words; the longest name wins (ريال مدريد over مدريد)
+  const L=(sp.days[0]&&sp.days[0].list)||[],pad=" "+b+" ";let best=null,bl=0;
+  L.forEach(m=>[m.home,m.away].forEach(t=>{const a=foldA(t.ar);if(a.length<3)return;const alts=[a];if(a.startsWith("ال")&&a.length>4)alts.push(a.slice(2));
+    alts.forEach(n=>{if(pad.includes(" "+n+" ")&&(n.length>bl||n.length===bl&&best&&best.state!=="in"&&m.state==="in")){bl=n.length;best=m}})}));
+  return best;
+}
+function sayApp(b){
+  if(!apps.length||!b||b.split(" ").length>3)return null;
+  const want=[b];Object.keys(APP_SAY).forEach(k=>{if((" "+b+" ").includes(" "+k+" "))want.push(APP_SAY[k])});
+  const L=apps.map(a=>({a,f:foldA(a.label)}));
+  for(const w of want){const hit=L.find(x=>x.f===w)||L.find(x=>w.length>=3&&x.f.includes(w));if(hit)return hit.a}
+  return null;
+}
+function leftAr(n){if(n<=1)return"بعد دقيقة";if(n===2)return"بعد دقيقتين";if(n<11)return`بعد ${AR(n)} دقائق`;if(n<60)return`بعد ${AR(n)} دقيقة`;
+  const h=Math.floor(n/60),r=n%60,hs=h===1?"ساعة":h===2?"ساعتين":h<11?`${AR(h)} ساعات`:`${AR(h)} ساعة`;return`بعد ${hs}${r?` و${AR(r)} د`:""}`}
+function nextPrayerAt(now){const P=(today||[]).filter(p=>!p.sun);let n=P.find(p=>p.t>now);if(!n){const tm=new Date(now);tm.setDate(tm.getDate()+1);n=prayersFor(tm)[0]}return n}
+function sayPrayer(x){
+  const now=new Date(),P=(today||[]).filter(p=>!p.sun);
+  let p=P.find(q=>x.includes(foldA(q.n)));
+  if(p&&p.t<=now){const tm=new Date(now);tm.setDate(tm.getDate()+1);p=prayersFor(tm).find(q=>q.id===p.id)||p}
+  if(!p)p=nextPrayerAt(now);if(!p){toast("مواعيد الصلاة ما جهزت للحين");return}
+  toast(`${p.n} ${fmtT(p.t)} · ${leftAr(Math.ceil((p.t-now)/60e3))}`);
+}
+function sayWeather(){const t=txtOf("#wxT"),d=txtOf("#wxD");toast(t&&t!=="—"?`${curLoc().name}: ${t} · ${d}`:"الطقس ما وصل للحين")}
+const ui=fn=>{A("front");try{fn()}catch(e){}};          // something to look at: the home screen comes in front first
+const clearUi=()=>{while(layers.length)closeOv()};
+async function playChannelQ(qs){
+  const nm=(BR_NAME[qs[0].brand]||qs[0].label)+(qs[0].num!=null?" "+qs[0].num:"");
+  if(!XT){ui(()=>openIptv("live"));toast("سجّل اشتراك IPTV عشان أشغّل "+nm);return}
+  toast("أدوّر على "+nm+"…");
+  let all;try{all=await iptvLive()}catch(e){toast("تعذّر الوصول لقنوات اشتراكك");return}
+  const r=chanFor(qs,all);
+  if(!r){toast("ما لقيت "+nm+" في اشتراكك");return}
+  if(r.pick){ui(()=>pickChannel(nm,r.pick));return}
+  playList(r.fam,r.idx,true);
+}
+async function playByName(q,raw){
+  let all;try{all=await iptvLive()}catch(e){toast("تعذّر الوصول لقنوات اشتراكك");return}
+  const words=q.split(" ").filter(w=>w.length>=2&&!/^(?:hd|fhd|sd)$/.test(w));
+  const hits=words.length?all.filter(it=>{const n=fname(it);return words.every(w=>n.includes(w))}):[];
+  if(!hits.length){toast("ما فهمت «"+raw+"» · جرّب: مباريات اليوم، شغّل SSC 1، الحرم");return}
+  if(hits.length===1){playList(hits,0,true);return}
+  ui(()=>pickChannel("«"+raw+"»",hits.slice(0,40)));
+}
+async function ivSearchFor(sec,q){
+  clearUi();
+  if(!XT){openIptv(sec);return}
+  try{if($("#iptv").hidden)await openIptv(sec);else if(curSec!==sec)await setSec(sec,false)}catch(e){}
+  if($("#iptv").hidden||!q)return;
+  const inp=$("#ivSearch");inp.value=q;clearTimeout(searchT);
+  try{await runSearch()}catch(e){}
+  focusEl(gridItems()[0]||inp);
+}
+function runCommand(raw){
+  const t=String(raw||"").replace(/\s+/g," ").trim();if(!t)return;
+  lastAct=Date.now();hideAmbient();hideGl();
+  const x=sayNorm(t),b0=sayBody(x),has=re=>re.test(x);
+  let b=/^ثمانيه(?:\s|$)/.test(b0)?b0.replace(/^ثمانيه/,"thmanyah"):b0;
+  SAY_BR.forEach(([re,to])=>{b=b.replace(re,to)});
+  b=b.split(" ").map(w=>NUMW[w]!=null?String(NUMW[w]):w).join(" ");
+  toast("«"+t+"»");
+  // where to go
+  if(/^(?:الرييسيه|الصفحه الرييسيه|الواجهه|الهوم|البدايه|رجوع|ارجع)$/.test(b0)){ui(()=>window.abuDanaHome());return}
+  if(has(/الشاشه الهاديه|شاشه التوقف|وضع الساعه|الساعه الكبيره/)){ui(()=>showAmbient(true));return}
+  if(has(/اعدادات/)){ui(()=>{clearUi();openSettingsPanel()});return}
+  if(has(/فرقي|فريقي|الفرق اللي اتابع|اتابعها|تنبيهات المباريات/)){ui(()=>{clearUi();openTeams()});return}
+  if(has(/مباراتين|ماتشين|مباريتين|شاشتين|مع بعض/)){ui(()=>{clearUi();openMatches(0);mvSet(true)});return}
+  const mw=has(/مبار|ماتش|نتيجه|نتايج|نتائج|الدوري|جدول|كوره/);
+  // things to know
+  if(!mw&&has(/الطقس|الجو |الجو$|درجه الحراره|الحراره|مطر/)){sayWeather();return}
+  const ask=has(/متي|كم باقي|كم بقي|وقت|موعد/);
+  if(!mw&&!ask&&has(/الحرم|مكه|الكعبه|القران|قران|تلاوه/)){openLive();return}
+  const pn=has(/الفجر|الظهر|العصر|المغرب/)||has(/العشا/)&&!has(/ناكل|اكل|طبخ|وصفه|وش العشا|عشانا|عشاكم/);
+  if(!mw&&(has(/صلاه|اذان/)||pn)){sayPrayer(x);return}
+  // the Xbox, the dish
+  if(has(/اكس ?بوكس|xbox/)){switchInput("xbox");return}
+  if(has(/الدش|الرسيفر|الريسيفر|الستلايت|الستالايت|القنوات العاديه|التلفزيون العادي|الهوايي|الانتين/)){switchInput("dish");return}
+  // food, photos
+  if(!mw&&has(/طبخ|طبخه|وصفه|وصفات|اكله|وش ناكل|الغدا|العشا|الفطور|فطور|حلا|حلي|حلويات/)){ui(()=>{clearUi();
+    const mk=has(/فطور/)?"b":has(/الغدا/)?"l":has(/العشا/)?"d":has(/حلا|حلي|حلويات/)?"s":mealNow();showRecipe(mk,todays(mk),true);openOv($("#ovRec"),"#rPlay")});return}
+  if(has(/صور|جوالي|الجوال|البوم|الوسائط|فيديوهات|ريموت/)){ui(()=>{clearUi();const L=mediaOk()?loadMedia():media;
+    if(L.some(m=>m.type!=="video")&&!has(/ريموت|ارسل|الرمز/))openViewer(Math.max(0,L.findIndex(m=>m.type!=="video")));else openMedia()});return}
+  // games
+  if(mw&&has(/بكره|بكرا|غدا|باكر/)){ui(()=>{clearUi();openMatches(1)});return}
+  if(mw&&has(/امس|البارح/)){ui(()=>{clearUi();openMatches(-1)});return}
+  const tm=sayTeam(b0);
+  if(tm){const st=mState(tm)[0],vs=`${tm.home.ar} × ${tm.away.ar}`;
+    if(has(/نتيجه|كم صار|وش صار|كم النتيجه/)||tm.state==="post"){toast(played(tm)?`${tm.home.ar} ${arNum(tm.home.score||0)} - ${arNum(tm.away.score||0)} ${tm.away.ar} · ${st}`:`${vs} · ${st}${tm.ch?" على "+tm.ch:""}`);return}
+    if(tm.state==="in"||(tm.t&&tm.t-Date.now()<30*60e3)){watchMatch(tm);return}
+    ui(()=>{clearUi();openMatches(0,tm.key)});setTimeout(()=>toast(`${vs} · ${st}${tm.ch?" على "+tm.ch:""}`),500);return}
+  if(mw){ui(()=>{clearUi();openMatches(0)});return}
+  // films, series, a search
+  let mm=/(?:^|\s)(?:فلم|فيلم|افلام)(?:\s+(.+))?$/.exec(x);
+  if(mm){ui(()=>ivSearchFor("movie",sayRest(mm[1])));return}
+  mm=/(?:^|\s)(?:مسلسل|مسلسلات)(?:\s+(.+))?$/.exec(x);
+  if(mm){ui(()=>ivSearchFor("series",sayRest(mm[1])));return}
+  mm=/^(?:ابحث|دور|بحث|ادور)(?:\s+عن)?\s+(.+)$/.exec(x);
+  if(mm){ui(()=>ivSearchFor($("#iptv").hidden||curSec==="fav"?"movie":curSec,sayRest(mm[1])));return}
+  // an app on the TV, then a channel by brand and number, then by name
+  const app=sayApp(b0);if(app){A("launchApp",app.pkg);toast("أفتح "+app.label);return}
+  const qs=SP?SP.channelQueries(b):[];
+  if(qs.length){playChannelQ(qs);return}
+  if(!$("#iptv").hidden&&b0){ivSearchFor(curSec==="fav"?"live":curSec,b0);return}
+  if(XT&&b0.length>=2){playByName(b0,t);return}
+  toast("ما فهمت «"+t+"» · جرّب: مباريات اليوم، شغّل SSC 1، الحرم");
+}
+/* from the phone: into the focused box (the IPTV search, the login), else as a request */
+function sayText(t){
+  t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();
+  const ae=document.activeElement;
+  if(!ambOn&&ae&&ae.tagName==="INPUT"&&vis(ae)&&document.visibilityState!=="hidden"){ae.value=t;ae.dispatchEvent(new Event("input",{bubbles:true}));toast("«"+t+"»");return}
+  runCommand(t);
+}
+window.abuDanaVoice=t=>runCommand(t);
+window.abuDanaVoiceFail=()=>toast("البحث بالصوت ما اشتغل في هذا التلفزيون · تقدر تتكلم من مايك كيبورد الجوال في صفحة الريموت");
+$("#bMic").onclick=()=>{if(isApp&&typeof window.Android.voice==="function")A("voice");else toast("البحث بالصوت يشتغل على التلفزيون")};
+if(isApp)$("#bMic").hidden=false;
+
+/* ---------- my teams: a goal, the kick-off and the final whistle over whatever is on, and a reminder ten minutes before ---------- */
+var myTeams=jget("abudana_teams",[]),tmCfg=jget("abudana_teams_cfg",{auto:true}),tmLg="ksa.1",spSnap={},remDone={};
+if(!Array.isArray(myTeams))myTeams=[];
+const CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const teamIdOf=u=>{const m=/\/(\d+)\.png/i.exec(String(u||""));return m?m[1]:""};
+const tmAr=t=>TEAM_AR[t.en]||TEAM_AR[t.short]||t.short||t.en||"";
+function favSide(t){
+  if(!myTeams||!myTeams.length||!t)return null;
+  const id=teamIdOf(t.logo);if(id)return myTeams.find(x=>x.id===id)||null;   // ESPN's id when the game has it
+  const a=foldA(t.ar);if(!a)return null;
+  return myTeams.find(x=>foldA(x.ar)===a)||myTeams.find(x=>x.en&&SP&&SP.teamSim&&SP.teamSim(t.ar,{name:x.en,short:x.short||x.en})>=.8)||null;
+}
+function favOf(m){return m?favSide(m.home)||favSide(m.away):null}
+function favHot(){const D=sp.days[0],now=Date.now();
+  return!!(myTeams.length&&D&&D.list&&D.list.some(m=>favOf(m)&&(m.state==="in"||(m.t&&m.state!=="post"&&m.t-now<15*60e3&&now-m.t<3*3600e3))))}
+async function loadLeague(slug){
+  const ck="abudana_tm_"+slug,c=jget(ck,null);
+  if(c&&Array.isArray(c.list)&&c.list.length&&Date.now()-c.at<7*864e5)return c.list;
+  const j=JSON.parse(await httpText(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams`,20000));
+  const T=((((j&&j.sports)||[])[0]||{}).leagues||[{}])[0].teams||[];
+  const list=T.map(x=>x.team||x).filter(t=>t&&t.id).map(t=>({id:String(t.id),en:t.displayName||t.name||"",short:t.shortDisplayName||"",logo:((t.logos||[])[0]||{}).href||t.logo||""}))
+    .sort((a,b)=>tmAr(a).localeCompare(tmAr(b),"ar"));
+  if(list.length)store.set(ck,JSON.stringify({at:Date.now(),list}));
+  return list;
+}
+function tmNote(){$("#tmN").textContent=myTeams.length?"تتابع: "+myTeams.map(x=>x.ar).join("، ")+" · OK على الفريق يضيفه أو يشيله"
+  :"اختر الفرق اللي تشجعها: يجيك تنبيه بالأهداف وبداية المباراة فوق أي شي تشوفه، وتذكير قبلها بعشر دقائق"}
+function openTeams(){if(myTeams.length&&!myTeams.some(x=>x.lg===tmLg))tmLg=myTeams[0].lg||tmLg;
+  tmNote();$$("#tmTabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lg===tmLg)));
+  openOv($("#ovTeams"),"#tmTabs .tab[aria-selected='true']");showLeague(tmLg)}
+async function showLeague(slug){
+  tmLg=slug;$$("#tmTabs .tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lg===slug)));
+  const g=$("#tmGrid");g.innerHTML='<div class="tm-msg">جاري جلب الفرق…</div>';
+  let list;try{list=await loadLeague(slug)}catch(e){if(tmLg===slug)g.innerHTML='<div class="tm-msg">تعذّر جلب الفرق الحين<br>تأكد من الإنترنت واختر الدوري مرة ثانية</div>';return}
+  if(tmLg!==slug||$("#ovTeams").hidden)return;
+  if(!list.length){g.innerHTML='<div class="tm-msg">ما لقيت فرق هذا الدوري الحين</div>';return}
+  g.innerHTML="";
+  list.forEach(t=>{const b=document.createElement("button");b.className="tm";b.dataset.id=t.id;b.setAttribute("aria-pressed",String(myTeams.some(x=>x.id===t.id)));
+    b.innerHTML=`<i>${CHECK_SVG}</i>${logoHtml({ar:tmAr(t),logo:t.logo})}<b></b>`;b.querySelector("b").textContent=tmAr(t);
+    b.onclick=()=>toggleTeam(t,slug,b);g.appendChild(b)});
+  wireLogos(g);
+}
+function toggleTeam(t,slug,b){
+  const on=myTeams.some(x=>x.id===t.id),nm=tmAr(t);
+  myTeams=on?myTeams.filter(x=>x.id!==t.id):[...myTeams,{id:t.id,ar:nm,en:t.en,short:t.short,logo:t.logo,lg:slug}];
+  store.set("abudana_teams",JSON.stringify(myTeams));b.setAttribute("aria-pressed",String(!on));tmNote();
+  if(on)toast("وقفت متابعة "+nm);
+  else{const m=((sp.days[0]&&sp.days[0].list)||[]).find(x=>x.state!=="post"&&[favSide(x.home),favSide(x.away)].some(f=>f&&f.id===t.id));
+    toast(m?`${nm} يلعب اليوم · ${mState(m)[0]}${m.ch?" على "+m.ch:""}`:"صرت تتابع "+nm)}
+  sugSig="";renderStrip();if(!$("#ovMatch").hidden)renderMatches();
+}
+$$("#tmTabs .tab").forEach(b=>b.onclick=()=>{if(b.dataset.lg!==tmLg||!$("#tmGrid .tm"))showLeague(b.dataset.lg)});
+function renderTeamsSet(){const n=myTeams.length;
+  $("#sTeams").textContent=n?"فرقك: "+myTeams.slice(0,3).map(x=>x.ar).join("، ")+(n>3?"…":""):"اختر فرقك";
+  $("#tgKick").setAttribute("aria-pressed",String(tmCfg.auto!==false))}
+$("#sTeams").onclick=openTeams;
+$("#tgKick").onclick=()=>{tmCfg.auto=tmCfg.auto===false;store.set("abudana_teams_cfg",JSON.stringify(tmCfg));renderTeamsSet()};
+
+/* what changed since the last look: compared game by game (only while this runs: no alerts for what happened while the TV was off) */
+function spWatch(){
+  const D=sp.days[0];if(!D||!D.list||!myTeams.length)return;
+  const now=Date.now();
+  D.list.forEach(m=>{
+    if(!favOf(m))return;
+    const cur={st:m.state||"",h:+m.home.score||0,a:+m.away.score||0},p=spSnap[m.key];spSnap[m.key]=cur;
+    if(m.t&&m.state!=="in"&&m.state!=="post"&&m.t-now<=10.5*60e3&&m.t-now>90e3&&!remDone[m.key]){remDone[m.key]=1;favAlert("remind",m);return}
+    if(!p)return;
+    if(p.st!=="in"&&cur.st==="in")favAlert("start",m);
+    else if(cur.st==="in"&&(cur.h>p.h||cur.a>p.a))favAlert("goal",m,cur.h>p.h?m.home:m.away);
+    else if(p.st==="in"&&cur.st==="post")favAlert("end",m);
+  });
+}
+async function favAlert(kind,m,side){
+  const H=m.home,W=m.away,sc=`${H.ar} ${arNum(H.score||0)} - ${arNum(W.score||0)} ${W.ar}`,vs=`${H.ar} × ${W.ar}`,on=m.ch?" على "+m.ch:"";
+  const mins=m.t?Math.max(1,Math.round((m.t-Date.now())/60e3)):10;
+  const lam=n=>/^ال/.test(n)?"لل"+n.slice(2):"ل"+n;
+  const title={goal:side?"هدف "+lam(side.ar):"هدف!",start:"بدأت المباراة",end:"انتهت المباراة",remind:`تبدأ ${leftAr(mins)}`}[kind];
+  const sub={goal:sc+(m.state==="in"&&mState(m)[0]?" · "+mState(m)[0]:""),start:vs+on,end:sc,remind:vs+on}[kind];
+  const scH=`${esc(H.ar)} <b>${arNum(H.score||0)} – ${arNum(W.score||0)}</b> ${esc(W.ar)}`,minH=m.state==="in"&&mState(m)[0]?` <i>${esc(mState(m)[0])}</i>`:"";
+  const subHtml={goal:scH+minH,start:esc(vs+on),end:scH,remind:esc(vs+on)}[kind];
+  const can=kind!=="end"&&!!m.ch;
+  let r=null;if(can&&XT&&SP){try{r=await matchChannel(m)}catch(e){}}
+  let where="web";
+  if(isApp&&typeof window.Android.notify==="function")where=A("notify",JSON.stringify({title,sub,fam:famOut(r),idx:r&&r.fam?r.idx:0}))||"web";
+  if(where!=="web")return;  // shown over the player, or as a note over another app
+  const auto=kind==="start"&&can&&tmCfg.auto!==false&&!layers.length&&$("#iptv").hidden&&document.visibilityState!=="hidden";
+  showGl({kind,title,sub,subHtml,m,side,go:can?()=>watchMatch(m):null,count:auto?10:0});
+}
+var glOn=false,glGo=null,glT=0,glCnt=0,glTk=0;
+function ding(){if(!ac)return;try{if(ac.state==="suspended")ac.resume();const t0=ac.currentTime;[[783.99,0],[1174.66,.17]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;
+  g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(.2,t0+d+.03);g.gain.exponentialRampToValueAtTime(.001,t0+d+.9);o.connect(g).connect(ac.destination);o.start(t0+d);o.stop(t0+d+1)})}catch(e){}}
+function showGl(o){
+  const el=$("#glAlert"),bar=$("#glBar");clearTimeout(glT);clearInterval(glTk);
+  el.className="gl off "+o.kind;
+  const ic=$("#glIc");ic.innerHTML=o.kind==="goal"&&o.side?logoHtml(o.side):o.m?logoHtml(o.m.home)+logoHtml(o.m.away):BALL_SVG;wireLogos(ic);
+  $("#glT").textContent=o.title;if(o.subHtml)$("#glS").innerHTML=o.subHtml;else $("#glS").textContent=o.sub;
+  glGo=o.go||null;glCnt=o.count||0;
+  const hint=()=>{const k=$("#glK");k.innerHTML=glCnt>0?`<span>ننقلك بعد <b>${AR(glCnt)}</b></span><kbd>OK</kbd><span>الحين</span><kbd>رجوع</kbd><span>إلغاء</span>`:glGo?"<kbd>OK</kbd><span>للمشاهدة</span>":"";k.hidden=!k.innerHTML};
+  hint();bar.style.transition="none";bar.style.transform="scaleX(0)";
+  el.hidden=false;void el.offsetWidth;el.classList.remove("off");glOn=true;
+  if(o.kind!=="end")ding();
+  if(glCnt>0){requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition=`transform ${glCnt}s linear`;bar.style.transform="scaleX(1)"}));
+    glTk=setInterval(()=>{if(--glCnt<=0){const f=glGo;hideGl();hideAmbient();if(f)f();return}hint()},1000)}
+  else glT=setTimeout(hideGl,glGo?12000:7000);
+}
+function hideGl(){if(!glOn)return;glOn=false;glGo=null;clearTimeout(glT);clearInterval(glTk);const el=$("#glAlert");el.classList.add("off");setTimeout(()=>{if(!glOn)el.hidden=true},520)}
+
+/* ---------- two matches together: pick two games in the list; the first one's sound plays ---------- */
+var mvMode=false,mvFirst=null;
+const M_FOOT=$("#mFoot").textContent;
+function curMatch(k){const D=sp.days[mDay];return D&&D.list?D.list.find(x=>x.key===k)||null:null}
+function mvFoot(){const f=$("#mFoot");f.classList.toggle("hl",mvMode);
+  f.textContent=!mvMode?M_FOOT:mvFirst?`الأولى: ${mvFirst.home.ar} × ${mvFirst.away.ar} · اختر المباراة الثانية`:"اختر المباراة الأولى · صوتها هو اللي يطلع، وتبدّله بعدين بالأسهم"}
+function mvSet(on){
+  mvMode=!!on;mvFirst=null;$("#mList").classList.toggle("picking",mvMode);$$("#mList .mr.mv1").forEach(b=>b.classList.remove("mv1"));
+  const btn=$("#mMulti");btn.classList.toggle("pri",mvMode);btn.lastChild.textContent=mvMode?"إلغاء الاختيار":"مباراتين مع بعض";mvFoot();
+  if(mvMode&&!$("#ovMatch").hidden){const r=$("#mList .mr[data-ok='1']");if(r)focusEl(r)}
+}
+$("#mMulti").onclick=()=>{mvSet(!mvMode);if(mvMode&&!$("#mList .mr[data-ok='1']"))toast("ما فيه مباريات لها قنوات في هذا اليوم")};
+$("#ovMatch").onBack=()=>{if(!mvMode)return false;if(mvFirst){mvFirst=null;$$("#mList .mr.mv1").forEach(b=>b.classList.remove("mv1"));mvFoot()}else mvSet(false);return true};
+function mvPick(m,b){
+  if(m.state==="post"){toast("انتهت المباراة");return}
+  if(!m.ch){toast("قناة هذي المباراة غير معروفة");return}
+  if(!mvFirst){mvFirst=m;b.classList.add("mv1");mvFoot();return}
+  if(mvFirst.key===m.key){mvFirst=null;b.classList.remove("mv1");mvFoot();return}
+  const a=mvFirst;mvSet(false);playTwo(a,m);
+}
+async function playTwo(a,b){
+  if(!XT){toast("سجّل اشتراك IPTV لتشغيل المباريات من هنا");return}
+  toast("أجهّز المباراتين…");
+  const[ra,rb]=await Promise.all([matchChannel(a),matchChannel(b)]);
+  for(const[r,m]of[[ra,a],[rb,b]])if(!r||!r.fam){toast(r&&r.pick?`حدّد قناة ${m.home.ar} × ${m.away.ar} من القائمة وشغّلها لحالها`:(r&&r.err)||"ما لقيت القناة");return}
+  if(!(isApp&&typeof window.Android.playMulti==="function")){toast("مباراتين مع بعض تشتغل على التلفزيون");return}
+  addRecent(rb.fam[rb.idx]);addRecent(ra.fam[ra.idx]);
+  A("playMulti",JSON.stringify([{fam:famOut(ra),idx:ra.idx},{fam:famOut(rb),idx:rb.idx}]));
+}
+
+/* ---------- the quiet screen: after idle minutes on the home screen, a big clock with the next prayer over family photos ----------
+   The photos change every half minute with a slow crossfade (no zoom, no drift); the clock block moves to another corner
+   every few minutes with a fade. It dims from an hour after Isha until half an hour before Fajr. Any key brings the home screen back. */
+var ambOn=false,ambAt=0,lastAct=Date.now(),ambT=0,ambPos=0,ambFlip=false,ambList=[],ambI=0,ambPrev=null,ambMoveAt=0,ambK=-1;
+var AMB_MIN=(()=>{const v=store.get("abudana_amb");return v==null?5:+v||0})();
+const MOON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg>';
+function ambPhotos(){const L=[];(media||[]).forEach(m=>{if(m&&m.type!=="video"&&m.url)L.push(m.url)});(photos||[]).forEach(p=>{if(p&&p.url&&!L.includes(p.url))L.push(p.url)});return L}
+function ambNight(now){if(!today||today.length<6)return false;const F=+today[0].t,I=+today[5].t,t=+now;return t>I+60*60e3||t<F-30*60e3}
+function ambSlide(sl,src,cb){
+  const im=sl.querySelector("img"),bg=sl.querySelector(".amb-bg");
+  im.onload=()=>{im.onload=im.onerror=null;const w=im.naturalWidth,h=im.naturalHeight;im.classList.toggle("fit",h>w*.85);
+    try{const c=document.createElement("canvas");c.width=48;c.height=27;const x=c.getContext("2d"),r=Math.max(48/w,27/h);
+      x.drawImage(im,(48-w*r)/2,(27-h*r)/2,w*r,h*r);x.fillStyle="rgba(0,0,0,.42)";x.fillRect(0,0,48,27);bg.style.backgroundImage=`url(${c.toDataURL()})`}catch(e){bg.style.backgroundImage="none"}
+    cb(true)};
+  im.onerror=()=>{im.onload=im.onerror=null;cb(false)};
+  im.src=src;
+}
+function ambNext(){
+  clearTimeout(ambT);if(!ambOn||!ambList.length)return;
+  const src=ambList[ambI%ambList.length];ambI++;
+  const a=ambFlip?$("#ambSB"):$("#ambSA"),b=ambFlip?$("#ambSA"):$("#ambSB");
+  ambSlide(a,src,ok=>{if(!ambOn)return;if(ok){a.classList.add("on");b.classList.remove("on");ambFlip=!ambFlip}
+    if(ambList.length>1)ambT=setTimeout(ambNext,ok?30e3:1500)});
+}
+function ambMove(){ambMoveAt=Date.now();const x=$("#ambX");x.classList.add("out");
+  setTimeout(()=>{if(!ambOn)return;ambPos=(ambPos+1)%4;x.dataset.p=String(ambPos);x.classList.remove("out")},1100)}
+function ambTick(force){
+  const now=new Date(),k=now.getHours()*60+now.getMinutes();
+  if(force||k!==ambK){ambK=k;const h=now.getHours();
+    $("#ambT").textContent=`${AR((h%12)||12)}:${AR2(now.getMinutes())}`;$("#ambAp").textContent=h<12?"ص":"م";
+    $("#ambD").innerHTML=[txtOf("#gDate"),txtOf("#hDate")].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join("");
+    const n=today?nextPrayerAt(now):null;$("#ambP").innerHTML=n?`${MOON_SVG}<span>${esc(n.n)} ${esc(fmtT(n.t))} · ${esc(leftAr(Math.ceil((n.t-now)/60e3)))}</span>`:"";
+    const wt=txtOf("#wxT");$("#ambW").innerHTML=wt&&wt!=="—"?`${$("#wxI").innerHTML}<span>${esc(wt)} ${esc(txtOf("#wxD"))}</span>`:"";
+    $("#amb").classList.toggle("night",ambNight(now));
+  }
+  if(Date.now()-ambMoveAt>180e3)ambMove();
+}
+function showAmbient(){
+  if(ambOn)return;
+  if(mediaOk())loadMedia();
+  ambList=ambPhotos();ambI=ambList.length?Math.floor(Math.random()*ambList.length):0;
+  ambOn=true;ambAt=Date.now();ambPrev=document.activeElement;
+  const el=$("#amb");el.classList.toggle("photos",ambList.length>0);el.classList.remove("on");$$("#amb .amb-s").forEach(x=>x.classList.remove("on"));
+  ambPos=0;const x=$("#ambX");x.dataset.p="0";x.classList.remove("out");ambMoveAt=Date.now();
+  el.hidden=false;document.body.classList.add("amb-on");ambTick(true);
+  void el.offsetWidth;el.classList.add("on");
+  if(ambList.length)ambNext();
+  try{if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur()}catch(e){}
+}
+function hideAmbient(){
+  if(!ambOn)return;ambOn=false;lastAct=Date.now();clearTimeout(ambT);
+  const el=$("#amb");el.classList.remove("on");el.hidden=true;document.body.classList.remove("amb-on");
+  $$("#amb .amb-s img").forEach(i=>{i.onload=i.onerror=null;i.removeAttribute("src")});
+  if(ambPrev&&vis(ambPrev))focusEl(ambPrev);else focusDefault();
+}
+function ambIdle(){
+  if(ambOn){ambTick();return}
+  if(AMB_MIN>0&&Date.now()-lastAct>AMB_MIN*60e3&&document.visibilityState!=="hidden"&&!layers.length&&!glOn
+    &&!(document.activeElement&&document.activeElement.tagName==="INPUT"))showAmbient();
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden"){lastAct=Date.now();if(ambOn&&Date.now()-ambAt>4000)hideAmbient()}});
+document.addEventListener("pointerdown",()=>{lastAct=Date.now();if(ambOn)hideAmbient()});
+function renderAmbBtns(){$$("#ambBtns [data-amb]").forEach(b=>b.classList.toggle("pri",+b.dataset.amb===AMB_MIN))}
+$$("#ambBtns [data-amb]").forEach(b=>b.onclick=()=>{AMB_MIN=+b.dataset.amb;store.set("abudana_amb",String(AMB_MIN));renderAmbBtns();
+  toast(AMB_MIN?`تطلع الشاشة الهادئة بعد ${AR(AMB_MIN)} ${AMB_MIN>2&&AMB_MIN<11?"دقائق":"دقيقة"} بدون استخدام`:"وقفت الشاشة الهادئة")});
+$("#sAmbTry").onclick=()=>showAmbient();
+$("#sRemote").onclick=openMedia;
 
 /* ---------- clock tick ---------- */
 function tick(force){

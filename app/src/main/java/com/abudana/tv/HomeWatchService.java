@@ -33,6 +33,7 @@ import java.util.Set;
 public class HomeWatchService extends AccessibilityService {
     static final String PREFS = "auto";
     static volatile boolean connected = false;
+    static volatile HomeWatchService instance;
 
     private final Set<String> homePkgs = new HashSet<>();
     private final Set<String> homeClasses = new HashSet<>();
@@ -109,6 +110,7 @@ public class HomeWatchService extends AccessibilityService {
     protected void onServiceConnected() {
         super.onServiceConnected();
         connected = true;
+        instance = this;
         loadHomes();
         screenOn = new BroadcastReceiver() {
             @Override
@@ -147,7 +149,7 @@ public class HomeWatchService extends AccessibilityService {
         launch("home");
     }
 
-    private void launch(String why) {
+    void launch(String why) {
         long t = SystemClock.elapsedRealtime();
         if (t - lastLaunch < 1500) return;
         lastLaunch = t;
@@ -160,12 +162,50 @@ public class HomeWatchService extends AccessibilityService {
         } catch (Exception ignored) { }
     }
 
+    /** A key from the phone remote while another app is in front (D-pad needs Android 13+). */
+    static boolean global(String k) {
+        HomeWatchService s = instance;
+        if (s == null) return false;
+        int a = 0;
+        boolean pad = Build.VERSION.SDK_INT >= 33;
+        switch (k) {
+            case "back": a = GLOBAL_ACTION_BACK; break;
+            case "up": if (pad) a = GLOBAL_ACTION_DPAD_UP; break;
+            case "down": if (pad) a = GLOBAL_ACTION_DPAD_DOWN; break;
+            case "left": if (pad) a = GLOBAL_ACTION_DPAD_LEFT; break;
+            case "right": if (pad) a = GLOBAL_ACTION_DPAD_RIGHT; break;
+            case "ok": if (pad) a = GLOBAL_ACTION_DPAD_CENTER; break;
+            case "playpause": if (Build.VERSION.SDK_INT >= 31) a = GLOBAL_ACTION_KEYCODE_HEADSETHOOK; break;
+            default: break;
+        }
+        try {
+            return a != 0 && s.performGlobalAction(a);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Brings the launcher to the front (through the service when it is on, which is allowed from the background). */
+    static void openLauncher(Context c, String why) {
+        HomeWatchService s = instance;
+        if (s != null) {
+            s.lastLaunch = 0;
+            s.launch(why);
+            return;
+        }
+        try {
+            c.startActivity(new Intent(c, MainActivity.class).setAction(Intent.ACTION_MAIN).putExtra("why", why)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+        } catch (Exception ignored) { }
+    }
+
     @Override
     public void onInterrupt() { }
 
     @Override
     public void onDestroy() {
         connected = false;
+        if (instance == this) instance = null;
         try { if (screenOn != null) unregisterReceiver(screenOn); } catch (Exception ignored) { }
         super.onDestroy();
     }
