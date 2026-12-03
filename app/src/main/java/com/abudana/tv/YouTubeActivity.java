@@ -231,7 +231,14 @@ public class YouTubeActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        Front.set(this);
+    }
+
+    @Override
     protected void onPause() {
+        Front.clear(this);
         js("pause");
         super.onPause();
     }

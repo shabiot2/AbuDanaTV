@@ -73,10 +73,33 @@ async function day(offset) {
   }
 }
 
+// the teams of the leagues the TV offers to follow, and their logos (only with --samples)
+async function teams() {
+  if (!SAMPLES) return;
+  for (const slug of ["ksa.1", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1"]) {
+    const r = await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams`);
+    sample(`teams-${slug}.json`, r.body);
+    let T = [];
+    try { T = JSON.parse(r.body).sports[0].leagues[0].teams.map(x => x.team || x); } catch (e) { console.log("teams", slug, r.status, "(not read)"); }
+    console.log(`teams ${slug}: ${r.status}, ${T.length} teams`);
+    for (const t of T) {
+      const href = ((t.logos || [])[0] || {}).href || t.logo || "";
+      if (!href) continue;
+      const u = S.logoUrl(href);
+      try {
+        const lr = await fetch(u, { headers: { "User-Agent": UA } });
+        if (lr.ok) console.log("LOGO " + encodeURIComponent(u) + " " + Buffer.from(await lr.arrayBuffer()).toString("base64"));
+        else console.log("logo", lr.status, u);
+      } catch (e) { console.log("logo failed", u); }
+    }
+  }
+}
+
 (async () => {
   try {
     await day(0);
     await day(-1);
+    await teams();
     // which league codes ESPN knows (an unknown one answers with an error)
     const seen = new Set();
     const all = ["ksa.1", "ksa.kings.cup", "ksa.super_cup", "afc.champions", "afc.cup", "afc.asian.cup", "uefa.champions", "uefa.europa",

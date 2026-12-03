@@ -14,6 +14,10 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.media.AudioManager;
+import android.os.SystemClock;
+import android.speech.RecognizerIntent;
+import android.widget.Toast;
 import android.media.tv.TvContract;
 import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
@@ -55,6 +59,7 @@ public class MainActivity extends Activity {
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
     private WebView web;
     private UploadServer upload;
+    private static final int REQ_VOICE = 4242;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,6 +98,123 @@ public class MainActivity extends Activity {
         web.requestFocus();
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** The phone page's server: the same address every time (kept in prefs), so the phone's bookmark keeps working. */
+    private synchronized UploadServer ensureUpload() {
+        if (upload != null) return upload;
+        SharedPreferences rp = getSharedPreferences("remote", MODE_PRIVATE);
+        String token = rp.getString("token", null);
+        if (token == null || token.length() < 8) {
+            token = UploadServer.newToken(8);
+            rp.edit().putString("token", token).apply();
+        }
+        upload = new UploadServer(new File(getFilesDir(), "bg"), new File(getFilesDir(), "media"), token, new UploadServer.Listener() {
+            @Override
+            public void onPhoto(File f) {
+                js("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(Uri.fromFile(f).toString()) + ")");
+            }
+
+            @Override
+            public void onMedia(File f) {
+                js("window.abuDanaMedia&&window.abuDanaMedia(" + JSONObject.quote(UploadServer.describe(f)) + ")");
+            }
+
+            @Override
+            public void onCommand(String c) {
+                if (c.startsWith("key:")) remoteKey(c.substring(4));
+                else if (c.startsWith("vol:")) remoteVolume(c.substring(4));
+                else js("window.abuDanaCmd&&window.abuDanaCmd(" + JSONObject.quote(c) + ")");
+            }
+        });
+        return upload;
+    }
+
+    /** Once the phone page has been used, it answers whenever the launcher runs. */
+    private void autoStartRemote() {
+        if (!getSharedPreferences("remote", MODE_PRIVATE).getBoolean("used", false)) return;
+        new Thread(() -> {
+            try {
+                UploadServer u = ensureUpload();
+                if (!u.isRunning()) u.start();
+            } catch (Exception ignored) { }
+        }, "abudana-remote-start").start();
+    }
+
+    private void js(final String code) {
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
+    }
+
+    /** A key from the phone: to whichever screen of this app is in front, else to the TV through the accessibility service. */
+    private void remoteKey(final String k) {
+        runOnUiThread(() -> {
+            if ("home".equals(k)) {
+                HomeWatchService.openLauncher(this, "remote");
+                return;
+            }
+            int code;
+            switch (k) {
+                case "up": code = KeyEvent.KEYCODE_DPAD_UP; break;
+                case "down": code = KeyEvent.KEYCODE_DPAD_DOWN; break;
+                case "left": code = KeyEvent.KEYCODE_DPAD_LEFT; break;
+                case "right": code = KeyEvent.KEYCODE_DPAD_RIGHT; break;
+                case "ok": code = KeyEvent.KEYCODE_DPAD_CENTER; break;
+                case "back": code = KeyEvent.KEYCODE_BACK; break;
+                case "playpause": code = KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE; break;
+                default: return;
+            }
+            Activity a = Front.get();
+            if (a != null) {
+                long t = SystemClock.uptimeMillis();
+                a.dispatchKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0));
+                a.dispatchKeyEvent(new KeyEvent(t, t + 30, KeyEvent.ACTION_UP, code, 0));
+                return;
+            }
+            HomeWatchService.global(k);
+        });
+    }
+
+    private void remoteVolume(String v) {
+        try {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            int dir = "up".equals(v) ? AudioManager.ADJUST_RAISE : "down".equals(v) ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_TOGGLE_MUTE;
+            if (am != null) am.adjustSuggestedStreamVolume(dir, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI);
+        } catch (Exception ignored) { }
+    }
+
+    /** Google's voice input in Arabic; the words go to the page, which turns them into an action. */
+    private void startVoice() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-SA")
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ar-SA")
+                        .putExtra(RecognizerIntent.EXTRA_PROMPT, "قل اللي تبيه")
+                        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+                startActivityForResult(i, REQ_VOICE);
+            } catch (Exception e) {
+                js("window.abuDanaVoiceFail&&window.abuDanaVoiceFail()");
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != REQ_VOICE) return;
+        ArrayList<String> r = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (res == RESULT_OK && r != null && !r.isEmpty()) js("window.abuDanaVoice&&window.abuDanaVoice(" + JSONObject.quote(r.get(0)) + ")");
+    }
+
+    private static ArrayList<String[]> parseList(JSONArray arr) {
+        ArrayList<String[]> list = new ArrayList<>();
+        if (arr == null) return list;
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null) list.add(new String[]{o.optString("t"), o.optString("u"), o.optString("l")});
+        }
+        return list;
     }
 
     private void openExternal(String url) {
@@ -248,6 +370,69 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) { }
         }
 
+        /** Voice input (the mic button on screen, or the remote's search key). */
+        @JavascriptInterface
+        public void voice() {
+            startVoice();
+        }
+
+        /** A followed team's goal or kick-off. Shown over the player when it is in front ("player"), as a toast over
+         *  other apps ("toast"), or left to the page when the launcher itself is in front ("web"). */
+        @JavascriptInterface
+        public String notify(String json) {
+            try {
+                JSONObject o = new JSONObject(json);
+                final String title = o.optString("title"), sub = o.optString("sub");
+                final ArrayList<String[]> offer = parseList(o.optJSONArray("fam"));
+                final int idx = o.optInt("idx", 0);
+                final Activity a = Front.get();
+                if (a instanceof PlayerActivity) {
+                    runOnUiThread(() -> ((PlayerActivity) a).showAlert(title, sub, offer, idx));
+                    return "player";
+                }
+                if (a instanceof MultiActivity) {
+                    runOnUiThread(() -> ((MultiActivity) a).showAlert(title, sub));
+                    return "multi";
+                }
+                if (a == MainActivity.this) return "web";
+                runOnUiThread(() -> Toast.makeText(getApplicationContext(), sub.isEmpty() ? title : title + "\n" + sub, Toast.LENGTH_LONG).show());
+                return "toast";
+            } catch (Exception e) {
+                return "web";
+            }
+        }
+
+        /** Two channels at once: [{fam:[{t,u,l}], idx}, {fam, idx}]. */
+        @JavascriptInterface
+        public void playMulti(String json) {
+            try {
+                JSONArray arr = new JSONArray(json);
+                ArrayList<MultiActivity.Pane> ps = new ArrayList<>();
+                for (int i = 0; i < arr.length() && ps.size() < 2; i++) {
+                    JSONObject o = arr.getJSONObject(i);
+                    MultiActivity.Pane p = new MultiActivity.Pane();
+                    p.fam = parseList(o.optJSONArray("fam"));
+                    p.idx = Math.max(0, Math.min(o.optInt("idx", 0), Math.max(0, p.fam.size() - 1)));
+                    if (!p.fam.isEmpty()) ps.add(p);
+                }
+                if (ps.size() < 2) return;
+                MultiActivity.panes = ps;
+                runOnUiThread(() -> {
+                    PlayerActivity.closeIfOpen();
+                    startActivity(new Intent(MainActivity.this, MultiActivity.class));
+                });
+            } catch (Exception ignored) { }
+        }
+
+        /** A request from the phone that opens something on the home screen: bring it in front (keeping what the page opens). */
+        @JavascriptInterface
+        public void front() {
+            runOnUiThread(() -> {
+                if (Front.get() == MainActivity.this) return;
+                HomeWatchService.openLauncher(MainActivity.this, "cmd");
+            });
+        }
+
         /** Brings this screen back in front of the player so the adhan alert is seen. */
         @JavascriptInterface
         public void adhanFront() {
@@ -390,32 +575,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String startUpload() {
             try {
-                if (upload == null) {
-                    upload = new UploadServer(new File(getFilesDir(), "bg"), new File(getFilesDir(), "media"), new UploadServer.Listener() {
-                        @Override
-                        public void onPhoto(File f) {
-                            final String u = Uri.fromFile(f).toString();
-                            runOnUiThread(() -> {
-                                if (web != null) web.evaluateJavascript("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(u) + ")", null);
-                            });
-                        }
-
-                        @Override
-                        public void onMedia(File f) {
-                            final String j = UploadServer.describe(f);
-                            runOnUiThread(() -> {
-                                if (web != null) web.evaluateJavascript("window.abuDanaMedia&&window.abuDanaMedia(" + JSONObject.quote(j) + ")", null);
-                            });
-                        }
-
-                        @Override
-                        public void onCommand(String c) {
-                            runOnUiThread(() -> {
-                                if (web != null) web.evaluateJavascript("window.abuDanaCmd&&window.abuDanaCmd(" + JSONObject.quote(c) + ")", null);
-                            });
-                        }
-                    });
-                }
+                getSharedPreferences("remote", MODE_PRIVATE).edit().putBoolean("used", true).apply();
+                ensureUpload();
                 String url = upload.start();
                 JSONObject o = new JSONObject();
                 if (url == null) {
@@ -432,10 +593,9 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** Kept for older pages: the phone page's server stays on, since it is the phone remote too. */
         @JavascriptInterface
-        public void stopUpload() {
-            if (upload != null) upload.stop();
-        }
+        public void stopUpload() { }
 
         /** The photos sent from the phone, newest first. */
         @JavascriptInterface
@@ -572,6 +732,11 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        int kc = event.getKeyCode();
+        if (kc == KeyEvent.KEYCODE_SEARCH || kc == KeyEvent.KEYCODE_VOICE_ASSIST || kc == KeyEvent.KEYCODE_ASSIST) {
+            if (event.getAction() == KeyEvent.ACTION_UP) startVoice();
+            return true;
+        }
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             // Back closes the open panel inside the page; on the home screen it does nothing (launcher behaviour)
             if (event.getAction() == KeyEvent.ACTION_UP) {
@@ -585,6 +750,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Front.set(this);
+        autoStartRemote();
         web.onResume();
         web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged();"
                 + "window.abuDanaSettingsRefresh&&window.abuDanaSettingsRefresh()", null);
@@ -595,8 +762,10 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        // right after the auto-launch is switched on, stay on the settings screen to show it worked
-        if (web != null && !"enabled".equals(intent.getStringExtra("why"))) {
+        // right after the auto-launch is switched on, stay on the settings screen to show it worked;
+        // a request from the phone ("cmd") keeps what the page has just opened
+        String why = intent.getStringExtra("why");
+        if (web != null && !"enabled".equals(why) && !"cmd".equals(why)) {
             web.evaluateJavascript("window.abuDanaHome&&window.abuDanaHome()", null);
         }
     }
@@ -609,7 +778,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        // keep timers alive so the adhan alert still fires
+        // keep timers alive so the adhan alert (and goal alerts over the player) still fire
+        Front.clear(this);
         super.onPause();
     }
 }

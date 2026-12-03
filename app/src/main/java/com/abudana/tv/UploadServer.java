@@ -58,7 +58,7 @@ final class UploadServer {
         void onPhoto(File file);
         /** A photo or video shared to show on the TV. */
         void onMedia(File file);
-        /** A remote button on the phone page: prev, next, play or close. */
+        /** From the phone page: prev/next/play/close for the slideshow, key:<k>, vol:<v> or say:<text>. */
         void onCommand(String cmd);
     }
 
@@ -78,15 +78,24 @@ final class UploadServer {
     private volatile boolean running;
     private String url;
 
-    UploadServer(File dir, File mediaDir, Listener listener) {
+    /** The token is the secret part of the address; it is kept between launches so the phone's bookmark keeps working. */
+    UploadServer(File dir, File mediaDir, String token, Listener listener) {
         this.dir = dir;
         this.mediaDir = mediaDir;
         this.listener = listener;
+        this.token = token;
+    }
+
+    static String newToken(int n) {
         String abc = "abcdefghjkmnpqrstuvwxyz23456789";
         SecureRandom r = new SecureRandom();
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 6; i++) sb.append(abc.charAt(r.nextInt(abc.length())));
-        token = sb.toString();
+        for (int i = 0; i < n; i++) sb.append(abc.charAt(r.nextInt(abc.length())));
+        return sb.toString();
+    }
+
+    boolean isRunning() {
+        return running && server != null;
     }
 
     /** Starts listening and returns the address for the phone, or null when the TV has no network address. */
@@ -189,9 +198,14 @@ final class UploadServer {
                 File f = receiveMedia(in, out, len, qs.get("n"), qs.get("t"));
                 if (f != null) listener.onMedia(f);
             } else if ("POST".equals(method) && path.equals(base + "/cmd")) {
-                String c = parseQuery(query).get("c");
+                Map<String, String> qs = parseQuery(query);
+                String c = qs.get("c"), k = qs.get("k"), v = qs.get("v"), t = qs.get("t");
                 json(out, 200);
-                if (c != null && c.matches("prev|next|play|close")) listener.onCommand(c);
+                if (c == null) return;
+                if (c.matches("prev|next|play|close")) listener.onCommand(c);
+                else if ("key".equals(c) && k != null && k.matches("up|down|left|right|ok|back|home|playpause")) listener.onCommand("key:" + k);
+                else if ("vol".equals(c) && v != null && v.matches("up|down|mute")) listener.onCommand("vol:" + v);
+                else if ("say".equals(c) && t != null && !t.trim().isEmpty() && t.length() <= 300) listener.onCommand("say:" + t.trim());
             } else {
                 send(out, 404, "text/plain; charset=utf-8", "Not found".getBytes(StandardCharsets.UTF_8));
             }
@@ -622,19 +636,39 @@ final class UploadServer {
         }
     }
 
-    /** The page the phone sees: share photos and videos to the TV, step through them, or send one photo as the wallpaper. */
+    /** The page the phone sees: a remote for the TV (keys, volume, typing or dictating a request), and sharing photos and videos. */
     private static final String PAGE = """
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أبو دانة TV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0b0f1c">
+<title>ريموت أبو دانة TV</title>
 <style>
 :root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1c;color:#f8f4ea;min-height:100vh;padding:28px 18px 40px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1c;color:#f8f4ea;min-height:100vh;padding:18px 16px 36px}
 .c{max-width:460px;margin:0 auto}
-.b{font-size:15px;color:#f6c76e;margin-bottom:8px;font-weight:700}
-h1{font-size:28px;margin:0 0 6px}
-p{color:#b9b4a8;margin:0 0 20px;line-height:1.6}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.b{font-size:16px;color:#f6c76e;font-weight:700}
+.tabs{display:flex;gap:4px;background:#121829;border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;color:#b9b4a8;font:inherit;font-size:15px;padding:9px 14px;border-radius:10px}
+.tabs button.on{background:#f6c76e;color:#1b1406;font-weight:700}
+.pad{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:22px auto 24px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#1f2843,#121829);box-shadow:inset 0 0 0 1px #2a3350,0 18px 40px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pad button{position:absolute;width:33%;height:33%;border:0;border-radius:50%;background:none;color:#f8f4ea;font-size:28px;display:grid;place-items:center}
+.pad button:active{background:rgba(246,199,110,.2)}
+.pad .u{top:1%;left:33.5%}.pad .d{bottom:1%;left:33.5%}.pad .l{left:1%;top:33.5%}.pad .r{right:1%;top:33.5%}
+.pad .ok{top:33.5%;left:33.5%;background:#f6c76e;color:#1b1406;font-size:20px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.pad .ok:active{background:#ffd98f}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;user-select:none;-webkit-user-select:none}
+.row button{border:0;border-radius:16px;background:#1b2236;color:#f8f4ea;font:inherit;font-size:16px;padding:16px 4px;touch-action:manipulation}
+.row button:active{background:#2a3350}
+.say{display:flex;gap:8px;margin-top:22px}
+.say input{flex:1;min-width:0;border:1px solid #2a3350;border-radius:14px;background:#121829;color:#f8f4ea;font:inherit;font-size:17px;padding:14px}
+.say button{border:0;border-radius:14px;background:#f6c76e;color:#1b1406;font:inherit;font-size:16px;font-weight:700;padding:0 18px}
+.tip{color:#8f8a80;font-size:13.5px;margin-top:8px;line-height:1.7}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex button{border:1px solid #2a3350;background:none;color:#d8d2c4;border-radius:99px;padding:8px 12px;font:inherit;font-size:14px}
+h1{font-size:26px;margin:14px 0 6px}
+p{color:#b9b4a8;margin:0 0 18px;line-height:1.6}
 .pick{display:block;text-align:center;border-radius:20px;padding:22px;background:#f6c76e;color:#1b1406;font-size:20px;font-weight:700;cursor:pointer}
 .it{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:16px;background:#121829}
 .it img,.it video{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#000;flex:none}
@@ -643,27 +677,46 @@ p{color:#b9b4a8;margin:0 0 20px;line-height:1.6}
 .bar{height:6px;border-radius:6px;background:#2a3146;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#f6c76e;transition:width .2s}
 .it .s{font-size:14px;color:#b9b4a8;margin-top:6px}
-.ok .s{color:#4fd18b}.err .s{color:#ff9a8f}.err .bar i{background:#ff9a8f}
+.ok2 .s{color:#4fd18b}.err .s{color:#ff9a8f}.err .bar i{background:#ff9a8f}
 h2{font-size:17px;color:#b9b4a8;font-weight:500;margin:26px 0 10px}
-.rc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.rc button{padding:14px 4px;border:0;border-radius:14px;background:#1b2236;color:#f8f4ea;font-size:15px;font-family:inherit}
-.rc button:active{background:#2a3350}
 .wl{display:block;padding:16px;border:2px dashed #3a4256;border-radius:16px;text-align:center;cursor:pointer;color:#d8d2c4}
 #ws{margin-top:10px;font-size:15px;min-height:1.4em}
 </style></head><body><div class="c">
-<div class="b">أبو دانة TV</div>
+<div class="hd"><div class="b">أبو دانة TV</div><div class="tabs"><button data-t="rc" class="on">ريموت</button><button data-t="sh">صور وفيديو</button></div></div>
+<section id="rc">
+<div class="pad"><button class="u" data-k="up" aria-label="فوق">▲</button><button class="l" data-k="left" aria-label="يسار">◀</button><button class="ok" data-k="ok">OK</button><button class="r" data-k="right" aria-label="يمين">▶</button><button class="d" data-k="down" aria-label="تحت">▼</button></div>
+<div class="row"><button data-k="back">رجوع</button><button data-k="home">الرئيسية</button><button data-k="playpause">تشغيل / إيقاف</button></div>
+<div class="row"><button data-v="down">صوت −</button><button data-v="mute">كتم</button><button data-v="up">صوت +</button></div>
+<form class="say" id="say"><input id="q" type="text" enterkeyhint="send" placeholder="اكتب أو تكلّم: شغّل SSC 1" autocomplete="off"><button>أرسل</button></form>
+<div class="tip">اضغط زر المايك في كيبورد جوالك وتكلّم. وإذا كانت في التلفزيون خانة كتابة مفتوحة (مثل البحث)، الكلام ينكتب فيها.</div>
+<div class="ex"><button>مباريات اليوم</button><button>الحرم المكي</button><button>شغّل SSC 1</button><button>إكس بوكس</button><button>طبخة اليوم</button></div>
+</section>
+<section id="sh" hidden>
 <h1>شارك مع التلفزيون</h1>
-<p>اختر صور أو فيديو من جوالك، وتطلع على شاشة التلفزيون على طول. خلّ الصفحة مفتوحة وأرسل متى ما بغيت.</p>
+<p>اختر صور أو فيديو من جوالك، وتطلع على شاشة التلفزيون على طول. وبالريموت تقلّب بينها.</p>
 <label class="pick">اختر صور أو فيديو<input id="f" type="file" accept="image/*,video/*" multiple hidden></label>
 <div id="list"></div>
-<h2>تحكّم بالعرض</h2>
-<div class="rc"><button data-c="prev">السابق</button><button data-c="play">إيقاف / تشغيل</button><button data-c="next">التالي</button><button data-c="close">إغلاق</button></div>
 <h2>خلفية الشاشة</h2>
 <label class="wl">اختر صورة تصير خلفية الشاشة<input id="w" type="file" accept="image/*" hidden></label>
 <div id="ws"></div>
+</section>
 </div>
 <script>
 var base=location.pathname;while(base.length>1&&base.charAt(base.length-1)==='/')base=base.slice(0,-1);
+function cmd(q){var x=new XMLHttpRequest();x.open('POST',base+'/cmd?'+q);x.send('');}
+function vib(){try{if(navigator.vibrate)navigator.vibrate(12);}catch(e){}}
+[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){var t=b.getAttribute('data-t');
+ [].forEach.call(document.querySelectorAll('.tabs button'),function(x){x.className=x===b?'on':'';});
+ document.getElementById('rc').hidden=t!=='rc';document.getElementById('sh').hidden=t!=='sh';};});
+[].forEach.call(document.querySelectorAll('[data-k]'),function(b){var k=b.getAttribute('data-k'),t1=0,t2=0,arrow=['up','down','left','right'].indexOf(k)>=0;
+ function stop(){clearTimeout(t1);clearInterval(t2);}
+ b.addEventListener('pointerdown',function(e){e.preventDefault();vib();cmd('c=key&k='+k);if(arrow)t1=setTimeout(function(){t2=setInterval(function(){cmd('c=key&k='+k);},150);},450);});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(ev){b.addEventListener(ev,stop);});
+ b.addEventListener('contextmenu',function(e){e.preventDefault();});});
+[].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.addEventListener('pointerdown',function(e){e.preventDefault();vib();cmd('c=vol&v='+b.getAttribute('data-v'));});});
+function say(t){t=(t||'').trim();if(t){vib();cmd('c=say&t='+encodeURIComponent(t));}}
+document.getElementById('say').onsubmit=function(e){e.preventDefault();var q=document.getElementById('q');say(q.value);q.value='';};
+[].forEach.call(document.querySelectorAll('.ex button'),function(b){b.onclick=function(){say(b.textContent);};});
 var queue=[],busy=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;}
 function shrink(fl){return new Promise(function(res,rej){var img=new Image();img.onload=function(){var k=Math.min(1,2560/Math.max(img.naturalWidth,img.naturalHeight));var cv=document.createElement('canvas');cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);cv.toBlob(function(b){b?res(b):rej(new Error('blob'));},'image/jpeg',0.9);};img.onerror=function(){rej(new Error('img'));};img.src=URL.createObjectURL(fl);});}
@@ -676,11 +729,10 @@ function next(){if(busy||!queue.length)return;busy=true;var q=queue.shift();q.s.
  var prep=q.isV?Promise.resolve(q.fl):shrink(q.fl).catch(function(){return q.fl;});
  prep.then(function(body){var t=q.isV?(q.fl.type||'video/mp4'):(body===q.fl?(q.fl.type||'image/jpeg'):'image/jpeg');
    return post(base+'/media?n='+encodeURIComponent(q.fl.name)+'&t='+encodeURIComponent(t),body,function(p){var v=Math.round(p*100);q.i.style.width=v+'%';q.s.textContent='جاري الإرسال… '+v+'٪';});})
- .then(function(){q.i.style.width='100%';q.it.className='it ok';q.s.textContent='وصلت ✓ شوف التلفزيون';})
+ .then(function(){q.i.style.width='100%';q.it.className='it ok2';q.s.textContent='وصلت ✓ شوف التلفزيون';})
  .catch(function(c){q.it.className='it err';q.s.textContent=c===413?'الملف كبير مرة':c===507?'مساحة التلفزيون ما تكفي':c===415?'نوع الملف ما ينفع':'ما وصلت. تأكد إن الجوال والتلفزيون على نفس الواي فاي';})
  .then(function(){busy=false;next();});}
 document.getElementById('f').onchange=function(e){[].slice.call(e.target.files||[]).forEach(add);e.target.value='';};
-[].forEach.call(document.querySelectorAll('.rc button'),function(b){b.onclick=function(){post(base+'/cmd?c='+b.getAttribute('data-c'),'').catch(function(){});};});
 document.getElementById('w').onchange=function(e){var fl=e.target.files&&e.target.files[0];if(!fl)return;var ws=document.getElementById('ws');ws.textContent='جاري الإرسال…';ws.style.color='';
  shrink(fl).catch(function(){return fl;}).then(function(b){return post(base+'/img',b);})
  .then(function(){ws.textContent='صارت خلفية الشاشة ✓';ws.style.color='#4fd18b';}).catch(function(){ws.textContent='ما وصلت. جرّب مرة ثانية';ws.style.color='#ff9a8f';});e.target.value='';};
