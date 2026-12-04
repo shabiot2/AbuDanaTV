@@ -949,7 +949,7 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
       <label>رابط السيرفر<input id="xtS" type="text" inputmode="url" placeholder="http://example.com:8080" spellcheck="false" autocomplete="off"></label>
       <label>اسم المستخدم<input id="xtU" type="text" spellcheck="false" autocomplete="off"></label>
       <label>كلمة المرور<input id="xtP" type="password" autocomplete="off"></label>
-      <div class="lg-msg" id="xtMsg">تقدر تلصق رابط M3U الكامل في خانة السيرفر، ويتعبّى اسم المستخدم وكلمة المرور لحالهم.</div>
+      <div class="lg-msg" id="xtMsg">الصق سطر الاشتراك كامل في خانة السيرفر (أو في صفحة الريموت بجوالك) ويتعبّى اسم المستخدم وكلمة المرور لحالهم.</div>
       <div class="lg-act"><button class="btn pri" id="xtGo" type="submit">دخول</button><button class="btn" type="button" id="xtCancel">رجوع</button></div>
     </form>
   </div>
@@ -2387,17 +2387,30 @@ function renderAcc(){
 function showLogin(){
   $("#ivWrap").hidden=true;$("#ivLogin").hidden=false;
   if(XT){$("#xtS").value=XT.s;$("#xtU").value=XT.u;$("#xtP").value=""}
-  lgMsg("تقدر تلصق رابط M3U الكامل في خانة السيرفر، ويتعبّى اسم المستخدم وكلمة المرور لحالهم.");
+  lgMsg("الصق سطر الاشتراك كامل في خانة السيرفر (أو في صفحة الريموت بجوالك) ويتعبّى اسم المستخدم وكلمة المرور لحالهم.");
   focusEl($("#xtS"));
 }
 function lgMsg(t,cls){const m=$("#xtMsg");m.textContent=t;m.className="lg-msg"+(cls?" "+cls:"")}
+/* the server, and the username and password when they are written in: a get.php link, or a receipt's line glued
+   together («http://host:2095username=…password=…»), with spaces or new lines or nothing between the parts */
 function parseServer(raw,u,p){
-  raw=(raw||"").trim();if(!raw)return null;if(!/^https?:\/\//i.test(raw))raw="http://"+raw;
-  let url;try{url=new URL(raw)}catch(e){return null}
-  const qu=url.searchParams.get("username"),qp=url.searchParams.get("password");
-  return{s:url.origin,u:(qu||u||"").trim(),p:qp||p||"",fromLink:!!(qu&&qp)};
+  raw=String(raw||"").trim();if(!raw)return null;
+  const dec=x=>{try{return decodeURIComponent(x)}catch(e){return x}};
+  const mu=/username=(.+?)(?=[&\s]|password=|type=|output=|$)/i.exec(raw),mp=/password=(.+?)(?=[&\s]|username=|type=|output=|$)/i.exec(raw);
+  const mh=/(?:(https?):\/\/)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9-]*[a-z0-9])(?::(\d{2,5}))?/i.exec(raw);
+  if(!mh)return null;
+  const qu=mu?dec(mu[1]).trim():"",qp=mp?dec(mp[1]).trim():"";
+  return{s:(mh[1]||"http").toLowerCase()+"://"+mh[2].toLowerCase()+(mh[3]?":"+mh[3]:""),u:(qu||u||"").trim(),p:qp||p||"",fromLink:!!(qu&&qp)};
 }
-$("#xtS").addEventListener("input",()=>{const r=parseServer($("#xtS").value);if(r&&r.fromLink){$("#xtU").value=r.u;$("#xtP").value=r.p;lgMsg("تم استخراج اسم المستخدم وكلمة المرور من الرابط ✓","ok")}});
+$("#xtS").addEventListener("input",()=>{const r=parseServer($("#xtS").value);if(r&&r.fromLink){$("#xtS").value=r.s;$("#xtU").value=r.u;$("#xtP").value=r.p;lgMsg("تم استخراج اسم المستخدم وكلمة المرور ✓ اضغط دخول","ok")}});
+/* a subscription line sent from the phone: open the login, fill it, sign in */
+async function xtLoginWith(r){
+  while(layers.length)closeOv();hideAmbient();
+  try{if($("#iptv").hidden)await openIptv("live")}catch(e){}
+  showLogin();$("#xtS").value=r.s;$("#xtU").value=r.u;$("#xtP").value=r.p;
+  toast("وصل اشتراكك من الجوال · جاري الدخول…");
+  $("#xtForm").dispatchEvent(new Event("submit",{cancelable:true}));
+}
 const statusAr=s=>({Expired:"منتهي",Banned:"محظور",Disabled:"موقوف"}[s]||s);
 $("#xtForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -3096,6 +3109,7 @@ function runCommand(raw){
 /* from the phone: into the focused box (the IPTV search, the login), else as a request */
 function sayText(t){
   t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();
+  if(/username=/i.test(t)&&/password=/i.test(t)){const r=parseServer(t);if(r&&r.fromLink){A("front");xtLoginWith(r);return}}
   const ae=document.activeElement;
   if(!ambOn&&ae&&ae.tagName==="INPUT"&&vis(ae)&&document.visibilityState!=="hidden"){ae.value=t;ae.dispatchEvent(new Event("input",{bubbles:true}));toast("«"+t+"»");return}
   runCommand(t);
