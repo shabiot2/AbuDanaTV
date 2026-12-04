@@ -623,6 +623,53 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
 .tv-a::before{content:"";position:absolute;top:-20%;bottom:-20%;right:-45%;width:38%;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));transform:skewX(-18deg)}
 .tv-t:focus .tv-a::before{animation:sheen 1.15s .08s ease-out}
 .tv-badge i{animation:pulse 1.4s ease-in-out infinite}
+/* ---------- live home tiles: what's on now, over the tile's artwork ---------- */
+.tv-live{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:16px 14px 14px;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.46))}
+.tv-t.has-live .tv-live{display:flex}
+.tvl-r{display:flex;align-items:center;gap:12px}
+.tvl-r .tl{width:64px;height:64px;font-size:26px;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
+.tvl-sc .sc2.box>b{min-width:46px;height:46px;font-size:27px;background:rgba(0,0,0,.42)}
+.tvl-sc>b{display:block;font-size:24px;font-weight:700;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.42)}
+.tvl-c{font-size:19px;font-weight:600;color:rgba(255,255,255,.9);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.tv-ps{display:flex;gap:10px;align-items:center}
+.tv-ps img{width:86px;height:129px;object-fit:cover;border-radius:10px;box-shadow:0 12px 22px -8px rgba(0,0,0,.85)}
+.tv-chs{display:flex;gap:12px}
+.tv-chs span{width:84px;height:62px;box-sizing:border-box;padding:8px;border-radius:14px;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(0,0,0,.75)}
+.tv-chs img{max-width:100%;max-height:100%;object-fit:contain}
+/* ---------- weather theme: rain and snow fall straight down, a soft flash in storms ---------- */
+#wxFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wx-l{position:absolute;left:0;top:-1080px;width:100%;height:2160px;background-repeat:repeat;background-size:960px 1080px;will-change:transform;animation:wxfall var(--wxd,1s) linear infinite}
+.wx-l.b{opacity:.6;animation-duration:var(--wxd2,1.7s)}
+@keyframes wxfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,1080px,0)}}
+.wx-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 90% at 62% 0%,rgba(226,234,255,.8),rgba(200,212,255,.22) 60%,rgba(0,0,0,0))}
+.wx-flash.go{animation:wxflash 1s ease-out}
+@keyframes wxflash{0%{opacity:0}6%{opacity:.75}14%{opacity:.08}22%{opacity:.5}44%{opacity:0}100%{opacity:0}}
+.st-wx small{font-size:21px;font-weight:500;color:var(--muted);margin-inline-start:8px}
+#wxTry{gap:9px;flex-wrap:nowrap}
+#wxTry .btn{padding:11px 16px;font-size:22px}
+/* ---------- legible scores, one text face for everything but the big moments ---------- */
+.sc2{display:inline-flex;align-items:center;gap:12px;font-family:var(--ui);font-weight:700;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.sc2>b{font-weight:700}
+.sc2>i{display:block;flex:none;width:16px;height:4px;border-radius:2px;background:currentColor;opacity:.42}
+.sc2 small{font-size:.58em;font-weight:500;color:var(--muted);margin-inline-start:3px}
+.sc2.box{gap:10px}
+.sc2.box>b{min-width:58px;height:58px;padding:0 10px;box-sizing:border-box;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.1);font-size:34px;line-height:1}
+.sc2.box>i{width:12px;opacity:.35}
+.mr-sc{font-family:var(--ui)}
+.mr.live .sc2.box>b{background:rgba(255,255,255,.16)}
+.mr-t.lose~.mr-sc .sc2>b{color:var(--text)}
+.shm-sc{font-family:var(--ui)}
+.shm-sc .sc2.box>b{min-width:62px;height:62px;font-size:36px}
+.sg-sc{display:flex;align-items:center;height:76px;font-family:var(--ui)}
+.sg-sc>b{font-size:44px}
+.sg-sc .sc2.box>b{min-width:58px;height:58px;font-size:34px;background:rgba(255,255,255,.16)}
+.sc2.tk{gap:9px;color:var(--accent);font-size:28px;margin:0 4px}
+.tk-i .sc2>b{background:none;color:inherit;padding:0;border-radius:0;font-size:inherit;font-weight:700}
+.sg-art.match .sc2>b{font-family:var(--ui);line-height:1}
+.sc2.tk>i{width:12px;height:3px}
+.mt-s{font-family:var(--ui);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.m-g{font-family:var(--ui);font-weight:700;letter-spacing:0}
+.vs-k,.c-t,.app-t.more,.mt.sum b,.rec-col h4,.rec-col li.sub,.lib-it b,.lib-sec,.set-h b,.iv-info b,.ep .en,.sh-h b{font-family:var(--ui);font-weight:700;letter-spacing:0}
 /* ---------- voice, my teams, alerts, two matches, the quiet screen ---------- */
 .round.mic svg{color:var(--accent)}
 .mt.fav{box-shadow:inset 0 0 0 2px var(--gild)}
@@ -704,6 +751,7 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
 <canvas id="sky" aria-hidden="true"></canvas>
 <img id="wallImg" alt="" hidden>
 <div id="shade" aria-hidden="true" hidden></div>
+<div id="wxFx" aria-hidden="true" hidden><div class="wx-l a"></div><div class="wx-l b"></div><div class="wx-flash"></div></div>
 <div class="vig" aria-hidden="true"></div>
 <div id="shelfBg" aria-hidden="true"><img alt="" id="shA"><img alt="" id="shB"><div class="sh-tint" id="shTint"></div><div class="sh-scrim"></div></div>
 
@@ -1088,6 +1136,13 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M9 10.5h6M13 8l2.5 2.5L13 13"/></svg><div><b>المصادر</b><span>اختر مدخل إكس بوكس ومدخل الدش مرة وحدة، وبعدها تحوّل لهم بضغطة</span></div></div>
       <div class="row-g"><button class="btn" id="sInX">إكس بوكس: <span id="sInXL">—</span></button><button class="btn" id="sInD">الدش: <span id="sInDL">—</span></button></div>
     </section>
+    <section class="set-card" id="wxCard">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5v1.6M3.4 8H5M4.8 4.8l1.1 1.1M11.2 4.8l-1.1 1.1"/><path d="M5.6 10.4A3.4 3.4 0 1 1 11.4 7"/><path d="M8.5 20h9a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.6 1.1A3.1 3.1 0 0 0 8.5 20z"/></svg><div><b>ثيم الطقس</b><span>الخلفية والألوان تتغيّر مع طقس مدينتك الحين: صحو، غيوم، غبار، مطر، ضباب، رعد. بدون أي حركة يمين ويسار</span></div></div>
+      <p class="set-note" id="wxNowTxt"></p>
+      <div class="row-g"><button class="btn pri" id="wxOn" hidden>فعّل ثيم الطقس</button></div>
+      <div class="row-g" id="wxTry"><button class="btn" data-wx="clear">صحو</button><button class="btn" data-wx="part">غيوم خفيفة</button><button class="btn" data-wx="cloud">غائم</button><button class="btn" data-wx="dust">غبار</button><button class="btn" data-wx="sandstorm">عاصفة غبار</button><button class="btn" data-wx="rain">مطر</button><button class="btn" data-wx="storm">رعد</button><button class="btn" data-wx="fog">ضباب</button><button class="btn" data-wx="hot">حر شديد</button></div>
+      <div class="tg-list"><button class="tg" id="tgWxFx" aria-pressed="true"><span><b>المطر ينزل والبرق يلمع</b><small>وقت المطر والرعد بس، والخلفية نفسها ثابتة</small></span><i></i></button></div>
+    </section>
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.5 3v5.4c0 4.6-3.1 8.4-7.5 10-4.4-1.6-7.5-5.4-7.5-10V5.8z"/><path d="M8.8 12l2.2 2.2 4.4-4.6"/></svg><div><b>فرقي</b><span>تنبيه بالأهداف وبداية المباراة فوق أي شي تشوفه، وتذكير قبلها بعشر دقائق</span></div></div>
       <div class="row-g"><button class="btn pri" id="sTeams">اختر فرقك</button></div>
@@ -1386,15 +1441,74 @@ function liveSky(c){
   const st=[[0,"night"],[F-30,"night"],[F+15,"dawn"],[SR,"rise"],[SR+60,"morn"],[D,"noon"],[A,"asr"],[M-35,"gold"],[M,"set"],[M+30,"dusk"],[I+20,"night"],[1440,"night"]];
   let cols=PAL.night.map(hexRgb);
   for(let i=0;i<st.length-1;i++){const[a,pa]=st[i],[b,pb]=st[i+1];if(mins>=a&&mins<=b){const k=b>a?(mins-a)/(b-a):0;cols=PAL[pa].map((col,j)=>mixC(hexRgb(col),hexRgb(PAL[pb][j]),k));break}}
-  vgrad(c,cols);
   let sa=0;if(mins<F-30||mins>I+20)sa=1;else if(mins<F+15)sa=1-(mins-(F-30))/45;else if(mins>M+15)sa=(mins-(M+15))/Math.max(1,(I+20)-(M+15));
-  stars(c,sa);moon(c,470,40,sa);
-  if(mins>=SR-8&&mins<=M+8){const f=Math.min(1,Math.max(0,(mins-SR)/(M-SR)));sunDisc(c,W-110-f*(W-220),H*.8-Math.sin(Math.PI*f)*H*.62,Math.min(f,1-f)<.12)}
+  // the weather pulls the time-of-day colours toward its own (day colours by day, night colours by night)
+  const kind=wxKind(),wp=WXP[kind],warm=Math.max(0,Math.min(1,Math.max(1-Math.abs(mins-(M-12))/55,1-Math.abs(mins-(SR+12))/55)));
+  if(wp){const tgt=wp[0].map((col,i)=>mixC(hexRgb(col),wp[1]?hexRgb(wp[1][i]):cols[i],sa));cols=cols.map((col,i)=>mixC(col,tgt[i],wp[2]))}
+  vgrad(c,cols);
+  const clearish=kind==="clear"||kind==="hot";
+  stars(c,sa*(clearish?1:kind==="part"?.55:0));
+  moon(c,470,40,sa*(clearish?1:kind==="part"?.85:/^(cloud|fog|dust)$/.test(kind)?.3:0));
+  if(mins>=SR-8&&mins<=M+8){const f=Math.min(1,Math.max(0,(mins-SR)/(M-SR))),x=W-110-f*(W-220),y=H*.8-Math.sin(Math.PI*f)*H*.62,low=Math.min(f,1-f)<.12;
+    if(clearish||kind==="part"){sunDisc(c,x,y,low);if(kind==="hot")glow(c,x,y,430,"rgba(255,236,190,.3)")}
+    else if(kind==="cloud")glow(c,x,y,320,"rgba(255,250,235,.14)");
+    else if(kind==="fog"){glow(c,x,y,170,"rgba(255,255,250,.16)");disc(c,x,y,15,"rgba(255,255,250,.55)")}
+    else if(kind==="dust"){glow(c,x,y,210,"rgba(255,196,120,.22)");disc(c,x,y,17,"rgba(255,230,186,.85)")}
+    else if(kind==="sandstorm")disc(c,x,y,18,"rgba(255,214,160,.28)")}
+  if(kind==="hot")glow(c,W/2,H*.9,640,"rgba(255,186,110,.32)");
   glow(c,W/2,H+70,560,rgb(cols[2],.5));
-  skyline(c,"rgba(0,0,0,.3)");
+  if(/^(part|cloud|rain|storm|snow)$/.test(kind))wxClouds(c,kind,sa,warm);
+  skyline(c,{fog:"rgba(40,44,48,.2)",dust:"rgba(66,40,22,.28)",sandstorm:"rgba(56,32,16,.18)",rain:"rgba(0,0,0,.42)",storm:"rgba(0,0,0,.5)",snow:"rgba(10,16,28,.3)"}[kind]||"rgba(0,0,0,.3)");
+  if(kind==="fog")wxVeil(c,[224,226,224],.02,.2,.52);
+  else if(kind==="dust"){wxVeil(c,[212,158,96],.1,.24,.44);wxGrain(c,520,"255,226,180",.16,5)}
+  else if(kind==="sandstorm"){wxVeil(c,[170,108,56],.34,.5,.66);wxGrain(c,900,"255,214,160",.2,9)}
+  else if(kind==="rain"||kind==="storm"){wxVeil(c,[120,138,160],0,.06,.16);if(!WXFX)wxStreaks(c,kind)}
+  else if(kind==="snow"){wxVeil(c,[236,240,246],0,.1,.3);if(!WXFX)wxStreaks(c,kind)}
+  else if(kind==="hot")wxVeil(c,[255,214,160],0,.05,.18);
+}
+/* weather colours for the sky: [day top→bottom], [night top→bottom or null to keep the night], how far to go */
+const WXP={part:[["#5f8fc4","#9cc0e2","#e4e2d6"],null,.2],
+  cloud:[["#5a6676","#7f8b99","#b4bcc5"],["#0c1018","#151b25","#202834"],.72],
+  fog:[["#5d6469","#8d9496","#c9cbc8"],["#1b1f25","#272c33","#363b41"],.78],
+  dust:[["#6e4f33","#a87a4b","#d9a86c"],["#2b1e14","#47311f","#664629"],.74],
+  sandstorm:[["#5a3720","#8a5530","#b07440"],["#1f140c","#2f1d11","#3f2816"],.9],
+  rain:[["#2c3647","#46546a","#6c7a8e"],["#070b12","#0d141e","#17202c"],.76],
+  storm:[["#1d2331","#2f3746","#465062"],["#04060b","#090d15","#121824"],.86],
+  snow:[["#5f6f84","#95a3b4","#d6dde5"],["#121722","#1e2533","#2c3546"],.72],
+  hot:[["#5a86b5","#b9c0b8","#f2cf98"],["#0b1120","#1a1d2e","#30283a"],.3]};
+/* cloud colours: lit top and shaded base by day, then by night */
+const CLD={part:[[255,255,255],[206,216,230],[92,104,134],[30,38,58]],cloud:[[214,220,228],[146,156,170],[58,66,84],[22,28,40]],
+  rain:[[146,156,170],[78,88,104],[42,50,66],[12,16,26]],storm:[[100,108,124],[36,42,56],[28,34,48],[6,8,14]],snow:[[236,240,246],[178,190,206],[74,84,104],[30,38,54]]};
+function disc(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function wxVeil(c,col,a0,a1,a2){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(col,a0));g.addColorStop(.55,rgb(col,a1));g.addColorStop(1,rgb(col,a2));c.fillStyle=g;c.fillRect(0,0,W,H)}
+function wxGrain(c,n,col,a,seed){const r=rng(seed);
+  for(let i=0;i<n;i++){c.fillStyle=`rgba(${col},${(a*(.3+r()*.7)).toFixed(3)})`;c.fillRect(r()*W,r()*H,.8+r()*1.2,.8+r()*1.2)}
+  for(let i=0;i<40;i++){const y=H*(.35+r()*.6),x=r()*W,w=60+r()*200;c.fillStyle=`rgba(${col},${(a*.35*(.4+r()*.6)).toFixed(3)})`;c.fillRect(x,y,w,1.2)}}
+function wxStreaks(c,kind){const r=rng(9);
+  if(kind==="snow"){for(let i=0;i<160;i++){c.fillStyle=`rgba(255,255,255,${(.35+r()*.5).toFixed(2)})`;c.beginPath();c.arc(r()*W,r()*H,.8+r()*1.6,0,7);c.fill()}return}
+  c.strokeStyle="rgba(210,225,245,.22)";c.lineWidth=.9;c.lineCap="round";c.beginPath();for(let i=0;i<180;i++){const x=r()*W,y=r()*H,l=14+r()*24;c.moveTo(x,y);c.lineTo(x,y+l)}c.stroke()}
+/* one cumulus: bumps along a dome; a shaded pass, then the same bumps lifted and lit from above */
+function cumulus(o,x,y,w,h,top,bot,r){
+  const B=[],n=Math.max(8,Math.round(w/12));
+  for(let i=0;i<n;i++){const t=(i+r()*.8)/n,dome=Math.sin(t*Math.PI),br=h*(.16+.3*dome)*(.75+r()*.5);B.push([x-w/2+t*w,y-h*.12-dome*h*.42*(.6+r()*.5),br])}
+  o.fillStyle=rgb(bot,.94);o.beginPath();B.forEach(([bx,by,br])=>{o.moveTo(bx+br,by+br*.22);o.arc(bx,by+br*.22,br,0,7)});o.rect(x-w/2+h*.25,y-h*.28,w-h*.5,h*.3);o.fill();
+  const g=o.createLinearGradient(0,y-h*1.05,0,y-h*.05);g.addColorStop(0,rgb(top,.98));g.addColorStop(.7,rgb(top,.8));g.addColorStop(1,rgb(top,0));
+  o.fillStyle=g;o.beginPath();B.forEach(([bx,by,br])=>{o.moveTo(bx+br*.84,by-br*.16);o.arc(bx,by-br*.16,br*.84,0,7)});o.fill();
+}
+function wxClouds(c,kind,sa,warm){
+  const P=CLD[kind];let top=mixC(P[0],P[2],sa),bot=mixC(P[1],P[3],sa);
+  if(warm>0&&sa<.9){top=mixC(top,[255,198,164],warm*.5);bot=mixC(bot,[168,112,140],warm*.4)}
+  const off=document.createElement("canvas");off.width=W;off.height=H;const o=off.getContext("2d"),r=rng(kind==="part"?90:55);
+  if(kind==="part")[[150,152,190,60],[455,104,230,66],[720,176,190,52],[880,92,130,40],[300,240,150,40],[610,58,120,34]].forEach(([x,y,w,h])=>cumulus(o,x,y,w,h,top,bot,r));
+  else{ // a deck: the top of the sky closes in, then rows of heavy clouds, darker toward the lower rows
+    const g=o.createLinearGradient(0,0,0,H*.72);g.addColorStop(0,rgb(bot,.96));g.addColorStop(.5,rgb(bot,.6));g.addColorStop(1,rgb(bot,0));o.fillStyle=g;o.fillRect(0,0,W,H);
+    for(let row=0;row<4;row++){const yy=40+row*56,k=row/3;for(let x=-90;x<W+140;x+=120+r()*70)
+      cumulus(o,x,yy+r()*22,200+r()*140,52+r()*30,mixC(top,bot,k*.5),mixC(bot,[0,0,0],k*.22),r)}
+  }
+  c.save();c.filter="blur(2.5px)";c.drawImage(off,0,0,W,H);c.restore();
 }
 const WALLS=[
-  {id:"sky",name:"سماء حية",acc:"#f6c76e",draw:liveSky},
+  {id:"sky",name:"الطقس",acc:"#f6c76e",draw:liveSky},
   {id:"dusk",name:"جبال الغسق",acc:"#f7b6cf",draw:wDusk},
   {id:"desert",name:"فجر الصحراء",acc:"#ffc98a",draw:wDesert},
   {id:"sea",name:"بحر القمر",acc:"#bcd7ff",draw:wSea},
@@ -1421,6 +1535,7 @@ function stageXY(el){let x=0,y=0,e=el;while(e&&e!==stage){x+=e.offsetLeft;y+=e.o
 function glassSync(root){const list=root?[...root.querySelectorAll(".glass")]:$$(".glass");if(root&&root.classList&&root.classList.contains("glass"))list.push(root);
   list.forEach(el=>{if(!el.offsetParent)return;const[x,y]=stageXY(el);el.style.setProperty("--gx",x+"px");el.style.setProperty("--gy",y+"px")})}
 let wallSel=store.get("abudana_wall")||(()=>{const o=store.get("abudana_skin2");return o&&WALLS.some(w=>w.id===o)?"w:"+o:"w:sky"})();
+if(store.get("abudana_wxtheme")!=="1"){store.set("abudana_wxtheme","1");if(wallSel!=="w:sky"){wallSel="w:sky";store.set("abudana_wall","w:sky")}}
 const wallById=id=>WALLS.find(w=>w.id===id)||WALLS[0];
 function drawWallTo(cv,w){const c=cv.getContext("2d");c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.clearRect(0,0,W,H);try{w.draw(c)}catch(e){}c.setTransform(1,0,0,1,0,0)}
 function setAccent(hex){const s=document.documentElement.style;s.setProperty("--accent",hex);s.setProperty("--accent-ink","#15110a")}
@@ -1432,7 +1547,8 @@ function accentFrom(img){try{const cv=document.createElement("canvas");cv.width=
     const w=s*Math.max(0,1-Math.abs(l-.55)*1.8);ax+=Math.cos(h*Math.PI/180)*w;ay+=Math.sin(h*Math.PI/180)*w;ws+=w}
   if(ws<20)return null;return hsl2hex((Math.atan2(ay,ax)*180/Math.PI+360)%360,.78,.76)}catch(e){return null}}
 let imgToken=0;
-function showDrawn(w){imgToken++;wallImg.hidden=true;wallImg.removeAttribute("src");shade.hidden=true;sky.hidden=false;drawWallTo(sky,w);makeBlur(sky);setAccent(w.acc)}
+function showDrawn(w){imgToken++;wallImg.hidden=true;wallImg.removeAttribute("src");shade.hidden=true;sky.hidden=false;drawWallTo(sky,w);makeBlur(sky);
+  const isSky=w.id==="sky";setAccent(isSky?(WX_ACC[wxKind()]||w.acc):w.acc);wxFxSet(isSky?wxKind():null)}
 function showImage(url,onFail){
   const t=++imgToken,im=new Image();
   im.onload=()=>{if(t!==imgToken)return;wallImg.src=url;wallImg.hidden=false;shade.hidden=false;sky.hidden=true;makeBlur(im);setAccent(accentFrom(im)||ACC0)};
@@ -1449,7 +1565,7 @@ async function loadBing(){
   store.set("abudana_bing",JSON.stringify(b));return b;
 }
 function applyWall(sel,save){
-  wallSel=sel;if(save!==false)store.set("abudana_wall",sel);
+  wallSel=sel;if(save!==false)store.set("abudana_wall",sel);if(sel!=="w:sky")wxFxSet(null);
   if(sel.startsWith("w:")){showDrawn(wallById(sel.slice(2)));return}
   if(sel==="bing"){loadBing().then(b=>{if(wallSel!=="bing")return;showImage(b.url,()=>{toast("تعذّر تحميل صورة اليوم");showDrawn(WALLS[0])});updateBingTile(b)})
     .catch(()=>{if(wallSel==="bing"){toast("صورة اليوم تحتاج اتصال بالإنترنت");showDrawn(WALLS[0])}});return}
@@ -1767,6 +1883,9 @@ function logoHtml(t){
   return`<span class="tl">${ini}${okUrl(u)?`<img alt="" src="${attrUrl(u)}">`:""}</span>`;
 }
 function wireLogos(root){root.querySelectorAll(".tl img").forEach(im=>{im.onerror=()=>im.remove();im.onload=()=>im.parentNode&&im.parentNode.classList.add("has")})}
+const arD=x=>{x=String(x==null?"":x);return/[\u0600-\u06FF]/.test(x)?x.replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):x};
+/* two scores with a bar between them: the Arabic zero is a dot, so a dash next to it read as «٢٠٠» */
+const scorePair=(m,cls)=>`<span class="sc2${cls?" "+cls:""}"><b>${scoreHtml(m.home,m)}</b><i></i><b>${scoreHtml(m.away,m)}</b></span>`;
 function scoreHtml(t,m){return played(m)?arNum(t.score||"0")+(t.pen?`<small>(${arNum(t.pen)})</small>`:""):""}
 
 /* home row: live games, then the next ones, then today's results */
@@ -1778,7 +1897,7 @@ function stripList(list){
 function tileHtml(m){
   const[st,k]=mState(m);
   const row=t=>`<span class="mt-r${loses(m,t)?" lose":""}">${logoHtml(t)}<b class="mt-n">${escT(t.ar)}</b><span class="mt-s">${scoreHtml(t,m)}</span></span>`;
-  return`<span class="mt-h"><span class="mt-c">${escT(m.comp)}</span><span class="mst ${k}">${k==="live"?"<i></i>":""}${escT(st)}</span></span>${row(m.home)}${row(m.away)}<span class="mt-ch">${m.ch?TV_SVG+`<span>${escT(m.ch)}</span>`:""}</span>`;
+  return`<span class="mt-h"><span class="mt-c">${escT(arD(m.comp))}</span><span class="mst ${k}">${k==="live"?"<i></i>":""}${escT(st)}</span></span>${row(m.home)}${row(m.away)}<span class="mt-ch">${m.ch?TV_SVG+`<span>${escT(arD(m.ch))}</span>`:""}</span>`;
 }
 function renderStrip(){
   const D=sp.days[0],sec=$("#matchSec"),row=$("#matchRow");
@@ -1807,12 +1926,12 @@ function renderStrip(){
 /* the full list: yesterday / today / tomorrow, grouped by competition */
 function rowHtml(m){
   const[st,k]=mState(m);
-  const sc=played(m)?`<span class="mr-sc"><span>${scoreHtml(m.home,m)}</span><i>-</i><span>${scoreHtml(m.away,m)}</span></span>`
+  const sc=played(m)?`<span class="mr-sc">${scorePair(m,"box")}</span>`
     :`<span class="mr-sc na">${m.t&&m.t<Date.now()&&!m.live?"النتيجة غير متاحة":""}</span>`;
   return`<span class="mr-st"><span class="mst ${k}">${k==="live"?"<i></i>":""}${escT(st)}</span></span>`
     +`<span class="mr-t h${loses(m,m.home)?" lose":""}"><b>${escT(m.home.ar)}</b>${logoHtml(m.home)}</span>${sc}`
     +`<span class="mr-t a${loses(m,m.away)?" lose":""}">${logoHtml(m.away)}<b>${escT(m.away.ar)}</b></span>`
-    +`<span class="mr-ch">${m.ch?TV_SVG+`<span>${escT(m.ch)}</span>`:""}</span><span class="mr-com">${m.com?MIC_SVG+`<span>${escT(m.com)}</span>`:""}</span>`;
+    +`<span class="mr-ch">${m.ch?TV_SVG+`<span>${escT(arD(m.ch))}</span>`:""}</span><span class="mr-com">${m.com?MIC_SVG+`<span>${escT(m.com)}</span>`:""}</span>`;
 }
 function renderMatches(focusKey){
   $$("#mTabs .tab").forEach(t=>t.setAttribute("aria-selected",String(+t.dataset.d===mDay)));
@@ -1832,8 +1951,8 @@ function renderMatches(focusKey){
   }
   box._sig=mDay+":"+list.map(m=>m.key).join("|");box.innerHTML="";
   groups.forEach(g=>{
-    const h=document.createElement("div");h.className="m-g";h.textContent=g.comp;
-    if(g.round){const s=document.createElement("small");s.textContent=g.round;h.appendChild(s)}box.appendChild(h);
+    const h=document.createElement("div");h.className="m-g";h.textContent=arD(g.comp);
+    if(g.round){const s=document.createElement("small");s.textContent=arD(g.round);h.appendChild(s)}box.appendChild(h);
     g.items.sort((a,b)=>(a.t||0)-(b.t||0)).forEach(m=>{const b=document.createElement("button");b.className="mr"+(m.state==="in"?" live":"");
       b.dataset.k=m.key;b.dataset.ok=m.ch&&m.state!=="post"?"1":"0";if(favOf(m))b.classList.add("fav");if(mvFirst&&mvFirst.key===m.key)b.classList.add("mv1");b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>{const x=curMatch(b.dataset.k)||m;if(mvMode)mvPick(x,b);else watchMatch(x)};box.appendChild(b);wireLogos(b)});
   });
@@ -1896,13 +2015,94 @@ async function spTick(){
 }
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden")spTick()});
 
+/* ---------- weather theme: what the sky and the accent show ---------- */
+var wxNow={code:null,day:1,temp:null,cloud:null,vis:null,hum:null,wind:null,dust:null,pm10:null,txt:null,ic:"cloud"};
+var wxForce=null,wxForceT=0,wxPvT=0,wxFxKind,wxFlT=0;
+var WXFX=store.get("abudana_wxfx")!=="0";       // rain and snow falling, the storm flash
+const WX_NAME={clear:"صحو",part:"غيوم خفيفة",cloud:"غائم",fog:"ضباب",dust:"غبار",sandstorm:"عاصفة غبار",rain:"مطر",storm:"رعد ومطر",snow:"ثلج",hot:"حر شديد"};
+const WX_ACC={clear:"#f6c76e",part:"#f4cd88",cloud:"#e6d7b6",fog:"#ebe3cf",dust:"#ffc078",sandstorm:"#ffb066",rain:"#a3d3ff",storm:"#bcb6ff",snow:"#d6edff",hot:"#ffaa5c"};
+/* the weather now in one word (a preview from the settings wins for its half minute, unless real is asked) */
+function wxKind(real){
+  if(!real&&wxForce&&Date.now()<wxForceT)return wxForce;
+  const w=wxNow||{},c=w.code;if(c==null)return"clear";
+  if(c>=95)return"storm";
+  if((c>=71&&c<=77)||c===85||c===86)return"snow";
+  if((c>=51&&c<=67)||(c>=80&&c<=82))return"rain";
+  if(c===45||c===48)return"fog";
+  const d=+w.dust||0,p=+w.pm10||0,v=w.vis==null?1e9:+w.vis,hum=+w.hum||0;
+  if(d>=600||p>=1000||(v<2000&&(d>=150||p>=300)))return"sandstorm";
+  if(d>=200||p>=300||(v<6000&&hum<70))return"dust";
+  if(v<6000)return"fog";
+  if(w.day&&w.temp!=null&&w.temp>=43)return"hot";
+  if(c===3||(w.cloud!=null&&w.cloud>=85))return"cloud";
+  if(c===2||(w.cloud!=null&&w.cloud>=40))return"part";
+  return"clear";
+}
+/* the weather card's words and icon follow the real weather (dust and heat are not in the forecast codes) */
+function wxWords(){
+  if(wxNow.txt==null)return;const k=wxKind(true),t=$("#wxD"),i=$("#wxI");
+  if(k==="dust"||k==="sandstorm"){t.textContent=WX_NAME[k];i.innerHTML=wxIcon("dust",wxNow.day)}
+  else if(k==="fog"&&wxNow.ic!=="fog"){t.textContent="ضباب خفيف";i.innerHTML=wxIcon("fog",wxNow.day)}
+  else if(k==="hot"){t.textContent=wxNow.txt+" · حر شديد";i.innerHTML=wxIcon(wxNow.ic,wxNow.day)}
+  else{t.textContent=wxNow.txt;i.innerHTML=wxIcon(wxNow.ic,wxNow.day)}
+}
+async function loadDust(){
+  const l=curLoc();
+  try{const j=await getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${l.lat.toFixed(3)}&longitude=${l.lng.toFixed(3)}&current=dust,pm10`);
+    const c=j&&j.current;if(!c)return;wxNow.dust=c.dust;wxNow.pm10=c.pm10;wxWords();wxApply()}catch(e){}
+}
+/* paint it: the sky, the accent, the glass, the falling rain */
+function wxApply(){
+  const k=wxKind();try{document.body.dataset.wx=k}catch(e){}
+  if(wallSel==="w:sky"){redrawWall();setAccent(WX_ACC[k]||ACC0);wxFxSet(k)}else wxFxSet(null);
+  try{glassSync()}catch(e){}
+  if(!$("#ovSet").hidden)renderWxSet();
+}
+/* one tile of rain streaks or snowflakes, drawn once and repeated; the layer moves straight down */
+function wxTile(kind,back){
+  const cv=document.createElement("canvas");cv.width=960;cv.height=1080;const c=cv.getContext("2d"),r=rng(back?77:41);
+  if(kind==="snow"){for(let i=0;i<(back?70:100);i++){const x=r()*960,y=r()*1080,rad=back?1.4+r()*1.6:2.2+r()*2.8,a=(back?.5:.85)*(.5+r()*.5);
+      [y,y-1080].forEach(yy=>{c.fillStyle=`rgba(255,255,255,${a.toFixed(2)})`;c.beginPath();c.arc(x,yy,rad,0,7);c.fill()})}}
+  else{const n=back?120:150,l0=back?24:40,l1=back?46:80,al=back?.2:.32;c.lineCap="round";c.lineWidth=back?1.6:2.2;
+    for(let i=0;i<n;i++){const x=r()*960,y=r()*1080,l=l0+r()*(l1-l0),a=al*(.6+r()*.4);
+      [y,y-1080].forEach(yy=>{const g=c.createLinearGradient(0,yy,0,yy+l);g.addColorStop(0,"rgba(200,220,245,0)");g.addColorStop(1,`rgba(220,234,252,${a.toFixed(3)})`);
+        c.strokeStyle=g;c.beginPath();c.moveTo(x,yy);c.lineTo(x,yy+l);c.stroke()})}}
+  return cv.toDataURL("image/png");
+}
+function wxFxSet(kind){
+  const fx=$("#wxFx");if(!fx)return;const k=WXFX&&/^(rain|storm|snow)$/.test(kind||"")?kind:null;
+  if(k===wxFxKind)return;wxFxKind=k;clearTimeout(wxFlT);
+  if(!k){fx.hidden=true;fx.querySelectorAll(".wx-l").forEach(e=>e.style.backgroundImage="");return}
+  const sn=k==="snow";
+  fx.querySelector(".wx-l.a").style.backgroundImage=`url(${wxTile(k,false)})`;fx.querySelector(".wx-l.b").style.backgroundImage=`url(${wxTile(k,true)})`;
+  fx.style.setProperty("--wxd",sn?"14s":k==="storm"?".72s":".95s");fx.style.setProperty("--wxd2",sn?"22s":k==="storm"?"1.15s":"1.6s");
+  fx.hidden=false;if(k==="storm")wxFlash();
+}
+function wxFlash(){clearTimeout(wxFlT);wxFlT=setTimeout(()=>{if(wxFxKind!=="storm")return;
+  if(document.visibilityState!=="hidden"){const f=$("#wxFx .wx-flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}
+  wxFlash()},9000+Math.random()*15000)}
+/* settings: preview any weather for half a minute; switch the falling and the flash off */
+function wxPreview(k){
+  if(wallSel!=="w:sky")applyWall("w:sky");
+  wxForce=k;wxForceT=Date.now()+30e3;clearTimeout(wxPvT);
+  while(layers.length)closeOv();
+  wxApply();toast(`معاينة: ${WX_NAME[k]} · يرجع الطقس الحقيقي بعد ٣٠ ثانية`);
+  wxPvT=setTimeout(()=>{wxForce=null;wxApply()},30e3);
+}
+function renderWxSet(){
+  const on=wallSel==="w:sky";$("#wxOn").hidden=on;$("#tgWxFx").setAttribute("aria-pressed",String(WXFX));
+  const k=wxKind(true),t=txtOf("#wxT"),v=wxNow.vis;
+  $("#wxNowTxt").textContent=wxNow.code==null?"الطقس ما وصل للحين":
+    `الحين في ${curLoc().name}: ${WX_NAME[k]}${t&&t!=="—"?" "+t:""}${v!=null&&v<10000?` · الرؤية ${AR(Math.max(1,Math.round(v/1000)))} كم`:""}${on?"":" · ثيم الطقس مو مفعّل"}`;
+}
+
 /* ---------- weather (now + 4 days) ---------- */
 const WX={0:["صحو","sun"],1:["صحو غالباً","sun"],2:["غائم جزئياً","part"],3:["غائم","cloud"],45:["ضباب","fog"],48:["ضباب","fog"],51:["رذاذ خفيف","rain"],53:["رذاذ","rain"],55:["رذاذ كثيف","rain"],56:["رذاذ متجمد","rain"],57:["رذاذ متجمد","rain"],61:["مطر خفيف","rain"],63:["مطر","rain"],65:["مطر غزير","rain"],66:["مطر متجمد","rain"],67:["مطر متجمد","rain"],71:["ثلج خفيف","snow"],73:["ثلج","snow"],75:["ثلج كثيف","snow"],77:["حبات ثلج","snow"],80:["زخات مطر","rain"],81:["زخات مطر","rain"],82:["زخات غزيرة","rain"],85:["زخات ثلج","snow"],86:["زخات ثلج","snow"],95:["عاصفة رعدية","storm"],96:["عاصفة وبرد","storm"],99:["عاصفة وبرد","storm"]};
 function wxIcon(kind,day){
   const cloud='<path d="M18 48h28a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11.5 11.5 0 0 0 18 48z"/>';
   const sunS='<circle cx="32" cy="32" r="11"/><path d="M32 9v6M32 49v6M9 32h6M49 32h6M15.7 15.7l4.2 4.2M44.1 44.1l4.2 4.2M15.7 48.3l4.2-4.2M44.1 19.9l4.2-4.2"/>';
   const moonS='<path d="M40 12a20 20 0 1 0 13 30A16 16 0 0 1 40 12z"/>';
-  const g={sun:day?sunS:moonS,part:(day?'<circle cx="42" cy="20" r="8"/><path d="M42 6v3M54 20h3M51.5 10.5l-2 2"/>':'<path d="M44 8a10 10 0 1 0 8 15 8 8 0 0 1-8-15z"/>')+cloud,cloud,fog:'<path d="M10 24h44M6 34h50M12 44h40M18 54h28"/>',
+  const g={sun:day?sunS:moonS,part:(day?'<circle cx="42" cy="20" r="8"/><path d="M42 6v3M54 20h3M51.5 10.5l-2 2"/>':'<path d="M44 8a10 10 0 1 0 8 15 8 8 0 0 1-8-15z"/>')+cloud,cloud,fog:'<path d="M10 24h44M6 34h50M12 44h40M18 54h28"/>',dust:'<circle cx="36" cy="21" r="9"/><path d="M8 36h38M14 45h42M8 54h30"/>',
     rain:'<g transform="translate(0 -6)">'+cloud+'</g><path d="M24 50l-3 8M34 50l-3 8M44 50l-3 8"/>',snow:'<g transform="translate(0 -6)">'+cloud+'</g><path d="M24 52v.1M34 56v.1M44 52v.1"/>',
     storm:'<g transform="translate(0 -6)">'+cloud+'</g><path d="M34 44l-6 10h8l-5 9"/>'}[kind]||cloud;
   return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${g}</svg>`;
@@ -1910,13 +2110,15 @@ function wxIcon(kind,day){
 $("#wxI").innerHTML=wxIcon("part",true);
 async function loadWeather(){
   const l=curLoc();$("#wxC").textContent=l.name;
-  try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(3)}&longitude=${l.lng.toFixed(3)}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4`);
+  try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(3)}&longitude=${l.lng.toFixed(3)}&current=temperature_2m,weather_code,is_day,cloud_cover,visibility,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4`);
     const c=j.current,w=WX[c.weather_code]||["—","cloud"];
+    Object.assign(wxNow,{code:c.weather_code,day:c.is_day,temp:c.temperature_2m,cloud:c.cloud_cover,vis:c.visibility,hum:c.relative_humidity_2m,wind:c.wind_speed_10m,txt:w[0],ic:w[1]});
     $("#wxT").textContent=AR(Math.round(c.temperature_2m))+"°";$("#wxD").textContent=w[0];$("#wxI").innerHTML=wxIcon(w[1],c.is_day);
     const d=j.daily,box=$("#wxDays");box.innerHTML="";
     for(let i=0;i<Math.min(4,d.time.length);i++){const ww=WX[d.weather_code[i]]||["","cloud"],dt=new Date(d.time[i]+"T12:00:00");
       const lb=i===0?"اليوم":i===1?"غداً":dt.toLocaleDateString("ar-SA",{weekday:"long"});
       box.insertAdjacentHTML("beforeend",`<div class="wd"><span>${lb}</span>${wxIcon(ww[1],true)}<b>${AR(Math.round(d.temperature_2m_max[i]))}°<small> ${AR(Math.round(d.temperature_2m_min[i]))}°</small></b></div>`)}
+    wxWords();wxApply();loadDust();
   }catch(e){if($("#wxT").textContent==="—"){$("#wxD").textContent=isApp?"تعذّر جلب الطقس":"الطقس يظهر في التطبيق";}}
 }
 
@@ -2479,13 +2681,14 @@ let LAYOUT=store.get("abudana_layout")||"atv",shelfMode="haram",shCur=null,shFli
 const TINT={live:"linear-gradient(120deg,rgba(150,24,62,.55),rgba(0,0,0,0) 70%)",movies:"linear-gradient(120deg,rgba(84,48,180,.55),rgba(0,0,0,0) 70%)",
   series:"linear-gradient(120deg,rgba(10,112,122,.55),rgba(0,0,0,0) 70%)",xbox:"linear-gradient(120deg,rgba(30,96,40,.6),rgba(0,0,0,0) 70%)",
   dish:"linear-gradient(120deg,rgba(30,64,130,.6),rgba(0,0,0,0) 70%)",match:"linear-gradient(120deg,rgba(18,96,60,.5),rgba(0,0,0,0) 70%)"};
+const TILE_ART={match:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tastS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020c07"/><stop offset=".55" stop-color="#08261a"/><stop offset="1" stop-color="#0c3b25"/></linearGradient><linearGradient id="tastP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7a4b"/><stop offset="1" stop-color="#0d5634"/></linearGradient><radialGradient id="tastL"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".22" stop-color="#fff2c6" stop-opacity=".42"/><stop offset="1" stop-color="#fff2c6" stop-opacity="0"/></radialGradient><linearGradient id="tastC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".16"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs><rect width="306" height="184" fill="url(#tastS)"/><path d="M0 74h306v30H0z" fill="#0a2318"/><g fill="#ffe9b0" opacity=".28"><circle cx="20" cy="84" r="1"/><circle cx="44" cy="90" r="1"/><circle cx="66" cy="82" r="1"/><circle cx="92" cy="92" r="1"/><circle cx="118" cy="86" r="1"/><circle cx="140" cy="94" r="1"/><circle cx="166" cy="84" r="1"/><circle cx="190" cy="90" r="1"/><circle cx="214" cy="82" r="1"/><circle cx="238" cy="93" r="1"/><circle cx="262" cy="86" r="1"/><circle cx="286" cy="91" r="1"/></g><path d="M30 30L70 100h12L42 30zM276 30l-40 70h-12l40-70z" fill="url(#tastC)"/><path d="M70 100h166l110 84H-40z" fill="url(#tastP)"/><path d="M98 100h28l-37 84h-56zM153 100h27l40 84h-56zM208 100h28l84 84h-56z" fill="#fff" opacity=".05"/><g fill="none" stroke="#e6ffef" stroke-opacity=".72" stroke-width="1.5"><path d="M70 100h166M70 100l-110 84M236 100l110 84M30.7 130h244.6M113 100l-3 10h86l-3-10"/><ellipse cx="153" cy="130" rx="40" ry="10"/></g><g fill="#0b2a1c"><rect x="28" y="30" width="3" height="70"/><rect x="275" y="30" width="3" height="70"/></g><g fill="#eaf6ee"><rect x="17" y="22" width="25" height="9" rx="2"/><rect x="264" y="22" width="25" height="9" rx="2"/></g><circle cx="29.5" cy="26" r="46" fill="url(#tastL)"/><circle cx="276.5" cy="26" r="46" fill="url(#tastL)"/></svg>',movies:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tacnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0a44"/><stop offset="1" stop-color="#080220"/></linearGradient><radialGradient id="tacnG" cx=".5" cy=".28" r=".62"><stop offset="0" stop-color="#9d84ff" stop-opacity=".5"/><stop offset="1" stop-color="#9d84ff" stop-opacity="0"/></radialGradient><linearGradient id="tacnS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7b0"/><stop offset=".6" stop-color="#e99bb8"/><stop offset="1" stop-color="#8f76ea"/></linearGradient><linearGradient id="tacnC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d0f6e"/><stop offset=".5" stop-color="#6a2aa8"/><stop offset="1" stop-color="#3d0f6e"/></linearGradient><linearGradient id="tacnP" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cbbcff" stop-opacity=".2"/><stop offset="1" stop-color="#cbbcff" stop-opacity="0"/></linearGradient></defs><rect width="306" height="184" fill="url(#tacnB)"/><rect width="306" height="184" fill="url(#tacnG)"/><path d="M146 184l-82-80h178l-82 80z" fill="url(#tacnP)"/><rect x="66" y="26" width="174" height="78" rx="5" fill="url(#tacnS)"/><path d="M66 86c26-14 44-6 62-16s34-14 54-4 36 4 58-6v40H66z" fill="#5b3f9e" opacity=".85"/><path d="M66 94c34-8 60 2 88-6s52-2 86-8v28H66z" fill="#3d2878"/><circle cx="196" cy="48" r="9" fill="#fff4dc" opacity=".9"/><path d="M0 0h58c-6 40 6 92-6 184H0z" fill="url(#tacnC)"/><path d="M306 0h-58c6 40-6 92 6 184h52z" fill="url(#tacnC)"/><g stroke="#2a0850" stroke-width="2" opacity=".6"><path d="M18 0c-4 60 4 120-2 184M38 0c-5 60 5 120-3 184M288 0c4 60-4 120 2 184M268 0c5 60-5 120 3 184"/></g><path d="M0 0h306v12c-46 8-104 4-153 9C104 17 46 20 0 12z" fill="#4c1784"/><g fill="#06011a"><path d="M20 160q14-14 28 0v24H20zM56 160q14-14 28 0v24H56zM92 160q14-14 28 0v24H92zM128 160q14-14 28 0v24h-28zM164 160q14-14 28 0v24h-28zM200 160q14-14 28 0v24h-28zM236 160q14-14 28 0v24h-28zM272 160q14-14 28 0v24h-28z"/></g><g fill="none" stroke="#a48cff" stroke-opacity=".35" stroke-width="1.2"><path d="M20 160q14-14 28 0M56 160q14-14 28 0M92 160q14-14 28 0M128 160q14-14 28 0M164 160q14-14 28 0M200 160q14-14 28 0M236 160q14-14 28 0M272 160q14-14 28 0"/></g></svg>',series:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tasrB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d5b63"/><stop offset="1" stop-color="#03191e"/></linearGradient><radialGradient id="tasrG" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#5fe0d8" stop-opacity=".3"/><stop offset="1" stop-color="#5fe0d8" stop-opacity="0"/></radialGradient><linearGradient id="tasrF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3e6e"/><stop offset=".62" stop-color="#d97f73"/><stop offset="1" stop-color="#f6c18a"/></linearGradient></defs><rect width="306" height="184" fill="url(#tasrB)"/><rect width="306" height="184" fill="url(#tasrG)"/><rect x="88" y="44" width="136" height="84" rx="11" fill="#0a3f46" transform="rotate(-10 156 86)"/><rect x="88" y="44" width="136" height="84" rx="11" fill="#13707a" transform="rotate(-4 156 86)"/><g transform="rotate(3 156 88)"><rect x="86" y="48" width="140" height="86" rx="11" fill="url(#tasrF)"/><path d="M86 116c20-10 36-4 54-12s34-6 50 0 26 0 36-4v23a11 11 0 0 1-11 11H97a11 11 0 0 1-11-11z" fill="#2a1d3a" opacity=".85"/><circle cx="190" cy="68" r="7" fill="#fff3d6"/><circle cx="156" cy="90" r="17" fill="#000" opacity=".35"/><path d="M151 81l14 9-14 9z" fill="#fff"/><rect x="98" y="124" width="116" height="4" rx="2" fill="#fff" opacity=".28"/><rect x="98" y="124" width="64" height="4" rx="2" fill="#fff"/></g></svg>',live:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="talvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14030a"/><stop offset=".6" stop-color="#3b0818"/><stop offset="1" stop-color="#5e0f27"/></linearGradient><radialGradient id="talvR"><stop offset="0" stop-color="#ff5470" stop-opacity=".95"/><stop offset=".3" stop-color="#ff5470" stop-opacity=".35"/><stop offset="1" stop-color="#ff5470" stop-opacity="0"/></radialGradient></defs><rect width="306" height="184" fill="url(#talvB)"/><g fill="none" stroke="#ffd3dd" stroke-linecap="round" stroke-width="2.4"><path d="M129 40a28 28 0 0 1 0-28M177 12a28 28 0 0 1 0 28" stroke-opacity=".75"/><path d="M114 50a44 44 0 0 1 0-48M192 2a44 44 0 0 1 0 48" stroke-opacity=".45"/><path d="M99 60a62 62 0 0 1 0-68M207-8a62 62 0 0 1 0 68" stroke-opacity=".22"/></g><g fill="none" stroke="#ffc9d6" stroke-width="2.2" stroke-linejoin="round"><path d="M153 28l-24 132M153 28l24 132"/><path d="M146 66h14M140 98h26M134 130h38M146 66l20 32M160 66l-20 32M140 98l32 32M166 98l-32 32"/></g><circle cx="153" cy="26" r="24" fill="url(#talvR)"/><circle cx="153" cy="26" r="4.5" fill="#ff6a83"/><g fill="#0c0206"><path d="M0 184v-26h22v-10h30v14h20v-22h26v44zM196 184v-30h24v-16h30v20h18v-12h38v38z"/><path d="M98 184v-18h14a12 12 0 0 1 24 0h10v18z"/><rect x="232" y="104" width="7" height="40"/><path d="M229 104l6.5-12 6.5 12z"/></g><g fill="#ffcf7a" opacity=".75"><rect x="8" y="166" width="3" height="4"/><rect x="30" y="156" width="3" height="4"/><rect x="40" y="166" width="3" height="4"/><rect x="80" y="152" width="3" height="4"/><rect x="204" y="162" width="3" height="4"/><rect x="214" y="152" width="3" height="4"/><rect x="258" y="166" width="3" height="4"/><rect x="286" y="160" width="3" height="4"/></g></svg>'};
 (function dockArt(){
   const art=$("#cHaram .art");
   if(art)$("#tHaram .tv-a").innerHTML=art.outerHTML.replace('viewBox="0 0 640 292" preserveAspectRatio="xMinYMid slice"','viewBox="6 20 330 250" preserveAspectRatio="xMidYMid slice"')
     .replace(/id="(hgl|kfr|ksd)"/g,'id="$1T"').replace(/url\(#(hgl|kfr|ksd)\)/g,"url(#$1T)")+'<span class="tv-badge"><i></i>مباشر</span>';
-  [["Live","live"],["Movies","movies"],["Series","series"]].forEach(([n])=>{const ic=$("#c"+n+" .ic");if(ic)$("#t"+n+" .tv-a").innerHTML=ic.outerHTML});
+  $("#tLive .tv-a").innerHTML=TILE_ART.live;$("#tMovies .tv-a").innerHTML=TILE_ART.movies;$("#tSeries .tv-a").innerHTML=TILE_ART.series;
   const fi=$("#cFood .ic");if(fi)$("#tFood .tv-a").insertAdjacentHTML("beforeend",fi.outerHTML);
-  $("#tMatch .tv-a").innerHTML=BALL_SVG+'<span class="tv-badge" id="tMatchB" hidden></span>';
+  $("#tMatch .tv-a").innerHTML=TILE_ART.match+'<span class="tv-badge" id="tMatchB" hidden></span>';
 })();
 function shelfBg(url,tint){
   const t=$("#shTint");if(tint)t.style.background=tint;t.classList.toggle("on",!!tint);
@@ -2499,7 +2702,7 @@ function shelfBg(url,tint){
 function matchShelf(){
   const D=sp.days[0],list=D&&D.list?stripList(D.list).filter(m=>m.state!=="post").slice(0,3):[],live=D&&D.list?D.list.filter(m=>m.state==="in").length:0;
   const row=m=>{const[st,k]=mState(m),t=(x,h)=>`<span class="shm-t${h?" h":""}">${h?`<span>${escT(x.ar)}</span>${logoHtml(x)}`:`${logoHtml(x)}<span>${escT(x.ar)}</span>`}</span>`;
-    return`<div class="shm-r${k==="live"?" live":""}"><span class="shm-st">${k==="live"?`<b>${escT(st)}</b>`:escT(st)}</span>${t(m.home,true)}<span class="shm-sc">${played(m)?`${scoreHtml(m.home,m)} - ${scoreHtml(m.away,m)}`:"×"}</span>${t(m.away)}<span class="shm-ch">${m.ch?TV_SVG+`<span>${escT(m.ch)}</span>`:""}</span></div>`};
+    return`<div class="shm-r${k==="live"?" live":""}"><span class="shm-st">${k==="live"?`<b>${escT(st)}</b>`:escT(st)}</span>${t(m.home,true)}<span class="shm-sc">${played(m)?scorePair(m,"box"):"×"}</span>${t(m.away)}<span class="shm-ch">${m.ch?TV_SVG+`<span>${escT(arD(m.ch))}</span>`:""}</span></div>`};
   return{k:"مباريات اليوم",t:live?`${AR(live)} ${live>2?"مباريات":"مباراة"} مباشرة الآن`:list.length?"الجاية اليوم":"ما فيه مباريات باقية اليوم",
     s:list.length?"":"اضغط OK لنتائج اليوم وجدول بكرة",m:list.map(row).join("")};
 }
@@ -2533,7 +2736,7 @@ function syncTop(){
   if(LAYOUT!=="atv")return;
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html)e.innerHTML=v;else e.textContent=v}};
   set("#stT",(txtOf("#clkT")+" "+txtOf("#clkA")).trim());
-  set("#stWx",($("#wxI").innerHTML||"")+`<span>${esc(txtOf("#wxT"))}</span>`,true);
+  const wk=wxKind(true);set("#stWx",($("#wxI").innerHTML||"")+`<span>${esc(txtOf("#wxT"))}</span>`+(wxNow.code!=null&&wk!=="clear"&&wk!=="part"?`<small>${esc(WX_NAME[wk])}</small>`:""),true);
   const nm=txtOf("#nextName");set("#stP",nm&&nm!=="…"?`${nm} بعد ${txtOf("#cd")}`:"");
   const D=sp.days[0],live=D&&D.list?D.list.filter(m=>m.state==="in").length:0,bd=$("#tMatchB");
   if(bd){bd.hidden=!live;set("#tMatchB",live?`<i></i>${AR(live)} مباشر`:"",true)}
@@ -2613,10 +2816,10 @@ if(mediaOk())loadMedia();
 var tkSig="";
 function tickerItems(){
   const D=sp.days[0];if(!D||!D.list||!D.list.length)return[];
-  const now=Date.now(),L=D.list,nm=x=>escT(x.ar),sc=m=>`<em>${scoreHtml(m.home,m)} - ${scoreHtml(m.away,m)}</em>`,out=[];
-  L.filter(m=>m.state==="in").forEach(m=>out.push(`<span class="tk-i"><b>${escT(mState(m)[0])}</b><small>${escT(m.comp)}</small>${nm(m.home)} ${sc(m)} ${nm(m.away)}</span>`));
-  L.filter(m=>m.state==="pre"&&m.t>now-6e5).sort((a,b)=>a.t-b.t).slice(0,8).forEach(m=>out.push(`<span class="tk-i"><span class="up">${escT(mState(m)[0])}</span><small>${escT(m.comp)}</small>${nm(m.home)} × ${nm(m.away)}${m.ch?`<small>· ${escT(m.ch)}</small>`:""}</span>`));
-  L.filter(m=>m.state==="post"&&played(m)).slice(-10).reverse().forEach(m=>out.push(`<span class="tk-i"><small>${escT(mState(m)[0])} · ${escT(m.comp)}</small>${nm(m.home)} ${sc(m)} ${nm(m.away)}</span>`));
+  const now=Date.now(),L=D.list,nm=x=>escT(x.ar),sc=m=>scorePair(m,"tk"),out=[];
+  L.filter(m=>m.state==="in").forEach(m=>out.push(`<span class="tk-i"><b>${escT(mState(m)[0])}</b><small>${escT(arD(m.comp))}</small>${nm(m.home)} ${sc(m)} ${nm(m.away)}</span>`));
+  L.filter(m=>m.state==="pre"&&m.t>now-6e5).sort((a,b)=>a.t-b.t).slice(0,8).forEach(m=>out.push(`<span class="tk-i"><span class="up">${escT(mState(m)[0])}</span><small>${escT(arD(m.comp))}</small>${nm(m.home)} × ${nm(m.away)}${m.ch?`<small>· ${escT(arD(m.ch))}</small>`:""}</span>`));
+  L.filter(m=>m.state==="post"&&played(m)).slice(-10).reverse().forEach(m=>out.push(`<span class="tk-i"><small>${escT(mState(m)[0])} · ${escT(arD(m.comp))}</small>${nm(m.home)} ${sc(m)} ${nm(m.away)}</span>`));
   return out;
 }
 function syncTicker(){try{
@@ -2644,7 +2847,7 @@ async function fetchNewMovies(){
     newMovies={day,who:XT.u,items};store.set("abudana_new",JSON.stringify(newMovies));sugSig="";
   }catch(e){}
 }
-function matchArt(m){return`<span class="sg-art match">${logoHtml(m.home)}<b>${played(m)?`${scoreHtml(m.home,m)} - ${scoreHtml(m.away,m)}`:"×"}</b>${logoHtml(m.away)}</span>`}
+function matchArt(m){return`<span class="sg-art match">${logoHtml(m.home)}<span class="sg-sc">${played(m)?scorePair(m,"box"):"<b>×</b>"}</span>${logoHtml(m.away)}</span>`}
 let haramSvg="";
 function haramArt(){if(!haramSvg){const a=$("#cHaram .art");haramSvg=a?a.outerHTML.replace('preserveAspectRatio="xMinYMid slice"','preserveAspectRatio="xMidYMid slice"').replace(/id="(hgl|kfr|ksd)"/g,'id="$1S"').replace(/url\(#(hgl|kfr|ksd)\)/g,"url(#$1S)"):""}return`<span class="sg-art haram">${haramSvg}</span>`}
 function buildSug(){
@@ -2654,9 +2857,9 @@ function buildSug(){
   else if(lastP&&now-lastP.t<20*60e3)S.push({k:"haram",why:`صلاة ${escT(lastP.n)} الحين`,t:"الحرم المكي مباشر",s:"قناة القرآن الكريم",art:haramArt(),go:()=>$("#cHaram").click()});
   const fk=new Set();
   L.filter(m=>m.ch&&favOf(m)&&(m.state==="in"||(m.state!=="post"&&m.t&&m.t>now-6e5&&m.t-now<8*3600e3))).sort((a,b)=>(b.state==="in")-(a.state==="in")||a.t-b.t).slice(0,2)
-    .forEach(m=>{fk.add(m.key);S.push({k:"m:"+m.key,live:m.state==="in",why:(m.state==="in"?"<i></i>":"")+"فريقك · "+escT(mState(m)[0]),t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)})});
-  L.filter(m=>m.state==="in"&&m.ch&&!fk.has(m.key)).slice(0,3).forEach(m=>S.push({k:"m:"+m.key,live:true,why:`<i></i>مباشر · ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
-  L.filter(m=>m.state==="pre"&&m.ch&&!fk.has(m.key)&&m.t>now&&m.t-now<90*60e3).sort((a,b)=>a.t-b.t).slice(0,2).forEach(m=>S.push({k:"m:"+m.key,why:`يبدأ ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(m.ch)} · ${escT(m.comp)}`,art:matchArt(m),go:()=>watchMatch(m)}));
+    .forEach(m=>{fk.add(m.key);S.push({k:"m:"+m.key,live:m.state==="in",why:(m.state==="in"?"<i></i>":"")+"فريقك · "+escT(mState(m)[0]),t:vs(m),s:`${escT(arD(m.ch))} · ${escT(arD(m.comp))}`,art:matchArt(m),go:()=>watchMatch(m)})});
+  L.filter(m=>m.state==="in"&&m.ch&&!fk.has(m.key)).slice(0,3).forEach(m=>S.push({k:"m:"+m.key,live:true,why:`<i></i>مباشر · ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(arD(m.ch))} · ${escT(arD(m.comp))}`,art:matchArt(m),go:()=>watchMatch(m)}));
+  L.filter(m=>m.state==="pre"&&m.ch&&!fk.has(m.key)&&m.t>now&&m.t-now<90*60e3).sort((a,b)=>a.t-b.t).slice(0,2).forEach(m=>S.push({k:"m:"+m.key,why:`يبدأ ${escT(mState(m)[0])}`,t:vs(m),s:`${escT(arD(m.ch))} · ${escT(arD(m.comp))}`,art:matchArt(m),go:()=>watchMatch(m)}));
   recent.filter(x=>x.sec!=="live").slice(0,2).forEach(it=>S.push({k:"r:"+keyOf(it),why:"كمّل المشاهدة",t:escT(it.name),s:it.sec==="movie"?"فيلم":"مسلسل",po:it.icon,go:()=>playList([it],0,false)}));
   const lc=recent.find(x=>x.sec==="live");
   if(lc)S.push({k:"r:"+keyOf(lc),why:"قناتك الأخيرة",t:escT(lc.name),s:"IPTV · بث مباشر",logo:lc.icon,go:()=>{const l=recent.filter(x=>x.sec==="live");playList(l,l.indexOf(lc),true)}});
@@ -2680,14 +2883,49 @@ function renderSug(){
   $("#sugSub").textContent=S.some(x=>x.live)?"مباريات شغالة الحين على قنواتك":"على حسب وقتك ومشاهداتك";
   if(keys===sugKeys){[...row.children].forEach((b,i)=>{const x=S[i];b.onclick=x.go;const w=b.querySelector(".sg-why"),t=b.querySelector(".sg-t"),z=b.querySelector(".sg-s");
     if(w&&w.innerHTML!==x.why)w.innerHTML=x.why;if(t&&t.innerHTML!==x.t)t.innerHTML=x.t;if(z&&z.innerHTML!==(x.s||""))z.innerHTML=x.s||"";
-    const sc=b.querySelector(".sg-art.match b");if(sc&&x.art){const m=/<b>(.*?)<\/b>/.exec(x.art);if(m&&sc.innerHTML!==m[1])sc.innerHTML=m[1]}});return}
+    const sc=b.querySelector(".sg-sc");if(sc&&x.art){const tmp=document.createElement("div");tmp.innerHTML=x.art;const n=tmp.querySelector(".sg-sc");if(n&&sc.innerHTML!==n.innerHTML)sc.innerHTML=n.innerHTML}});return}
   sugKeys=keys;const fk=row.contains(document.activeElement)?document.activeElement.dataset.k:null;
   row.innerHTML="";S.forEach(x=>row.appendChild(sugCard(x)));wireLogos(row);
   if(fk){const f=[...row.children].find(b=>b.dataset.k===fk);if(f)focusEl(f)}
 }
 
+/* ---------- live tiles ---------- */
+var newSeries=jget("abudana_news",null),newSAt=0;
+async function fetchNewSeries(){
+  if(!XT||!XT.u||Date.now()-newSAt<36e5)return;newSAt=Date.now();const day=new Date().toDateString();
+  if(newSeries&&newSeries.day===day&&newSeries.who===XT.u)return;
+  try{const cats=await getJSON(api("get_series_categories"));if(!Array.isArray(cats)||!cats.length)return;
+    const pick=cats.filter(c=>/new|recent|latest|جديد|حديث|أحدث|رمضان|2026|2025/i.test(String(c.category_name||""))).slice(0,2),use=pick.length?pick:cats.slice(0,1);
+    let all=[];for(const c of use){const j=await getJSON(api("get_series","&category_id="+encodeURIComponent(c.category_id)));if(Array.isArray(j))all=all.concat(j)}
+    const items=all.filter(x=>x&&x.cover).sort((a,b)=>(+b.last_modified||0)-(+a.last_modified||0)).slice(0,8).map(x=>({id:x.series_id,name:String(x.name||""),icon:x.cover}));
+    newSeries={day,who:XT.u,items};store.set("abudana_news",JSON.stringify(newSeries));
+  }catch(e){}
+}
+function setLive(sel,html){
+  const t=$(sel);if(!t)return;const a=t.querySelector(".tv-a");let box=a.querySelector(".tv-live");
+  if(!box){box=document.createElement("span");box.className="tv-live";a.appendChild(box)}
+  if(box._v===html)return;box._v=html;box.innerHTML=html;t.classList.toggle("has-live",!!html);wireLogos(box);
+  const pics=[...box.querySelectorAll(".tv-ps img,.tv-chs img")];
+  pics.forEach(im=>im.onerror=()=>{(im.closest(".tv-chs span")||im).remove();if(!box.querySelector(".tv-ps img,.tv-chs img"))t.classList.remove("has-live")});
+}
+function dockLive(){
+  if(LAYOUT!=="atv")return;
+  // the game on now (my teams first), else the next one today
+  const D=sp.days[0],L=D&&D.list?D.list:[],now=Date.now();
+  const live=L.filter(m=>m.state==="in"),soon=L.filter(m=>m.state==="pre"&&m.t&&m.t>now-6e5&&m.t-now<4*3600e3&&!/POSTPONED|CANCEL/.test(m.status||"")).sort((a,b)=>a.t-b.t);
+  const m=[...live.filter(x=>favOf(x)),...soon.filter(x=>favOf(x)&&x.t-now<90*60e3),...live,...soon][0];
+  setLive("#tMatch",m?`<span class="tvl-r">${logoHtml(m.home)}<span class="tvl-sc">${played(m)?scorePair(m,"box"):`<b>${escT(fmtT(new Date(m.t)))}</b>`}</span>${logoHtml(m.away)}</span><span class="tvl-c">${escT(arD(m.comp))}</span>`:"");
+  // the newest posters in the subscription
+  const mine=o=>o&&Array.isArray(o.items)&&XT&&o.who===XT.u?o.items.filter(x=>okUrl(x.icon)).slice(0,3):[];
+  const strip=list=>list.length>=2?`<span class="tv-ps">${list.map(x=>`<img alt="" src="${attrUrl(x.icon)}">`).join("")}</span>`:"";
+  setLive("#tMovies",strip(mine(newMovies)));setLive("#tSeries",strip(mine(newSeries)));
+  // the channels watched last
+  const ch=XT?recent.filter(x=>x.sec==="live"&&okUrl(x.icon)).slice(0,3):[];
+  setLive("#tLive",ch.length?`<span class="tv-chs">${ch.map(x=>`<span><img alt="" src="${attrUrl(x.icon)}"></span>`).join("")}</span>`:"");
+}
+
 let tkN=0;
-setInterval(()=>{syncTop();syncTicker();try{ambIdle()}catch(e){}if(++tkN%5===1){renderSug();fetchNewMovies()}},1000);
+setInterval(()=>{syncTop();syncTicker();try{ambIdle()}catch(e){}if(++tkN%5===1){renderSug();try{dockLive()}catch(e){}fetchNewMovies();fetchNewSeries()}},1000);
 document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),2600);
 $("#cHaram").onclick=openLive;
 $("#cLive").onclick=()=>openIptv("live");
@@ -2709,7 +2947,7 @@ function renderSettings(){
   $("#autoOff").hidden=on;$("#autoOn").hidden=!on;
   $("#tgBoot").setAttribute("aria-pressed",String(!st||st.boot!==false));
   $("#tgHome").setAttribute("aria-pressed",String(!st||st.home!==false));
-  renderLayoutBtns();renderInputsUI();renderTeamsSet();renderAmbBtns();
+  renderLayoutBtns();renderInputsUI();renderTeamsSet();renderAmbBtns();renderWxSet();
   $("#sVer").textContent=(st&&st.ver?"الإصدار \u2066"+st.ver+"\u2069 · ":"")+"دقة العرض \u2066"+screenRes()+"\u2069";
   const ae=document.activeElement;if(!$("#ovSet").hidden&&!(ae&&$("#ovSet").contains(ae)&&vis(ae)))focusEl(on?$("#tgBoot"):$("#sEnable"));
 }
@@ -3078,6 +3316,10 @@ $$("#ambBtns [data-amb]").forEach(b=>b.onclick=()=>{AMB_MIN=+b.dataset.amb;store
   toast(AMB_MIN?`تطلع الشاشة الهادئة بعد ${AR(AMB_MIN)} ${AMB_MIN>2&&AMB_MIN<11?"دقائق":"دقيقة"} بدون استخدام`:"وقفت الشاشة الهادئة")});
 $("#sAmbTry").onclick=()=>showAmbient();
 $("#sRemote").onclick=openMedia;
+
+$$("#wxTry [data-wx]").forEach(b=>b.onclick=()=>wxPreview(b.dataset.wx));
+$("#wxOn").onclick=()=>{applyWall("w:sky");renderWxSet();toast("تفعّل ثيم الطقس")};
+$("#tgWxFx").onclick=()=>{WXFX=!WXFX;store.set("abudana_wxfx",WXFX?"1":"0");wxFxKind=undefined;wxApply();renderWxSet()};
 
 /* ---------- clock tick ---------- */
 function tick(force){
