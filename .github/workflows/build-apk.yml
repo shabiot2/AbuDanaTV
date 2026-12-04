@@ -31,6 +31,7 @@ jobs:
           curl -fsSL "$base/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf" -o $d/ReadexPro.ttf || echo "ReadexPro not found"
           curl -fsSL "$base/reemkufi/ReemKufi%5Bwght%5D.ttf" -o $d/ReemKufi.ttf || echo "ReemKufi not found"
           curl -fsSL "$base/arefruqaa/ArefRuqaa-Bold.ttf" -o $d/ArefRuqaa-Bold.ttf || echo "ArefRuqaa not found"
+          curl -fsSL "$base/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf" -o $d/BalooBhaijaan2.ttf || echo "BalooBhaijaan2 not found"
           find $d -type f -size -2k -delete
           ls -l $d
 

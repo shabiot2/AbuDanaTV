@@ -12,6 +12,7 @@
 @font-face{font-family:"AD Ruqaa";src:url("fonts/ArefRuqaa-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:"AD Naskh";src:url("fonts/Amiri-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"AD Quran";src:url("fonts/AmiriQuran.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"AD Baloo";src:url("fonts/BalooBhaijaan2.ttf") format("truetype");font-weight:400 800;font-display:swap}
 :root{
   --accent:#f6c76e; --accent-ink:#1b1406;
   --glass:rgba(9,12,22,.64); --glass-2:rgba(8,11,20,.8); --edge:rgba(255,255,255,.15);
@@ -743,6 +744,273 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
 .amb-w svg{width:46px;height:46px}
 .amb.night .amb-x{filter:brightness(.74)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- the three new looks (Figma: «أبو دانة TV — أشكال حديثة») ----------
+   body.lg زجاج: liquid glass over the live sky · body.xp أشكال: expressive shapes · body.cn سينما: the Haram full screen.
+   All three keep body.atv: the dock and its live tiles, the shelf logic and the rows below stay as they were. */
+:root{--rnd:"AD Baloo","Baloo Bhaijaan 2","Readex Pro",Tahoma,sans-serif}
+.hart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lg-main,.xp-main,.cn-hero,.tv-x,.tv-cm,.tv-dn,.cn-art,#cnArt,.brand .b-tv{display:none}
+body.lg .brand svg,body.xp .brand svg,body.cn .brand svg,body.lg .brand small,body.xp .brand small,body.cn .brand small{display:none}
+body.lg .brand,body.xp .brand,body.cn .brand{gap:14px}
+body.lg .brand b,body.xp .brand b,body.cn .brand b{font-size:58px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+body.cn .brand b{font-size:54px}
+body.lg .brand .b-tv,body.xp .brand .b-tv,body.cn .brand .b-tv{display:block;font-family:var(--ui);font-weight:600;font-size:26px;color:rgba(255,255,255,.8)}
+body.xp .brand .b-tv{font-family:var(--rnd);font-weight:700;font-size:28px;color:rgba(255,255,255,.75)}
+body.lg #home,body.xp #home{padding:44px 96px 40px}
+body.lg .top,body.xp .top{height:84px}
+body.cn #home{padding:42px 96px 40px}
+body.lg .shelf,body.xp .shelf,body.lg #shelfBg,body.xp #shelfBg{display:none}
+body.intro .lg-main>*,body.intro .xp-main>*,body.intro .cn-hero>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+body.intro .lg-main>:nth-child(2),body.intro .xp-main>:nth-child(2),body.intro .cn-hero>:nth-child(2){animation-delay:.07s}
+body.intro .xp-main>:nth-child(3),body.intro .cn-hero>:nth-child(3){animation-delay:.14s}
+body.intro .xp-main>:nth-child(4),body.intro .cn-hero>:nth-child(4){animation-delay:.21s}
+body.intro .xp-main>:nth-child(n+5){animation-delay:.28s}
+
+/* زجاج: panels are a frosted copy of the live sky with a bright rim, lighter than the dashboard glass */
+body.lg .lq.glass{--tn:rgba(255,255,255,0);background-color:transparent;
+  background-image:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 34%,rgba(255,255,255,0) 60%),linear-gradient(var(--tn),var(--tn)),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),linear-gradient(rgba(26,14,8,.2),rgba(26,14,8,.2)),var(--blur,none);
+  background-size:auto,auto,auto,auto,1920px 1080px;background-position:0 0,0 0,0 0,0 0,calc(var(--gx) * -1) calc(var(--gy) * -1);background-repeat:no-repeat;
+  border:1.5px solid rgba(255,255,255,.24);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),0 22px 44px -18px rgba(0,0,0,.5)}
+body.lg .lq.glass:focus{outline:none;transform:scale(1.03);border-color:rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 46px rgba(255,227,191,.42),0 30px 56px -20px rgba(0,0,0,.7);z-index:3}
+body.lg .actions{gap:20px;align-items:center}
+body.lg .round{width:76px;height:76px}
+body.lg .round svg{width:34px;height:34px}
+body.lg .round.mic svg{color:#FFF6EA}
+body.lg .round.lq.glass:focus{transform:scale(1.06)}
+body.lg .st-now{height:76px;box-sizing:border-box;padding:0 26px;border-radius:38px;margin:0;gap:0;font-size:30px;font-weight:400;color:#FFF6EA}
+body.lg .st-now #stP,body.lg .st-now #stT{display:none}
+body.lg .st-wx{gap:14px}
+body.lg .st-wx svg{width:36px;height:36px;color:#FFF6EA}
+body.lg .st-wx span{order:2;font-size:34px;font-weight:500}
+body.lg .st-wx small{order:1;font-size:30px;font-weight:400;color:rgba(255,246,234,.86);margin:0}
+body.lg .lg-main{display:flex;justify-content:space-between;align-items:flex-start;height:590px;margin-top:22px;color:#FFF6EA}
+.lg-now{width:660px;display:flex;flex-direction:column;align-items:flex-start}
+.lg-clock{display:flex;align-items:baseline;gap:16px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.lg-clock span{font-size:196px;font-weight:200;line-height:1;font-variant-numeric:tabular-nums}
+.lg-clock small{font-size:58px;font-weight:300;color:rgba(255,246,234,.72)}
+.lg-date{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:2px 0 34px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.lg-date b{font-size:36px;font-weight:400}
+.lg-date span{font-size:29px;font-weight:300;color:rgba(255,246,234,.7)}
+.lg-card{all:unset;position:relative;box-sizing:border-box;width:660px;min-height:100px;padding:18px 28px;border-radius:40px;display:flex;align-items:center;justify-content:space-between;color:#FFF6EA;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.lg-card[hidden]{display:none}
+.lg-pr{margin-bottom:18px}
+.lg-ri{display:flex;align-items:center;gap:24px}
+.lg-ring{width:96px;height:96px;flex:none}
+.lg-ring circle{fill:none;stroke-width:8.64}
+.lg-ring .t{stroke:rgba(255,255,255,.18)}
+.lg-ring .p{stroke:var(--accent);transform:rotate(-90deg);transform-origin:48px 48px}
+.lg-ring .m{fill:none;stroke:var(--accent);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.lg-pn{display:flex;flex-direction:column;align-items:flex-start}
+.lg-pn b{font-size:42px;font-weight:600;line-height:1.25}
+.lg-pn small{font-size:28px;font-weight:300;color:rgba(255,246,234,.82)}
+.lg-pt{font-size:40px;font-weight:300;color:rgba(255,246,234,.92)}
+.lg-m{cursor:pointer}
+.lg-sc{display:flex;align-items:center;gap:18px}
+.lg-sc b{font-size:34px;font-weight:600;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-sc b.a{font-weight:500;color:rgba(255,246,234,.9)}
+.lg-sc .bx{display:flex;gap:8px}
+.lg-sc .bx i{font-style:normal;width:62px;height:66px;box-sizing:border-box;border-radius:18px;display:grid;place-items:center;font-size:40px;font-weight:600;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.28)}
+.lg-sc .bx small{font-size:.5em}
+.lg-sc .vs{font-size:34px;opacity:.6}
+.lg-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:150px}
+.lg-min{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:500;white-space:nowrap}
+.lg-min i{width:14px;height:14px;border-radius:50%;background:#FF4D5A;box-shadow:0 0 12px rgba(255,77,90,.8)}
+.lg-meta small{font-size:24px;font-weight:300;color:rgba(255,246,234,.75);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-day{padding:16px 26px}
+.lg-day .d,.xp-day .d,.pray-l .d{display:flex;flex-direction:column;align-items:center}
+.lg-day .d{padding:8px 18px;border-radius:24px}
+.lg-day .d b{font-size:26px;font-weight:400}
+.lg-day .d span{font-size:30px;font-weight:300}
+.lg-day .d.past{opacity:.5}
+.lg-day .d.nx{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px var(--accent)}
+.lg-day .d.nx b{color:var(--accent);font-weight:600}
+.lg-day .d.nx span{font-weight:600}
+.lg-win{all:unset;cursor:pointer;box-sizing:border-box;position:relative;width:1000px;height:590px;border-radius:52px;padding:14px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+body.lg .lg-win.lq.glass:focus{transform:scale(1.015)}
+.lg-view{position:relative;display:block;width:972px;height:562px;border-radius:40px;overflow:hidden;background:#000}
+.lg-scrim{position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(180deg,rgba(13,8,5,0),rgba(13,8,5,.55) 45%,rgba(13,8,5,.93))}
+.lg-wt{position:absolute;right:40px;bottom:34px;display:flex;flex-direction:column;align-items:flex-start}
+.lg-wt b{font-size:46px;font-weight:600;line-height:1.3}
+.lg-wt small{font-size:28px;font-weight:300;color:rgba(255,246,234,.82)}
+.lg-live{position:absolute;top:30px;right:32px;height:50px;box-sizing:border-box;padding:0 20px;border-radius:25px;display:flex;align-items:center;gap:10px;font-size:25px;font-weight:500;background:rgba(206,44,56,.62);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.lg-live i{width:12px;height:12px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+body.lg .dock-sec{margin-top:58px}
+body.lg .dock{gap:34px;padding:26px 34px 70px;margin:-26px -34px -44px}
+body.lg .tv-t{flex:0 0 250px;height:186px;border-radius:50px}
+body.lg .tv-a>svg,body.lg .tv-a>img.thumb,body.lg .tv-t .tv-live,body.lg .tv-t .tv-badge,body.lg .tv-a::before{display:none}
+body.lg .tv-a.lq.glass{--tn:rgba(var(--lt),.26)}
+body.lg .tv-x{display:block;position:absolute;top:30px;left:0;right:0;height:72px}
+body.lg .tv-shp{display:none}
+body.lg .tv-ic{display:block;width:72px;height:72px;margin:0 auto;color:#FFF6EA}
+body.lg .tv-l{top:auto;bottom:26px;left:6px;right:6px;opacity:1;font-size:30px;font-weight:500;color:#FFF6EA;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+body.lg .tv-t:focus{transform:scale(1.1)}
+body.lg .tv-t:focus .tv-a.lq.glass{--tn:rgba(var(--lt),.5);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 1.5px rgba(255,255,255,.95),0 0 48px 4px rgba(255,227,191,.42),0 30px 50px -20px rgba(0,0,0,.6)}
+body.lg .tv-t:focus::after{content:attr(data-hint);position:absolute;top:calc(100% + 12px);left:-60px;right:-60px;text-align:center;font-size:21px;font-weight:300;color:rgba(255,246,234,.75);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+/* أشكال: a flat night, each tile shaped by what it is, the next prayer as a big countdown */
+body.xp #stage{background:#1B1736;--blur:none!important}
+body.xp #sky,body.xp #wallImg,body.xp #shade,body.xp .vig,body.xp #bWall,body.xp .st-now{display:none!important}
+body.xp .actions{gap:20px;align-items:center}
+body.xp .round.glass{width:76px;height:76px;background:#302A5A;border:0;box-shadow:none}
+body.xp .round.glass:focus{box-shadow:0 0 0 4px #fff}
+body.xp .round svg,body.xp .round.mic svg{width:34px;height:34px;color:#fff}
+body.xp .xp-main{display:block;position:relative;height:600px;margin-top:22px;font-family:var(--rnd);color:#fff}
+.xp-arch{all:unset;cursor:pointer;position:absolute;top:0;right:0;width:460px;height:600px;border-radius:230px 230px 56px 56px;overflow:hidden;background:#0B0D18;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.xp-arch:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 6px #1B1736,0 0 0 11px #fff}
+.xp-scrim{position:absolute;left:0;right:0;bottom:0;height:280px;background:linear-gradient(180deg,rgba(11,13,24,0),rgba(11,13,24,.92))}
+.xp-live{position:absolute;top:74px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 22px;border-radius:30px;background:#FF4D5A;font-size:26px;font-weight:700;white-space:nowrap}
+.xp-live i{width:12px;height:12px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+.xp-at{position:absolute;left:0;right:0;bottom:40px;display:flex;flex-direction:column;align-items:center}
+.xp-at b{font-size:46px;font-weight:700;line-height:1.3}
+.xp-at small{font-size:28px;font-weight:500;color:rgba(255,255,255,.8)}
+.xp-pray{position:absolute;top:20px;right:504px;width:560px;height:560px}
+.xp-pray svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xp-pray .d{fill:#F7C76C}
+.xp-pray .w{fill:none;stroke:#2B1A00;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.xp-pray .k{fill:none;stroke:rgba(43,26,0,.2);stroke-width:13;stroke-linecap:round}
+.xp-cd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:20px;color:#2B1A00}
+.xp-cd b{font-size:44px;font-weight:700;line-height:1.3}
+.xp-cd span{font-size:220px;font-weight:800;line-height:.92;font-variant-numeric:tabular-nums}
+.xp-cd span.hm{font-size:150px;line-height:1.1}
+.xp-cd small{font-size:34px;font-weight:600;color:rgba(43,26,0,.85)}
+.xp-cd em{font-style:normal;font-size:30px;font-weight:500;color:rgba(43,26,0,.6)}
+.xp-clock{position:absolute;top:0;right:1104px;display:flex;flex-direction:column;align-items:flex-start}
+.xp-time{display:flex;align-items:baseline;gap:12px}
+.xp-time b{font-size:150px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.xp-time.long b{font-size:126px}
+.xp-time small{font-size:46px;font-weight:600;color:rgba(255,255,255,.7)}
+.xp-clock>span{font-size:34px;font-weight:600}
+.xp-clock .xp-h{font-size:28px;font-weight:500;color:rgba(255,255,255,.65)}
+.xp-wx{position:absolute;top:0;left:0;width:250px;height:250px;--wf:#EBC08F;--wi:#4A2B12}
+.xp-wx>svg{position:absolute;inset:0;width:100%;height:100%}
+.xp-wx path{fill:var(--wf)}
+.xp-wc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:6px;color:var(--wi)}
+.xp-wc .ic svg{width:46px;height:46px;display:block}
+.xp-wc b{font-size:70px;font-weight:800;line-height:1}
+.xp-wc small{font-size:30px;font-weight:700;opacity:.8}
+.xp-chip{position:absolute;top:320px;right:1104px;display:flex;align-items:center;gap:10px;padding:6px 22px;border-radius:28px;background:#302A5A;color:rgba(255,255,255,.9);font-size:26px;font-weight:600;white-space:nowrap}
+.xp-chip:empty{display:none}
+.xp-chip i{width:12px;height:12px;border-radius:50%;background:#FF4D5A}
+.xp-pill{all:unset;box-sizing:border-box;position:absolute;top:390px;left:0;width:624px;height:196px;border-radius:98px;display:flex;align-items:center;justify-content:space-between;padding:0 40px 0 22px;background:#8FE3B0;color:#06331C;font-family:var(--rnd);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.xp-pill[hidden]{display:none}
+.xp-pill:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 6px #1B1736,0 0 0 11px #fff}
+.xp-min{width:118px;height:118px;border-radius:50%;background:#06331C;color:#8FE3B0;display:grid;place-items:center;font-size:44px;font-weight:800;flex:none;white-space:nowrap}
+.xp-min.t{font-size:28px}
+.xp-sl{display:flex;align-items:center;gap:14px}
+.xp-sl b{font-size:44px;font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp-sl b.a{font-size:38px;font-weight:600;opacity:.85}
+.xp-sl .bx{display:flex;gap:8px}
+.xp-sl .bx i{font-style:normal;width:70px;height:78px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:52px;font-weight:800}
+.xp-sl .bx small{font-size:.45em}
+.xp-sl .vs{font-size:44px;font-weight:800;opacity:.6}
+.xp-day{background:#C7B0FF;color:#2B1366;padding:0 34px;cursor:default}
+.xp-day .d{padding:12px 16px;border-radius:40px}
+.xp-day .d b{font-size:26px;font-weight:700}
+.xp-day .d span{font-size:32px;font-weight:800}
+.xp-day .d.past{opacity:.55}
+.xp-day .d.nx{background:#2B1366;color:#C7B0FF}
+body.xp .dock-sec{margin-top:36px}
+body.xp .dock{gap:138px;padding:30px 103px 76px 34px;margin:-30px -34px -40px}
+body.xp .tv-t{flex:0 0 150px;height:150px;border-radius:0;font-family:var(--rnd)}
+body.xp .tv-a{overflow:visible;background:none;box-shadow:none;isolation:auto}
+body.xp .tv-a>svg,body.xp .tv-a>img.thumb,body.xp .tv-t .tv-live,body.xp .tv-t .tv-badge,body.xp .tv-a::before,body.xp .tv-a::after{display:none}
+body.xp .tv-x{display:block;position:absolute;inset:0}
+body.xp .tv-shp{position:absolute;inset:0;width:150px;height:150px;overflow:visible}
+body.xp .tv-shp .f{fill:var(--sf)}
+body.xp .tv-shp .r{fill:none;stroke:#fff;stroke-width:5;opacity:0}
+body.xp .tv-ic{position:absolute;left:42px;top:48px;width:66px;height:66px;color:var(--si)}
+body.xp .tv-l{top:calc(100% + 14px);opacity:1;font-size:30px;font-weight:600;color:#fff;text-shadow:none}
+body.xp .tv-t:focus{transform:scale(1.12)}
+body.xp .tv-t:focus .tv-a{box-shadow:none}
+body.xp .tv-t:focus .tv-shp .r{opacity:1}
+
+/* سينما: the Haram fills the screen; the shelf follows the rail as in the Apple TV layout */
+body.cn #stage{background:#050407;--blur:none!important}
+body.cn #sky,body.cn #wallImg,body.cn #shade,body.cn .vig,body.cn #bWall{display:none!important}
+body.cn #cnArt{display:block;opacity:0;transition:opacity .6s ease}
+body.cn.sh-haram:not(.below) #cnArt{opacity:1}
+body.cn .sh-scrim{background:linear-gradient(90deg,rgba(5,4,7,0) 0%,rgba(5,4,7,0) 33%,rgba(5,4,7,.7) 50%,rgba(5,4,7,.9) 64%,rgba(5,4,7,.95) 100%),linear-gradient(180deg,rgba(5,4,7,.85) 0%,rgba(5,4,7,0) 23%),linear-gradient(180deg,rgba(5,4,7,0) 53.7%,rgba(5,4,7,.72) 74.5%,rgba(5,4,7,.96) 100%)}
+body.cn .actions{gap:18px;align-items:center}
+body.cn .round.glass{width:64px;height:64px;box-sizing:border-box;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);box-shadow:none}
+body.cn .round.glass:focus{box-shadow:0 0 0 4px #fff}
+body.cn .round svg,body.cn .round.mic svg{width:28px;height:28px;color:#fff}
+body.cn .st-now{gap:26px;font-size:30px;font-weight:400}
+body.cn .st-now b{display:flex;align-items:center;font-size:40px;font-weight:300}
+body.cn .st-pr{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.9);font-weight:400}
+body.cn #home.m-haram .st-pr{opacity:1}
+body.cn .st-wx{color:rgba(255,255,255,.9)}
+body.cn .st-wx svg{width:30px;height:30px;color:#fff}
+body.cn .st-wx span{order:2}
+body.cn .st-wx small{order:1;font-size:30px;font-weight:400;color:rgba(255,255,255,.9);margin:0}
+body.cn .st-wx::before,body.cn .st-now b::before{content:"";order:-1;width:2px;height:30px;background:rgba(255,255,255,.28);margin-inline-end:26px}
+.st-ring{width:34px;height:34px;flex:none}
+.st-ring circle{fill:none;stroke-width:4.76;stroke:rgba(255,255,255,.22)}
+.st-ring .p{stroke:#F2C46D;transform:rotate(-90deg);transform-origin:17px 17px}
+body.cn .shelf{height:698px;box-sizing:border-box;justify-content:flex-start;gap:0;padding:86px 0 0;max-width:1100px}
+body.cn.sh-haram .shelf{display:none}
+body.cn.sh-haram .cn-hero{display:flex}
+body.cn .sh-k{font-size:30px;font-weight:400;color:rgba(255,255,255,.86)}
+body.cn .sh-t{font-size:150px;line-height:1.15;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+body.cn .shelf[data-mode="match"] .sh-t{font-size:96px}
+body.cn .sh-s{font-size:32px;font-weight:300;color:rgba(255,255,255,.84);line-height:1.5;margin-top:10px}
+.cn-hero{height:698px;box-sizing:border-box;padding-top:86px;flex-direction:column;align-items:flex-start;color:#fff}
+.cn-on{display:flex;align-items:center;gap:14px;font-size:30px;color:rgba(255,255,255,.86)}
+.cn-live{display:flex;align-items:center;gap:9px;padding:5px 18px;border-radius:22px;background:#E5353F;color:#fff;font-size:25px;font-weight:500}
+.cn-live i{width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
+.cn-t{margin:0;font-family:var(--disp);font-weight:700;font-size:176px;line-height:1.18;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.cn-s{margin:22px 0 40px;display:flex;flex-direction:column;align-items:flex-start;font-size:32px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.84)}
+.cn-btns{display:flex;gap:20px}
+.cn-b{all:unset;cursor:pointer;height:80px;box-sizing:border-box;padding:0 36px;border-radius:40px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:500;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26);transition:transform .16s ease-out,background-color .16s,color .16s}
+.cn-b svg{width:30px;height:30px;flex:none}
+.cn-b.pri{padding:0 44px;font-size:32px;font-weight:600}
+.cn-b.pri svg{width:28px;height:28px}
+.cn-b:focus{outline:none;background:#fff;color:#120D08;box-shadow:0 0 40px 2px rgba(255,231,181,.45);transform:scale(1.04)}
+body.cn .dock-sec{margin-top:0}
+body.cn .dock{gap:24px;padding:26px 34px 74px;margin:-26px -34px -48px}
+body.cn .tv-t{flex:0 0 268px;height:151px;border-radius:22px}
+body.cn .tv-a>svg:not(.art){width:72px;height:72px}
+body.cn .tv-l{top:calc(100% + 14px);opacity:.7;font-size:26px;font-weight:400}
+body.cn .tv-t:focus{transform:scale(1.1)}
+body.cn .tv-t:focus .tv-l{opacity:1;font-weight:600}
+body.cn .tv-t:focus .tv-a{box-shadow:0 0 0 4px #fff,0 0 44px rgba(255,231,181,.38)}
+body.cn .tv-t.sel .tv-a{box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+body.cn .tv-t.sel .tv-l{opacity:.88}
+body.cn #tHaram .tv-a>svg.art,body.cn #tHaram .tv-badge,body.cn #tMatch.has-cm .tv-live,body.cn #tMatch.has-cm .tv-badge{display:none}
+body.cn .cn-art{display:block}
+body.cn .tv-cm{display:block;position:absolute;inset:0;z-index:2}
+.tv-cm:empty{display:none!important}
+.cm-sc{position:absolute;left:0;right:0;bottom:0;height:80px;box-sizing:border-box;padding-bottom:12px;display:flex;align-items:flex-end;justify-content:center;gap:8px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85));font-size:21px;color:#fff}
+.cm-sc b{font-weight:600;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-sc b.a{font-weight:500;opacity:.9}
+.cm-sc .bx{display:flex;gap:6px}
+.cm-sc .bx i{font-style:normal;width:30px;height:32px;border-radius:8px;background:#fff;color:#0C2A1B;display:grid;place-items:center;font-weight:600}
+.cm-sc .bx small{font-size:.6em}
+.cm-min{position:absolute;top:12px;right:12px;padding:3px 12px;border-radius:16px;background:rgba(0,0,0,.55);color:#fff;font-size:20px;font-weight:600;white-space:nowrap}
+.cm-min.live{background:#E5353F}
+body.cn .tv-dn{display:block;position:absolute;left:8px;right:8px;bottom:16px;z-index:2;text-align:center;font-size:22px;font-weight:500;color:rgba(255,255,255,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+body.cn #tFood .tv-a>svg{width:64px;height:64px;margin-top:-36px}
+body.cn #tFood.has-img .tv-dn{bottom:12px}
+body.cn #tFood.has-img .tv-a::after{opacity:1;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78))}
+
+/* the network chip and the dock's ends in the new looks */
+body.lg .netchip.lq.glass{height:76px;box-sizing:border-box;color:#FFF6EA}
+body.xp .netchip.glass{height:76px;box-sizing:border-box;background:#302A5A;border:0;box-shadow:none}
+body.cn .netchip.glass{height:64px;box-sizing:border-box;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);box-shadow:none}
+body.xp .netchip.glass:focus,body.cn .netchip.glass:focus{box-shadow:0 0 0 4px #fff}
+body.has-tk.lg .tv-t:focus::after{display:none}
+body.lg .dock,body.xp .dock,body.cn .dock{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
+
+/* today's prayers (سينما: «مواقيت اليوم») */
+.pray-p{width:auto;min-width:880px;padding:36px 44px 32px}
+.pray-l{display:flex;gap:12px;justify-content:center;padding:20px 24px;border-radius:36px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.pray-l .d{gap:4px;padding:12px 22px;border-radius:24px}
+.pray-l .d b{font-size:28px;font-weight:400}
+.pray-l .d span{font-size:36px;font-weight:300}
+.pray-l .d.past{opacity:.5}
+.pray-l .d.nx{background:#fff;color:#120D08}
+.pray-l .d.nx b,.pray-l .d.nx span{font-weight:600}
+.pray-n{margin:18px 0 0;text-align:center;font-size:28px;font-weight:300;color:var(--muted)}
 </style>
 
 </head><body>
@@ -753,7 +1021,7 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
 <div id="shade" aria-hidden="true" hidden></div>
 <div id="wxFx" aria-hidden="true" hidden><div class="wx-l a"></div><div class="wx-l b"></div><div class="wx-flash"></div></div>
 <div class="vig" aria-hidden="true"></div>
-<div id="shelfBg" aria-hidden="true"><img alt="" id="shA"><img alt="" id="shB"><div class="sh-tint" id="shTint"></div><div class="sh-scrim"></div></div>
+<div id="shelfBg" aria-hidden="true"><img alt="" id="shA"><img alt="" id="shB"><canvas class="hart" id="cnArt"></canvas><div class="sh-tint" id="shTint"></div><div class="sh-scrim"></div></div>
 
 <main class="view" id="home">
   <header class="top">
@@ -766,7 +1034,7 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
         </g>
         <text x="50" y="57.5" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="var(--text)">&lt;/&gt;</text>
       </svg>
-      <div><b>أبو دانة</b><small>للبرمجة</small></div>
+      <div><b>أبو دانة</b><small>للبرمجة</small></div><span class="b-tv">TV</span>
     </div>
     <div class="actions" data-row>
       <div class="st-now" id="stNow"><span class="st-pr" id="stP"></span><span class="st-wx" id="stWx"></span><b id="stT"></b></div>
@@ -791,6 +1059,37 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
     <div class="sh-s" id="shS"></div>
     <div class="sh-pr" id="shPr"></div>
     <div class="sh-m" id="shM"></div>
+  </section>
+
+  <!-- زجاج (Figma frame «١ زجاج — Liquid Glass») -->
+  <section class="lg-main" id="lgMain" data-row>
+    <div class="lg-now">
+      <div class="lg-clock"><span id="lgT">--:--</span><small id="lgA"></small></div>
+      <div class="lg-date"><b id="lgD"></b><span id="lgH"></span></div>
+      <div class="lg-card lq glass lg-pr"><span class="lg-ri"><svg class="lg-ring" viewBox="0 0 96 96" aria-hidden="true"><circle class="t" cx="48" cy="48" r="43.68"/><circle class="p" id="lgRing" cx="48" cy="48" r="43.68" stroke-dasharray="0 274.45"/><path class="m" d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" transform="translate(30 30) scale(1.5)"/></svg><span class="lg-pn"><b id="lgPn">…</b><small id="lgPs"></small></span></span><span class="lg-pt" id="lgPt"></span></div>
+      <button class="lg-card lq glass lg-m" id="lgM" hidden><span class="lg-sc" id="lgSc"></span><span class="lg-meta"><span class="lg-min" id="lgMin"></span><small id="lgCh"></small></span></button>
+      <div class="lg-card lq glass lg-day" id="lgDay"></div>
+    </div>
+    <button class="lg-win lq glass" id="lgWin"><span class="lg-view"><canvas class="hart" id="lgArt"></canvas><span class="lg-scrim"></span><span class="lg-live"><i></i>مباشر</span><span class="lg-wt"><b>الحرم المكي</b><small>بث حي من المسجد الحرام</small></span></span></button>
+  </section>
+
+  <!-- أشكال (Figma frame «٢ أشكال — Expressive Shapes») -->
+  <section class="xp-main" id="xpMain" data-row>
+    <button class="xp-arch" id="xpArch"><canvas class="hart" id="xpArt"></canvas><span class="xp-scrim"></span><span class="xp-live"><i></i>مباشر</span><span class="xp-at"><b>الحرم المكي</b><small>بث حي من مكة</small></span></button>
+    <div class="xp-pray"><svg viewBox="0 0 560 560" aria-hidden="true"><circle class="d" cx="280" cy="280" r="280"/><path class="k" id="xpTrack" d=""/><path class="w" id="xpWave" d=""/></svg><div class="xp-cd"><b id="xpPn"></b><span id="xpN"></span><small id="xpL"></small><em id="xpPt"></em></div></div>
+    <div class="xp-clock"><div class="xp-time" id="xpTime"><b id="xpT"></b><small id="xpA"></small></div><span id="xpD"></span><span class="xp-h" id="xpH"></span></div>
+    <div class="xp-wx" id="xpWx"><svg viewBox="0 0 150 150" aria-hidden="true"><path id="xpWxS" d=""/></svg><div class="xp-wc"><span class="ic" id="xpWxI"></span><b id="xpWxT"></b><small id="xpWxN"></small></div></div>
+    <span class="xp-chip" id="xpChip"></span>
+    <button class="xp-pill" id="xpM" hidden><span class="xp-sl" id="xpSl"></span><span class="xp-min" id="xpMin"></span></button>
+    <div class="xp-pill xp-day" id="xpDay"></div>
+  </section>
+
+  <!-- سينما (Figma frame «٣ سينما — Cinematic»): the Haram's shelf; other tiles use the shelf above -->
+  <section class="cn-hero" id="cnHero">
+    <div class="cn-on"><span class="cn-live"><i></i>مباشر</span><span>من المسجد الحرام</span></div>
+    <h2 class="cn-t">الحرم المكي</h2>
+    <p class="cn-s"><span id="cnS1"></span><span>والبث متواصل على مدار الساعة</span></p>
+    <div class="cn-btns" data-row><button class="cn-b pri" id="cnWatch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>شاهد البث</span></button><button class="cn-b" id="cnPray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><span>مواقيت اليوم</span></button></div>
   </section>
 
   <section class="widgets">
@@ -1130,7 +1429,7 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
     </section>
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M2.5 13.5h19M7 17h2.5M11.5 17H14M16.5 17H19"/></svg><div><b>شكل الواجهة</b><span>تتغيّر فوراً، وترجع لها من هنا متى ما بغيت</span></div></div>
-      <div class="row-g" id="lyBtns"><button class="btn" data-ly="atv">على طريقة Apple TV</button><button class="btn" data-ly="glass">لوحة الأدوات الزجاجية</button></div>
+      <div class="row-g" id="lyBtns"><button class="btn" data-ly="atv">على طريقة Apple TV</button><button class="btn" data-ly="glass">لوحة الأدوات الزجاجية</button><button class="btn" data-ly="lg">زجاج</button><button class="btn" data-ly="xp">أشكال</button><button class="btn" data-ly="cn">سينما</button></div>
     </section>
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M9 10.5h6M13 8l2.5 2.5L13 13"/></svg><div><b>المصادر</b><span>اختر مدخل إكس بوكس ومدخل الدش مرة وحدة، وبعدها تحوّل لهم بضغطة</span></div></div>
@@ -1157,6 +1456,14 @@ body.amb-on #home,body.amb-on #iptv,body.amb-on .ticker,body.amb-on .ov,body.amb
       <div class="row-g"><button class="btn" id="sRemote">اعرض الرمز</button></div>
     </section>
     <div class="row-g set-foot"><button class="btn" id="sTv">إعدادات التلفزيون</button><button class="btn" id="sNet">الشبكة</button><span class="ver" id="sVer"></span></div>
+  </div>
+</div>
+
+<div class="ov" id="ovPray" hidden>
+  <div class="panel glass pray-p">
+    <div class="rec-top" style="margin:0 0 20px"><h3 class="pt">مواقيت اليوم</h3><button class="btn" data-close>رجوع</button></div>
+    <div class="pray-l" id="prayL"></div>
+    <p class="pray-n" id="prayN"></p>
   </div>
 </div>
 
@@ -2237,7 +2544,7 @@ function focusablesIn(root){return[...root.querySelectorAll("button,input,.scr")
 function openOv(el,sel){layers.push({el,prev:document.activeElement});el.hidden=false;glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0]);syncTicker()}
 function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
-function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
+function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else if(document.body.classList.contains("cn")){setShelf("haram");focusEl($("#cnWatch"))}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
 function geoMove(root,dir){
   const list=focusablesIn(root),cur=document.activeElement;
@@ -2278,7 +2585,7 @@ function homeNav(dir){
   const ni=ri+(dir==="down"?1:-1),nr=rows[ni];if(!nr)return;
   const r0=el.getBoundingClientRect(),cx=r0.left+r0.width/2;let best=null,bd=1e9;
   rowItems(nr).forEach(e=>{const r=e.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cx);if(d<bd){bd=d;best=e}});
-  focusEl(best);if(ni===0)$("#home").scrollTop=0;
+  focusEl(best);if(ni===0||best&&best.closest(".top,#dockSec,#lgMain,#xpMain,#cnHero"))$("#home").scrollTop=0;
 }
 
 /* ---------- sound ---------- */
@@ -2721,7 +3028,7 @@ function matchShelf(){
 }
 function setShelf(mode,bg){
   const sh=$("#shelf");if(mode!==shelfMode){sh.classList.remove("swap");void sh.offsetWidth;sh.classList.add("swap")}
-  shelfMode=mode;sh.dataset.mode=mode;$("#home").classList.toggle("m-haram",mode==="haram");
+  shelfMode=mode;sh.dataset.mode=mode;$("#home").classList.toggle("m-haram",mode==="haram");document.body.classList.toggle("sh-haram",mode==="haram");
   let k="",t="",s="",img=null,tint=null,m="";
   const txt=sel=>{const e=$(sel);return e?e.textContent.trim():""};
   if(mode==="haram"){k=esc([txt("#cityName"),txt("#gDate"),txt("#hDate")].filter(Boolean).join(" · "))}
@@ -2738,7 +3045,8 @@ function setShelf(mode,bg){
   if(bg!==false)shelfBg(img,tint);
 }
 $("#dock").addEventListener("focusin",e=>{const b=e.target.closest(".tv-t");if(b&&b.dataset.sh!==shelfMode||b&&!shCur)setShelf(b.dataset.sh)});
-document.addEventListener("focusin",e=>{if(LAYOUT==="atv"&&!$("#dock").contains(e.target)&&$("#home").contains(e.target)&&e.target.closest(".sec"))shelfBg(null,null)});
+document.addEventListener("focusin",e=>{const t=e.target,below=$("#home").contains(t)&&!!t.closest(".sec")&&!$("#dock").contains(t);
+ if(below&&(LAYOUT==="atv"||LAYOUT==="cn"))shelfBg(null,null);document.body.classList.toggle("below",below);if(LAYOUT==="cn")cnSel()});
 $("#tHaram").onclick=()=>$("#cHaram").click();
 $("#tMatch").onclick=()=>openMatches(0);
 $("#tLive").onclick=()=>$("#cLive").click();
@@ -2746,25 +3054,217 @@ $("#tMovies").onclick=()=>$("#cMovies").click();
 $("#tSeries").onclick=()=>$("#cSeries").click();
 $("#tFood").onclick=()=>$("#cFood").click();
 function syncTop(){
-  if(LAYOUT!=="atv")return;
+  if(LAYOUT==="glass")return;
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html)e.innerHTML=v;else e.textContent=v}};
   set("#stT",(txtOf("#clkT")+" "+txtOf("#clkA")).trim());
   const wk=wxKind(true);set("#stWx",($("#wxI").innerHTML||"")+`<span>${esc(txtOf("#wxT"))}</span>`+(wxNow.code!=null&&wk!=="clear"&&wk!=="part"?`<small>${esc(WX_NAME[wk])}</small>`:""),true);
-  const nm=txtOf("#nextName");set("#stP",nm&&nm!=="…"?`${nm} بعد ${txtOf("#cd")}`:"");
+  const nm=txtOf("#nextName");if(LAYOUT==="cn"){let q=null;try{q=prayNow()}catch(e){}set("#stP",q?stRing(q.frac)+`<span>${escT(q.next.n)} ${leftAr(q.left)}</span>`:"",true)}
+ else set("#stP",nm&&nm!=="…"?`${nm} بعد ${txtOf("#cd")}`:"");
   const D=sp.days[0],live=D&&D.list?D.list.filter(m=>m.state==="in").length:0,bd=$("#tMatchB");
   if(bd){bd.hidden=!live;set("#tMatchB",live?`<i></i>${AR(live)} مباشر`:"",true)}
   if(shelfMode)setShelf(shelfMode,$("#dock").contains(document.activeElement));
 }
 const txtOf=sel=>{const e=$(sel);return e?e.textContent.trim():""};
+/* ---------- the three new looks, designed in Figma («أبو دانة TV — أشكال حديثة») ----------
+ زجاج (lg): liquid glass over the live sky · أشكال (xp): expressive shapes · سينما (cn): the Haram full screen with a rail.
+ All three keep body.atv, so the dock with its live tiles, the shelf logic and the rows below work as in the Apple TV layout;
+ what they add is filled in every second by syncLooks() from what the page already knows. */
+const LOOKS=["lg","xp","cn"],isLook=()=>LOOKS.indexOf(LAYOUT)>=0;
+const LY_NAME={atv:"على طريقة Apple TV",glass:"لوحة الأدوات الزجاجية",lg:"زجاج",xp:"أشكال",cn:"سينما"};
+const sv=(el,v,html)=>{if(!el||el._v===v)return;el._v=v;if(html)el.innerHTML=v;else el.textContent=v};
+/* tile shapes on a 150 box (Material-style: arch, circle, squircle, cookies, clover, burst) */
+const SHP=(()=>{const c=75,k=c*.5523,P=(fn,rot)=>{let d="";for(let i=0;i<360;i++){const a=i/360*2*Math.PI,r=fn(a)*c;d+=(i?"L":"M")+(c+r*Math.cos(a+(rot||0))).toFixed(1)+" "+(c+r*Math.sin(a+(rot||0))).toFixed(1)}return d+"Z"};
+ let sq="";for(let i=0;i<360;i++){const a=i/360*2*Math.PI,ca=Math.cos(a),sa=Math.sin(a);sq+=(i?"L":"M")+(c+c*Math.sign(ca)*Math.pow(Math.abs(ca),2/4.2)).toFixed(1)+" "+(c+c*Math.sign(sa)*Math.pow(Math.abs(sa),2/4.2)).toFixed(1)}
+ const f=x=>x.toFixed(2);
+ return{arch:`M0 75C0 ${f(75-k)} ${f(75-k)} 0 75 0C${f(75+k)} 0 150 ${f(75-k)} 150 75L150 124Q150 150 124 150L26 150Q0 150 0 124Z`,
+  circle:`M0 75C0 ${f(75-k)} ${f(75-k)} 0 75 0C${f(75+k)} 0 150 ${f(75-k)} 150 75C150 ${f(75+k)} ${f(75+k)} 150 75 150C${f(75-k)} 150 0 ${f(75+k)} 0 75Z`,
+  squircle:sq+"Z",cookie4:P(a=>.93+.07*Math.cos(4*a),Math.PI/4),clover:P(a=>.8+.2*Math.pow(Math.abs(Math.cos(2*a)),.6)),
+  cookie12:P(a=>.95+.05*Math.cos(12*a)),sunny:P(a=>.9+.1*Math.cos(8*a)),burst:P(a=>.86+.14*Math.cos(10*a)),cookie6:P(a=>.92+.08*Math.cos(6*a),Math.PI/6),
+  capsule:"M45 0H105C129.85 0 150 20.15 150 45V105C150 129.85 129.85 150 105 150H45C20.15 150 0 129.85 0 105V45C0 20.15 20.15 0 45 0Z"}})();
+/* tile icons in the app's line style (120 grid, stroke 5) */
+const LOOK_IC={
+ kaaba:'<path d="M22 38L60 24L98 38V84L60 98L22 84Z"/><path d="M22 38L60 52L98 38M60 52V98"/><path d="M22 51L60 65L98 51"/>',
+ ball:'<circle cx="60" cy="60" r="47.5"/><path d="M60 37.5L81.5 53L73.25 78.25H46.75L38.5 53Z"/><path d="M60 37.5V13.75M81.5 53L104 45.75M73.25 78.25L87.25 97.5M46.75 78.25L32.75 97.5M38.5 53L16 45.75"/>',
+ tv:'<rect x="15" y="36" width="90" height="62" rx="10"/><path d="M40 15L60 35L80 15"/>',
+ film:'<path d="M18 54H102V92C102 96.4 98.4 100 94 100H26C21.6 100 18 96.4 18 92Z"/><path d="M18 54L16 40L98 25L100 39Z"/><path d="M38.5 50.25L44.7 34.75M59 46.5L65.2 31M79.5 42.75L85.7 27.25"/>',
+ series:'<path d="M34 22H86M24 33H96"/><rect x="14" y="44" width="92" height="58" rx="10"/><path d="M53 61L71 73L53 85Z"/>',
+ pot:'<path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/>',
+ phone:'<rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/>',
+ pad:'<path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/>',
+ dish:'<path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/>'};
+/* per tile: shape, icon, shape colour, icon ink, glass tint (the app's own hue for that tile) */
+const TILE_LOOK={tHaram:["arch","kaaba","#AFC3FF","#14214D","26,43,88"],tMatch:["circle","ball","#8FE3B0","#06331C","29,122,75"],tLive:["squircle","tv","#FF9FB8","#4F0A24","180,42,85"],
+ tMovies:["cookie4","film","#C7B0FF","#2B1366","110,68,207"],tSeries:["clover","series","#8FE4E8","#053A40","18,139,150"],tFood:["cookie12","pot","#FFC47A","#4A2604","196,118,28"],
+ tPhone:["capsule","phone","#FFB199","#5A1A0A","216,102,74"],tXbox:["burst","pad","#A7E28A","#173D0B","44,106,50"],tDish:["cookie6","dish","#9CC3FF","#0E2A5C","43,83,148"]};
+const XP_WX={clear:["#F7D58A","#4A3208"],part:["#F4D9A6","#4A3208"],cloud:["#D9D3E8","#2A2440"],fog:["#E4DFD3","#3A3428"],dust:["#EBC08F","#4A2B12"],
+ sandstorm:["#F0AE72","#4A2208"],rain:["#A9D2F5","#0F2A48"],storm:["#C2BAF5","#231A5A"],snow:["#D9ECFB","#163550"],hot:["#FFB27A","#4F1F04"]};
+(function dockLook(){
+ Object.keys(TILE_LOOK).forEach(id=>{const v=TILE_LOOK[id],t=$("#"+id),a=t&&t.querySelector(".tv-a");if(!a)return;
+  t.style.setProperty("--lt",v[4]);t.style.setProperty("--sf",v[2]);t.style.setProperty("--si",v[3]);
+  t.dataset.hint=id==="tHaram"?"اضغط موافق للمشاهدة":"اضغط موافق للفتح";
+  a.insertAdjacentHTML("beforeend",`<span class="tv-x"><svg class="tv-shp" viewBox="0 0 150 150" aria-hidden="true"><path class="r" d="${SHP[v[0]]}" transform="translate(75 75) scale(1.143) translate(-75 -75)" vector-effect="non-scaling-stroke"/><path class="f" d="${SHP[v[0]]}"/></svg><svg class="tv-ic" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOOK_IC[v[1]]}</svg></span>`)});
+ $("#tHaram .tv-a").insertAdjacentHTML("beforeend",'<canvas class="hart cn-art"></canvas>');
+ $("#tMatch .tv-a").insertAdjacentHTML("beforeend",'<span class="tv-cm"></span>');
+ $("#tFood .tv-a").insertAdjacentHTML("beforeend",'<span class="tv-dn"></span>');
+ $("#xpWxS").setAttribute("d",SHP.sunny);
+})();
+
+/* the Haram from above, as drawn in the Figma file: the mosque's lit floors, the arcade, the white mataf,
+ the people in tawaf (seeded, so it is the same picture every time) and the Kaaba. Drawn once per window. */
+let hSeed=0,HPTS=null;
+function hRnd(){hSeed|=0;hSeed=hSeed+0x6D2B79F5|0;let t=Math.imul(hSeed^hSeed>>>15,1|hSeed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function hartPts(){
+ if(HPTS)return HPTS;hSeed=1447;const K={x:1280,y:760},k=.5,per=(rx,ry)=>2*Math.PI*Math.sqrt((rx*rx+ry*ry)/2),gB=[],gF=[],gH=[],dB=[],dF=[],wB=[],wF=[];
+ for(let r=1012,i=0;r<=1590;r+=26,i++){const t=(r-1012)/578,ry=r*k,sp=15+t*10,N=Math.floor(per(r,ry)/sp),off=hRnd()*6.28;
+  for(let j=0;j<N;j++){const a=off+j*6.2832/N,x=K.x+r*Math.cos(a),y=K.y+ry*Math.sin(a);
+   if(x<-20||x>2580||y<-20||y>1460)continue;if(hRnd()<.18)continue;
+   if(i%4===0&&hRnd()<.5)gH.push(x,y);else(y<K.y?gB:gF).push(x,y)}}
+ for(let r=212,i=0;r<=880;r+=11.5,i++){const t=(r-212)/668,ry=r*k,sp=8.4+t*6.5,N=Math.floor(per(r,ry)/sp),off=hRnd()*6.28,ph=hRnd()*6.28;
+  for(let j=0;j<N;j++){const a=off+(j+hRnd()*.85)*6.2832/N,dens=.78+.22*Math.sin(3*a+ph)-(t>.84?(t-.84)*5:0);
+   if(hRnd()>dens)continue;const rr=r+(hRnd()-.5)*6,x=K.x+rr*Math.cos(a),y=K.y+rr*k*Math.sin(a),fr=y>=K.y;
+   if(hRnd()<.6)(fr?dF:dB).push(x,y);else(fr?wF:wB).push(x,y)}}
+ return HPTS={gB,gF,gH,dB,dF,wB,wF};
+}
+function drawHart(cv,w,h,kx,ky,f,q,grade){
+ cv.width=Math.round(w*q);cv.height=Math.round(h*q);
+ const c=cv.getContext("2d"),P=hartPts(),K={x:1280,y:760},z=q*f;
+ c.fillStyle="#05070F";c.fillRect(0,0,cv.width,cv.height);
+ c.setTransform(z,0,0,z,q*kx-1280*z,q*ky-760*z);
+ const lin=(x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g};
+ c.fillStyle=lin(0,0,0,1440,[[0,"#05070F"],[.45,"#100E12"],[1,"#191411"]]);c.fillRect(-3000,-3000,8560,7440);
+ const ell=(rx,ry,fill)=>{c.save();c.translate(K.x,K.y);c.scale(1,ry/rx);c.beginPath();c.arc(0,0,rx,0,6.2832);
+  if(Array.isArray(fill)){const g=c.createRadialGradient(0,0,0,0,0,rx);fill.forEach(s=>g.addColorStop(s[0],s[1]));c.fillStyle=g}else c.fillStyle=fill;c.fill();c.restore()};
+ const ring=(rx,ry,col,lw,dash,round)=>{c.beginPath();c.ellipse(K.x,K.y,rx,ry,0,0,6.2832);c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash||[]);c.lineCap=round?"round":"butt";c.stroke();c.setLineDash([])};
+ const dots=(a,col,d)=>{c.fillStyle=col;c.beginPath();const r=d/2;for(let i=0;i<a.length;i+=2){c.moveTo(a[i]+r,a[i+1]);c.arc(a[i],a[i+1],r,0,6.2832)}c.fill()};
+ ell(1600,800,[[0,"#3A2E24"],[.62,"#211A15"],[1,"#0E0B0A"]]);
+ dots(P.gB,"rgba(255,196,110,.62)",3.6);dots(P.gF,"rgba(255,196,110,.7)",5.2);dots(P.gH,"rgba(255,231,184,.95)",4.6);
+ ell(1600,800,[[0,"rgba(255,180,90,0)"],[.6,"rgba(255,180,90,.1)"],[.85,"rgba(255,180,90,.04)"],[1,"rgba(255,180,90,0)"]]);
+ ell(1000,500,"#1F1915");
+ ring(962,481,"rgba(234,220,194,.95)",30,[15,9]);ring(990,495,"rgba(255,220,160,.9)",6,[.5,24],1);ring(918,459,"rgba(217,198,165,.92)",17,[.5,27],1);
+ ell(888,444,[[0,"#FFFFFF"],[.42,"#F4EDE0"],[.8,"#D3C3A6"],[1,"#9C8B70"]]);
+ ell(620,310,[[0,"rgba(255,255,255,.9)"],[1,"rgba(255,255,255,0)"]]);
+ dots(P.dB,"rgba(44,47,56,.8)",5);dots(P.dF,"rgba(44,47,56,.84)",6.8);dots(P.wB,"rgba(255,255,255,.96)",4.4);dots(P.wF,"rgba(255,255,255,.98)",5.8);
+ for(let r=240,i=0;r<=820;r+=46,i++)ring(r,r*.5,"rgba(255,255,255,.16)",3,[26+i*2,18+(i%3)*7]);
+ const blurEll=(x,y,rx,ry,col,b)=>{c.save();try{c.filter=`blur(${(b*z).toFixed(1)}px)`}catch(e){}c.beginPath();c.ellipse(x,y,rx,ry,0,0,6.2832);c.fillStyle=col;c.fill();c.restore()};
+ blurEll(K.x+196,K.y+118,42,23,"rgba(255,217,138,.45)",12);
+ c.beginPath();c.ellipse(K.x+196,K.y+118,15,9,0,0,6.2832);c.fillStyle=lin(K.x+181,0,K.x+211,0,[[0,"#B48A2E"],[.5,"#FFE7A6"],[1,"#B48A2E"]]);c.fill();
+ blurEll(K.x,K.y,196,74,"rgba(0,0,0,.26)",26);
+ const s=1.32,X=x=>K.x+(x-150)*s,Y=y=>K.y+(y-210)*s;
+ const path=p=>{c.beginPath();for(let i=0;i<p.length;i+=2){if(i)c.lineTo(X(p[i]),Y(p[i+1]));else c.moveTo(X(p[i]),Y(p[i+1]))}};
+ const poly=(p,fill)=>{path(p);c.closePath();c.fillStyle=fill;c.fill()};
+ const gold=(x0,x1)=>lin(X(x0),0,X(x1),0,[[0,"#A9822C"],[.5,"#F6DC8E"],[1,"#C39B3C"]]);
+ poly([55,210,150,257.5,150,141.5,55,94],lin(0,Y(94),0,Y(257.5),[[0,"#1B1B21"],[1,"#0A0A0D"]]));
+ poly([150,257.5,245,210,245,94,150,141.5],lin(0,Y(94),0,Y(257.5),[[0,"#2A2A33"],[1,"#121216"]]));
+ poly([55,94,150,141.5,245,94,150,46.5],"#30303A");
+ poly([55,133.4,150,180.9,150,169.3,55,121.8],gold(55,150));poly([150,180.9,245,133.4,245,121.8,150,169.3],gold(150,245));
+ poly([167.1,229.25,184.2,220.7,184.2,172,167.1,180.55],gold(167.1,184.2));
+ const line=(p,col,lw,dash)=>{path(p);c.strokeStyle=col;c.lineWidth=lw*s;c.setLineDash(dash?dash.map(v=>v*s):[]);c.lineCap="butt";c.stroke();c.setLineDash([])};
+ line([55,127.6,150,175.1,245,127.6],"#7A5A16",1.6,[5,4]);line([150,141.5,150,257.5],"#3C3C47",1.2);line([55,94,150,141.5,245,94],"#4E4E5A",1.2);
+ c.save();c.translate(1280,720);c.scale(1,720/1280);const vg=c.createRadialGradient(0,0,0,0,0,1280);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(.52,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.7)");c.fillStyle=vg;c.fillRect(-1280,-1280,2560,2560);c.restore();
+ c.setTransform(1,0,0,1,0,0);if(grade){c.fillStyle=grade;c.fillRect(0,0,cv.width,cv.height)}
+}
+function drawOnce(cv,w,h,kx,ky,f,q,grade){if(!cv||cv._done)return;cv._done=1;try{drawHart(cv,w,h,kx,ky,f,q,grade)}catch(e){cv._done=0}}
+function drawLookArt(){
+ const ss=Math.min(2,Math.max(1,screenScale()||1));
+ if(LAYOUT==="lg")drawOnce($("#lgArt"),972,562,486,318,.64,ss);
+ else if(LAYOUT==="xp")drawOnce($("#xpArt"),460,600,230,350,.5,ss);
+ else if(LAYOUT==="cn"){drawOnce($("#cnArt"),1920,1080,560,540,1.15,1,"rgba(7,5,10,.24)");drawOnce($("#tHaram .cn-art"),268,151,134,84,.21,ss)}
+}
+
+/* the next prayer, how long until it, and how far along from the last one */
+function prayNow(){
+ const now=new Date(),P=(today||[]).filter(p=>!p.sun);if(!P.length)return null;
+ let ni=P.findIndex(p=>p.t>now),next,prev,list=P;
+ if(ni<0){const tm=new Date(now);tm.setDate(tm.getDate()+1);list=prayersFor(tm).filter(p=>!p.sun);next=list[0];prev=P[P.length-1]}
+ else{next=P[ni];if(ni>0)prev=P[ni-1];else{const y=new Date(now);y.setDate(y.getDate()-1);const Y=prayersFor(y).filter(p=>!p.sun);prev=Y[Y.length-1]}}
+ const left=Math.max(0,Math.ceil((next.t-now)/60e3)),span=next.t-prev.t,frac=span>0?Math.min(1,Math.max(0,(now-prev.t)/span)):0;
+ return{now,list,next,prev,left,frac};
+}
+const hm=t=>fmtT(t).replace(/\s*[صم]$/,"");
+const stRing=f=>`<svg class="st-ring" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14.62"/><circle class="p" cx="17" cy="17" r="14.62" stroke-dasharray="${(f*91.86).toFixed(1)} 91.86"/></svg>`;
+/* the game to show: one of my teams on now or about to start, else any game on now, else the next one within four hours */
+function gameNow(){
+ const D=sp.days[0],L=D&&D.list?D.list:[],now=Date.now();
+ const live=L.filter(m=>m.state==="in"),soon=L.filter(m=>m.state==="pre"&&m.t&&m.t>now-6e5&&m.t-now<4*3600e3&&!/POSTPONED|CANCEL/.test(m.status||"")).sort((a,b)=>a.t-b.t);
+ return[...live.filter(x=>favOf(x)),...soon.filter(x=>favOf(x)&&x.t-now<90*60e3),...live,...soon][0]||null;
+}
+function gameHtml(g){
+ return`<b class="h">${escT(g.home.ar)}</b>${played(g)?`<span class="bx"><i>${scoreHtml(g.home,g)}</i><i>${scoreHtml(g.away,g)}</i></span>`:'<span class="vs">×</span>'}<b class="a">${escT(g.away.ar)}</b>`;
+}
+function dayHtml(q){
+ if(!q)return"";
+ return q.list.map(p=>{const nx=p===q.next,past=!nx&&p.t<=q.now;return`<span class="d${past?" past":""}${nx?" nx":""}"><b>${escT(p.n)}</b><span>${hm(p.t)}</span></span>`}).join("");
+}
+const where=g=>g.ch?arD(g.ch):arD(g.comp||"");
+function lookLg(q,g){
+ sv($("#lgT"),txtOf("#clkT"));sv($("#lgA"),txtOf("#clkA"));sv($("#lgD"),txtOf("#gDate"));sv($("#lgH"),txtOf("#hDate"));
+ if(q){sv($("#lgPn"),q.next.n);sv($("#lgPs"),"الأذان "+leftAr(q.left));sv($("#lgPt"),fmtT(q.next.t));
+  const r=$("#lgRing"),da=(q.frac*274.45).toFixed(1)+" 274.45";if(r._d!==da){r._d=da;r.setAttribute("stroke-dasharray",da)}}
+ const m=$("#lgM"),d=$("#lgDay");
+ if(g){const[st,k]=mState(g);m.hidden=false;d.hidden=true;sv($("#lgSc"),gameHtml(g),true);sv($("#lgMin"),(k==="live"?"<i></i>":"")+escT(st),true);sv($("#lgCh"),where(g))}
+ else{if(document.activeElement===m)focusEl($("#lgWin"));m.hidden=true;d.hidden=false;sv(d,dayHtml(q),true)}
+}
+function lookXp(q,g){
+ const t=txtOf("#clkT");sv($("#xpT"),t);$("#xpTime").classList.toggle("long",t.length>4);sv($("#xpA"),txtOf("#clkA"));sv($("#xpD"),txtOf("#gDate"));sv($("#xpH"),txtOf("#hDate"));
+ const k=wxKind(),c=XP_WX[k]||XP_WX.clear,wx=$("#xpWx");
+ if(wx._k!==k){wx._k=k;wx.style.setProperty("--wf",c[0]);wx.style.setProperty("--wi",c[1])}
+ sv($("#xpWxI"),$("#wxI").innerHTML,true);sv($("#xpWxT"),txtOf("#wxT"));sv($("#xpWxN"),wxNow.code==null?"":WX_NAME[k]||"");
+ if(q){const L=q.left;sv($("#xpPn"),q.next.n);
+  sv($("#xpN"),L<60?AR(L):`${AR(Math.floor(L/60))}:${AR2(L%60)}`);$("#xpN").classList.toggle("hm",L>=60);
+  sv($("#xpL"),L<60?(L<=2||L>10?"دقيقة":"دقائق")+" على الأذان":"على الأذان");sv($("#xpPt"),fmtT(q.next.t));
+  const p=Math.round(q.frac*500)/500,w=$("#xpWave");if(w._p!==p){w._p=p;const ds=wavePaths(p);w.setAttribute("d",ds[0]);$("#xpTrack").setAttribute("d",ds[1])}}
+ const m=$("#xpM"),d=$("#xpDay"),ch=$("#xpChip");
+ if(g){const[st,kk]=mState(g),mn=$("#xpMin");m.hidden=false;d.hidden=true;sv($("#xpSl"),gameHtml(g),true);
+  const lab=kk==="pre"?hm(new Date(g.t)):st;sv(mn,lab);mn.classList.toggle("t",lab.length>4);
+  sv(ch,(kk==="live"?"<i></i>":"")+escT(g.ch?"على "+arD(g.ch):arD(g.comp||"")),true)}
+ else{if(document.activeElement===m)focusEl($("#xpArch"));m.hidden=true;d.hidden=false;sv(d,dayHtml(q),true);sv(ch,"مواقيت اليوم")}
+}
+function wavePaths(p){
+ const R=246,a0=-Math.PI/2,a1=a0+2*Math.PI*p,gp=.09,pt=(a,r)=>(280+r*Math.cos(a)).toFixed(1)+" "+(280+r*Math.sin(a)).toFixed(1);
+ let w="",t="";const n=Math.max(2,Math.round(400*p));
+ if(p>.002)for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;w+=(i?"L":"M")+pt(a,R+7*Math.sin((a-a0)*26))}
+ const b0=a1+(p>.002?gp:0),b1=a0+2*Math.PI-gp;
+ if(b1>b0)for(let i=0;i<=200;i++){const a=b0+(b1-b0)*i/200;t+=(i?"L":"M")+pt(a,R)}
+ return[w,t];
+}
+function cnSel(){const inDock=$("#dock").contains(document.activeElement),below=document.body.classList.contains("below");
+ $$("#dock .tv-t").forEach(t=>t.classList.toggle("sel",LAYOUT==="cn"&&!inDock&&!below&&t.dataset.sh===shelfMode))}
+function lookCn(q,g){
+ if(q)sv($("#cnS1"),"صلاة "+q.next.n+" "+leftAr(q.left));
+ const cm=$("#tMatch .tv-cm");
+ if(g){const[st,k]=mState(g);sv(cm,`<span class="cm-min${k==="live"?" live":""}">${escT(k==="pre"?hm(new Date(g.t)):st)}</span><span class="cm-sc">${gameHtml(g)}</span>`,true)}else sv(cm,"",true);
+ $("#tMatch").classList.toggle("has-cm",!!g);
+ sv($("#tFood .tv-dn"),txtOf("#cFoodT").replace(/^…$/,""));
+ cnSel();
+}
+function syncLooks(){
+ if(!isLook())return;
+ let q=null;try{q=prayNow()}catch(e){}
+ const g=gameNow();
+ if(LAYOUT==="lg")lookLg(q,g);else if(LAYOUT==="xp")lookXp(q,g);else lookCn(q,g);
+}
+function openPray(){const q=prayNow();if(!q)return;$("#prayL").innerHTML=dayHtml(q);$("#prayN").textContent=q.next.n+" "+leftAr(q.left);openOv($("#ovPray"),"[data-close]")}
+
 function applyLayout(){
-  const atv=LAYOUT==="atv",pr=$(".w-prayer"),vs=$("#wVerse");
-  document.body.classList.toggle("atv",atv);
-  if(atv){$("#shPr").append(pr,vs)}else{$(".widgets").prepend(pr);$(".widgets2").prepend(vs);shelfBg(null,null)}
-  requestAnimationFrame(()=>{spreadArcLabels();glassSync()});
-  if(atv){setShelf(shelfMode);syncTop()}
+ const dk=LAYOUT!=="glass",lg=LAYOUT==="lg",pr=$(".w-prayer"),vs=$("#wVerse"),b=document.body;
+ b.classList.toggle("atv",dk);LOOKS.forEach(k=>b.classList.toggle(k,LAYOUT===k));
+ if(dk){$("#shPr").append(pr,vs)}else{$(".widgets").prepend(pr);$(".widgets2").prepend(vs);shelfBg(null,null)}
+ [$("#stNow"),...$$("#dock .tv-a")].forEach(e=>{e.classList.toggle("lq",lg);e.classList.toggle("glass",lg)});
+ $$(".top .round,.top .netchip").forEach(e=>e.classList.toggle("lq",lg));
+ try{drawLookArt()}catch(e){}
+ requestAnimationFrame(()=>{spreadArcLabels();glassSync()});
+ if(dk){setShelf(shelfMode);syncTop()}
+ try{syncLooks()}catch(e){}
 }
 function renderLayoutBtns(){$$("#lyBtns .btn").forEach(b=>b.classList.toggle("pri",b.dataset.ly===LAYOUT))}
-$$("#lyBtns .btn").forEach(b=>b.onclick=()=>{if(LAYOUT===b.dataset.ly)return;LAYOUT=b.dataset.ly;store.set("abudana_layout",LAYOUT);applyLayout();renderLayoutBtns();toast(LAYOUT==="atv"?"صارت الواجهة على طريقة Apple TV":"رجعت لوحة الأدوات الزجاجية")});
+$$("#lyBtns .btn").forEach(b=>b.onclick=()=>{if(LAYOUT===b.dataset.ly)return;LAYOUT=b.dataset.ly;store.set("abudana_layout",LAYOUT);applyLayout();renderLayoutBtns();
+ toast(LAYOUT==="glass"?"رجعت لوحة الأدوات الزجاجية":"صارت الواجهة: "+LY_NAME[LAYOUT])});
+$("#dock").addEventListener("scroll",()=>{if(LAYOUT==="lg")glassSync($("#dock"))},{passive:true});
+$("#lgWin").onclick=$("#xpArch").onclick=$("#cnWatch").onclick=()=>$("#cHaram").click();
+$("#lgM").onclick=$("#xpM").onclick=()=>openMatches(0);
+$("#cnPray").onclick=openPray;
+// this update brings the new looks: open on the first of them once, the others are in the settings
+if(store.get("abudana_ly12")!=="1"){store.set("abudana_ly12","1");LAYOUT="lg";store.set("abudana_layout","lg")}
 applyLayout();
 
 /* ---------- from the phone: photos and videos shared from the phone show on the TV at once ----------
@@ -2922,7 +3422,7 @@ function setLive(sel,html){
   pics.forEach(im=>im.onerror=()=>{(im.closest(".tv-chs span")||im).remove();if(!box.querySelector(".tv-ps img,.tv-chs img"))t.classList.remove("has-live")});
 }
 function dockLive(){
-  if(LAYOUT!=="atv")return;
+  if(LAYOUT==="glass")return;
   // the game on now (my teams first), else the next one today
   const D=sp.days[0],L=D&&D.list?D.list:[],now=Date.now();
   const live=L.filter(m=>m.state==="in"),soon=L.filter(m=>m.state==="pre"&&m.t&&m.t>now-6e5&&m.t-now<4*3600e3&&!/POSTPONED|CANCEL/.test(m.status||"")).sort((a,b)=>a.t-b.t);
@@ -2938,7 +3438,7 @@ function dockLive(){
 }
 
 let tkN=0;
-setInterval(()=>{syncTop();syncTicker();try{ambIdle()}catch(e){}if(++tkN%5===1){renderSug();try{dockLive()}catch(e){}fetchNewMovies();fetchNewSeries()}},1000);
+setInterval(()=>{syncTop();try{syncLooks()}catch(e){}syncTicker();try{ambIdle()}catch(e){}if(++tkN%5===1){renderSug();try{dockLive()}catch(e){}fetchNewMovies();fetchNewSeries()}},1000);
 document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),2600);
 $("#cHaram").onclick=openLive;
 $("#cLive").onclick=()=>openIptv("live");
