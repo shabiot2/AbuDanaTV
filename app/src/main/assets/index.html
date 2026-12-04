@@ -1448,7 +1448,7 @@ function liveSky(c){
   vgrad(c,cols);
   const clearish=kind==="clear"||kind==="hot";
   stars(c,sa*(clearish?1:kind==="part"?.55:0));
-  moon(c,470,40,sa*(clearish?1:kind==="part"?.85:/^(cloud|fog|dust)$/.test(kind)?.3:0));
+  moon(c,620,40,sa*(clearish?1:kind==="part"?.85:/^(cloud|fog|dust)$/.test(kind)?.3:0));
   if(mins>=SR-8&&mins<=M+8){const f=Math.min(1,Math.max(0,(mins-SR)/(M-SR))),x=W-110-f*(W-220),y=H*.8-Math.sin(Math.PI*f)*H*.62,low=Math.min(f,1-f)<.12;
     if(clearish||kind==="part"){sunDisc(c,x,y,low);if(kind==="hot")glow(c,x,y,430,"rgba(255,236,190,.3)")}
     else if(kind==="cloud")glow(c,x,y,320,"rgba(255,250,235,.14)");
