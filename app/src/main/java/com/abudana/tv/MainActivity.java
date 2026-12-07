@@ -237,22 +237,6 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException ignored) { }
     }
 
-    /** The TV's own live-TV app (MediaTek/TCL TV center, Google Live Channels…), for when an input can't be opened directly. */
-    private void openTvApp() {
-        PackageManager pm = getPackageManager();
-        String[] pkgs = {"com.mediatek.wwtv.tvcenter", "com.tcl.tv", "com.tcl.livetv", "com.google.android.tv", "com.android.tv", "com.droidlogic.tvinput"};
-        for (String p : pkgs) {
-            try {
-                Intent i = pm.getLeanbackLaunchIntentForPackage(p);
-                if (i == null) i = pm.getLaunchIntentForPackage(p);
-                if (i != null) {
-                    startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                    return;
-                }
-            } catch (Exception ignored) { }
-        }
-    }
-
     public class Bridge {
         /** The TV's inputs (HDMI ports, the devices on them, the built-in tuner) as [{id,label,type,pass,parent}]. */
         @JavascriptInterface
@@ -280,28 +264,26 @@ public class MainActivity extends Activity {
             return out.toString();
         }
 
-        /** Switches the TV to one of its inputs with the TV's own player (HDMI directly, the tuner through its
-         *  channels); if the TV refuses both, opens its live-TV app. */
+        /** Shows one of the TV's inputs: a device on HDMI inside the app (back home when it is switched off), the tuner
+         *  through the TV's own player; if the TV refuses, its live-TV app. */
         @JavascriptInterface
         public void openInput(final String id) {
+            openInputNamed(id, "");
+        }
+
+        @JavascriptInterface
+        public void openInputNamed(final String id, final String name) {
             if (id == null || id.isEmpty()) return;
             runOnUiThread(() -> {
-                boolean pass = true;
-                try {
-                    TvInputManager tim = (TvInputManager) getSystemService(Context.TV_INPUT_SERVICE);
-                    TvInputInfo info = tim != null ? tim.getTvInputInfo(id) : null;
-                    if (info != null) pass = info.isPassthroughInput();
-                } catch (Exception ignored) { }
-                List<Uri> tries = new ArrayList<>();
-                if (!pass) tries.add(TvContract.buildChannelsUriForInput(id));
-                tries.add(TvContract.buildChannelUriForPassthroughInput(id));
-                for (Uri u : tries) {
+                boolean pass = InputActivity.isPassthrough(MainActivity.this, id);
+                if (pass) {
                     try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        startActivity(new Intent(MainActivity.this, InputActivity.class)
+                                .putExtra("id", id).putExtra("name", name == null ? "" : name));
                         return;
                     } catch (Exception ignored) { }
                 }
-                openTvApp();
+                InputActivity.openTvPlayer(MainActivity.this, id, pass);
             });
         }
 
@@ -433,12 +415,13 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** Brings this screen back in front of the player so the adhan alert is seen. */
+        /** Brings this screen back in front of the player so the adhan alert is seen (the Haram's live stream stays). */
         @JavascriptInterface
         public void adhanFront() {
             runOnUiThread(() -> {
                 PlayerActivity.closeIfOpen();
-                YouTubeActivity.closeIfOpen();
+                InputActivity.closeIfOpen();
+                if (!YouTubeActivity.liveOpen()) YouTubeActivity.closeIfOpen();
             });
         }
 
@@ -456,7 +439,21 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** Auto-launch state for the settings screen: {on, boot, home, ver}. */
+        /** The Haram's live stream inside the app (YouTube's embedded player); the YouTube app if it may not play here. */
+        @JavascriptInterface
+        public void playLive(final String id, final String title) {
+            if (id == null || !id.matches("[A-Za-z0-9_-]{11}")) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(MainActivity.this, YouTubeActivity.class)
+                            .putExtra("v", id).putExtra("t", title == null ? "" : title).putExtra("live", true));
+                } catch (Exception e) {
+                    openExternal("https://www.youtube.com/watch?v=" + id);
+                }
+            });
+        }
+
+        /** Auto-launch state for the settings screen: {on, boot, home, input, ver}. */
         @JavascriptInterface
         public String getAutoStatus() {
             JSONObject o = new JSONObject();
@@ -465,6 +462,7 @@ public class MainActivity extends Activity {
                 o.put("on", HomeWatchService.isEnabled(MainActivity.this));
                 o.put("boot", p.getBoolean("on_boot", true));
                 o.put("home", p.getBoolean("on_home", true));
+                o.put("input", p.getBoolean("on_input", true));
                 o.put("ver", getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
             } catch (Exception ignored) { }
             return o.toString();
@@ -472,7 +470,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setPref(String key, boolean value) {
-            if (!"on_boot".equals(key) && !"on_home".equals(key)) return;
+            if (!"on_boot".equals(key) && !"on_home".equals(key) && !"on_input".equals(key)) return;
             HomeWatchService.prefs(MainActivity.this).edit().putBoolean(key, value).apply();
         }
 
@@ -751,6 +749,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Front.set(this);
+        HomeWatchService.clearWatch(this);
         autoStartRemote();
         web.onResume();
         web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged();"

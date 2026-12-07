@@ -40,7 +40,14 @@ public class YouTubeActivity extends Activity {
 
     private WebView web;
     private String vid;
+    private boolean live;
     private long lastSeek;
+
+    /** The Haram's live stream is open (the adhan leaves it playing). */
+    static boolean liveOpen() {
+        YouTubeActivity a = current.get();
+        return a != null && !a.isFinishing() && a.live;
+    }
 
     /** Closes the video (the adhan alert needs the screen). */
     static void closeIfOpen() {
@@ -52,6 +59,7 @@ public class YouTubeActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         vid = getIntent().getStringExtra("v");
+        live = getIntent().getBooleanExtra("live", false);
         String title = getIntent().getStringExtra("t");
         if (vid == null || !vid.matches("[A-Za-z0-9_-]{11}")) {
             finish();
@@ -108,7 +116,7 @@ public class YouTubeActivity extends Activity {
     }
 
     private void load(String title) {
-        web.loadUrl("https://" + HOST + "/player.html?v=" + vid + "&t=" + Uri.encode(title == null ? "" : title));
+        web.loadUrl("https://" + HOST + "/player.html?v=" + vid + "&t=" + Uri.encode(title == null ? "" : title) + (live ? "&live=1" : ""));
     }
 
     /** Another video while this one is open (a second press on "watch"): play that one here. */
@@ -119,6 +127,7 @@ public class YouTubeActivity extends Activity {
         if (web == null || v == null || !v.matches("[A-Za-z0-9_-]{11}") || v.equals(vid)) return;
         setIntent(intent);
         vid = v;
+        live = intent.getBooleanExtra("live", false);
         load(intent.getStringExtra("t"));
     }
 
@@ -156,11 +165,11 @@ public class YouTubeActivity extends Activity {
                 return true;
             case KeyEvent.KEYCODE_DPAD_LEFT:
             case KeyEvent.KEYCODE_MEDIA_REWIND:
-                if (down) seek("left");
+                if (down && !live) seek("left");
                 return true;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
             case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD:
-                if (down) seek("right");
+                if (down && !live) seek("right");
                 return true;
             case KeyEvent.KEYCODE_DPAD_UP:
             case KeyEvent.KEYCODE_DPAD_DOWN:

@@ -27,6 +27,11 @@
         <package android:name="com.google.android.tv" />
         <package android:name="com.android.tv" />
         <package android:name="com.droidlogic.tvinput" />
+        <!-- the TV's own player for its inputs -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="content" android:host="android.media.tv" />
+        </intent>
         <!-- the TV's own home screen, for the auto-launch -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -80,6 +85,14 @@
         <!-- recipe videos, played inside the app -->
         <activity
             android:name=".YouTubeActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation" />
+
+        <!-- a device on HDMI (the Xbox, the satellite receiver) shown inside the app -->
+        <activity
+            android:name=".InputActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:screenOrientation="landscape"

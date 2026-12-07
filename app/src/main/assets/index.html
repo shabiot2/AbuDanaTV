@@ -1001,6 +1001,10 @@ body.xp .netchip.glass:focus,body.cn .netchip.glass:focus{box-shadow:0 0 0 4px #
 body.has-tk.lg .tv-t:focus::after{display:none}
 body.lg .dock,body.xp .dock,body.cn .dock{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
 
+/* asking to switch the auto-launch on before leaving for another app */
+.bk-p{width:auto;max-width:1000px;padding:36px 44px 34px}
+.bk-t{margin:0 0 28px;font-size:30px;font-weight:400;line-height:1.65;color:var(--text);max-width:900px}
+.bk-t b{color:var(--accent);font-weight:600}
 /* today's prayers (سينما: «مواقيت اليوم») */
 .pray-p{width:auto;min-width:880px;padding:36px 44px 32px}
 .pray-l{display:flex;gap:12px;justify-content:center;padding:20px 24px;border-radius:36px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
@@ -1407,7 +1411,7 @@ body.lg .dock,body.xp .dock,body.cn .dock{-webkit-mask-image:linear-gradient(90d
     <section class="set-card">
       <div class="set-h">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
-        <div><b>التشغيل التلقائي</b><span>يفتح «أبو دانة» أول ما يشتغل التلفزيون، وزر الهوم يرجّعك له</span></div>
+        <div><b>التشغيل التلقائي</b><span>يفتح «أبو دانة» أول ما يشتغل التلفزيون، ويرجّعك له بعد أي برنامج</span></div>
         <span class="st" id="stAuto"><i></i><span id="stAutoT">غير مفعّل</span></span>
       </div>
       <div class="set-sub" id="autoOff">
@@ -1422,7 +1426,7 @@ body.lg .dock,body.xp .dock,body.cn .dock{-webkit-mask-image:linear-gradient(90d
       <div class="set-sub" id="autoOn" hidden>
         <div class="tg-list">
           <button class="tg" id="tgBoot" aria-pressed="true"><span><b>عند تشغيل التلفزيون</b><small>يفتح بعد التشغيل وبعد الخروج من وضع الاستعداد</small></span><i></i></button>
-          <button class="tg" id="tgHome" aria-pressed="true"><span><b>زر الهوم</b><small>يرجّعك لأبو دانة بدل الواجهة الأصلية للتلفزيون</small></span><i></i></button>
+          <button class="tg" id="tgHome" aria-pressed="true"><span><b>بعد أي برنامج وزر الهوم</b><small>تطلع من يوتيوب أو أي تطبيق، أو تضغط الهوم، ويرجّعك لأبو دانة بدل الواجهة الأصلية</small></span><i></i></button><button class="tg" id="tgInput" aria-pressed="true"><span><b>لما تطفي جهاز HDMI</b><small>تطفي الإكس بوكس أو الرسيفر ويرجع أبو دانة بنفسه</small></span><i></i></button>
         </div>
         <div class="row-g"><button class="btn" id="sStock">افتح الواجهة الأصلية</button><button class="btn" id="sDisable">إيقاف التشغيل التلقائي</button></div>
       </div>
@@ -1456,6 +1460,14 @@ body.lg .dock,body.xp .dock,body.cn .dock{-webkit-mask-image:linear-gradient(90d
       <div class="row-g"><button class="btn" id="sRemote">اعرض الرمز</button></div>
     </section>
     <div class="row-g set-foot"><button class="btn" id="sTv">إعدادات التلفزيون</button><button class="btn" id="sNet">الشبكة</button><span class="ver" id="sVer"></span></div>
+  </div>
+</div>
+
+<div class="ov" id="ovBack" hidden>
+  <div class="panel glass bk-p">
+    <div class="rec-top" style="margin:0 0 16px"><h3 class="pt">خلّ أبو دانة يرجع بنفسه</h3><button class="btn" data-close>رجوع</button></div>
+    <p class="bk-t">التلفزيون ما يرجّعك لأبو دانة بعد ما تطلع من <b id="bkWhat"></b> إلا إذا فعّلت «التشغيل التلقائي». تفعّله مرة وحدة ويكفي.</p>
+    <div class="row-g"><button class="btn pri" id="bkOn">فعّله الحين</button><button class="btn" id="bkGo">افتحه بدون تفعيل</button><button class="btn" id="bkNever">لا تذكرني</button></div>
   </div>
 </div>
 
@@ -2595,10 +2607,25 @@ function chime(){if(!ac)return;try{if(ac.state==="suspended")ac.resume();const n
   g.gain.setValueAtTime(0,now+i*.35);g.gain.linearRampToValueAtTime(.25,now+i*.35+.05);g.gain.exponentialRampToValueAtTime(.001,now+i*.35+1.6);o.connect(g).connect(ac.destination);o.start(now+i*.35);o.stop(now+i*.35+1.7)})}catch(e){}}
 
 /* ---------- Haram live + adhan ---------- */
+/* the Haram's live stream plays inside the app: its current video is the one the channel's live page points to */
+let liveVid=null,liveVidAt=0;
+async function haramVid(){
+  if(liveVid&&Date.now()-liveVidAt<15*60e3)return liveVid;
+  const h=await httpText(LIVE_URL,15000);
+  let m=/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(h);
+  if(!m&&/"isLive(Content)?":true/.test(h))m=/"videoId":"([\w-]{11})"/.exec(h);
+  if(!m)throw new Error("not live");
+  liveVid=m[1];liveVidAt=Date.now();return liveVid;
+}
 function openLive(){
+  if(isApp&&typeof window.Android.playLive==="function"){
+    if(!(liveVid&&Date.now()-liveVidAt<15*60e3))toast("جاري فتح بث الحرم…");
+    haramVid().then(v=>window.Android.playLive(v,"الحرم المكي")).catch(()=>viaBack(()=>window.Android.openUrl(LIVE_URL),"يوتيوب"));
+    return}
   if(isApp){window.Android.openUrl(LIVE_URL);return}
   const a=document.createElement("a");a.href=LIVE_URL;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 }
+if(isApp)setTimeout(()=>haramVid().catch(()=>{}),9000); // ready before the first press
 let adTimer=null;
 function adhan(name){
   hideGl();hideAmbient();
@@ -2620,7 +2647,7 @@ function appTile(a){
   const b=document.createElement("button");b.className="app-t";b.dataset.pkg=a.pkg;
   b.innerHTML=`<img class="${a.banner?"":"ico"}" alt="" src="data:image/png;base64,${a.icon}"><span class="lbl"></span>`;
   b.querySelector(".lbl").textContent=a.label;
-  b.onclick=()=>{usage[a.pkg]=(usage[a.pkg]||0)+1;store.set("abudana_usage",JSON.stringify(usage));window.Android.launchApp(a.pkg)};
+  b.onclick=()=>viaBack(()=>{usage[a.pkg]=(usage[a.pkg]||0)+1;store.set("abudana_usage",JSON.stringify(usage));window.Android.launchApp(a.pkg)},a.label);
   return b;
 }
 function loadApps(){
@@ -2978,14 +3005,16 @@ function switchInput(role){
   const R=IN_ROLE[role];
   if(!canInputs()){toast("التحويل إلى "+R.name+" يشتغل على التلفزيون");return}
   const i=inputFor(role);if(!i){pickInput(role);return}
-  toast("جارٍ التحويل إلى "+R.name+"…");A("openInput",i.id);
+  goInput(i,R);
 }
+/* inside the app on this version (back home when the device goes off); the TV's own player on older ones */
+function goInput(i,R){toast("جارٍ التحويل إلى "+R.name+"…");if(isApp&&typeof window.Android.openInputNamed==="function")A("openInputNamed",i.id,R.name);else A("openInput",i.id)}
 function pickInput(role){
   const R=IN_ROLE[role],L=canInputs()?tvInputs():[],box=$("#inL");box.innerHTML="";
   $("#inT").textContent="مدخل "+R.name;
   $("#inN").textContent=L.length?"اختر المدخل اللي عليه "+R.name+"، ويتذكره التطبيق بعدين.":"ما قدرت أقرأ مداخل التلفزيون. تقدر تحوّل من زر المصادر في ريموت التلفزيون.";
   L.forEach(i=>{const b=document.createElement("button");b.className="btn";b.innerHTML=`<span>${esc(i.label||"مدخل")}</span><small>${esc(inKind(i))}</small>`;
-    b.onclick=()=>{store.set(R.key,i.id);closeOv();renderInputsUI();toast("جارٍ التحويل إلى "+R.name+"…");A("openInput",i.id)};box.appendChild(b)});
+    b.onclick=()=>{store.set(R.key,i.id);closeOv();renderInputsUI();goInput(i,R)};box.appendChild(b)});
   openOv($("#ovIn"),L.length?"#inL .btn":"#ovIn [data-close]");
 }
 function renderInputsUI(){const L=canInputs()?tvInputs():[];
@@ -3460,6 +3489,7 @@ function renderSettings(){
   $("#autoOff").hidden=on;$("#autoOn").hidden=!on;
   $("#tgBoot").setAttribute("aria-pressed",String(!st||st.boot!==false));
   $("#tgHome").setAttribute("aria-pressed",String(!st||st.home!==false));
+  $("#tgInput").setAttribute("aria-pressed",String(!st||st.input!==false));
   renderLayoutBtns();renderInputsUI();renderTeamsSet();renderAmbBtns();renderWxSet();
   $("#sVer").textContent=(st&&st.ver?"الإصدار \u2066"+st.ver+"\u2069 · ":"")+"دقة العرض \u2066"+screenRes()+"\u2069";
   const ae=document.activeElement;if(!$("#ovSet").hidden&&!(ae&&$("#ovSet").contains(ae)&&vis(ae)))focusEl(on?$("#tgBoot"):$("#sEnable"));
@@ -3467,12 +3497,24 @@ function renderSettings(){
 function openSettingsPanel(){renderSettings();openOv($("#ovSet"),$("#autoOn").hidden?"#sEnable":"#tgBoot")}
 window.abuDanaSettingsRefresh=()=>{if(!$("#ovSet").hidden)renderSettings()};
 $("#sEnable").onclick=()=>A("openAccessibility",true);
+let backGo=null;
+/* another app: the TV only brings you back afterwards when the auto-launch is on, so offer it first (once a day) */
+function viaBack(go,what){
+  let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}
+  const asked=store.get("abudana_backask"),today=new Date().toDateString();
+  if(!isApp||!st||st.on||asked==="never"||asked===today){go();return}
+  store.set("abudana_backask",today);backGo=go;$("#bkWhat").textContent=what||"التطبيق";openOv($("#ovBack"),"#bkOn");
+}
+const backThen=()=>{const g=backGo;backGo=null;closeOv();if(g)g()};
+$("#bkOn").onclick=()=>{backGo=null;closeOv();A("openAccessibility",true)};
+$("#bkGo").onclick=backThen;
+$("#bkNever").onclick=()=>{store.set("abudana_backask","never");backThen()};
 $("#sDisable").onclick=()=>A("openAccessibility",false);
 $("#sAppInfo").onclick=()=>A("openAppInfo");
 $("#sStock").onclick=()=>A("openStockHome");
 $("#sTv").onclick=()=>A("openSettings");
 $("#sNet").onclick=()=>A("openNetSettings");
-$$("#ovSet .tg").forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(v));A("setPref",b.id==="tgBoot"?"on_boot":"on_home",v)});
+$$("#ovSet .tg").forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(v));A("setPref",{tgBoot:"on_boot",tgHome:"on_home",tgInput:"on_input"}[b.id],v)});
 /* the Home button (or the auto-launch) brings the home screen back, with nothing left open */
 window.abuDanaHome=()=>{try{hideGl();hideAmbient();while(layers.length)closeOv();if(!$("#iptv").hidden){$("#ivSeries").hidden=true;closeIptv()}$("#home").scrollTop=0;focusDefault()}catch(e){}};
 
@@ -3599,7 +3641,7 @@ function runCommand(raw){
   mm=/^(?:ابحث|دور|بحث|ادور)(?:\s+عن)?\s+(.+)$/.exec(x);
   if(mm){ui(()=>ivSearchFor($("#iptv").hidden||curSec==="fav"?"movie":curSec,sayRest(mm[1])));return}
   // an app on the TV, then a channel by brand and number, then by name
-  const app=sayApp(b0);if(app){A("launchApp",app.pkg);toast("أفتح "+app.label);return}
+  const app=sayApp(b0);if(app){viaBack(()=>{A("launchApp",app.pkg);toast("أفتح "+app.label)},app.label);return}
   const qs=SP?SP.channelQueries(b):[];
   if(qs.length){playChannelQ(qs);return}
   if(!$("#iptv").hidden&&b0){ivSearchFor(curSec==="fav"?"live":curSec,b0);return}

@@ -12,33 +12,68 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
+import android.media.tv.TvContract;
+import android.media.tv.TvInputInfo;
+import android.media.tv.TvInputManager;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
  * Auto-launch for TVs that do not let you pick another Home app (Google TV and most Android TV builds).
  * Once the user switches it on under Settings > Accessibility it:
  *  - opens the launcher when the TV starts or wakes from standby ("on_boot"), and
- *  - brings the launcher back whenever the TV's own home screen appears, e.g. after the Home key ("on_home").
- * It only listens for "a window came to the front" and never reads what is on the screen.
+ *  - brings the launcher back whenever the TV's own home screen appears, e.g. after the Home key or after leaving
+ *    another app ("on_home"), and
+ *  - brings it back when a device on HDMI that the TV's own player is showing is switched off ("on_input").
+ * It only listens for "a window came to the front" and the inputs' on/off state, and never reads what is on the screen.
  */
 public class HomeWatchService extends AccessibilityService {
     static final String PREFS = "auto";
     static volatile boolean connected = false;
     static volatile HomeWatchService instance;
 
+    /** The TV's own player for its inputs, on the TVs this app knows (more are found from the system). */
+    static final String[] TV_APPS = {"com.mediatek.wwtv.tvcenter", "com.tcl.tv", "com.tcl.livetv", "com.google.android.tv",
+            "com.android.tv", "com.droidlogic.tvinput"};
+
     private final Set<String> homePkgs = new HashSet<>();
     private final Set<String> homeClasses = new HashSet<>();
+    private final Set<String> tvPkgs = new HashSet<>();
+    private final Map<String, Long> onAt = new HashMap<>();
+    private final Handler h = new Handler(Looper.getMainLooper());
     private long homesAt = 0, lastLaunch = 0;
+    private String fgPkg = "", offId = null;
     private BroadcastReceiver screenOn;
+    private TvInputManager tim;
+    private final TvInputManager.TvInputCallback inputs = new TvInputManager.TvInputCallback() {
+        @Override
+        public void onInputStateChanged(String inputId, int state) {
+            inputState(inputId, state);
+        }
+
+        @Override
+        public void onInputAdded(String inputId) {
+            inputState(inputId, InputActivity.stateOf(HomeWatchService.this, inputId));
+        }
+
+        @Override
+        public void onInputRemoved(String inputId) {
+            inputState(inputId, TvInputManager.INPUT_STATE_DISCONNECTED);
+        }
+    };
 
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -103,7 +138,99 @@ public class HomeWatchService extends AccessibilityService {
                 if (ai.targetActivity != null) homeClasses.add(ai.targetActivity);
             }
         } catch (Exception ignored) { }
+        tvPkgs.clear();
+        tvPkgs.addAll(Arrays.asList(TV_APPS));
+        try {
+            Intent q = new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput("x"));
+            for (ResolveInfo ri : getPackageManager().queryIntentActivities(q, 0)) {
+                if (ri.activityInfo != null && !homePkgs.contains(ri.activityInfo.packageName)) tvPkgs.add(ri.activityInfo.packageName);
+            }
+        } catch (Exception ignored) { }
         homesAt = SystemClock.elapsedRealtime();
+    }
+
+    // ---- a device on HDMI, shown by the TV's own player: back home when it is switched off ----
+
+    /** Remember the input the TV's player was just asked to show (or that a device switched the TV to). */
+    static void watchInput(Context c, String id) {
+        String parent = "";
+        try {
+            TvInputManager t = (TvInputManager) c.getSystemService(Context.TV_INPUT_SERVICE);
+            TvInputInfo info = t != null ? t.getTvInputInfo(id) : null;
+            if (info != null && info.getParentId() != null) parent = info.getParentId();
+        } catch (Exception ignored) { }
+        prefs(c).edit().putString("in_id", id).putString("in_parent", parent).putLong("in_at", System.currentTimeMillis()).apply();
+    }
+
+    /** Back in the app: nothing to watch. */
+    static void clearWatch(Context c) {
+        SharedPreferences p = prefs(c);
+        if (p.contains("in_id")) p.edit().remove("in_id").remove("in_parent").remove("in_at").apply();
+    }
+
+    private String watched() {
+        SharedPreferences p = prefs(this);
+        String w = p.getString("in_id", null);
+        if (w == null || System.currentTimeMillis() - p.getLong("in_at", 0) > 12 * 3600_000L) return null;
+        return w;
+    }
+
+    /** The same device: the input itself, the HDMI port it sits on, or the device on that port. */
+    private boolean related(String w, String id) {
+        if (w.equals(id) || id.equals(prefs(this).getString("in_parent", ""))) return true;
+        try {
+            TvInputInfo info = tim != null ? tim.getTvInputInfo(id) : null;
+            return info != null && w.equals(info.getParentId());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private void inputState(String id, int state) {
+        if (id == null) return;
+        if (state == TvInputManager.INPUT_STATE_CONNECTED) onAt.put(id, SystemClock.elapsedRealtime());
+        String w = watched();
+        if (w == null || !related(w, id)) return;
+        h.removeCallbacks(offCheck);
+        if (state != TvInputManager.INPUT_STATE_CONNECTED) {
+            offId = id;
+            h.postDelayed(offCheck, 4000);
+        }
+    }
+
+    /** Still off four seconds later, the TV's player still in front, the launcher not: bring it back. */
+    private final Runnable offCheck = () -> {
+        String w = watched(), off = offId;
+        if (w == null || off == null) return;
+        if (InputActivity.stateOf(this, off) == TvInputManager.INPUT_STATE_CONNECTED) return;
+        if (Front.get() != null) {
+            clearWatch(this);
+            return;
+        }
+        if (!prefs(this).getBoolean("on_input", true) || !tvPkgs.contains(fgPkg)) return;
+        clearWatch(this);
+        lastLaunch = 0;
+        launch("input-off");
+    };
+
+    /** The TV's player came up without the app asking (a device that switches the TV to itself when it starts):
+     *  watch the input that has just come on. */
+    private void maybeWatchNew() {
+        if (watched() != null || !prefs(this).getBoolean("on_input", true)) return;
+        long now = SystemClock.elapsedRealtime(), best = 0;
+        String id = null;
+        for (Map.Entry<String, Long> en : onAt.entrySet()) {
+            if (now - en.getValue() < 45_000L && en.getValue() > best) {
+                best = en.getValue();
+                id = en.getKey();
+            }
+        }
+        if (id != null) watchInput(this, id);
+    }
+
+    /** Windows that sit over whatever app is in front (the volume bar, the keyboard, toasts). */
+    private boolean passing(String pkg) {
+        return pkg.equals("com.android.systemui") || pkg.equals("android") || pkg.contains("inputmethod") || pkg.equals(getPackageName());
     }
 
     @Override
@@ -112,6 +239,10 @@ public class HomeWatchService extends AccessibilityService {
         connected = true;
         instance = this;
         loadHomes();
+        try {
+            tim = (TvInputManager) getSystemService(Context.TV_INPUT_SERVICE);
+            if (tim != null) tim.registerCallback(inputs, h);
+        } catch (Exception ignored) { }
         screenOn = new BroadcastReceiver() {
             @Override
             public void onReceive(Context c, Intent i) {
@@ -141,8 +272,17 @@ public class HomeWatchService extends AccessibilityService {
         CharSequence pk = e.getPackageName(), cl = e.getClassName();
         if (pk == null || cl == null) return;
         if (SystemClock.elapsedRealtime() - homesAt > 10 * 60_000L) loadHomes();
-        String pkg = pk.toString(), cls = cl.toString();
-        if (!homePkgs.contains(pkg) || !homeClasses.contains(cls)) return;
+        String pkg = pk.toString(), cls = cl.toString(), prev = fgPkg;
+        if (!passing(pkg)) fgPkg = pkg;
+        if (!homePkgs.contains(pkg)) {
+            if (tvPkgs.contains(pkg)) maybeWatchNew();
+            return;
+        }
+        // the TV's home screen itself; or, right after leaving another app, a plain view of it (some launchers report
+        // their content rather than the activity). Its own pop-ups (dialogs, menus) never count.
+        boolean back = !prev.isEmpty() && !homePkgs.contains(prev) && cls.startsWith("android.")
+                && !cls.matches(".*(Dialog|Popup|Toast|Menu).*");
+        if (!homeClasses.contains(cls) && !back) return;
         SharedPreferences p = prefs(this);
         if (!p.getBoolean("on_home", true)) return;
         if (System.currentTimeMillis() < p.getLong("pause_until", 0)) return; // "open the original interface" was asked for
@@ -206,6 +346,8 @@ public class HomeWatchService extends AccessibilityService {
     public void onDestroy() {
         connected = false;
         if (instance == this) instance = null;
+        h.removeCallbacksAndMessages(null);
+        try { if (tim != null) tim.unregisterCallback(inputs); } catch (Exception ignored) { }
         try { if (screenOn != null) unregisterReceiver(screenOn); } catch (Exception ignored) { }
         super.onDestroy();
     }
