@@ -36,20 +36,23 @@ html,body{margin:0;height:100%;background:#000;color:var(--text);overflow:hidden
 <div id="poster"><div class="spin"></div><div class="load">جاري تشغيل الفيديو…</div></div>
 <div id="st" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></div>
 <div id="osd">
-  <div class="k">طريقة التحضير بالفيديو</div>
+  <div class="k" id="k">طريقة التحضير بالفيديو</div>
   <div class="t" id="t"></div>
-  <div class="bar"><i id="bi"></i></div>
+  <div class="bar" id="bar"><i id="bi"></i></div>
   <div class="row"><span class="tm" id="tm">0:00 / 0:00</span>
-    <span class="keys"><span><b>OK</b>إيقاف وتشغيل</span><span><b>◀ ▶</b>عشر ثوانٍ</span><span><b>↩</b>رجوع للخروج</span></span></div>
+    <span class="keys"><span><b>OK</b>إيقاف وتشغيل</span><span id="kSeek"><b>◀ ▶</b>عشر ثوانٍ</span><span><b>↩</b>رجوع للخروج</span></span></div>
 </div>
 <div id="msg" role="status"></div>
 <script>
 (function(){
 "use strict";
-var q=new URLSearchParams(location.search),VID=q.get("v")||"",TITLE=q.get("t")||"";
+var q=new URLSearchParams(location.search),VID=q.get("v")||"",TITLE=q.get("t")||"",LIVE=q.get("live")==="1";
 var $=function(id){return document.getElementById(id)};
 var H=function(){return window.Host||{}};
 $("t").textContent=TITLE;
+/* the Haram's live stream: no clock to show and nothing to seek */
+if(LIVE){document.title="بث مباشر";$("k").textContent="بث مباشر من المسجد الحرام";$("bar").style.display=$("kSeek").style.display="none";$("tm").style.visibility="hidden";
+  document.querySelector(".load").textContent="جاري تشغيل البث…"}
 if(/^[\w-]{11}$/.test(VID))$("poster").style.backgroundImage="url(https://i.ytimg.com/vi/"+VID+"/hqdefault.jpg)";
 else{if(H().failed)H().failed(2);return}
 
@@ -61,7 +64,7 @@ function now(){try{return P&&P.getCurrentTime?P.getCurrentTime()||0:0}catch(e){r
 /* the info bar shows on any key and fades out while the video plays */
 function showOsd(){var o=$("osd");o.classList.remove("off");clearTimeout(hideT);hideT=setTimeout(function(){if(st()===1)o.classList.add("off")},4000)}
 function tickBar(){
-  if(!P||!ready)return;var d=0;try{d=P.getDuration()||0}catch(e){}var c=now();
+  if(!P||!ready||LIVE)return;var d=0;try{d=P.getDuration()||0}catch(e){}var c=now();
   $("bi").style.width=(d?Math.min(100,c/d*100):0)+"%";$("tm").textContent=fmt(c)+" / "+fmt(d);
   // a pre-roll advert keeps the video at its start: say how to skip it
   if(!adHint&&Date.now()-readyAt>6000&&c<0.5&&st()!==2){adHint=true;msg("إذا ظهر زر «Skip» للإعلان اضغط OK",5000)}
@@ -77,7 +80,7 @@ window.onYouTubeIframeAPIReady=function(){
       onStateChange:function(e){var s=e.data;
         if(s===1){started=true;$("poster").classList.add("off");$("st").classList.remove("on");showOsd()}
         else if(s===2){$("st").classList.add("on");$("osd").classList.remove("off");clearTimeout(hideT)}
-        else if(s===0){$("st").classList.remove("on");$("osd").classList.remove("off");clearTimeout(hideT);msg("انتهى الفيديو · OK للإعادة · رجوع للخروج",6000)}},
+        else if(s===0){$("st").classList.remove("on");$("osd").classList.remove("off");clearTimeout(hideT);msg(LIVE?"توقف البث · رجوع للخروج":"انتهى الفيديو · OK للإعادة · رجوع للخروج",6000)}},
       onError:function(e){if(H().failed)H().failed(e.data|0)}
     }});
 };
@@ -95,7 +98,7 @@ window.K=function(k){
   }else if(k==="play")P.playVideo();
   else if(k==="pause")P.pauseVideo();
   else if(k==="left"||k==="right"){
-    if(!started)return;var t=Math.max(0,now()+(k==="left"?-10:10));P.seekTo(t,true);msg(k==="left"?"رجوع ١٠ ثوانٍ":"تقديم ١٠ ثوانٍ",900);
+    if(!started||LIVE)return;var t=Math.max(0,now()+(k==="left"?-10:10));P.seekTo(t,true);msg(k==="left"?"رجوع ١٠ ثوانٍ":"تقديم ١٠ ثوانٍ",900);
   }
 };
 })();
