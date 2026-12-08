@@ -264,8 +264,8 @@ public class MainActivity extends Activity {
             return out.toString();
         }
 
-        /** Shows one of the TV's inputs: a device on HDMI inside the app (back home when it is switched off), the tuner
-         *  through the TV's own player; if the TV refuses, its live-TV app. */
+        /** Shows one of the TV's inputs through the TV's own player (as before 1.0.31: the in-app view stayed black on
+         *  TCL); the watch brings the launcher back when the device is switched off. */
         @JavascriptInterface
         public void openInput(final String id) {
             openInputNamed(id, "");
@@ -276,13 +276,7 @@ public class MainActivity extends Activity {
             if (id == null || id.isEmpty()) return;
             runOnUiThread(() -> {
                 boolean pass = InputActivity.isPassthrough(MainActivity.this, id);
-                if (pass) {
-                    try {
-                        startActivity(new Intent(MainActivity.this, InputActivity.class)
-                                .putExtra("id", id).putExtra("name", name == null ? "" : name));
-                        return;
-                    } catch (Exception ignored) { }
-                }
+                ReturnService.start(MainActivity.this);
                 InputActivity.openTvPlayer(MainActivity.this, id, pass);
             });
         }
@@ -460,6 +454,8 @@ public class MainActivity extends Activity {
             try {
                 SharedPreferences p = HomeWatchService.prefs(MainActivity.this);
                 o.put("on", HomeWatchService.isEnabled(MainActivity.this));
+                o.put("overlay", ReturnService.canReturn(MainActivity.this));
+                o.put("usage", ReturnService.hasUsage(MainActivity.this));
                 o.put("boot", p.getBoolean("on_boot", true));
                 o.put("home", p.getBoolean("on_home", true));
                 o.put("input", p.getBoolean("on_input", true));
@@ -485,6 +481,44 @@ public class MainActivity extends Activity {
                 for (String a : actions) {
                     try {
                         startActivity(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** "Display over other apps" for this app (lets it come back by itself on TVs that block the accessibility
+         *  service); falls back to the list of special app access, then this app's page. */
+        @JavascriptInterface
+        public void openOverlaySettings() {
+            HomeWatchService.prefs(MainActivity.this).edit().putLong("await_overlay", System.currentTimeMillis()).apply();
+            runOnUiThread(() -> {
+                Uri me = Uri.parse("package:" + getPackageName());
+                Intent[] tries = {
+                        new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, me),
+                        new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION),
+                        new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me),
+                        new Intent(Settings.ACTION_SETTINGS)};
+                for (Intent i : tries) {
+                    try {
+                        startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** "Usage access" (lets it see that the TV's home screen came up after another app). */
+        @JavascriptInterface
+        public void openUsageSettings() {
+            runOnUiThread(() -> {
+                Intent[] tries = {
+                        new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:" + getPackageName())),
+                        new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
+                        new Intent(Settings.ACTION_SETTINGS)};
+                for (Intent i : tries) {
+                    try {
+                        startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                         return;
                     } catch (Exception ignored) { }
                 }
@@ -750,6 +784,7 @@ public class MainActivity extends Activity {
         super.onResume();
         Front.set(this);
         HomeWatchService.clearWatch(this);
+        ReturnService.start(this);
         autoStartRemote();
         web.onResume();
         web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged();"
