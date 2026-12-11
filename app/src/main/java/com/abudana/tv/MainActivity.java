@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#04060c"));
+        web.setBackgroundColor(Color.parseColor("#091433"));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
