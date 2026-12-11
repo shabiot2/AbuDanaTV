@@ -342,22 +342,22 @@ final class UploadServer {
     private static final String PAGE = """
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أبو دانة TV</title>
+<title>Othio TV</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1c;color:#f8f4ea;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0c1736;color:#f4f8ff;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
 .c{width:100%;max-width:440px;text-align:center}
-.b{font-size:15px;letter-spacing:.12em;color:#f6c76e;margin-bottom:10px}
+.b{font-size:17px;font-weight:700;letter-spacing:.08em;color:#7cb8ff;margin-bottom:10px}
 h1{font-size:26px;margin:0 0 8px}
-p{color:#b9b4a8;margin:0 0 22px;line-height:1.6}
-label{display:block;border:2px dashed #3a4256;border-radius:22px;padding:18px;cursor:pointer;background:#121829;font-size:18px}
+p{color:#aeb9d6;margin:0 0 22px;line-height:1.6}
+label{display:block;border:2px dashed #34508f;border-radius:26px;padding:18px;cursor:pointer;background:#13224a;font-size:18px}
 #pv{display:none;width:100%;border-radius:16px;margin-bottom:12px}
-button{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:16px;background:#f6c76e;color:#1b1406;font-size:19px;font-weight:700;font-family:inherit}
+button{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:99px;background:linear-gradient(135deg,#5a7dff,#6fc6ff);color:#0b1630;font-size:19px;font-weight:700;font-family:inherit}
 button:disabled{opacity:.45}
 #st{margin-top:16px;min-height:1.6em;font-size:17px;line-height:1.6}
 .ok{color:#4fd18b}.err{color:#ff9a8f}
 </style></head><body><div class="c">
-<div class="b">أبو دانة TV</div>
+<div class="b">Othio TV</div>
 <h1>أرسل صورة للتلفزيون</h1>
 <p>اختر صورة من جوالك، وتصير خلفية الشاشة على طول.</p>
 <label><img id="pv" alt=""><span id="lb">اضغط هنا لاختيار صورة</span><input id="f" type="file" accept="image/*" hidden></label>

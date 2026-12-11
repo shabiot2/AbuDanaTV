@@ -29,8 +29,8 @@ jobs:
           mkdir -p $d
           base=https://raw.githubusercontent.com/google/fonts/main/ofl
           curl -fsSL "$base/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf" -o $d/ReadexPro.ttf || echo "ReadexPro not found"
-          curl -fsSL "$base/reemkufi/ReemKufi%5Bwght%5D.ttf" -o $d/ReemKufi.ttf || echo "ReemKufi not found"
-          curl -fsSL "$base/arefruqaa/ArefRuqaa-Bold.ttf" -o $d/ArefRuqaa-Bold.ttf || echo "ArefRuqaa not found"
+          curl -fsSL "$base/quicksand/Quicksand%5Bwght%5D.ttf" -o $d/Quicksand.ttf || echo "Quicksand not found"
+          curl -fsSL "$base/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf" -o $d/BalooBhaijaan2.ttf || echo "BalooBhaijaan2 not found"
           find $d -type f -size -2k -delete
           ls -l $d
 
@@ -62,16 +62,26 @@ jobs:
 
       - name: Rename
         run: |
-          cp app/build/outputs/apk/release/app-release.apk AbuDanaTV.apk
-          cp AbuDanaTV.apk tv.apk
+          cp app/build/outputs/apk/release/app-release.apk OthioTV.apk
+          # the old file names stay so links that already point at them keep working
+          cp OthioTV.apk AbuDanaTV.apk
+          cp OthioTV.apk tv.apk
+
+      # every branch gets a downloadable build; only main publishes a release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OthioTV-apk
+          path: OthioTV.apk
 
       # Publishes the APK as a GitHub Release so it gets a fixed direct link:
       # https://github.com/<user>/<repo>/releases/latest/download/AbuDanaTV.apk
       - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: AbuDanaTV ${{ github.run_number }}
+          name: Othio TV ${{ github.run_number }}
           files: |
+            OthioTV.apk
             AbuDanaTV.apk
             tv.apk
           make_latest: true
