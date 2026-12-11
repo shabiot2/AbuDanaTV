@@ -125,14 +125,14 @@ public class ReturnService extends Service {
             Notification.Builder b;
             if (Build.VERSION.SDK_INT >= 26) {
                 if (nm != null && nm.getNotificationChannel(CH) == null) {
-                    nm.createNotificationChannel(new NotificationChannel(CH, "الرجوع لأبو دانة", NotificationManager.IMPORTANCE_MIN));
+                    nm.createNotificationChannel(new NotificationChannel(CH, "الرجوع لـ Othio TV", NotificationManager.IMPORTANCE_MIN));
                 }
                 b = new Notification.Builder(this, CH);
             } else {
                 b = new Notification.Builder(this);
             }
             Notification n = b.setSmallIcon(R.drawable.ic_launcher)
-                    .setContentTitle("أبو دانة")
+                    .setContentTitle("Othio TV")
                     .setContentText("يرجّعك للرئيسية بعد البرامج والأجهزة")
                     .setOngoing(true)
                     .build();
