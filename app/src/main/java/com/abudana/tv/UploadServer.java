@@ -345,17 +345,18 @@ final class UploadServer {
 <title>Othio TV</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0c1736;color:#f4f8ff;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#06201f;color:#f2fbf9;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
 .c{width:100%;max-width:440px;text-align:center}
-.b{font-size:17px;font-weight:700;letter-spacing:.08em;color:#7cb8ff;margin-bottom:10px}
+.b{font-size:17px;font-weight:700;letter-spacing:.08em;color:#56d8c6;margin-bottom:10px}
 h1{font-size:26px;margin:0 0 8px}
-p{color:#aeb9d6;margin:0 0 22px;line-height:1.6}
-label{display:block;border:2px dashed #34508f;border-radius:26px;padding:18px;cursor:pointer;background:#13224a;font-size:18px}
+p{color:#a9c9c3;margin:0 0 22px;line-height:1.6}
+label{display:block;border:2px dashed #2f7f77;border-radius:26px;padding:18px;cursor:pointer;background:#0b302e;font-size:18px}
 #pv{display:none;width:100%;border-radius:16px;margin-bottom:12px}
-button{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:99px;background:linear-gradient(135deg,#5a7dff,#6fc6ff);color:#0b1630;font-size:19px;font-weight:700;font-family:inherit}
+button{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:99px;background:linear-gradient(135deg,#1fae9f,#5fe0cc);color:#04282a;font-size:19px;font-weight:700;font-family:inherit}
 button:disabled{opacity:.45}
 #st{margin-top:16px;min-height:1.6em;font-size:17px;line-height:1.6}
 .ok{color:#4fd18b}.err{color:#ff9a8f}
+.cr{margin-top:28px;font-size:14px;color:#7fa9a2}
 </style></head><body><div class="c">
 <div class="b">Othio TV</div>
 <h1>أرسل صورة للتلفزيون</h1>
@@ -363,6 +364,7 @@ button:disabled{opacity:.45}
 <label><img id="pv" alt=""><span id="lb">اضغط هنا لاختيار صورة</span><input id="f" type="file" accept="image/*" hidden></label>
 <button id="go" disabled>أرسل للتلفزيون</button>
 <div id="st"></div>
+<div class="cr"><span dir="ltr">© Othio</span> · جميع الحقوق محفوظة</div>
 </div>
 <script>
 var f=document.getElementById('f'),go=document.getElementById('go'),st=document.getElementById('st'),pv=document.getElementById('pv'),lb=document.getElementById('lb'),file=null;
