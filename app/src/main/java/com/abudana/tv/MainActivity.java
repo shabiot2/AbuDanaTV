@@ -300,14 +300,14 @@ public class MainActivity extends Activity {
                     String pkg = ri.activityInfo.packageName;
                     if (pkg.equals(getPackageName()) || out.containsKey(pkg)) continue;
                     try {
-                        JSONObject o = new JSONObject();
-                        o.put("pkg", pkg);
-                        o.put("label", String.valueOf(ri.loadLabel(pm)));
-                        Drawable banner = null;
-                        try { banner = pm.getApplicationBanner(pkg); } catch (Exception ignored) { }
-                        if (banner == null) banner = ri.activityInfo.loadBanner(pm);
-                        o.put("banner", banner != null);
-                        o.put("icon", toBase64(banner != null ? banner : ri.loadIcon(pm), banner != null));
+                        long upd = 0;
+                        try { upd = pm.getPackageInfo(pkg, 0).lastUpdateTime; } catch (Exception ignored) { }
+                        String ck = pkg + "@" + upd + "@" + ri.activityInfo.name;
+                        JSONObject o = APP_CACHE.get(ck);
+                        if (o == null) {
+                            o = describeApp(pm, ri, pkg);
+                            APP_CACHE.put(ck, o);
+                        }
                         out.put(pkg, o);
                     } catch (Exception ignored) { }
                 }
@@ -605,6 +605,69 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /** Any request (method, headers as JSON, body); answers window.__abuHttpX(id, status, body), the body of
+         *  an error included, so the page can say what went wrong. */
+        @JavascriptInterface
+        public void http(final String id, final String method, final String url, final String headers, final String body) {
+            new Thread(() -> {
+                int code = 0;
+                String text = null;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    String m = method == null || method.isEmpty() ? "GET" : method.toUpperCase(java.util.Locale.ROOT);
+                    c.setRequestMethod(m);
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(90000);
+                    c.setRequestProperty("User-Agent", PlayerActivity.UA);
+                    c.setRequestProperty("Accept", "*/*");
+                    if (headers != null && !headers.isEmpty()) {
+                        JSONObject h = new JSONObject(headers);
+                        java.util.Iterator<String> it = h.keys();
+                        while (it.hasNext()) {
+                            String k = it.next();
+                            c.setRequestProperty(k, h.optString(k));
+                        }
+                    }
+                    if (body != null && !body.isEmpty() && !"GET".equals(m)) {
+                        byte[] b = body.getBytes(StandardCharsets.UTF_8);
+                        c.setDoOutput(true);
+                        c.setFixedLengthStreamingMode(b.length);
+                        java.io.OutputStream os = c.getOutputStream();
+                        os.write(b);
+                        os.close();
+                    }
+                    code = c.getResponseCode();
+                    InputStream in = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                    if (in != null) {
+                        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                        byte[] buf = new byte[16384];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+                        in.close();
+                        text = new String(bos.toByteArray(), StandardCharsets.UTF_8);
+                    }
+                    c.disconnect();
+                } catch (Exception e) {
+                    code = 0;
+                    text = null;
+                }
+                final String js = "window.__abuHttpX&&window.__abuHttpX(" + JSONObject.quote(id) + "," + code + ","
+                        + (text == null ? "null" : JSONObject.quote(text)) + ")";
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
+            }).start();
+        }
+
+        /** The TV browser: a page, a site name or words to look up (empty: its start page). */
+        @JavascriptInterface
+        public void openBrowser(final String url) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(MainActivity.this, BrowserActivity.class);
+                i.putExtra("url", url == null ? "" : url);
+                try { startActivity(i); } catch (Exception ignored) { }
+            });
+        }
+
         /** Starts the "send a photo from your phone" receiver and returns its address and QR code. */
         @JavascriptInterface
         public String startUpload() {
@@ -727,6 +790,90 @@ public class MainActivity extends Activity {
                 catch (Exception ignored) { }
             });
         }
+    }
+
+    private static final Map<String, JSONObject> APP_CACHE = new java.util.HashMap<>();
+
+    /** An app for the home screen: its icon at the sharpest density it ships, its TV banner if it has one,
+     *  and two tones of the icon's own colour for the tile behind it. */
+    private static JSONObject describeApp(PackageManager pm, ResolveInfo ri, String pkg) throws Exception {
+        JSONObject o = new JSONObject();
+        o.put("pkg", pkg);
+        o.put("label", String.valueOf(ri.loadLabel(pm)));
+        android.content.pm.ApplicationInfo ai = ri.activityInfo.applicationInfo;
+        int bres = ri.activityInfo.banner != 0 ? ri.activityInfo.banner : (ai != null ? ai.banner : 0);
+        Drawable banner = hiRes(pm, ai, bres);
+        if (banner == null) {
+            try { banner = pm.getApplicationBanner(pkg); } catch (Exception ignored) { }
+        }
+        Drawable icon = hiRes(pm, ai, ri.getIconResource());
+        if (icon == null) icon = ri.loadIcon(pm);
+        o.put("banner", banner != null);
+        if (banner != null) o.put("bu", "data:image/webp;base64," + encode(render(banner, 480, 270), true));
+        if (icon != null) {
+            Bitmap ib = render(icon, 192, 192);
+            o.put("iu", "data:image/png;base64," + encode(ib, false));
+            int[] t = tones(ib);
+            o.put("c1", String.format("#%06X", 0xFFFFFF & t[0]));
+            o.put("c2", String.format("#%06X", 0xFFFFFF & t[1]));
+        }
+        return o;
+    }
+
+    private static Drawable hiRes(PackageManager pm, android.content.pm.ApplicationInfo ai, int res) {
+        if (res == 0 || ai == null) return null;
+        try {
+            android.content.res.Resources r = pm.getResourcesForApplication(ai);
+            return r.getDrawableForDensity(res, android.util.DisplayMetrics.DENSITY_XXXHIGH, null);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private static Bitmap render(Drawable d, int w, int h) {
+        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        d.setBounds(0, 0, w, h);
+        d.draw(c);
+        return bmp;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static String encode(Bitmap bmp, boolean webp) {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        if (webp) {
+            Bitmap.CompressFormat f = android.os.Build.VERSION.SDK_INT >= 30 ? Bitmap.CompressFormat.WEBP_LOSSY : Bitmap.CompressFormat.WEBP;
+            bmp.compress(f, 90, bos);
+        } else {
+            bmp.compress(Bitmap.CompressFormat.PNG, 100, bos);
+        }
+        return Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP);
+    }
+
+    /** the icon's main colour (saturated, opaque pixels count most), as a lighter and a deeper tone */
+    private static int[] tones(Bitmap b) {
+        Bitmap s = Bitmap.createScaledBitmap(b, 24, 24, true);
+        float[] hsv = new float[3];
+        double r = 0, g = 0, bl = 0, w = 0;
+        for (int y = 0; y < 24; y++) {
+            for (int x = 0; x < 24; x++) {
+                int p = s.getPixel(x, y);
+                if (Color.alpha(p) < 200) continue;
+                Color.colorToHSV(p, hsv);
+                double k = 0.04 + hsv[1] * hsv[2];
+                if (hsv[2] < 0.12f) k *= 0.2;
+                r += Color.red(p) * k;
+                g += Color.green(p) * k;
+                bl += Color.blue(p) * k;
+                w += k;
+            }
+        }
+        int base = w > 0 ? Color.rgb((int) (r / w), (int) (g / w), (int) (bl / w)) : 0xFF34424A;
+        Color.colorToHSV(base, hsv);
+        float h = hsv[0], sat = Math.min(hsv[1], 0.85f), v = hsv[2];
+        int c1 = Color.HSVToColor(new float[]{h, sat * 0.92f, Math.max(0.40f, Math.min(0.68f, v * 0.95f))});
+        int c2 = Color.HSVToColor(new float[]{h, Math.min(1f, sat * 1.05f), Math.max(0.10f, Math.min(0.22f, v * 0.36f))});
+        return new int[]{c1, c2};
     }
 
     private static String toBase64(Drawable d, boolean banner) {
