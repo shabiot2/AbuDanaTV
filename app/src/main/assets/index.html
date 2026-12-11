@@ -1256,6 +1256,95 @@ body.cn .wz-lv b{font-size:46px}
 .wx-days{padding-top:8px}
 .wd{gap:0}
 .wd svg{width:28px;height:28px}
+
+/* ---------- Othio v17: سند، ملخص الأهداف والتحليل، المتصفح، التطبيقات، طرق IPTV ---------- */
+.a-ai{--tv:linear-gradient(160deg,#56d8c6,#0b4a44)}
+.a-apps{--tv:linear-gradient(160deg,#55677d,#141c27)}
+.a-web{--tv:linear-gradient(160deg,#3a9ae0,#0b2e52)}
+/* apps: the TV banner when the app has one, else its icon on a tone of its own colour */
+:is(#appsRow,#allApps) .app-t.ic{background:linear-gradient(155deg,var(--c1),var(--c2));border-color:rgba(255,255,255,.16)}
+:is(#appsRow,#allApps) .app-t.ic::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.2),transparent 62%);pointer-events:none}
+.app-t .ap-ic{position:relative;width:84px;height:84px;margin-bottom:30px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.42))}
+.app-t .ap-ic img{width:100%;height:100%;object-fit:contain}
+.app-t .ap-in{position:relative;font-family:var(--disp);font-size:46px;font-weight:600;margin-bottom:30px}
+/* the assistant */
+#ovAi{background:radial-gradient(70% 70% at 85% 0%,#0d4a44 0%,#06201f 45%,#031012 100%)}
+.ai-hd{display:flex;align-items:center;gap:22px}
+.ai-av{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#56d8c6,#0b4a44);box-shadow:0 0 0 6px rgba(86,216,198,.14)}
+.ai-av svg{width:58px;height:58px;color:#fff}
+.ai-hd small{display:block;font-size:22px;color:var(--faint);margin-top:6px}
+.ai-main{position:absolute;top:212px;bottom:52px;right:96px;left:96px;display:flex;flex-direction:column;gap:20px}
+.ai-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:6px 6px 12px;border-radius:var(--r-md);outline:none}
+.ai-log:focus{box-shadow:inset 0 0 0 3px rgba(86,216,198,.55)}
+.ai-m{max-width:1240px;padding:18px 28px;border-radius:var(--r-md);font-size:28px;line-height:1.6}
+.ai-m.bot{align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.ai-m.me{align-self:flex-end;background:var(--accent);color:#04211d;font-weight:600}
+.ai-m.err{border-color:rgba(255,170,120,.55);color:#ffd9c4}
+.ai-m p{margin:0}.ai-m p+p,.ai-m p+ul,.ai-m ul+p{margin-top:12px}
+.ai-m ul{margin:0;padding-inline-start:34px}
+.ai-m.dots{display:flex;gap:10px;padding:26px 30px}
+.ai-m.dots i{width:14px;height:14px;border-radius:50%;background:var(--accent);animation:aiDot 1.1s ease-in-out infinite}
+.ai-m.dots i:nth-child(2){animation-delay:.18s}.ai-m.dots i:nth-child(3){animation-delay:.36s}
+@keyframes aiDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.ai-m.dots i{animation:none;opacity:.7}}
+.ai-hi{margin:auto;display:grid;gap:14px;text-align:center;max-width:1100px}
+.ai-hi b{font-family:var(--disp);font-size:46px;font-weight:600}
+.ai-hi span{font-size:28px;color:var(--muted)}
+.ai-chips{display:flex;gap:14px;overflow:hidden;flex:none;padding:6px 4px}
+.ai-chips .chip{font-size:22px;white-space:nowrap}
+.ai-bar{display:flex;gap:16px;align-items:center;flex:none}
+.ai-bar input{flex:1;min-width:0;font:inherit;font-size:28px;color:inherit;padding:18px 26px;border-radius:var(--r-md);background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);outline:none}
+.ai-bar input:focus{border-color:var(--accent);background:rgba(255,255,255,.12)}
+.ai-bar .btn svg{width:28px;height:28px}
+.ai-set{position:absolute;top:212px;bottom:52px;right:240px;left:240px;padding:34px 44px;border-radius:var(--r-lg);display:flex;flex-direction:column;gap:18px;overflow-y:auto;z-index:4}
+.ai-set h4{margin:0;font-size:36px;font-weight:600}
+.ai-set>p{margin:0;font-size:22px;color:var(--muted)}
+.ai-pvs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ai-pv{all:unset;cursor:pointer;box-sizing:border-box;padding:18px 20px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1);display:grid;gap:6px;align-content:start;transition:transform .16s ease-out}
+.ai-pv b{font-size:28px}.ai-pv small{font-size:22px;color:var(--faint);line-height:1.4}
+.ai-pv[aria-pressed="true"]{border-color:var(--accent);background:rgba(86,216,198,.14)}
+.ai-pv:focus{outline:none;box-shadow:0 0 0 4px var(--accent);transform:scale(1.03)}
+.ai-row{display:flex;gap:14px;align-items:center}
+.ai-row label{flex:none;width:190px;font-size:22px;color:var(--muted)}
+.ai-row input{flex:1;min-width:0;font:inherit;font-size:28px;color:inherit;padding:14px 22px;border-radius:var(--r-sm);background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);outline:none}
+.ai-row input:focus{border-color:var(--accent)}
+.ai-st{font-size:22px;color:var(--accent);min-height:30px}
+/* a match: goals, numbers, a reading of the game, the recap */
+.mc{width:1560px;max-width:92vw;display:flex;flex-direction:column;gap:22px}
+.mc-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.mc-comp{font-size:28px;color:var(--muted)}
+.mc-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:36px}
+.mc-t{display:flex;align-items:center;gap:20px;min-width:0}
+.mc-t.a{justify-content:flex-end}
+.mc-t b{font-family:var(--disp);font-size:46px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-t .tl{width:96px;height:96px;font-size:46px}
+.mc-sc{display:grid;justify-items:center;gap:6px;font-family:var(--disp);font-size:80px;font-weight:600;line-height:1}
+.mc-sc small{font-family:var(--ui);font-size:22px;font-weight:400;color:var(--faint)}
+.mc-act{display:flex;gap:16px;flex-wrap:wrap}
+.mc-act .btn svg{width:28px;height:28px}
+.mc-body{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mc-col h4{margin:0 0 12px;font-size:28px;font-weight:600;color:var(--muted)}
+.mc-goals{display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:hidden}
+.mc-g{display:flex;align-items:center;gap:14px;font-size:28px;padding:10px 16px;border-radius:var(--r-sm);background:rgba(255,255,255,.06)}
+.mc-g svg{width:28px;height:28px;flex:none;color:var(--accent)}
+.mc-g .mn{font-family:var(--disp);font-weight:600;min-width:72px}
+.mc-g small{font-size:22px;color:var(--faint);margin-inline-start:auto}
+.mc-g .cd{width:20px;height:28px;border-radius:4px;background:#e5484d;flex:none}
+.mc-stats{display:flex;flex-direction:column;gap:14px}
+.mc-st{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;gap:14px}
+.mc-st b{font-size:28px;text-align:center}
+.mc-l{display:grid;gap:8px;font-size:22px;color:var(--muted);text-align:center}
+.mc-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.1);display:flex;overflow:hidden}
+.mc-bar i{display:block;height:100%}.mc-bar i:first-child{background:var(--accent)}.mc-bar i:last-child{background:rgba(255,255,255,.5)}
+.mc-an{font-size:28px;line-height:1.6;padding:18px 24px;border-radius:var(--r-md);background:rgba(86,216,198,.1);border:1px solid rgba(86,216,198,.25);max-height:200px;overflow-y:auto;outline:none}
+.mc-an:focus{box-shadow:0 0 0 3px var(--accent)}
+.mc-na{font-size:28px;color:var(--faint)}
+/* IPTV: the ways in */
+.lg-ways{display:flex;gap:10px;flex-wrap:wrap}
+.lg-ways .tab{font-size:22px;padding:10px 18px}
+.xt-saved{display:flex;flex-direction:column;gap:12px}
+.xt-saved .btn{width:100%;box-sizing:border-box;justify-content:space-between;gap:20px}
+.xt-saved small{font-size:22px;color:var(--faint)}
 </style>
 
 </head><body>
@@ -1300,6 +1389,7 @@ body.cn .wz-lv b{font-size:46px}
       <button class="netchip glass io-chip" id="bPhone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg><span>من جوالك</span></button>
       <button class="netchip glass io-chip" id="bXbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg><span>إكس بوكس</span></button>
       <button class="netchip glass io-chip" id="bDish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg><span>الدش</span></button>
+      <button class="netchip glass io-chip" id="bAi" aria-label="سند"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></button>
       <button class="netchip glass io-chip" id="bRadio" aria-label="إذاعة القرآن"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg></button>
       <button class="netchip glass io-chip" id="bCal" aria-label="التقويم"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg></button>
       <button class="netchip glass io-chip" id="bWxD" aria-label="الطقس بالتفصيل"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg></button>
@@ -1453,6 +1543,9 @@ body.cn .wz-lv b{font-size:46px}
       <button class="tv-t" id="tRadio" data-sh="radio"><span class="tv-a a-radio"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg><span class="tv-lv rd-lv"></span></span><span class="tv-l">إذاعة القرآن</span></button>
       <button class="tv-t" id="tCal" data-sh="cal"><span class="tv-a a-cal"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg><span class="tv-lv cal-lv"></span></span><span class="tv-l">التقويم</span></button>
       <button class="tv-t" id="tWx" data-sh="wx"><span class="tv-a a-wx"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg><span class="tv-lv wz-lv"></span></span><span class="tv-l">الطقس</span></button>
+      <button class="tv-t" id="tAi" data-sh="ai"><span class="tv-a a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></span><span class="tv-l">سند</span></button>
+      <button class="tv-t" id="tApps" data-sh="apps"><span class="tv-a a-apps"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/></svg></span><span class="tv-l">التطبيقات</span></button>
+      <button class="tv-t" id="tWeb" data-sh="web"><span class="tv-a a-web"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/></svg></span><span class="tv-l">المتصفح</span></button>
       <button class="tv-t" id="tPhone" data-sh="phone"><span class="tv-a a-phone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg></span><span class="tv-l">من جوالك</span></button>
       <button class="tv-t" id="tXbox" data-sh="xbox"><span class="tv-a a-xbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg></span><span class="tv-l">إكس بوكس</span></button>
       <button class="tv-t" id="tDish" data-sh="dish"><span class="tv-a a-dish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg></span><span class="tv-l">الدش</span></button>
@@ -1515,9 +1608,15 @@ body.cn .wz-lv b{font-size:46px}
         <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="34" width="92" height="62" rx="10"/><path d="M44 106h32M60 96v10M46 14l14 18 14-18"/><path d="M54 52v24l20-12z" fill="currentColor"/></g></svg>
         <div><h3>اشتراك IPTV</h3><p>أدخل بيانات اشتراكك مرة وحدة وتنحفظ على التلفزيون.</p></div>
       </div>
-      <label>رابط السيرفر<input id="xtS" type="text" inputmode="url" placeholder="http://example.com:8080" spellcheck="false" autocomplete="off"></label>
-      <label>اسم المستخدم<input id="xtU" type="text" spellcheck="false" autocomplete="off"></label>
-      <label>كلمة المرور<input id="xtP" type="password" autocomplete="off"></label>
+      <div class="lg-ways" id="xtWays"><button type="button" class="tab" data-way="xt">سيرفر ومستخدم</button><button type="button" class="tab" data-way="code">كود</button><button type="button" class="tab" data-way="m3u">رابط M3U</button><button type="button" class="tab" data-way="mac">ماك MAG</button><button type="button" class="tab" data-way="saved">حساباتي</button></div>
+      <label data-ways="xt code">رابط السيرفر<input id="xtS" type="text" inputmode="url" placeholder="http://example.com:8080" spellcheck="false" autocomplete="off"></label>
+      <label data-ways="xt">اسم المستخدم<input id="xtU" type="text" spellcheck="false" autocomplete="off"></label>
+      <label data-ways="xt">كلمة المرور<input id="xtP" type="password" autocomplete="off"></label>
+      <label data-ways="code" hidden>الكود<input id="xtC" type="text" spellcheck="false" autocomplete="off" placeholder="الكود اللي أعطاك إياه المزوّد"></label>
+      <label data-ways="m3u" hidden>رابط القائمة (M3U)<input id="xtM" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="http://example.com/list.m3u"></label>
+      <label data-ways="mac" hidden>رابط البورتال<input id="xtPo" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="http://example.com:8080/c/"></label>
+      <label data-ways="mac" hidden>عنوان الماك (MAC)<input id="xtMac" type="text" spellcheck="false" autocomplete="off" placeholder="00:1A:79:00:00:00"></label>
+      <div class="xt-saved" data-ways="saved" id="xtSaved" hidden></div>
       <div class="lg-msg" id="xtMsg">الصق سطر الاشتراك كامل في خانة السيرفر (أو في صفحة الريموت بجوالك) ويتعبّى اسم المستخدم وكلمة المرور لحالهم.</div>
       <div class="lg-act"><button class="btn pri" id="xtGo" type="submit">دخول</button><button class="btn" type="button" id="xtCancel">رجوع</button></div>
     </form>
@@ -1551,7 +1650,7 @@ body.cn .wz-lv b{font-size:46px}
   <div class="panel glass rec">
     <div class="rec-top">
       <div class="tabs" id="recTabs"><button class="tab" data-m="b">فطور</button><button class="tab" data-m="l">غداء</button><button class="tab" data-m="d">عشاء</button><button class="tab" data-m="s">حلى</button></div>
-      <div class="row-g"><button class="btn" id="recLib">كل الوصفات</button><button class="btn" data-close>رجوع</button></div>
+      <div class="row-g"><button class="btn" id="recLib">كل الوصفات</button><button class="btn" id="recAsk">اسأل سند</button><button class="btn" data-close>رجوع</button></div>
     </div>
     <div class="rec-grid">
       <div class="rec-side">
@@ -1618,7 +1717,7 @@ body.cn .wz-lv b{font-size:46px}
       <div class="row-g" style="align-items:center"><span class="m-upd" id="mUpd"></span><button class="btn" id="mMulti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="13" height="10" rx="1.8"/><rect x="11" y="10.5" width="10.5" height="8.5" rx="1.8"/></svg><span>مباراتين مع بعض</span></button><button class="btn" data-close>رجوع</button></div>
     </div>
     <div class="mlist" id="mList"></div>
-    <div class="m-foot" id="mFoot">القنوات والمعلّقون من كووورة · النتائج من ESPN · اضغط OK على المباراة لتشغيل قناتها من اشتراك IPTV</div>
+    <div class="m-foot" id="mFoot">القنوات والمعلّقون من كووورة · النتائج من ESPN · OK على المباراة: قناتها من اشتراك IPTV، والمنتهية: ملخص الأهداف والتحليل</div>
   </div>
 </div>
 
@@ -1785,14 +1884,48 @@ body.cn .wz-lv b{font-size:46px}
   </div>
 </div>
 
+<div class="ov osc" id="ovAi" hidden>
+  <div class="osc-top"><div class="ai-hd"><span class="ai-av"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></span><div><h3 class="osc-t" id="aiName">سند</h3><small id="aiSub"></small></div></div>
+    <div class="row-g"><button class="btn" id="aiNew">محادثة جديدة</button><button class="btn" id="aiCfg">الإعدادات</button><button class="btn" data-close>رجوع</button></div></div>
+  <div class="ai-main">
+    <div class="ai-log scr" id="aiLog" tabindex="0"></div>
+    <div class="ai-chips" id="aiChips"></div>
+    <form class="ai-bar" id="aiForm" autocomplete="off"><button class="btn" type="button" id="aiMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>تكلّم</span></button><input id="aiIn" type="text" enterkeyhint="send" placeholder="اكتب سؤالك هنا… أو اضغط «تكلّم»" autocomplete="off" spellcheck="false"><button class="btn pri" type="submit" id="aiGo">أرسل</button></form>
+  </div>
+  <div class="ai-set glass" id="aiSet" hidden>
+    <h4>مصدر الذكاء</h4>
+    <div class="ai-pvs" id="aiPvs"></div>
+    <p>المفاتيح تنحفظ على التلفزيون فقط. أسهل طريقة: انسخ المفتاح في جوالك والصقه في صفحة الريموت («من جوالك»)، وينحفظ لحاله.</p>
+    <div class="ai-row"><label for="aiKey">المفتاح</label><input id="aiKey" type="text" autocomplete="off" spellcheck="false"><button class="btn pri" type="button" id="aiKeyGo">حفظ</button></div>
+    <div class="ai-st" id="aiKeySt"></div>
+    <div class="ai-row"><label for="aiNm">اسم المساعد</label><input id="aiNm" type="text" maxlength="16" autocomplete="off" spellcheck="false"><button class="btn" type="button" id="aiNmGo">حفظ الاسم</button></div>
+    <div class="ai-row"><label for="aiMd">النموذج</label><input id="aiMd" type="text" autocomplete="off" spellcheck="false"><button class="btn" type="button" id="aiMdGo">حفظ</button></div>
+    <div class="row-g"><button class="btn" type="button" id="aiTest">جرّب الاتصال</button><button class="btn" type="button" id="aiSetBack">رجوع للمحادثة</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovMc" hidden>
+  <div class="panel glass mc">
+    <div class="mc-top"><span class="mc-comp" id="mcComp"></span><button class="btn" data-close>رجوع</button></div>
+    <div class="mc-score" id="mcScore"></div>
+    <div class="mc-act" id="mcAct"><button class="btn pri" id="mcRecap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>ملخص الأهداف</span></button><button class="btn" id="mcEspn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>لقطات ESPN</span></button><button class="btn" id="mcAsk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.5 3c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7z"/><path d="M18.5 15c.3 1.8 1.1 2.6 2.9 2.9-1.8.3-2.6 1.1-2.9 2.9-.3-1.8-1.1-2.6-2.9-2.9 1.8-.3 2.6-1.1 2.9-2.9z"/></svg><span>تحليل سند</span></button><button class="btn" id="mcWatch" hidden><span>شغّل القناة</span></button></div>
+    <div class="mc-body">
+      <div class="mc-col"><h4>الأهداف</h4><div class="mc-goals" id="mcGoals"></div></div>
+      <div class="mc-col"><h4>الإحصائيات</h4><div class="mc-stats" id="mcStats"></div></div>
+    </div>
+    <div class="mc-an scr" id="mcAn" tabindex="0"></div>
+  </div>
+</div>
+
 <div class="ov" id="ovNew" hidden>
   <div class="panel glass nw">
     <div class="rec-top"><h3 class="pt">جديد في Othio TV</h3></div>
     <div class="nw-list">
-      <button class="nw-it" data-go="radio"><span class="nw-ic a-radio"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg></span><span><b>إذاعة القرآن الكريم</b><small>إذاعة القرآن من السعودية و١٥ محطة لكبار القرّاء. تكمل وأنت تتصفح، وتوقف لحالها وقت الأذان.</small></span></button>
-      <button class="nw-it" data-go="cal"><span class="nw-ic a-cal"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg></span><span><b>التقويم الهجري</b><small>الشهر كامل بأطوار القمر والأيام البيض، والمناسبات وكم باقي عليها. وفي رمضان عدّاد للإفطار والسحور.</small></span></button>
-      <button class="nw-it" data-go="wx"><span class="nw-ic a-wx"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg></span><span><b>الطقس بالتفصيل</b><small>حرارة الـ٢٤ ساعة الجاية، وتوقعات ٧ أيام، والرياح والغبار والشروق والغروب.</small></span></button>
-      <button class="nw-it" data-go="mb"><span class="nw-ic a-food"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 92h96"/><path d="M30 92a30 30 0 0 1 60 0"/><path d="M60 28v14M27 47l10 10M93 47l-10 10M10 70h10M100 70h10"/></svg></span><span><b>صباح الخير</b><small>أول ما تفتح التلفزيون الصبح: الطقس، والصلاة الجاية، ومباريات فرقك، وطبخة اليوم في شاشة وحدة.</small></span></button>
+      <button class="nw-it" data-go="ai"><span class="nw-ic a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></span><span><b>سند، مساعدك الذكي</b><small>اسأله أي شي بالكلام أو من جوالك، ويشغّل لك القنوات والتطبيقات</small></span></button>
+      <button class="nw-it" data-go="mc"><span class="nw-ic a-match"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M60 42l17 12-6 20H49l-6-20zM60 20v22M77 54l20-6M71 74l12 18M49 74L37 92M43 54l-20-6"/></svg></span><span><b>ملخص الأهداف والتحليل</b><small>في المباريات، اضغط OK على أي مباراة منتهية</small></span></button>
+      <button class="nw-it" data-go="apps"><span class="nw-ic a-apps"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/></svg></span><span><b>التطبيقات بأيقونات احترافية</b><small>كل تطبيق بأيقونته الأصلية وبلونه</small></span></button>
+      <button class="nw-it" data-go="web"><span class="nw-ic a-web"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/></svg></span><span><b>المتصفح</b><small>مؤشر يتحرك بالريموت، وبحث بالصوت</small></span></button>
+      <button class="nw-it" data-go="iptv"><span class="nw-ic a-live"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="34" width="92" height="62" rx="10"/><path d="M44 106h32M60 96v10M46 14l14 18 14-18"/></svg></span><span><b>طرق اشتراك جديدة</b><small>بالكود، أو رابط M3U، أو الماك، وحساباتك المحفوظة</small></span></button>
     </div>
     <div class="nw-ft"><button class="btn pri" data-close>تمام</button></div>
   </div>
@@ -2275,7 +2408,7 @@ R.s=[
 ];
 const MEAL={b:"فطور",l:"غداء",d:"عشاء",s:"حلى"};
 const MINE={b:"فطور من مختارات أبو دانة",l:"من مختارات أبو دانة",d:"عشاء من مختارات أبو دانة",s:"حلى من مختارات أبو دانة"};
-const SRC=[{id:"UCMM7pqZRzJIWk-YZiH5eKIg",n:"منال العالم",site:"manalonline.com"},{id:"UCccDaIZNgWu8HLKK8kCZTTw",n:"أطيب طبخة",site:"atyabtabkha.com"}];
+const SRC=[{id:"UCMM7pqZRzJIWk-YZiH5eKIg",n:"منال العالم",site:"manalonline.com"},{id:"UCccDaIZNgWu8HLKK8kCZTTw",n:"أطيب طبخة",site:"atyabtabkha.com"},{h:"@fatafeat",n:"فتافيت",site:"fatafeat.com"}];
 const dayIndex=()=>{const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
 const mealNow=()=>{const h=new Date().getHours();return h<11?"b":h<17?"l":"d"};
 const FOOD_SVG='<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 58h80v10a30 30 0 0 1-30 30H50a30 30 0 0 1-30-30z"/><path d="M12 58h96M48 50a12 12 0 0 1 24 0"/><path d="M44 36c-4-6 4-10 0-16M60 34c-4-6 4-10 0-16M76 36c-4-6 4-10 0-16"/></g></svg>';
@@ -2364,16 +2497,25 @@ function parseFeed(xml,c){
     return{v:one(NS_Y,"videoId"),t:one(NS_A,"title"),d:one(NS_M,"description"),p:one(NS_A,"published"),c,sh:/\/shorts\//.test(links)};
   }).filter(x=>okId(x.v));
 }
+/* a channel known by its handle: its id read once from its page, then kept */
+const ytCh=jget("abudana_ytch",{});
+async function srcId(src){
+  if(src.id)return src.id;if(ytCh[src.h])return ytCh[src.h];
+  const html=await httpText("https://www.youtube.com/"+src.h,20000);
+  const m=/"(?:externalId|channelId)"\s*:\s*"(UC[\w-]{22})"/.exec(html)||/\/channel\/(UC[\w-]{22})/.exec(html);if(!m)throw new Error("ch");
+  ytCh[src.h]=m[1];store.set("abudana_ytch",JSON.stringify(ytCh));return m[1];
+}
 async function fetchSrc(src){
+  let id;try{id=await srcId(src)}catch(e){return[]}
   // long videos only first (the channel's UULF list), then the whole channel
-  for(const q of["playlist_id=UULF"+src.id.slice(2),"channel_id="+src.id]){
+  for(const q of["playlist_id=UULF"+id.slice(2),"channel_id="+id]){
     try{const list=parseFeed(await httpText("https://www.youtube.com/feeds/videos.xml?"+q,20000),src.n);if(list.length)return list}catch(e){}
   }
   return[];
 }
 let vidsAt=+(store.get("abudana_vids_at")||0),vidsBusy=false;
 async function refreshRecipes(force){
-  if(vidsBusy||(!force&&vids.length&&Date.now()-vidsAt<6*3600e3))return;
+  if(vidsBusy||(!force&&vids.length&&Date.now()-vidsAt<3*3600e3))return;
   vidsBusy=true;
   try{const got=(await Promise.all(SRC.map(fetchSrc))).flat();if(!got.length)return;
     mergeVids(got);vidsAt=Date.now();store.set("abudana_vids_at",String(vidsAt));store.set("abudana_vids",JSON.stringify(vids));renderMeal()}
@@ -2581,7 +2723,7 @@ function renderStrip(){
   const add=(k,cls,html,fn)=>{const b=document.createElement("button");b.className="mt "+cls;b.dataset.k=k;b._h=html;b.innerHTML=html;b.onclick=fn;row.appendChild(b);wireLogos(b);return b};
   add("sum","sum",sum,()=>openMatches(0));
   if(items.length)items.forEach(m=>add(m.key,(m.state==="in"?"live":"")+(favOf(m)?" fav":""),tileHtml(m),()=>{
-    if(m.state==="in"||(m.t&&m.state!=="post"&&m.t-Date.now()<30*60e3))watchMatch(m);else openMatches(0,m.key)}));
+    if(m.state==="in"||(m.t&&m.state!=="post"&&m.t-Date.now()<30*60e3))watchMatch(m);else if(m.state==="post")openMc(m);else openMatches(0,m.key)}));
   else add("msg","msg",escT(msg),()=>openMatches(0));
   if(fk){const b=[...row.children].find(x=>x.dataset.k===fk)||row.children[0];focusEl(b)}
 }
@@ -2617,7 +2759,7 @@ function renderMatches(focusKey){
     const h=document.createElement("div");h.className="m-g";h.textContent=arD(g.comp);
     if(g.round){const s=document.createElement("small");s.textContent=arD(g.round);h.appendChild(s)}box.appendChild(h);
     g.items.sort((a,b)=>(a.t||0)-(b.t||0)).forEach(m=>{const b=document.createElement("button");b.className="mr"+(m.state==="in"?" live":"");
-      b.dataset.k=m.key;b.dataset.ok=m.ch&&m.state!=="post"?"1":"0";if(favOf(m))b.classList.add("fav");if(mvFirst&&mvFirst.key===m.key)b.classList.add("mv1");b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>{const x=curMatch(b.dataset.k)||m;if(mvMode)mvPick(x,b);else watchMatch(x)};box.appendChild(b);wireLogos(b)});
+      b.dataset.k=m.key;b.dataset.ok=m.ch&&m.state!=="post"?"1":"0";if(favOf(m))b.classList.add("fav");if(mvFirst&&mvFirst.key===m.key)b.classList.add("mv1");b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>{const x=curMatch(b.dataset.k)||m;if(mvMode)mvPick(x,b);else if(x.state==="post")openMc(x);else watchMatch(x)};box.appendChild(b);wireLogos(b)});
   });
   if(fk){const b=$$("#mList .mr").find(x=>x.dataset.k===fk);if(b)focusEl(b)}
 }
@@ -2629,7 +2771,7 @@ function openMatches(off,key){
 $$("#mTabs .tab").forEach(t=>t.onclick=()=>{const d=+t.dataset.d;if(d===mDay)return;mDay=d;$("#mList").scrollTop=0;renderMatches();spLoad(d).then(()=>{if(mDay===d&&!$("#ovMatch").hidden)renderMatches()}).catch(()=>{})});
 
 /* OK on a match: its channel from the IPTV subscription (beIN Sports 3 -> that channel, ▲▼ for its neighbours) */
-async function iptvLive(){if(!allBy.live){const j=await getJSON(api("get_live_streams"));allBy.live=(Array.isArray(j)?j:[]).map(norm("live"))}return allBy.live}
+async function iptvLive(){if(!allBy.live){const j=await xget("get_live_streams");allBy.live=(Array.isArray(j)?j:[]).map(norm("live"))}return allBy.live}
 const chNum=it=>{const m=SP.fold(it.name).match(/(?:^|\D)(\d{1,2})(?!\d)/);return m?+m[1]:99};
 /* a match's channel in the subscription: the family in channel order and this one's place ({fam,idx}), a list to choose from ({pick}), or why not ({err}) */
 function chanFor(qs,all){
@@ -2930,7 +3072,7 @@ function rowsNav(root,dir){
 /* recipe panel: top row (meal tabs, buttons) / still + play button / text columns, read right to left */
 function recNav(dir){
   const ae=document.activeElement,cols=$$("#ovRec .scr").filter(vis),poster=$("#rPoster"),play=$("#rPlay");
-  const topRow=[...$$("#recTabs .tab"),$("#recLib"),$("#ovRec [data-close]")],selTab=()=>$("#recTabs .tab[aria-selected='true']")||topRow[0];
+  const topRow=[...$$("#recTabs .tab"),$("#recLib"),$("#recAsk"),$("#ovRec [data-close]")],selTab=()=>$("#recTabs .tab[aria-selected='true']")||topRow[0];
   const ti=topRow.indexOf(ae),ci=cols.indexOf(ae);
   if(ti>=0){if(dir==="down")focusEl(poster);else if(dir!=="up"){const n=topRow[ti+(dir==="left"?1:-1)];if(n)focusEl(n)}return}
   if(ae===poster){if(dir==="down")focusEl(play);else if(dir==="up")focusEl(selTab());else if(dir==="left"&&cols[0])focusEl(cols[0]);return}
@@ -2995,7 +3137,10 @@ $("#adStay").onclick=closeOv;
 let apps=[],usage=jget("abudana_usage",{});
 function appTile(a){
   const b=document.createElement("button");b.className="app-t";b.dataset.pkg=a.pkg;
-  b.innerHTML=`<img class="${a.banner?"":"ico"}" alt="" src="data:image/png;base64,${a.icon}"><span class="lbl"></span>`;
+  if(a.bu)b.innerHTML=`<img alt="" src="${a.bu}"><span class="lbl"></span>`;
+  else if(a.iu){b.classList.add("ic");b.style.setProperty("--c1",a.c1||"#34505a");b.style.setProperty("--c2",a.c2||"#0d1719");b.innerHTML=`<span class="ap-ic"><img alt="" src="${a.iu}"></span><span class="lbl"></span>`}
+  else if(a.icon)b.innerHTML=`<img class="${a.banner?"":"ico"}" alt="" src="data:image/png;base64,${a.icon}"><span class="lbl"></span>`;
+  else{b.classList.add("ic");b.style.setProperty("--c1","#34505a");b.style.setProperty("--c2","#0d1719");b.innerHTML=`<span class="ap-in"></span><span class="lbl"></span>`;b.querySelector(".ap-in").textContent=String(a.label||"؟").trim().charAt(0)}
   b.querySelector(".lbl").textContent=a.label;
   b.onclick=()=>viaBack(()=>{usage[a.pkg]=(usage[a.pkg]||0)+1;store.set("abudana_usage",JSON.stringify(usage));window.Android.launchApp(a.pkg)},a.label);
   return b;
@@ -3021,14 +3166,15 @@ const seg=s=>/^[\w.\-~]+$/.test(s)?s:encodeURIComponent(s);
 const api=(action,extra="")=>`${XT.s}/player_api.php?username=${encodeURIComponent(XT.u)}&password=${encodeURIComponent(XT.p)}${action?"&action="+action:""}${extra}`;
 const liveExt=()=>{const f=XTinfo&&XTinfo.allowed_output_formats;return(Array.isArray(f)&&f.length&&!f.includes("m3u8"))?"ts":"m3u8"};
 function streamUrl(it){
+  if(it.u)return it.u;
   const u=seg(XT.u),p=seg(XT.p);
   if(it.sec==="live")return`${XT.s}/live/${u}/${p}/${it.id}.${liveExt()}`;
   if(it.sec==="movie")return`${XT.s}/movie/${u}/${p}/${it.id}.${it.ext||"mp4"}`;
   return`${XT.s}/series/${u}/${p}/${it.id}.${it.ext||"mp4"}`;
 }
-const norm=sec=>s=>sec==="live"?{sec,id:s.stream_id,name:String(s.name||""),icon:s.stream_icon||"",num:s.num}
+const norm=sec=>s=>xtExtra(s,sec==="live"?{sec,id:s.stream_id,name:String(s.name||""),icon:s.stream_icon||"",num:s.num}
   :sec==="movie"?{sec,id:s.stream_id,name:String(s.name||""),icon:s.stream_icon||"",ext:s.container_extension,rating:s.rating}
-  :{sec,id:s.series_id,name:String(s.name||""),icon:s.cover||"",rating:s.rating,plot:s.plot};
+  :{sec,id:s.series_id,name:String(s.name||""),icon:s.cover||"",rating:s.rating,plot:s.plot});
 const keyOf=it=>it.sec+":"+it.id;
 const isFav=it=>favs.some(f=>keyOf(f)===keyOf(it));
 
@@ -3051,6 +3197,7 @@ function renderRecent(){
 function addRecent(it){recent=[it,...recent.filter(x=>keyOf(x)!==keyOf(it))].slice(0,12);store.set("abudana_recent",JSON.stringify(recent))}
 function playList(list,idx,live){
   if(!XT||!list.length)return;radioStop();addRecent(list[idx]);
+  if(XT.t==="mac"){macPlay(list[idx],!!live);return}
   if(isApp&&window.Android.playList){window.Android.playList(JSON.stringify(list.map(x=>({t:x.name,u:streamUrl(x),l:x.icon||""}))),idx,!!live);return}
   toast("التشغيل يشتغل داخل تطبيق التلفزيون");
 }
@@ -3059,20 +3206,20 @@ function openIptv(sec){
   ivReturn=document.activeElement;$("#iptv").hidden=false;requestAnimationFrame(()=>glassSync($("#iptv")));$("#home").style.visibility="hidden";$("#ivSeries").hidden=true;
   if(!XT){showLogin();return}
   $("#ivLogin").hidden=true;$("#ivWrap").hidden=false;renderAcc();
-  if(!XTinfo)getJSON(api("")).then(j=>{XTinfo=j&&j.user_info;renderAcc()}).catch(()=>{});
+  if(!XTinfo)xget("").then(j=>{XTinfo=j&&j.user_info;renderAcc()}).catch(()=>{});
   return setSec(sec,true);
 }
 function closeIptv(){$("#home").style.visibility="";$("#iptv").hidden=true;$("#ivSeries").hidden=true;renderHomeCards();renderRecent();focusEl(vis(ivReturn)?ivReturn:$("#cLive"))}
 function renderAcc(){
   const a=$("#ivAcc");if(!XTinfo){a.textContent="";return}
   const exp=XTinfo.exp_date&&+XTinfo.exp_date?new Date(+XTinfo.exp_date*1000).toLocaleDateString("ar-SA-u-ca-gregory",{day:"numeric",month:"short",year:"numeric"}):"بدون انتهاء";
-  a.innerHTML=`<span class="dot"></span><span></span>`;a.lastChild.textContent=`نشط · ينتهي ${exp}`;
+  a.innerHTML=`<span class="dot"></span><span></span>`;a.lastChild.textContent=XT&&XT.t==="m3u"?"قائمة M3U · نشطة":XT&&XT.t==="mac"?"ماك MAG · نشط":`نشط · ينتهي ${exp}`;
 }
 function showLogin(){
   $("#ivWrap").hidden=true;$("#ivLogin").hidden=false;
-  if(XT){$("#xtS").value=XT.s;$("#xtU").value=XT.u;$("#xtP").value=""}
-  lgMsg("الصق سطر الاشتراك كامل في خانة السيرفر (أو في صفحة الريموت بجوالك) ويتعبّى اسم المستخدم وكلمة المرور لحالهم.");
-  focusEl($("#xtS"));
+  if(XT&&(!XT.t||XT.t==="xt")){$("#xtS").value=XT.s;$("#xtU").value=XT.u;$("#xtP").value=""}
+  setWay(XT&&XT.t==="m3u"?"m3u":XT&&XT.t==="mac"?"mac":"xt");
+  focusEl($$("#xtForm input").find(vis)||$("#xtS"));
 }
 function lgMsg(t,cls){const m=$("#xtMsg");m.textContent=t;m.className="lg-msg"+(cls?" "+cls:"")}
 /* the server, and the username and password when they are written in: a get.php link, or a receipt's line glued
@@ -3091,34 +3238,34 @@ $("#xtS").addEventListener("input",()=>{const r=parseServer($("#xtS").value);if(
 async function xtLoginWith(r){
   while(layers.length)closeOv();hideAmbient();
   try{if($("#iptv").hidden)await openIptv("live")}catch(e){}
-  showLogin();$("#xtS").value=r.s;$("#xtU").value=r.u;$("#xtP").value=r.p;
+  showLogin();setWay("xt");$("#xtS").value=r.s;$("#xtU").value=r.u;$("#xtP").value=r.p;
   toast("وصل اشتراكك من الجوال · جاري الدخول…");
   $("#xtForm").dispatchEvent(new Event("submit",{cancelable:true}));
 }
 const statusAr=s=>({Expired:"منتهي",Banned:"محظور",Disabled:"موقوف"}[s]||s);
 $("#xtForm").addEventListener("submit",async e=>{
   e.preventDefault();
+  if(xtWay==="saved")return;
+  if(xtWay==="m3u")return loginM3u($("#xtM").value);
+  if(xtWay==="mac")return loginMac($("#xtPo").value,$("#xtMac").value);
+  if(xtWay==="code"){
+    const r=parseServer($("#xtS").value),c=$("#xtC").value.trim();
+    if(!r){lgMsg("اكتب رابط السيرفر، مثل http://example.com:8080","err");focusEl($("#xtS"));return}
+    if(!c){lgMsg("اكتب الكود","err");focusEl($("#xtC"));return}
+    store.set("abudana_codesrv",r.s);return loginXt({s:r.s,u:c,p:c},true);
+  }
   const r=parseServer($("#xtS").value,$("#xtU").value,$("#xtP").value);
   if(!r){lgMsg("اكتب رابط السيرفر، مثل http://example.com:8080","err");focusEl($("#xtS"));return}
   if(r.fromLink){$("#xtS").value=r.s;$("#xtU").value=r.u;$("#xtP").value=r.p}
   if(!r.u||!r.p){lgMsg("اكتب اسم المستخدم وكلمة المرور","err");focusEl(r.u?$("#xtP"):$("#xtU"));return}
-  lgMsg("جاري الدخول…");
-  try{
-    const j=await getJSON(`${r.s}/player_api.php?username=${encodeURIComponent(r.u)}&password=${encodeURIComponent(r.p)}`);
-    const ui=j&&j.user_info;
-    if(!ui||String(ui.auth)!=="1"){lgMsg("اسم المستخدم أو كلمة المرور غير صحيحة","err");return}
-    if(ui.status&&ui.status!=="Active"){lgMsg("الاشتراك "+statusAr(ui.status),"err");return}
-    XT={s:r.s,u:r.u,p:r.p};XTinfo=ui;store.set("abudana_xt",JSON.stringify(XT));
-    Object.keys(catsBy).forEach(k=>delete catsBy[k]);Object.keys(cacheBy).forEach(k=>delete cacheBy[k]);Object.keys(allBy).forEach(k=>delete allBy[k]);
-    lgMsg("تم الدخول ✓","ok");$("#ivLogin").hidden=true;$("#ivWrap").hidden=false;renderAcc();renderHomeCards();setSec(curSec,true);
-  }catch(err){lgMsg(isApp?"ما قدرت أوصل للسيرفر. تأكد من الرابط واتصال الإنترنت.":"تسجيل الدخول يشتغل داخل تطبيق التلفزيون.","err")}
+  return loginXt(r,false);
 });
 $("#xtCancel").onclick=closeIptv;
 $("#ivBack").onclick=closeIptv;
 let logoutArm=0;
 $("#ivLogout").onclick=()=>{
   if(Date.now()-logoutArm>4000){logoutArm=Date.now();$("#ivLogout").textContent="اضغط مرة ثانية للخروج";setTimeout(()=>{$("#ivLogout").textContent="خروج"},4000);return}
-  XT=null;XTinfo=null;store.del("abudana_xt");$("#ivLogout").textContent="خروج";renderHomeCards();showLogin();
+  XT=null;XTinfo=null;M3U=null;MACS=null;MAC_CH=null;store.del("abudana_xt");$("#ivLogout").textContent="خروج";renderHomeCards();showLogin();
 };
 $$("#ivTabs .tab").forEach(t=>t.onclick=()=>setSec(t.dataset.sec,false));
 
@@ -3134,7 +3281,7 @@ async function setSec(sec,focusGrid){
   if(sec==="fav"){renderCats([{id:"live",name:"القنوات"},{id:"movie",name:"الأفلام"},{id:"series",name:"المسلسلات"}]);return selectCat("live",focusGrid)}
   renderCats([]);gridMsg("جاري تحميل الأقسام…");
   try{
-    if(!catsBy[sec]){const j=await getJSON(api({live:"get_live_categories",movie:"get_vod_categories",series:"get_series_categories"}[sec]));
+    if(!catsBy[sec]){const j=await xget({live:"get_live_categories",movie:"get_vod_categories",series:"get_series_categories"}[sec]);
       catsBy[sec]=(Array.isArray(j)?j:[]).map(c=>({id:String(c.category_id),name:String(c.category_name||"")}));store.set("abudana_cnt_"+sec,String(catsBy[sec].length))}
     if(curSec!==sec)return;
     const cs=catsBy[sec];renderCats(cs);
@@ -3152,7 +3299,7 @@ async function selectCat(id,focusGrid){
   const key=curSec+":"+id,sec=curSec;
   if(!cacheBy[key])gridMsg("جاري التحميل…");
   try{
-    if(!cacheBy[key]){const j=await getJSON(api({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec],"&category_id="+encodeURIComponent(id)));
+    if(!cacheBy[key]){const j=await xget({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec],"&category_id="+encodeURIComponent(id));
       cacheBy[key]=(Array.isArray(j)?j:[]).map(norm(sec))}
     if(curCat!==id||curSec!==sec||$("#ivSearch").value.trim().length>=2)return;
     items=cacheBy[key];renderItems(focusGrid,"هذا القسم فاضي");
@@ -3195,7 +3342,7 @@ function openItem(i){
 function toggleFav(btn){
   const it=items[+btn.dataset.i];if(!it)return;
   if(isFav(it)){favs=favs.filter(f=>keyOf(f)!==keyOf(it));toast("انحذفت من المفضلة")}
-  else{favs=[{sec:it.sec,id:it.id,name:it.name,icon:it.icon,ext:it.ext,num:it.num,rating:it.rating,plot:it.plot},...favs];toast("أضيفت للمفضلة ★")}
+  else{favs=[{sec:it.sec,id:it.id,name:it.name,icon:it.icon,ext:it.ext,num:it.num,rating:it.rating,plot:it.plot,u:it.u,cmd:it.cmd},...favs];toast("أضيفت للمفضلة ★")}
   store.set("abudana_fav",JSON.stringify(favs));
   const s=btn.querySelector(".fav");if(s)s.remove();else btn.insertAdjacentHTML("afterbegin",'<span class="fav">★</span>');
 }
@@ -3206,7 +3353,7 @@ $("#ivGrid").addEventListener("focusin",e=>{const b=e.target.closest(".it");if(!
   $("#ivTitle").textContent=it.name;$("#ivEpg").textContent=it.sec==="series"?"مسلسل · OK لعرض الحلقات":it.sec==="movie"?"فيلم":"";
   clearTimeout(epgT);if(it.sec==="live"&&XT)epgT=setTimeout(()=>loadEpg(it),600)});
 async function loadEpg(it){
-  try{const j=await getJSON(api("get_short_epg","&stream_id="+it.id+"&limit=2"));const L=(j&&j.epg_listings)||[];if(!L.length)return;
+  try{const j=await xget("get_short_epg","&stream_id="+it.id+"&limit=2");const L=(j&&j.epg_listings)||[];if(!L.length)return;
     const dec=s=>{try{return decodeURIComponent(escape(atob(s)))}catch(e){return s||""}};
     const tm=x=>new Date((+x.start_timestamp)*1000).toLocaleTimeString("ar-SA",{hour:"numeric",minute:"2-digit"});
     let s="الآن: "+dec(L[0].title);if(L[1])s+=" · التالي "+tm(L[1])+": "+dec(L[1].title);
@@ -3226,7 +3373,7 @@ async function runSearch(){
   if(curSec==="fav"){items=favs.filter(f=>fname(f).includes(fq));renderItems(false,"ما فيه نتائج");return}
   gridMsg("جاري البحث…");const sec=curSec;
   try{
-    if(!allBy[sec]){const j=await getJSON(api({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec]));allBy[sec]=(Array.isArray(j)?j:[]).map(norm(sec))}
+    if(!allBy[sec]){const j=await xget({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec]);allBy[sec]=(Array.isArray(j)?j:[]).map(norm(sec))}
     if(sec!==curSec||$("#ivSearch").value.trim().toLowerCase()!==q)return;
     items=allBy[sec].filter(x=>fname(x).includes(fq)).slice(0,400);renderItems(false,"ما فيه نتائج لـ «"+q+"»");
   }catch(e){gridMsg("تعذّر البحث. جرّب مرة ثانية.",true)}
@@ -3240,7 +3387,7 @@ async function openSeries(it){
   $("#serTitle").textContent=it.name;$("#serMeta").textContent="";$("#serPlot").textContent=it.plot||"";
   $("#serSeasons").innerHTML="";$("#serEps").innerHTML='<div class="iv-msg">جاري تحميل الحلقات…</div>';focusEl($("#serBack"));
   try{
-    const j=await getJSON(api("get_series_info","&series_id="+it.id));if($("#ivSeries").hidden)return;
+    const j=await xget("get_series_info","&series_id="+it.id);if($("#ivSeries").hidden)return;
     const info=j.info||{};const meta=[];
     if(info.releaseDate||info.release_date)meta.push(String(info.releaseDate||info.release_date).slice(0,4));
     if(info.genre)meta.push(info.genre);if(+info.rating>0)meta.push("★ "+AR((+info.rating).toFixed(1)));
@@ -3256,7 +3403,7 @@ async function openSeries(it){
 }
 function renderEps(series,list){
   const box=$("#serEps");box.innerHTML="";
-  const pl=list.map((e,k)=>({sec:"episode",id:e.id,ext:e.container_extension,name:`${series.name} · ${e.title||("الحلقة "+(e.episode_num||k+1))}`,icon:series.icon}));
+  const pl=list.map((e,k)=>({sec:"episode",id:e.id,u:XT&&XT.t==="m3u"&&e.direct_source||undefined,ext:e.container_extension,name:`${series.name} · ${e.title||("الحلقة "+(e.episode_num||k+1))}`,icon:series.icon}));
   list.forEach((e,k)=>{const b=document.createElement("button");b.className="ep";const mins=e.info&&(e.info.duration_secs?Math.round(e.info.duration_secs/60):0);
     b.innerHTML=`<span class="en">${AR(e.episode_num||k+1)}</span><span class="et"></span><span class="ed">${mins?AR(mins)+" د":""}</span>`;
     b.querySelector(".et").textContent=e.title||("الحلقة "+AR(e.episode_num||k+1));b.onclick=()=>playList(pl,k,false);box.appendChild(b)});
@@ -3427,6 +3574,9 @@ function setShelf(mode,bg){
     s=[`${WD[n0.getDay()]} ${AR(n0.getDate())} ${GM[n0.getMonth()]}`,f?(f.i===0?"اليوم "+f.o.n:`${f.o.n} ${daysAr(f.i)}`):""].filter(Boolean).join(" · ");tint=TINT.cal}
   else if(mode==="wx"){const tt=txtOf("#wxT"),D=wxDays0();k=esc("الطقس · "+curLoc().name);t=tt&&tt!=="—"?`${tt} ${txtOf("#wxD")}`:"الطقس";
     s=[D?`العظمى ${AR(Math.round(D[0]))}° · الصغرى ${AR(Math.round(D[1]))}°`:"","اضغط OK للتفاصيل"].filter(Boolean).join(" · ");tint=TINT.wx}
+  else if(mode==="ai"){k="المساعد الذكي";t=aiName();s=`اسأله أي شي، أو قل له «شغّل قناة» · ${(AI_P[AIC.p]||AI_P.free).n} · اضغط OK`;tint="linear-gradient(120deg,rgba(40,170,150,.55),rgba(0,0,0,0) 70%)"}
+  else if(mode==="apps"){k="التطبيقات";t="كل تطبيقاتك";s=(apps.length?`${AR(apps.length)} تطبيق على التلفزيون · `:"")+"اضغط OK";tint="linear-gradient(120deg,rgba(70,92,120,.55),rgba(0,0,0,0) 70%)"}
+  else if(mode==="web"){k="المتصفح";t="تصفّح الإنترنت";s="مؤشر يتحرك بالريموت، وبحث بالصوت · اضغط OK";tint="linear-gradient(120deg,rgba(40,120,200,.55),rgba(0,0,0,0) 70%)"}
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html){e.innerHTML=v;wireLogos(e)}else e.textContent=v}};
   set("#shK",k,true);set("#shT",t);set("#shS",s);set("#shM",m,true);
   if(bg!==false)shelfBg(img,tint);
@@ -3473,6 +3623,9 @@ const SHP=(()=>{const c=75,k=c*.5523,P=(fn,rot)=>{let d="";for(let i=0;i<360;i++
   capsule:"M45 0H105C129.85 0 150 20.15 150 45V105C150 129.85 129.85 150 105 150H45C20.15 150 0 129.85 0 105V45C0 20.15 20.15 0 45 0Z"}})();
 /* tile icons in the app's line style (120 grid, stroke 5) */
 const LOOK_IC={
+ spark:'<path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/>',
+ apps:'<rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/>',
+ web:'<circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/>',
  radio:'<circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/>',cal:'<rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/>',wx:'<circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/>',
  kaaba:'<path d="M22 38L60 24L98 38V84L60 98L22 84Z"/><path d="M22 38L60 52L98 38M60 52V98"/><path d="M22 51L60 65L98 51"/>',
  ball:'<circle cx="60" cy="60" r="47.5"/><path d="M60 37.5L81.5 53L73.25 78.25H46.75L38.5 53Z"/><path d="M60 37.5V13.75M81.5 53L104 45.75M73.25 78.25L87.25 97.5M46.75 78.25L32.75 97.5M38.5 53L16 45.75"/>',
@@ -3487,7 +3640,8 @@ const LOOK_IC={
 const TILE_LOOK={tHaram:["arch","kaaba","#AFC3FF","#14214D","44,78,168"],tMatch:["circle","ball","#8FE3B0","#06331C","24,150,96"],tLive:["squircle","tv","#FF9FB8","#4F0A24","206,44,86"],
  tMovies:["cookie4","film","#95C3FD","#002956","58,108,226"],tSeries:["clover","series","#8FE4E8","#053A40","20,164,172"],tFood:["cookie12","pot","#FFC47A","#4A2604","228,142,32"],
  tPhone:["capsule","phone","#FFB199","#5A1A0A","232,106,74"],tXbox:["burst","pad","#A7E28A","#173D0B","70,160,60"],tDish:["cookie6","dish","#9CC3FF","#0E2A5C","40,120,200"],
- tRadio:["sunny","radio","#8FE8DA","#063A35","26,168,146"],tCal:["squircle","cal","#C8D3EA","#1A2740","96,112,148"],tWx:["circle","wx","#A6DCFF","#0B3557","54,150,220"]};
+ tRadio:["sunny","radio","#8FE8DA","#063A35","26,168,146"],tCal:["squircle","cal","#C8D3EA","#1A2740","96,112,148"],tWx:["circle","wx","#A6DCFF","#0B3557","54,150,220"],
+ tAi:["burst","spark","#7FE6D6","#04332E","38,186,164"],tApps:["cookie6","apps","#FFD48F","#4A2C05","226,160,48"],tWeb:["circle","web","#9DD0FF","#08305A","44,132,220"]};
 const XP_WX={clear:["#F7D58A","#4A3208"],part:["#F4D9A6","#4A3208"],cloud:["#D9D3E8","#172A42"],fog:["#E4DFD3","#3A3428"],dust:["#EBC08F","#4A2B12"],
  sandstorm:["#F0AE72","#4A2208"],rain:["#A9D2F5","#0F2A48"],storm:["#9FC6F8","#002652"],snow:["#D9ECFB","#163550"],hot:["#FFB27A","#4F1F04"]};
 (function dockLook(){
@@ -3748,9 +3902,9 @@ async function fetchNewMovies(){
   if(!XT||!XT.u||Date.now()-newAt<36e5)return;newAt=Date.now();const day=new Date().toDateString();
   if(newMovies&&newMovies.day===day&&newMovies.who===XT.u)return;
   try{
-    const cats=await getJSON(api("get_vod_categories"));if(!Array.isArray(cats)||!cats.length)return;
+    const cats=await xget("get_vod_categories");if(!Array.isArray(cats)||!cats.length)return;
     const pick=cats.filter(c=>/new|recent|latest|جديد|حديث|أحدث|2026|2025/i.test(String(c.category_name||""))).slice(0,2),use=pick.length?pick:cats.slice(0,1);
-    let all=[];for(const c of use){const j=await getJSON(api("get_vod_streams","&category_id="+encodeURIComponent(c.category_id)));if(Array.isArray(j))all=all.concat(j)}
+    let all=[];for(const c of use){const j=await xget("get_vod_streams","&category_id="+encodeURIComponent(c.category_id));if(Array.isArray(j))all=all.concat(j)}
     const items=all.filter(x=>x&&x.stream_icon).sort((a,b)=>(+b.added||0)-(+a.added||0)).slice(0,8)
       .map(x=>({sec:"movie",id:x.stream_id,name:String(x.name||""),icon:x.stream_icon||"",ext:x.container_extension,rating:x.rating}));
     newMovies={day,who:XT.u,items};store.set("abudana_new",JSON.stringify(newMovies));sugSig="";
@@ -3803,9 +3957,9 @@ var newSeries=jget("abudana_news",null),newSAt=0;
 async function fetchNewSeries(){
   if(!XT||!XT.u||Date.now()-newSAt<36e5)return;newSAt=Date.now();const day=new Date().toDateString();
   if(newSeries&&newSeries.day===day&&newSeries.who===XT.u)return;
-  try{const cats=await getJSON(api("get_series_categories"));if(!Array.isArray(cats)||!cats.length)return;
+  try{const cats=await xget("get_series_categories");if(!Array.isArray(cats)||!cats.length)return;
     const pick=cats.filter(c=>/new|recent|latest|جديد|حديث|أحدث|رمضان|2026|2025/i.test(String(c.category_name||""))).slice(0,2),use=pick.length?pick:cats.slice(0,1);
-    let all=[];for(const c of use){const j=await getJSON(api("get_series","&category_id="+encodeURIComponent(c.category_id)));if(Array.isArray(j))all=all.concat(j)}
+    let all=[];for(const c of use){const j=await xget("get_series","&category_id="+encodeURIComponent(c.category_id));if(Array.isArray(j))all=all.concat(j)}
     const items=all.filter(x=>x&&x.cover).sort((a,b)=>(+b.last_modified||0)-(+a.last_modified||0)).slice(0,8).map(x=>({id:x.series_id,name:String(x.name||""),icon:x.cover}));
     newSeries={day,who:XT.u,items};store.set("abudana_news",JSON.stringify(newSeries));
   }catch(e){}
@@ -3980,6 +4134,12 @@ function runCommand(raw){
   SAY_BR.forEach(([re,to])=>{b=b.replace(re,to)});
   b=b.split(" ").map(w=>NUMW[w]!=null?String(NUMW[w]):w).join(" ");
   toast("«"+t+"»");
+  {const nm=sayNorm(aiName()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),am=new RegExp("^(?:يا |اسال |سوال )?"+nm+"(?:[ ،,]+|$)").exec(x);
+   if(am&&!aiActing){const q=x.slice(am[0].length).trim();ui(()=>{if(!aiOpen())clearUi();openAi(q)});return}}
+  if(/^(?:افتح |شغل )?(?:المتصفح|متصفح|الانترنت)$/.test(b0)){openBrowser("");return}
+  {const w=/^(?:افتح |ادخل |روح )?(?:موقع|الموقع)\s+(.+)$/.exec(b0);if(w){openBrowser(siteOf(w[1]));return}}
+  {const g=/^(?:ابحث|دور|بحث)\s+(?:في|ب|على)\s*(?:جوجل|قوقل|غوغل|google|النت|الانترنت)\s+(?:عن\s+)?(.+)$/.exec(b0);if(g){openBrowser(g[1]);return}}
+  if(/^(?:افتح |عرض )?(?:كل )?(?:التطبيقات|تطبيقاتي)$/.test(b0)){ui(()=>{clearUi();openAllApps()});return}
   // where to go
   if(/^(?:الرييسيه|الصفحه الرييسيه|الواجهه|الهوم|البدايه|رجوع|ارجع)$/.test(b0)){ui(()=>window.abuDanaHome());return}
   if(has(/الشاشه الهاديه|شاشه التوقف|وضع الساعه|الساعه الكبيره/)){ui(()=>showAmbient(true));return}
@@ -4009,6 +4169,8 @@ function runCommand(raw){
   if(mw&&has(/بكره|بكرا|غدا|باكر/)){ui(()=>{clearUi();openMatches(1)});return}
   if(mw&&has(/امس|البارح/)){ui(()=>{clearUi();openMatches(-1)});return}
   const tm=sayTeam(b0);
+  if(tm&&has(/ملخص|اهداف|ريكاب|هايلايت|لقطات/)){ui(()=>{clearUi();playRecap(tm)});return}
+  if(tm&&has(/تحليل|احصاييات|احصائيات|تفاصيل/)){ui(()=>{clearUi();openMc(tm)});return}
   if(tm){const st=mState(tm)[0],vs=`${tm.home.ar} × ${tm.away.ar}`;
     if(has(/نتيجه|كم صار|وش صار|كم النتيجه/)||tm.state==="post"){toast(played(tm)?`${tm.home.ar} ${arNum(tm.home.score||0)} - ${arNum(tm.away.score||0)} ${tm.away.ar} · ${st}`:`${vs} · ${st}${tm.ch?" على "+tm.ch:""}`);return}
     if(tm.state==="in"||(tm.t&&tm.t-Date.now()<30*60e3)){watchMatch(tm);return}
@@ -4022,22 +4184,29 @@ function runCommand(raw){
   mm=/^(?:ابحث|دور|بحث|ادور)(?:\s+عن)?\s+(.+)$/.exec(x);
   if(mm){ui(()=>ivSearchFor($("#iptv").hidden||curSec==="fav"?"movie":curSec,sayRest(mm[1])));return}
   // an app on the TV, then a channel by brand and number, then by name
+  if(!aiActing&&(/^(?:وش|ايش|شو|ليش|ليه|كيف|شلون|مين|من هو|من هي|هل|وين|اين|ماذا|ماهو|ما هو|ما هي|اشرح|اقترح|عطني|اعطني|ساعدني|علمني|احكي|قل لي|قول لي|ترجم|اكتب|لخص|ابي اعرف|ابغي اعرف|نصيحه|فكره)(?:\s|$)/.test(x)||/[؟?]\s*$/.test(t))){ui(()=>{if(!aiOpen())clearUi();openAi(t)});return}
   const app=sayApp(b0);if(app){viaBack(()=>{A("launchApp",app.pkg);toast("أفتح "+app.label)},app.label);return}
   const qs=SP?SP.channelQueries(b):[];
   if(qs.length){playChannelQ(qs);return}
   if(!$("#iptv").hidden&&b0){ivSearchFor(curSec==="fav"?"live":curSec,b0);return}
   if(XT&&b0.length>=2){playByName(b0,t);return}
+  if(!aiActing&&t.length>=4){ui(()=>{if(!aiOpen())clearUi();openAi(t)});return}
   toast("ما فهمت «"+t+"» · جرّب: مباريات اليوم، شغّل SSC 1، الحرم");
 }
 /* from the phone: into the focused box (the IPTV search, the login), else as a request */
 function sayText(t){
   t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();
+  for(const p of["gemini","claude","openai"])if(AI_P[p].rx.test(t)){AIC.k[p]=t;AIC.p=p;aiSave();A("front");toast(`حفظت مفتاح ${AI_P[p].n} ✓ · ${aiName()} جاهز`);if(aiOpen()){if(!$("#aiSet").hidden)aiCfgFill();else openAi()}return}
   if(/username=/i.test(t)&&/password=/i.test(t)){const r=parseServer(t);if(r&&r.fromLink){A("front");xtLoginWith(r);return}}
+  {const mc=/(?:^|[^0-9a-f])((?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2})(?![0-9a-f])/i.exec(t),u=/(https?:\/\/\S+)/i.exec(t);
+   if(mc&&u){A("front");iptvFromPhone({w:"mac",s:u[1],mac:mc[1]});return}
+   if(u&&/m3u/i.test(u[1])){A("front");iptvFromPhone({w:"m3u",url:u[1]});return}}
   const ae=document.activeElement;
+  if(aiTop()&&(!ae||ae.tagName!=="INPUT"||ae.id==="aiIn")){aiAsk(t);return}
   if(!ambOn&&ae&&ae.tagName==="INPUT"&&vis(ae)&&document.visibilityState!=="hidden"){ae.value=t;ae.dispatchEvent(new Event("input",{bubbles:true}));toast("«"+t+"»");return}
   runCommand(t);
 }
-window.abuDanaVoice=t=>{rdUnduck();runCommand(t)};
+window.abuDanaVoice=t=>{rdUnduck();if(aiTop())aiAsk(t);else runCommand(t)};
 window.abuDanaVoiceFail=()=>{rdUnduck();toast("البحث بالصوت ما اشتغل في هذا التلفزيون · تقدر تتكلم من مايك كيبورد الجوال في صفحة الريموت")};
 $("#bMic").onclick=()=>{if(isApp&&typeof window.Android.voice==="function")A("voice");else toast("البحث بالصوت يشتغل على التلفزيون")};
 if(isApp)$("#bMic").hidden=false;
@@ -4649,12 +4818,473 @@ function othioTick(now){
 
 /* ----- «جديد»: once, after this update ----- */
 function maybeNew(){
-  if(store.get("abudana_new16"))return;
+  if(store.get("abudana_new17"))return;
   if(layers.length||ambOn||document.visibilityState==="hidden"||!$("#iptv").hidden){setTimeout(maybeNew,5000);return}
-  store.set("abudana_new16","1");openOv($("#ovNew"),".nw-it");
+  store.set("abudana_new17","1");store.set("abudana_new16","1");openOv($("#ovNew"),".nw-it");
 }
-$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;if(g==="radio")openRadio();else if(g==="cal")openCal();else if(g==="wx")openWx();else openMorning(false)});
+$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;if(g==="ai")openAi();else if(g==="mc")openMatches(-1);else if(g==="apps")openAllApps();else if(g==="web")openBrowser("");else{openIptv("live");if(XT)setTimeout(()=>{showLogin();setWay("saved")},60)}});
 rdSet("idle");calLive();
+
+/* ---------- Othio v17: سند (المساعد الذكي)، ملخص الأهداف والتحليل، المتصفح، التطبيقات، طرق IPTV ---------- */
+
+/* any request through the app (method, headers, body; no CORS limits), answered with its status and body, errors too */
+var pendX={};
+window.__abuHttpX=(id,code,body)=>{const p=pendX[id];if(!p)return;delete pendX[id];p({code:+code||0,body:body==null?null:String(body)})};
+function httpReq(method,url,headers,body,timeout){
+  timeout=timeout||60000;
+  return new Promise(res=>{
+    if(isApp&&typeof window.Android.http==="function"){
+      const id="x"+(++reqSeq);pendX[id]=res;
+      setTimeout(()=>{if(pendX[id]){delete pendX[id];res({code:0,body:null})}},timeout);
+      try{window.Android.http(id,method,url,JSON.stringify(headers||{}),body==null?"":String(body))}catch(e){delete pendX[id];res({code:0,body:null})}
+      return;
+    }
+    const x=new XMLHttpRequest();
+    try{x.open(method,url,true);Object.keys(headers||{}).forEach(k=>{try{x.setRequestHeader(k,headers[k])}catch(e){}})}catch(e){res({code:0,body:null});return}
+    x.timeout=timeout;x.onload=()=>res({code:x.status,body:x.responseText});x.onerror=x.ontimeout=()=>res({code:0,body:null});
+    try{x.send(body==null?null:body)}catch(e){res({code:0,body:null})}
+  });
+}
+const jparse=t=>{try{return JSON.parse(t)}catch(e){return null}};
+
+/* ===== the assistant ===== */
+var AI_P={
+  free:{n:"مجاني",d:"يشتغل بدون مفتاح، وأحياناً يكون بطيء"},
+  gemini:{n:"Gemini",d:"من Google، ويبحث في جوجل لحظياً. مفتاحه مجاني من aistudio.google.com",m:"gemini-flash-latest",rx:/^AIza[\w-]{30,}$/},
+  claude:{n:"Claude",d:"من Anthropic. المفتاح من console.anthropic.com",m:"claude-sonnet-5-5",rx:/^sk-ant-[\w-]{20,}$/},
+  openai:{n:"ChatGPT",d:"من OpenAI. المفتاح من platform.openai.com",m:"gpt-5-mini",rx:/^sk-(?!ant-)[\w-]{20,}$/}
+};
+var AIC=jget("abudana_ai",{});if(!AIC||typeof AIC!=="object")AIC={};
+if(!AI_P[AIC.p])AIC.p="free";if(!AIC.k||typeof AIC.k!=="object")AIC.k={};if(!AIC.m||typeof AIC.m!=="object")AIC.m={};
+var aiLog=jget("abudana_ai_log",[]);if(!Array.isArray(aiLog))aiLog=[];
+aiLog=aiLog.filter(x=>x&&(x.r==="u"||x.r==="a")&&typeof x.t==="string").slice(-20);
+var aiBusy=false,aiSeq=0,aiActing=false;
+function aiSave(){store.set("abudana_ai",JSON.stringify(AIC))}
+function aiName(){return String(AIC.name||"").trim().slice(0,16)||"سند"}
+function aiPersist(){store.set("abudana_ai_log",JSON.stringify(aiLog.filter(x=>!x.err).slice(-20)))}
+function aiOpen(){return!$("#ovAi").hidden}
+function aiTop(){const t=layers[layers.length-1];return!!t&&t.el.id==="ovAi"&&$("#aiSet").hidden}
+
+/* what the assistant knows of this home right now */
+function aiContext(){
+  const L=[],now=new Date(),T=f=>{try{const v=f();if(v)L.push(v)}catch(e){}};
+  T(()=>`الآن: ${WD[now.getDay()]} ${now.getDate()} ${GM[now.getMonth()]} ${now.getFullYear()}، الساعة ${fmtT(now)}`);
+  T(()=>{const h=HF?hdate(now):null;return h?`التاريخ الهجري: ${h.d} ${HM[h.m-1]} ${h.y} هـ`:""});
+  T(()=>"المدينة: "+curLoc().name);
+  T(()=>today?"مواقيت الصلاة اليوم: "+today.map(p=>`${p.n} ${fmtT(p.t)}`).join("، "):"");
+  T(()=>{const n=nextPrayerAt(Date.now());return n&&n.n?`الصلاة الجاية: ${n.n} الساعة ${fmtT(n.t)}`:""});
+  T(()=>wxNow&&wxNow.temp!=null?`الطقس الآن: ${Math.round(wxNow.temp)}° ${txtOf("#wxD")}`.trim():"");
+  T(()=>{const D=wxDays0();return D?`العظمى اليوم ${Math.round(D[0])}° والصغرى ${Math.round(D[1])}°`:""});
+  T(()=>{const M=(sp.days[0]&&sp.days[0].list)||[];return M.length?"مباريات اليوم: "+M.slice(0,16).map(m=>`${m.home.ar} × ${m.away.ar} (${arD(m.comp)}) ${played(m)?`${m.home.score||0}-${m.away.score||0} `:""}${mState(m)[0]}${m.ch?" على "+arD(m.ch):""}`).join("؛ "):""});
+  T(()=>{const M=((sp.days[-1]&&sp.days[-1].list)||[]).filter(played);return M.length?"نتائج أمس: "+M.slice(0,12).map(m=>`${m.home.ar} ${m.home.score||0}-${m.away.score||0} ${m.away.ar}`).join("؛ "):""});
+  T(()=>"طبخات اليوم في التطبيق: "+[["b","الفطور"],["l","الغداء"],["d","العشاء"]].map(([k,n])=>n+": "+dishName(todays(k))).join("، "));
+  T(()=>apps.length?"التطبيقات المثبتة على التلفزيون: "+apps.slice(0,40).map(a=>a.label).join("، "):"");
+  T(()=>XT?"عنده اشتراك IPTV مفعّل (قنوات وأفلام ومسلسلات)":"ما سجّل اشتراك IPTV");
+  return L.join("\n");
+}
+function aiSystem(){
+  return `أنت «${aiName()}»، المساعد الذكي في تطبيق Othio TV على تلفزيون عائلة سعودية. تكلّم باللهجة السعودية البيضاء بأسلوب ودود ومحترم، وجاوب باختصار يناسب شاشة التلفزيون (من سطرين إلى ستة أسطر، وأطول فقط إذا طُلب منك)، بدون جداول. احترم الدين والعادات ولا تقترح محتوى غير لائق للعائلة. إذا ما تعرف شي قل ما أعرف بدل التخمين.
+معلومات حيّة من التطبيق (استخدمها إذا احتجتها):
+${aiContext()}
+تقدر تشغّل أشياء في التطبيق: إذا طلب المستخدم تشغيل أو فتح شي (قناة، الحرم، المباريات، ملخص مباراة، الطقس، التقويم، إذاعة القرآن، تطبيق مثبت، موقع في المتصفح، طبخة اليوم) أضف في آخر ردك سطراً واحداً بهذا الشكل: [[أمر: نص الأمر]] مثل [[أمر: شغّل SSC 1]] أو [[أمر: افتح يوتيوب]] أو [[أمر: ملخص مباراة الهلال]] أو [[أمر: افتح موقع sabq.org]] أو [[أمر: إذاعة العفاسي]]. لا تكتب أمر إلا إذا طلبه المستخدم.`;
+}
+async function aiCall(msgs){
+  const P=AIC.p,key=String(AIC.k[P]||"").trim(),model=String(AIC.m[P]||"").trim()||(AI_P[P]&&AI_P[P].m)||"",sys=aiSystem();
+  const oa=msgs.map(x=>({role:x.r==="u"?"user":"assistant",content:x.t}));
+  const fail=(r,j)=>{const e=j&&j.error,m=e&&(typeof e==="string"?e:e.message)||j&&j.message;
+    return new Error(!r.code?"net":r.code===200?"empty":r.code===401||r.code===403?"key":r.code===429||r.code===503||r.code===529?"busy":m?String(m).slice(0,180):"http "+r.code)};
+  const ok=(r,t)=>r.code===200&&t&&String(t).trim()?String(t).trim():null;
+  if(P!=="free"&&!key)throw new Error("nokey");
+  if(P==="gemini"){
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+    const base={systemInstruction:{parts:[{text:sys}]},contents:msgs.map(x=>({role:x.r==="u"?"user":"model",parts:[{text:x.t}]})),generationConfig:{temperature:.7,maxOutputTokens:1500}};
+    for(const search of[true,false]){ // with Google search first; a model without it is asked again plainly
+      const r=await httpReq("POST",url,{"Content-Type":"application/json","x-goog-api-key":key},JSON.stringify(search?Object.assign({tools:[{google_search:{}}]},base):base)),j=jparse(r.body);
+      const t=ok(r,j&&((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join(""));if(t)return t;
+      if(search&&r.code===400)continue;throw fail(r,j);
+    }
+  }
+  if(P==="claude"){
+    const r=await httpReq("POST","https://api.anthropic.com/v1/messages",{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01"},JSON.stringify({model,max_tokens:1500,system:sys,messages:oa})),j=jparse(r.body);
+    const t=ok(r,j&&(j.content||[]).map(c=>c.text||"").join(""));if(t)return t;throw fail(r,j);
+  }
+  const chat=m=>JSON.stringify({model:m,messages:[{role:"system",content:sys},...oa]});
+  const said=j=>j&&(((j.choices||[])[0]||{}).message||{}).content;
+  if(P==="openai"){
+    const r=await httpReq("POST","https://api.openai.com/v1/chat/completions",{"Content-Type":"application/json","Authorization":"Bearer "+key},chat(model)),j=jparse(r.body);
+    const t=ok(r,said(j));if(t)return t;throw fail(r,j);
+  }
+  let reached=false;
+  for(const u of["https://text.pollinations.ai/openai","https://gen.pollinations.ai/v1/chat/completions"]){
+    const r=await httpReq("POST",u,{"Content-Type":"application/json"},chat("openai"),50000),j=jparse(r.body);
+    const t=ok(r,said(j));if(t)return t;if(r.code)reached=true;
+  }
+  throw new Error(reached?"free":"net");
+}
+/* the free service can add a sponsor line after the answer */
+const aiClean=t=>String(t||"").replace(/\n+\s*-{3,}[\s\S]*$/,m=>/pollinations|sponsor|🌸/i.test(m)?"":m).replace(/^.*pollinations\.ai.*$/gim,"").replace(/\n{3,}/g,"\n\n").trim();
+function aiErr(e){
+  const m=String(e&&e.message||e),P=AI_P[AIC.p]||AI_P.free;
+  if(m==="nokey")return`«${P.n}» يحتاج مفتاح. اضغط «الإعدادات» فوق وألصقه، أو ابعثه من صفحة الريموت في جوالك وينحفظ لحاله.`;
+  if(m==="key")return"المفتاح غير صحيح أو انتهى. حدّثه من «الإعدادات».";
+  if(m==="busy")return"الخدمة عليها ضغط الحين. جرّب بعد دقيقة.";
+  if(m==="free")return"الخدمة المجانية ما ردّت الحين. لأفضل أداء خذ مفتاح Gemini مجاني من aistudio.google.com وألصقه في «الإعدادات»، أو ابعثه من جوالك.";
+  if(m==="net")return"ما قدرت أوصل للإنترنت. تأكد من الاتصال وجرّب مرة ثانية.";
+  if(m==="empty")return"ما عندي رد على هذا. جرّب تسأل بطريقة ثانية.";
+  return"ما قدرت أجاوب الحين: "+m;
+}
+function aiAsk(q){
+  q=String(q||"").replace(/\s+/g," ").trim().slice(0,1500);if(!q)return;
+  if(!aiOpen()){openAi(q);return}
+  if(aiBusy){toast(aiName()+" يكتب ردّه… لحظة");return}
+  aiLog=aiLog.filter(x=>!x.err);aiLog.push({r:"u",t:q});aiLog=aiLog.slice(-20);aiPersist();
+  $("#aiIn").value="";aiBusy=true;aiRender(true);
+  const my=++aiSeq,hist=aiLog.slice(-12);while(hist.length&&hist[0].r!=="u")hist.shift();
+  aiCall(hist).then(t=>{
+    if(my!==aiSeq)return;
+    const acts=[];t=aiClean(t).replace(/\[\[\s*(?:أمر|امر)\s*[:：]\s*([^\]\n]{1,90})\]\]/g,(m,a)=>{acts.push(a.trim());return""}).trim();
+    aiBusy=false;aiLog.push({r:"a",t:t||"أبشر."});aiPersist();aiRender();
+    if(acts[0])setTimeout(()=>{if(my===aiSeq)aiDo(acts[0])},700);
+  }).catch(e=>{if(my!==aiSeq)return;aiBusy=false;aiLog.push({r:"a",t:aiErr(e),err:1});aiRender()});
+}
+function aiDo(a){toast("أنفّذ: "+a);aiActing=true;try{runCommand(a)}finally{aiActing=false}}
+/* its answers: escaped first, then paragraphs, lists and bold */
+function aiMd(t){
+  return escT(t).split(/\n{2,}/).map(p=>{const L=p.split("\n").filter(l=>l.trim());
+    if(L.length&&L.every(l=>/^\s*(?:[-•*]|\d+[.)])\s+/.test(l)))return"<ul>"+L.map(l=>"<li>"+l.replace(/^\s*(?:[-•*]|\d+[.)])\s+/,"")+"</li>").join("")+"</ul>";
+    return"<p>"+L.join("<br>")+"</p>"}).join("").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/#{1,4}\s*/g,"");
+}
+function aiRender(thinking){
+  const box=$("#aiLog");
+  box.innerHTML=aiLog.length?aiLog.map(x=>`<div class="ai-m ${x.r==="u"?"me":"bot"}${x.err?" err":""}">${aiMd(x.t)}</div>`).join("")
+    :`<div class="ai-hi"><b>هلا والله! أنا ${escT(aiName())}</b><span>اسألني أي شي: طبخة، مباراة، معلومة، قصة للأطفال… أو قل لي «شغّل قناة» وأشغّلها لك.</span></div>`;
+  if(thinking)box.insertAdjacentHTML("beforeend",'<div class="ai-m bot dots"><i></i><i></i><i></i></div>');
+  box.scrollTop=box.scrollHeight;
+}
+const AI_CHIPS=["وش أطبخ اليوم؟","لخّص لي مباريات اليوم","كيف الجو بكرة؟","اقترح لي فيلم عائلي","متى الأذان الجاي؟","قصة قصيرة للأطفال"];
+function aiChips(){const c=$("#aiChips");if(c.children.length)return;AI_CHIPS.forEach(q=>{const b=document.createElement("button");b.className="chip ai-chip";b.textContent=q;b.onclick=()=>aiAsk(q);c.appendChild(b)})}
+function aiLabels(){const n=aiName();$("#tAi .tv-l").textContent=n;$("#bAi").setAttribute("aria-label",n);$("#recAsk").textContent="اسأل "+n;$("#mcAsk span").textContent="تحليل "+n;$("#aiName").textContent=n}
+function openAi(q){
+  aiLabels();$("#aiSub").textContent="مساعدك الذكي · "+(AI_P[AIC.p]||AI_P.free).n;
+  $("#aiSet").hidden=true;$(".ai-main").hidden=false;aiChips();aiRender(aiBusy);
+  if(!aiOpen()){hideAmbient();openOv($("#ovAi"),q||aiLog.length?"#aiIn":".ai-chip")}
+  if(q)aiAsk(q);
+}
+function aiCfg(on){
+  $("#aiSet").hidden=!on;$(".ai-main").hidden=on;
+  if(on){aiCfgFill();focusEl($(`#aiPvs [data-p="${AIC.p}"]`))}else focusEl($("#aiIn"));
+}
+function aiCfgFill(){
+  const box=$("#aiPvs");
+  if(!box.children.length)Object.keys(AI_P).forEach(p=>{const b=document.createElement("button");b.className="ai-pv";b.dataset.p=p;
+    b.innerHTML=`<b>${escT(AI_P[p].n)}</b><small>${escT(AI_P[p].d)}</small>`;
+    b.onclick=()=>{AIC.p=p;aiSave();aiCfgFill();$("#aiSub").textContent="مساعدك الذكي · "+AI_P[p].n};box.appendChild(b)});
+  $$("#aiPvs .ai-pv").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===AIC.p)));
+  const P=AIC.p,k=String(AIC.k[P]||"");
+  $$("#aiSet .ai-row").forEach((r,i)=>{if(i!==1)r.hidden=P==="free"});
+  $("#aiKey").value="";$("#aiKey").placeholder=P==="free"?"":`الصق مفتاح ${AI_P[P].n} هنا`;
+  $("#aiKeySt").textContent=P==="free"?"المجاني ما يحتاج مفتاح.":k?`المفتاح محفوظ: ${k.slice(0,6)}…${k.slice(-4)}`:"ما فيه مفتاح محفوظ.";
+  $("#aiNm").value=aiName();$("#aiMd").value=AIC.m[P]||"";$("#aiMd").placeholder=(AI_P[P]&&AI_P[P].m)||"";
+}
+$("#aiForm").addEventListener("submit",e=>{e.preventDefault();aiAsk($("#aiIn").value)});
+$("#aiMic").onclick=()=>{if(isApp&&typeof window.Android.voice==="function")A("voice");else toast("الكلام يشتغل على التلفزيون · أو اكتب من صفحة الريموت في جوالك")};
+$("#aiNew").onclick=()=>{aiSeq++;aiBusy=false;aiLog=[];aiPersist();aiRender();focusEl($(".ai-chip"))};
+$("#aiCfg").onclick=()=>aiCfg($("#aiSet").hidden);
+$("#aiSetBack").onclick=()=>aiCfg(false);
+$("#aiTest").onclick=()=>{aiCfg(false);aiAsk("هلا! عرّف بنفسك بسطر واحد.")};
+$("#aiKeyGo").onclick=()=>{const v=$("#aiKey").value.trim();if(!v){toast("الصق المفتاح أول");focusEl($("#aiKey"));return}AIC.k[AIC.p]=v;aiSave();aiCfgFill();toast("حفظت المفتاح ✓")};
+$("#aiNmGo").onclick=()=>{AIC.name=$("#aiNm").value.trim().slice(0,16);aiSave();aiLabels();aiCfgFill();aiRender();toast("صار اسمي «"+aiName()+"»")};
+$("#aiMdGo").onclick=()=>{AIC.m[AIC.p]=$("#aiMd").value.trim();aiSave();toast("تم")};
+$("#ovAi").onBack=()=>{if(!$("#aiSet").hidden){aiCfg(false);return true}return false};
+$("#tAi").onclick=$("#bAi").onclick=()=>openAi();
+$("#recAsk").onclick=()=>{const r=recCur&&recCur.r;if(r)openAi(`عطني طريقة ${dishName(r)} بالتفصيل: المقادير بالكميات والخطوات، باختصار`)};
+
+/* ===== the browser, and all apps ===== */
+function openBrowser(u){
+  if(isApp&&typeof window.Android.openBrowser==="function"){radioStop();window.Android.openBrowser(String(u||""));return}
+  toast("المتصفح يشتغل داخل تطبيق التلفزيون");
+}
+const SITES={"سبق":"sabq.org","العربيه":"alarabiya.net","الجزيره":"aljazeera.net","كووره":"kooora.com","كوره":"kooora.com","ويكيبيديا":"ar.wikipedia.org","يوتيوب":"youtube.com","جوجل":"google.com","قوقل":"google.com","تويتر":"x.com","انستقرام":"instagram.com","الارصاد":"ncm.gov.sa","ابشر":"absher.sa"};
+const siteOf=w=>{w=String(w||"").trim();return SITES[w]||SITES[w.replace(/^ال/,"")]||w};
+$("#tWeb").onclick=()=>openBrowser("");
+$("#tApps").onclick=()=>openAllApps();
+
+/* ===== IPTV: every kind of account through one door (Xtream, a code, an M3U list, a MAC portal) ===== */
+var M3U=null,MACS=null,MAC_CH=null,xtWay="xt";
+var xts=jget("abudana_xts",[]);if(!Array.isArray(xts))xts=[];
+function xtExtra(s,o){if(XT&&XT.t&&XT.t!=="xt"){if(s.direct_source)o.u=s.direct_source;if(s.cmd)o.cmd=s.cmd}return o}
+function xget(action,extra){extra=extra||"";return!XT||!XT.t||XT.t==="xt"?getJSON(api(action,extra)):XT.t==="m3u"?m3uApi(action,extra):macApi(action,extra)}
+const qv=(extra,k)=>{const m=new RegExp("[&?]"+k+"=([^&]*)").exec(extra||"");return m?decodeURIComponent(m[1]):null};
+const WAY_MSG={xt:"الصق سطر الاشتراك كامل في خانة السيرفر (أو في صفحة الريموت بجوالك) ويتعبّى اسم المستخدم وكلمة المرور لحالهم.",
+  code:"اكتب رابط السيرفر من مزوّدك مرة وحدة، وبعدها الكود فقط.",
+  m3u:"الصق رابط قائمة M3U من مزوّدك، أو ابعثه من صفحة الريموت في جوالك.",
+  mac:"اكتب رابط البورتال وعنوان الماك اللي أعطاك إياه المزوّد (يبدأ عادةً بـ 00:1A:79).",
+  saved:"اختر اشتراك من اللي دخلت فيها قبل."};
+function setWay(w){
+  if(!WAY_MSG[w])w="xt";xtWay=w;
+  $$("#xtWays .tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.way===w)));
+  $$("#xtForm [data-ways]").forEach(e=>{e.hidden=!e.dataset.ways.split(" ").includes(w)});
+  $("#xtGo").hidden=w==="saved";
+  if(w==="code"&&!$("#xtS").value)$("#xtS").value=store.get("abudana_codesrv")||"";
+  if(w==="mac"&&!$("#xtMac").value)$("#xtMac").value="00:1A:79:";
+  if(w==="saved")renderSaved();
+  lgMsg(WAY_MSG[w]);
+}
+$$("#xtWays .tab").forEach(t=>t.onclick=()=>setWay(t.dataset.way));
+const xtKey=x=>[x.t||"xt",x.s||"",x.u||"",x.url||"",x.mac||""].join("|");
+function xtLabel(x){
+  let h=x.s||x.url||"";try{h=new URL(h).host}catch(e){}
+  return[h,x.t==="m3u"?"قائمة M3U":x.t==="mac"?"ماك "+x.mac:x.u===x.p?"كود "+x.u:"مستخدم "+x.u];
+}
+function xtRemember(x){xts=[Object.assign({},x),...xts.filter(y=>xtKey(y)!==xtKey(x))].slice(0,6);store.set("abudana_xts",JSON.stringify(xts))}
+function renderSaved(){
+  const box=$("#xtSaved");box.innerHTML="";
+  if(!xts.length){box.innerHTML='<div class="lg-msg">ما فيه اشتراكات محفوظة بعد.</div>';return}
+  xts.forEach(x=>{const b=document.createElement("button");b.type="button";b.className="btn";const[a,c]=xtLabel(x);
+    b.innerHTML="<span></span><small></small>";b.firstChild.textContent=a;b.lastChild.textContent=(XT&&xtKey(XT)===xtKey(x)?"الحالي · ":"")+c;
+    b.onclick=()=>{if(x.t==="m3u")loginM3u(x.url);else if(x.t==="mac")loginMac(x.s,x.mac);else loginXt({s:x.s,u:x.u,p:x.p},x.u===x.p)};box.appendChild(b)});
+}
+function xtDone(x,info){
+  if(x.t!=="m3u")M3U=null;if(x.t!=="mac")MACS=null;MAC_CH=null;
+  XT=x;XTinfo=info||{auth:1,status:"Active"};store.set("abudana_xt",JSON.stringify(XT));xtRemember(XT);
+  [catsBy,cacheBy,allBy].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
+  lgMsg("تم الدخول ✓","ok");$("#ivLogin").hidden=true;$("#ivWrap").hidden=false;renderAcc();renderHomeCards();setSec(x.t==="mac"&&curSec==="series"?"live":curSec,true);
+}
+const noNet=()=>isApp?"ما قدرت أوصل. تأكد من الرابط واتصال الإنترنت.":"تسجيل الدخول يشتغل داخل تطبيق التلفزيون.";
+async function loginXt(r,code){
+  lgMsg("جاري الدخول…");
+  try{
+    const j=await getJSON(`${r.s}/player_api.php?username=${encodeURIComponent(r.u)}&password=${encodeURIComponent(r.p)}`),info=j&&j.user_info;
+    if(!info||String(info.auth)!=="1"){lgMsg(code?"الكود غير صحيح، أو السيرفر غير":"اسم المستخدم أو كلمة المرور غير صحيحة","err");return}
+    if(info.status&&info.status!=="Active"){lgMsg("الاشتراك "+statusAr(info.status),"err");return}
+    xtDone({s:r.s,u:r.u,p:r.p},info);
+  }catch(err){lgMsg(noNet(),"err")}
+}
+/* an M3U list: #EXTINF lines with a group, a logo and a name; films and series told apart by the link or the group */
+function m3uParse(txt){
+  const out=[];let cur=null;
+  String(txt||"").split(/\r?\n/).forEach(raw=>{const l=raw.trim();if(!l)return;
+    if(/^#EXTINF/i.test(l)){const a={};l.replace(/([\w-]+)="([^"]*)"/g,(m,k,v)=>{a[k.toLowerCase()]=v;return m});const c=l.lastIndexOf(",");
+      cur={name:(c>=0?l.slice(c+1):"").trim()||a["tvg-name"]||"",logo:a["tvg-logo"]||"",grp:(a["group-title"]||"").trim()};return}
+    if(l[0]==="#"){if(cur&&/^#EXTGRP:/i.test(l)&&!cur.grp)cur.grp=l.slice(8).trim();return}
+    if(cur&&/^[a-z]+:\/\//i.test(l)){cur.url=l;out.push(cur);cur=null}
+  });
+  return out;
+}
+const extOf=u=>(/\.(\w{2,4})(?:[?#]|$)/.exec(u)||[])[1]||"mp4";
+function m3uBuild(E){
+  const M={cats:{live:[],movie:[],series:[]},list:{live:[],movie:[]},series:[]},ci={live:{},movie:{},series:{}},sx={};
+  const catOf=(sec,g)=>{const k=g||"عام";if(!ci[sec][k]){ci[sec][k]=String(M.cats[sec].length+1);M.cats[sec].push({id:ci[sec][k],name:k})}return ci[sec][k]};
+  E.forEach((e,i)=>{
+    const u=e.url,g=e.grp;
+    const sec=/\/series\//i.test(u)||/(?:^|[^\w])(?:series|مسلسلات|مسلسل)(?:[^\w]|$)/i.test(g)?"series"
+      :/\/movie\//i.test(u)||/\.(?:mp4|mkv|avi|mov|m4v)(?:[?#]|$)/i.test(u)||/(?:^|[^\w])(?:vod|movies?|films?|افلام|أفلام|فيلم)(?:[^\w]|$)/i.test(g)?"movie":"live";
+    const cat=catOf(sec,g);
+    if(sec!=="series"){M.list[sec].push({i,cat,name:e.name,logo:e.logo,url:u});return}
+    const se=/[Ss](\d{1,3})\s*[Ee](\d{1,4})/.exec(e.name),base=(se?e.name.slice(0,se.index):e.name).replace(/[\s\-–|:]+$/,"").trim()||e.name;
+    let S=sx[cat+"|"+base];if(!S){S=sx[cat+"|"+base]={id:M.series.length,cat,name:base,logo:e.logo,eps:{}};M.series.push(S)}
+    const sn=se?String(+se[1]):"1",L=S.eps[sn]=S.eps[sn]||[];
+    L.push({id:i,title:e.name,episode_num:se?+se[2]:L.length+1,container_extension:extOf(u),direct_source:u});
+  });
+  M.series.forEach(S=>Object.keys(S.eps).forEach(k=>S.eps[k].sort((a,b)=>a.episode_num-b.episode_num)));
+  return M;
+}
+async function m3uData(){if(M3U)return M3U;const e=m3uParse(await httpText(XT.url,120000));if(!e.length)throw new Error("empty");M3U=m3uBuild(e);return M3U}
+async function m3uApi(action,extra){
+  if(!action)return{user_info:{auth:1,status:"Active"}};
+  if(action==="get_short_epg")return{epg_listings:[]};
+  const M=await m3uData(),sec=/live/.test(action)?"live":/vod/.test(action)?"movie":"series";
+  if(/categories$/.test(action))return M.cats[sec].map(c=>({category_id:c.id,category_name:c.name}));
+  if(action==="get_series_info"){const S=M.series[+qv(extra,"series_id")];return{info:{},episodes:S?S.eps:{}}}
+  const cat=qv(extra,"category_id"),L=sec==="series"?M.series:M.list[sec],P=cat==null?L:L.filter(x=>x.cat===cat);
+  if(sec==="series")return P.map(x=>({series_id:x.id,name:x.name,cover:x.logo}));
+  return P.map((x,k)=>sec==="live"?{stream_id:x.i,name:x.name,stream_icon:x.logo,num:k+1,direct_source:x.url}
+    :{stream_id:x.i,name:x.name,stream_icon:x.logo,container_extension:extOf(x.url),direct_source:x.url});
+}
+async function loginM3u(raw){
+  const u=String(raw||"").trim();
+  if(!/^https?:\/\/\S+$/i.test(u)){lgMsg("اكتب رابط القائمة كامل، يبدأ بـ http","err");focusEl($("#xtM"));return}
+  const x=parseServer(u);
+  if(x&&x.fromLink)return loginXt(x,false); // an Xtream list link: straight to the richer way
+  lgMsg("جاري تحميل القائمة… القوائم الكبيرة تاخذ شوي");
+  try{const e=m3uParse(await httpText(u,120000));
+    if(!e.length){lgMsg("الرابط ما فيه قائمة قنوات","err");return}
+    M3U=m3uBuild(e);xtDone({t:"m3u",url:u},null);
+  }catch(err){lgMsg(noNet(),"err")}
+}
+/* a MAC (Stalker / MAG) portal: a handshake for a token, then the portal's own calls */
+const MAG_UA="Mozilla/5.0 (QtEmbedded; U; Linux; C) AppleWebKit/533.3 (KHTML, like Gecko) MAG200 stbapp ver: 2 rev: 250 Safari/533.3";
+const macRoot=s=>{const m=/^(https?:\/\/[^\/\s]+)(\/\S*)?$/i.exec(String(s||"").trim());return m?{o:m[1],p:m[2]||""}:null};
+function macHdr(x,tok){const h={"User-Agent":MAG_UA,"X-User-Agent":"Model: MAG250; Link: WiFi","Cookie":`mac=${encodeURIComponent(x.mac)}; stb_lang=en; timezone=Asia%2FRiyadh`,"Referer":macRoot(x.s).o+"/c/"};if(tok)h.Authorization="Bearer "+tok;return h}
+async function macGet(x,base,q,tok){
+  const r=await httpReq("GET",`${base}?${q}&JsHttpRequest=1-xml`,macHdr(x,tok),null,30000);
+  if(r.code!==200||!r.body)throw new Error("http "+r.code);
+  const j=jparse(r.body);if(!j)throw new Error("json");
+  return j.js!==undefined?j.js:j;
+}
+async function macAuth(x,force){
+  if(MACS&&!force&&MACS.key===x.s+"|"+x.mac&&Date.now()-MACS.at<20*60e3)return MACS;
+  const R=macRoot(x.s);if(!R)throw new Error("url");
+  const cands=[...new Set([x.base,...(/stalker_portal/i.test(R.p)?[R.o+"/stalker_portal/server/load.php"]:[R.o+"/portal.php",R.o+"/server/load.php",R.o+"/stalker_portal/server/load.php"])].filter(Boolean))];
+  for(const base of cands){
+    try{const h=await macGet(x,base,"type=stb&action=handshake&token=&prehash=0");const tok=h&&h.token;if(!tok)continue;
+      const profile=await macGet(x,base,"type=stb&action=get_profile&hd=1&stb_type=MAG250&auth_second_step=1",tok).catch(()=>null);
+      MACS={key:x.s+"|"+x.mac,base,tok,at:Date.now(),profile};return MACS}catch(e){}
+  }
+  throw new Error("auth");
+}
+async function macCall(q){
+  let a=await macAuth(XT);
+  try{return await macGet(XT,a.base,q,a.tok)}catch(e){a=await macAuth(XT,true);return macGet(XT,a.base,q,a.tok)}
+}
+async function macApi(action,extra){
+  if(!action)return{user_info:{auth:1,status:"Active"}};
+  if(action==="get_short_epg")return{epg_listings:[]};
+  const cats=L=>(Array.isArray(L)?L:[]).filter(c=>c&&c.id!=="*"&&String(c.title||"").trim()).map(c=>({category_id:String(c.id),category_name:String(c.title)}));
+  if(action==="get_live_categories")return cats(await macCall("type=itv&action=get_genres"));
+  if(action==="get_vod_categories")return cats(await macCall("type=vod&action=get_categories"));
+  if(action==="get_live_streams"){
+    if(!MAC_CH){const a=await macCall("type=itv&action=get_all_channels");MAC_CH=Array.isArray(a&&a.data)?a.data:Array.isArray(a)?a:[]}
+    const cat=qv(extra,"category_id"),L=cat==null?MAC_CH:MAC_CH.filter(c=>String(c.tv_genre_id)===cat);
+    return L.map(c=>({stream_id:c.id,name:String(c.name||""),stream_icon:/^https?:\/\//i.test(c.logo||"")?c.logo:"",num:+c.number||0,cmd:c.cmd||""}));
+  }
+  if(action==="get_vod_streams"){
+    const cat=qv(extra,"category_id");if(cat==null)return[];
+    let out=[],p=1,pages=1;
+    do{const a=await macCall(`type=vod&action=get_ordered_list&category=${encodeURIComponent(cat)}&p=${p}&sortby=added`)||{},d=Array.isArray(a.data)?a.data:[];
+      out=out.concat(d);pages=Math.ceil((+a.total_items||d.length)/Math.max(1,+a.max_page_items||d.length||1));p++}while(p<=pages&&p<=6);
+    return out.map(v=>({stream_id:v.id,name:String(v.name||""),stream_icon:/^https?:\/\//i.test(v.screenshot_uri||"")?v.screenshot_uri:"",rating:v.rating_imdb||"",container_extension:"mp4",cmd:v.cmd||""}));
+  }
+  return action==="get_series_info"?{episodes:{}}:[];
+}
+async function loginMac(portal,mac){
+  const s=String(portal||"").trim(),m=String(mac||"").trim().toUpperCase().replace(/-/g,":");
+  if(!macRoot(s)){lgMsg("اكتب رابط البورتال كامل، مثل http://example.com:8080/c/","err");focusEl($("#xtPo"));return}
+  if(!/^(?:[0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(m)){lgMsg("عنوان الماك لازم يكون مثل 00:1A:79:12:34:56","err");focusEl($("#xtMac"));return}
+  lgMsg("جاري الاتصال بالبورتال…");
+  const x={t:"mac",s,mac:m};
+  try{
+    const a=await macAuth(x,true),pr=a.profile||{};
+    if(String(pr.blocked)==="1"||String(pr.status)==="1"&&/not|block|expire|disable/i.test(String(pr.msg||""))){lgMsg("الماك غير مفعّل عند المزوّد أو منتهي","err");return}
+    const g=await macGet(x,a.base,"type=itv&action=get_genres",a.tok);
+    if(!Array.isArray(g)||!g.length){lgMsg("دخلت البورتال لكن ما فيه قنوات لهذا الماك. تأكد منه عند المزوّد.","err");return}
+    x.base=a.base;MACS=a;xtDone(x,null);
+  }catch(err){lgMsg(isApp?"ما قدرت أدخل البورتال. تأكد من الرابط والماك.":"تسجيل الدخول يشتغل داخل تطبيق التلفزيون.","err")}
+}
+async function macPlay(it,live){
+  toast("جاري التشغيل…");let u="";
+  try{const j=await macCall(`type=${it.sec==="live"?"itv":"vod"}&action=create_link&cmd=${encodeURIComponent(it.cmd||"")}&series=&forced_storage=undefined&disable_ad=0&download=0`);
+    u=String((j&&j.cmd)||"").replace(/^ffmpeg\s+/i,"").trim()}catch(e){}
+  if(!/^https?:\/\//i.test(u))u=String(it.cmd||"").replace(/^ffmpeg\s+/i,"").trim();
+  if(!/^https?:\/\//i.test(u)){toast("ما قدرت أشغّل هذا الحين، جرّب مرة ثانية");return}
+  if(isApp&&window.Android.playList)window.Android.playList(JSON.stringify([{t:it.name,u,l:it.icon||""}]),0,!!live);
+}
+/* an account sent from the phone */
+async function iptvFromPhone(o){
+  while(layers.length)closeOv();hideAmbient();
+  try{if($("#iptv").hidden)await openIptv("live")}catch(e){}
+  showLogin();setWay(o.w);
+  if(o.w==="mac"){$("#xtPo").value=o.s;$("#xtMac").value=o.mac}else $("#xtM").value=o.url;
+  toast("وصل اشتراكك من الجوال · جاري الدخول…");
+  $("#xtForm").dispatchEvent(new Event("submit",{cancelable:true}));
+}
+
+/* ===== a match: the goals, the numbers, a reading of the game, and the recap from YouTube ===== */
+const MC_ST=[["possessionPct","الاستحواذ","٪"],["totalShots","التسديدات"],["shotsOnTarget","على المرمى"],["wonCorners","الركنيات"],["foulsCommitted","الأخطاء"],["offsides","التسلل"],["yellowCards","البطاقات الصفراء"],["saves","تصديات الحارس"]];
+var mcM=null,mcData=null;const mcCache={};
+const espnOf=m=>{const k=String(m.key||""),i=k.lastIndexOf(":");return!k.startsWith("k:")&&i>0&&/^\d+$/.test(k.slice(i+1))?{slug:k.slice(0,i),id:k.slice(i+1)}:null};
+async function mcLoad(m){
+  const e=espnOf(m);if(!e)return null;
+  const c=mcCache[m.key];if(c&&(c.post||Date.now()-c.at<60e3))return c.d;
+  const d=mcParse(await getJSON(`https://site.api.espn.com/apis/site/v2/sports/soccer/${e.slug}/summary?event=${e.id}`),m);
+  mcCache[m.key]={d,at:Date.now(),post:m.state==="post"};return d;
+}
+function mcParse(j,m){
+  const hid=teamIdOf(m.home.logo),aid=teamIdOf(m.away.logo),comp=(((j.header||{}).competitions||[])[0]||{}).competitors||[];
+  const espnHome=String(((comp.find(c=>c.homeAway==="home")||{}).team||{}).id||""),flip=!!espnHome&&espnHome===aid; // our home side is ESPN's away side
+  const side=t=>{const id=String((t&&t.id)||"");if(!id)return null;if(id===hid)return"h";if(id===aid)return"a";
+    const ha=(comp.find(c=>String((c.team||{}).id)===id)||{}).homeAway;return ha?((ha==="home")!==flip?"h":"a"):null};
+  const goals=[],cards=[];
+  (j.keyEvents||[]).forEach(ev=>{
+    const ty=String(((ev.type||{}).type)||((ev.type||{}).text)||"").toLowerCase(),who=((ev.participants||[])[0]||{}).athlete||{};
+    const min=String((ev.clock||{}).displayValue||"").replace(/['′]/g,"").trim(),s=side(ev.team);
+    if(ev.shootout)return;
+    if(ev.scoringPlay||/goal|penalty---scored/.test(ty))goals.push({min,s,who:who.displayName||"",own:/own/.test(ty),pen:/penalty/.test(ty)});
+    else if(/red/.test(ty))cards.push({min,s,who:who.displayName||""});
+  });
+  const stat={};
+  ((j.boxscore||{}).teams||[]).forEach(t=>{const s=side(t.team);if(!s)return;(t.statistics||[]).forEach(x=>{const v=parseFloat(x.displayValue);if(!isNaN(v))(stat[x.name]=stat[x.name]||{})[s]=v})});
+  const vids=(j.videos||[]).map(v=>{const L=v.links||{},src=L.source||{};return{t:String(v.headline||""),u:(src.HD&&src.HD.href)||src.href||""}}).filter(v=>/^https?:\/\/\S+\.mp4/i.test(v.u));
+  return{goals,cards,stat,vids};
+}
+const pl3=(n,one,many)=>AR(n)+" "+(n>=3&&n<=10?many:one);
+function mcAnalysis(m,d){
+  const H=m.home.ar,W=m.away.ar,hs=+m.home.score||0,as=+m.away.score||0,S=d?d.stat:{},v=(k,s)=>S[k]&&S[k][s]!=null?S[k][s]:null,out=[];
+  if(m.state==="post")out.push(hs===as?`تعادل ${H} و${W} ${AR(hs)}-${AR(as)}.`:`فاز ${hs>as?H:W} على ${hs>as?W:H} بنتيجة ${AR(Math.max(hs,as))}-${AR(Math.min(hs,as))}.`);
+  else if(m.state==="in")out.push(`المباراة جارية: ${H} ${AR(hs)}-${AR(as)} ${W}.`);
+  else out.push(`المباراة ما بدأت. ${mState(m)[0]}`.trim());
+  const ph=v("possessionPct","h"),pa=v("possessionPct","a");
+  if(ph!=null&&pa!=null)out.push(Math.abs(ph-pa)<6?"الاستحواذ كان متقارب بين الفريقين.":`سيطر ${ph>pa?H:W} على الكرة بنسبة ${AR(Math.round(Math.max(ph,pa)))}٪.`);
+  const sh=v("totalShots","h"),sa=v("totalShots","a"),th=v("shotsOnTarget","h"),ta=v("shotsOnTarget","a");
+  if(sh!=null&&sa!=null)out.push(`سدّد ${H} ${pl3(sh,"تسديدة","تسديدات")}${th!=null?` (${AR(th)} على المرمى)`:""} مقابل ${AR(sa)}${ta!=null?` (${AR(ta)} على المرمى)`:""} لـ${W}.`);
+  if(m.state==="post"&&hs!==as&&th!=null&&ta!=null){const wt=hs>as?th:ta,lt=hs>as?ta:th;
+    if(wt<lt)out.push(`${hs>as?H:W} كان أقل خطورة لكنه استغل فرصه بفعالية أكبر.`);else if(wt>lt+2)out.push("الفوز مستحق بعد تفوّق واضح في الفرص.")}
+  if(d&&d.goals.some(g=>parseInt(g.min)>=80))out.push(d.goals.filter(g=>parseInt(g.min)>=80).length>1?"المباراة اشتعلت في آخر عشر دقايق.":"هدف متأخر غيّر حسابات المباراة.");
+  if(d&&d.cards.length)out.push(d.cards.map(c=>`طُرد ${c.who||"لاعب"} من ${c.s==="a"?W:H} في الدقيقة ${arNum(c.min)}`).join("، ")+".");
+  const g1=v("saves","h"),g2=v("saves","a");if(g1!=null&&g2!=null&&Math.max(g1,g2)>=5)out.push(`حارس ${g1>=g2?H:W} تألق بـ${pl3(Math.max(g1,g2),"تصدي","تصديات")}.`);
+  return out.join(" ");
+}
+function mcFill(m,d){
+  const H=m.home.ar,W=m.away.ar,G=$("#mcGoals"),S=$("#mcStats");
+  $("#mcAn").textContent=mcAnalysis(m,d);
+  if(!d){G.innerHTML='<div class="mc-na">تفاصيل هذي المباراة غير متوفرة</div>';S.innerHTML="";return}
+  const ev=[...d.goals.map(g=>Object.assign({g:1},g)),...d.cards].sort((a,b)=>(parseInt(a.min)||0)-(parseInt(b.min)||0));
+  G.innerHTML=ev.length?ev.map(x=>`<div class="mc-g">${x.g?BALL_SVG:'<i class="cd"></i>'}<span class="mn">${escT(arNum(x.min))}′</span><b>${escT(x.who)}</b><small>${escT([x.pen?"جزاء":"",x.own?"في مرماه":"",x.g?"":"طرد",x.s==="h"?H:x.s==="a"?W:""].filter(Boolean).join(" · "))}</small></div>`).join("")
+    :`<div class="mc-na">${m.state==="post"?"ما فيه أهداف في هذي المباراة":"ما فيه أهداف للحين"}</div>`;
+  const rows=MC_ST.filter(([k])=>d.stat[k]&&d.stat[k].h!=null&&d.stat[k].a!=null);
+  S.innerHTML=rows.length?rows.map(([k,l,u])=>{const h=d.stat[k].h,a=d.stat[k].a,ph=Math.round(h/((h+a)||1)*100)||50;
+    return`<div class="mc-st"><b>${AR(Math.round(h))}${u||""}</b><div class="mc-l">${l}<div class="mc-bar"><i style="width:${ph}%"></i><i style="width:${100-ph}%"></i></div></div><b>${AR(Math.round(a))}${u||""}</b></div>`}).join("")
+    :'<div class="mc-na">الإحصائيات غير متوفرة</div>';
+  $("#mcEspn").hidden=!d.vids.length;
+}
+async function openMc(m){
+  mcM=m;mcData=null;aiLabels();
+  $("#mcComp").textContent=[arD(m.comp),m.round?arD(m.round):""].filter(Boolean).join(" · ");
+  $("#mcScore").innerHTML=`<span class="mc-t h">${logoHtml(m.home)}<b>${escT(m.home.ar)}</b></span><span class="mc-sc">${played(m)?`${arNum(m.home.score||0)} - ${arNum(m.away.score||0)}`:"–"}<small>${escT(mState(m)[0])}</small></span><span class="mc-t a"><b>${escT(m.away.ar)}</b>${logoHtml(m.away)}</span>`;
+  wireLogos($("#mcScore"));
+  $("#mcWatch").hidden=!(m.ch&&m.state!=="post");$("#mcEspn").hidden=true;
+  $("#mcGoals").innerHTML='<div class="mc-na">جاري جلب التفاصيل…</div>';$("#mcStats").innerHTML="";$("#mcAn").textContent=mcAnalysis(m,null);
+  if($("#ovMc").hidden)openOv($("#ovMc"),m.state==="post"?"#mcRecap":"#mcAsk");
+  try{const d=await mcLoad(m);if(mcM!==m)return;mcData=d;mcFill(m,d)}
+  catch(e){if(mcM===m)$("#mcGoals").innerHTML='<div class="mc-na">تعذّر جلب التفاصيل الحين</div>'}
+}
+const ytHi=jget("abudana_ythi",{});
+async function ytFirst(q,sp){
+  const html=await httpText("https://www.youtube.com/results?hl=ar&gl=SA&sp="+sp+"&search_query="+encodeURIComponent(q),25000);
+  const m=html.match(YT_RX)||html.match(/"contentId"\s*:\s*"([\w-]{11})"\s*,\s*"contentType"\s*:\s*"LOCKUP_CONTENT_TYPE_VIDEO"/);return m?m[1]:null;
+}
+let recapBusy=false;
+async function playRecap(m){
+  if(m.state!=="post"){toast("ملخص الأهداف يكون بعد نهاية المباراة");return}
+  if(recapBusy)return;recapBusy=true;toast("جاري جلب ملخص الأهداف…");
+  try{
+    const c=ytHi[m.key];let v=c&&Date.now()-c.at<4*864e5?c.v:null;
+    if(!v){v=await ytFirst(`ملخص مباراة ${m.home.ar} و${m.away.ar} ${arD(m.comp)}`,"EgQIAxAB");if(!v)throw new Error("none");
+      ytHi[m.key]={v,at:Date.now()};const K=Object.keys(ytHi);if(K.length>40)delete ytHi[K[0]];store.set("abudana_ythi",JSON.stringify(ytHi))}
+    playVideo(v,`ملخص ${m.home.ar} و${m.away.ar}`);
+  }catch(e){toast("ما لقيت ملخص لهذي المباراة الحين، جرّب بعد شوي")}
+  finally{recapBusy=false}
+}
+$("#mcRecap").onclick=()=>{if(mcM)playRecap(mcM)};
+$("#mcWatch").onclick=()=>{if(mcM)watchMatch(mcM)};
+$("#mcEspn").onclick=()=>{const d=mcData;if(d&&d.vids.length&&isApp&&window.Android.playList){radioStop();window.Android.playList(JSON.stringify(d.vids.slice(0,8).map(v=>({t:v.t,u:v.u,l:""}))),0,false)}};
+$("#mcAsk").onclick=()=>{
+  const m=mcM,d=mcData;if(!m)return;
+  const g=d&&d.goals.length?d.goals.map(x=>`${x.min}′ ${x.who} (${x.s==="a"?m.away.ar:m.home.ar})${x.pen?" جزاء":""}${x.own?" في مرماه":""}`).join("، "):"ما فيه";
+  const st=d?MC_ST.filter(([k])=>d.stat[k]).map(([k,l])=>`${l}: ${m.home.ar} ${d.stat[k].h!=null?d.stat[k].h:"-"} / ${m.away.ar} ${d.stat[k].a!=null?d.stat[k].a:"-"}`).join("؛ "):"";
+  openAi(`حلّل لي مباراة ${m.home.ar} و${m.away.ar} (${arD(m.comp)}) تحليل فني مختصر. النتيجة ${m.home.score||0}-${m.away.score||0} (${mState(m)[0]}). الأهداف: ${g}. الإحصائيات: ${st||"غير متوفرة"}. وش أبرز نقاط القوة والضعف، ومين نجم المباراة؟`);
+};
+aiLabels();
 
 /* ---------- start ---------- */
 if(isApp)enableSound();

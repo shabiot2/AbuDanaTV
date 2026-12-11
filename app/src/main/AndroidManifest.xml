@@ -92,6 +92,12 @@
 
         <!-- recipe videos, played inside the app -->
         <activity
+            android:name=".BrowserActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation" />
+        <activity
             android:name=".YouTubeActivity"
             android:exported="false"
             android:launchMode="singleTop"
