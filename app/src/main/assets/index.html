@@ -1061,6 +1061,201 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
 #chNum b{font-family:var(--disp);font-size:96px;line-height:1.05;letter-spacing:.04em}
 #chNum span{font-size:22px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chNum span:empty{display:none}
+
+/* ---------- Othio v16: إذاعة القرآن، التقويم الهجري، الطقس بالتفصيل، صباح الخير ---------- */
+.a-radio{--tv:linear-gradient(160deg,#18a88f,#04332c)}
+.a-cal{--tv:linear-gradient(160deg,#5b6b86,#151c2b)}
+.a-wx{--tv:linear-gradient(160deg,#4bb3f0,#0d4a7a)}
+/* live faces of the new tiles (Apple TV look and cinema): today's Hijri date, the weather now, the radio on air */
+.tv-lv{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);pointer-events:none}
+.tv-lv:empty{display:none}
+.tv-t.lv .tv-a>svg{display:none}
+.cal-lv b{font-family:var(--disp);font-size:80px;font-weight:600;line-height:.95}
+.cal-lv small{font-size:28px;font-weight:500}
+.cal-lv svg{position:absolute;top:16px;left:18px;width:36px;height:36px}
+.wz-lv{flex-direction:row;gap:14px}
+.wz-lv svg{width:80px;height:80px;color:#fff}
+.wz-lv b{font-size:60px;font-weight:500;line-height:1}
+.rd-lv{inset:auto;top:12px;right:14px;flex-direction:row;gap:8px;padding:3px 13px;border-radius:99px;background:rgba(4,40,42,.78);font-size:22px;font-weight:600}
+body.lg .tv-lv,body.xp .tv-lv{display:none}
+.cal-lv .mo-d{fill:rgba(255,255,255,.18);stroke:rgba(255,255,255,.35)}
+/* the glass look's row: room for the focused tile's glow to fade before the row's edge */
+body.lg .dock{padding-left:70px;padding-right:70px;margin-left:-70px;margin-right:-70px}
+body.lg .tv-t{scroll-margin-inline:70px}
+body.cn .cal-lv b{font-size:60px}
+body.cn .wz-lv svg{width:60px;height:60px}
+body.cn .wz-lv b{font-size:46px}
+/* a small equaliser: it moves only while the radio is on air */
+.rd-eq{display:inline-flex;align-items:flex-end;gap:4px;height:22px;flex:none}
+.rd-eq i{width:5px;height:100%;border-radius:3px;background:currentColor;transform-origin:50% 100%;transform:scaleY(.35)}
+.rd-eq.on i{animation:rdEq 1.05s ease-in-out infinite}
+.rd-eq.on i:nth-child(2){animation-delay:-.35s}
+.rd-eq.on i:nth-child(3){animation-delay:-.7s}
+@keyframes rdEq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+/* the smart chip in the top bar */
+#bSmart svg{width:30px;height:30px}
+#bSmart .rd-eq{height:24px;color:var(--accent)}
+.io-chip svg{flex:none}
+/* the new screens fill the TV */
+.ov.osc{padding:0;display:block;overflow:hidden}
+.osc-top{position:absolute;top:56px;right:96px;left:96px;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;z-index:3}
+.osc-h{display:flex;flex-direction:column;gap:8px}
+.osc-t{margin:0;font-family:var(--disp);font-size:60px;font-weight:600;line-height:1.1}
+.osc-k{font-size:28px;font-weight:500;color:var(--muted)}
+.osc .btn svg{width:28px;height:28px;flex:none}
+/* إذاعة القرآن */
+#ovRadio{background:radial-gradient(60% 80% at 72% 46%,#0c4a44 0%,#062b2b 40%,#031617 72%,#020c0d 100%)}
+.rd-hero{position:absolute;top:150px;right:96px;width:800px;bottom:70px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.rd-art{position:relative;width:440px;height:440px;flex:none}
+.rd-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rd-rip{fill:none;stroke:var(--accent);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+#ovRadio.on .rd-rip{animation:rdRip 6.4s cubic-bezier(.22,.61,.36,1) infinite}
+#ovRadio.on .rd-rip:nth-child(2){animation-delay:-1.6s}
+#ovRadio.on .rd-rip:nth-child(3){animation-delay:-3.2s}
+#ovRadio.on .rd-rip:nth-child(4){animation-delay:-4.8s}
+@keyframes rdRip{0%{transform:scale(.62);opacity:0}15%{opacity:.55}100%{transform:scale(1.32);opacity:0}}
+.rd-ring{fill:none;stroke:rgba(86,216,198,.26);stroke-width:1.5}
+.rd-core{transition:opacity .4s}
+#ovRadio:not(.on) .rd-core{opacity:.6}
+.rd-name{margin-top:22px;font-family:var(--disp);font-size:80px;font-weight:600;line-height:1.15;max-width:800px;text-wrap:balance}
+.rd-tag{margin-top:4px;font-size:28px;color:var(--muted);min-height:36px}
+.rd-st{margin-top:8px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:500;color:var(--accent);min-height:36px}
+.rd-st.err{color:var(--bad)}
+.rd-st.idle{color:var(--muted)}
+.rd-ctl{margin-top:26px;display:flex;gap:16px}
+.rd-side{position:absolute;top:196px;left:96px;width:900px}
+.rd-side h4{margin:0 0 22px;font-size:28px;font-weight:500;color:var(--muted)}
+.rd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rd-s{all:unset;cursor:pointer;box-sizing:border-box;position:relative;min-height:124px;padding:16px 20px;border-radius:var(--r-md);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:center;gap:4px;transition:transform .16s ease-out}
+.rd-s b{font-size:28px;font-weight:600;line-height:1.25}
+.rd-s small{font-size:22px;color:var(--faint)}
+.rd-s .rd-eq{position:absolute;top:14px;left:16px;height:18px;color:var(--accent);display:none}
+.rd-s.cur{background:rgba(86,216,198,.14);border-color:rgba(86,216,198,.55)}
+.rd-s.cur small{color:var(--accent)}
+.rd-s.cur .rd-eq{display:inline-flex}
+.rd-s:focus,.cl-d:focus,.cl-o:focus,.wz-dy:focus,.mb-c:focus,.nw-it:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 24px 50px -20px rgba(0,0,0,.85);z-index:2}
+/* التقويم */
+#ovCal{background:radial-gradient(70% 60% at 22% 18%,#16264a 0%,#0b1430 46%,#050a18 100%)}
+.cl-main{position:absolute;top:56px;right:96px;width:1130px;bottom:52px;display:flex;flex-direction:column}
+.cl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.cl-mt{font-family:var(--disp);font-size:80px;font-weight:600;line-height:1.05}
+.cl-gm{margin-top:8px;font-size:28px;color:var(--muted)}
+.cl-nav{display:flex;gap:12px}
+.cl-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:26px 0 12px;font-size:22px;font-weight:500;color:var(--faint);text-align:center}
+.cl-wd .we{color:var(--muted)}
+.cl-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.cl-d{all:unset;cursor:pointer;box-sizing:border-box;position:relative;border-radius:var(--r-sm);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);transition:transform .16s ease-out}
+.cl-d.x{visibility:hidden}
+.cl-d b{position:absolute;top:10px;right:14px;font-size:46px;font-weight:600;line-height:1}
+.cl-d small{position:absolute;top:12px;left:14px;font-size:22px;color:var(--faint);white-space:nowrap}
+.cl-d svg{position:absolute;bottom:12px;left:14px;width:30px;height:30px}
+.cl-d em{position:absolute;bottom:10px;right:14px;font-style:normal;font-size:22px;font-weight:600;color:#ffd27a;white-space:nowrap}
+.cl-d.wh{background:rgba(214,226,255,.11);border-color:rgba(214,226,255,.18)}
+.cl-d.rm{background:rgba(86,216,198,.08)}
+.cl-d.td{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cl-d.td b{color:var(--accent)}
+.mo-d{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.2);stroke-width:2}
+.mo-l{fill:#f4efe2}
+.cl-side{position:absolute;top:150px;left:96px;width:560px;bottom:52px;display:flex;flex-direction:column;gap:18px}
+.cl-day{border-radius:var(--r-lg);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:28px 30px;display:flex;gap:26px;align-items:center}
+.cl-day>svg{width:124px;height:124px;flex:none;filter:drop-shadow(0 0 18px rgba(244,239,226,.22))}
+.cl-dh{font-family:var(--disp);font-size:46px;font-weight:600;line-height:1.15}
+.cl-dg{font-size:28px;color:var(--muted);margin-top:6px}
+.cl-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cl-tags span{font-size:22px;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.1)}
+.cl-tags span.o{background:rgba(255,210,122,.18);color:#ffd27a}
+.cl-rm{border-radius:var(--r-lg);background:linear-gradient(160deg,rgba(86,216,198,.22),rgba(86,216,198,.06));border:1px solid rgba(86,216,198,.4);padding:22px 30px}
+.cl-rk{font-size:28px;font-weight:500;color:var(--accent)}
+.cl-rv{display:flex;align-items:baseline;gap:16px;margin-top:4px}
+.cl-rv span{font-size:36px;font-weight:600}
+.cl-rv b{font-size:46px;font-weight:600}
+.cl-rs{font-size:28px;color:var(--muted);margin-top:2px}
+.cl-oh{font-size:28px;font-weight:500;color:var(--muted);margin-top:6px}
+.cl-occ{display:flex;flex-direction:column;gap:10px}
+.cl-o{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;border-radius:var(--r-md);background:rgba(255,255,255,.05);transition:transform .16s ease-out}
+.cl-o b{display:block;font-size:28px;font-weight:600}
+.cl-o small{display:block;font-size:22px;color:var(--faint);margin-top:2px}
+.cl-o i{font-style:normal;font-size:28px;font-weight:600;color:var(--accent);white-space:nowrap}
+/* الطقس */
+#ovWx{background:linear-gradient(180deg,#0f4c80 0%,#0a3158 48%,#061d36 100%)}
+#ovWx.night{background:linear-gradient(180deg,#0b1c3c 0%,#081530 48%,#040b1c 100%)}
+#ovWx.dust{background:linear-gradient(180deg,#6b5233 0%,#3e2f1e 52%,#1c150d 100%)}
+#ovWx.rain{background:linear-gradient(180deg,#2b4157 0%,#1a2a3b 52%,#0c141e 100%)}
+.wz-now{position:absolute;top:176px;right:96px;display:flex;align-items:center;gap:34px}
+.wz-now>span svg{width:180px;height:180px;color:#ffe2a0;display:block}
+.wz-big{font-size:150px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+.wz-desc{font-size:46px;font-weight:500;line-height:1.2}
+.wz-mm{font-size:28px;color:var(--muted);margin-top:8px}
+.wz-facts{position:absolute;top:156px;left:96px;width:820px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wz-f{border-radius:var(--r-md);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:14px 22px}
+.wz-f small{display:block;font-size:22px;color:var(--muted)}
+.wz-f b{display:block;font-size:36px;font-weight:600;margin-top:2px;white-space:nowrap}
+.wz-ch{position:absolute;left:96px;right:96px;top:452px;height:300px}
+.wz-ch svg{display:block;width:100%;height:100%;overflow:visible}
+.wz-ch .wzl{fill:none;stroke:#ffd27a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.wz-ch .wzd{fill:#fff;stroke:#ffd27a;stroke-width:3}
+.wz-ch text{font-family:var(--ui)}
+.wz-ch .wzt{font-size:28px;font-weight:600;fill:#fff;text-anchor:middle}
+.wz-ch .wzh{font-size:22px;fill:rgba(255,255,255,.72);text-anchor:middle}
+.wz-ch .wzp{font-size:22px;fill:#9fd4ff;text-anchor:middle}
+.wz-ch .wzn{stroke:rgba(255,255,255,.45);stroke-width:2;stroke-dasharray:4 7}
+.wz-ch .wzi{color:rgba(255,255,255,.88)}
+.wz-none{height:100%;display:grid;place-items:center;font-size:28px;color:var(--muted)}
+.wz-days{position:absolute;left:96px;right:96px;bottom:56px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}
+.wz-dy{all:unset;cursor:pointer;box-sizing:border-box;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:14px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .16s ease-out}
+.wz-dy>span{font-size:28px;font-weight:600}
+.wz-dy svg{width:60px;height:60px;color:#ffe2a0}
+.wz-dy .mm{font-size:28px;font-weight:500}
+.wz-dy .mm em{font-style:normal;color:var(--muted)}
+.wz-dy .rg{position:relative;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:6px}
+.wz-dy .rg i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(270deg,#7cc8ff,#ffd27a)}
+.wz-dy.sel{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.42)}
+/* صباح الخير */
+#ovMorning{background:radial-gradient(46% 38% at 50% 108%,rgba(255,214,150,.9) 0%,rgba(255,170,110,.5) 34%,rgba(255,150,100,0) 72%),linear-gradient(180deg,#050b18 0%,#0a1830 30%,#16294a 50%,#5c4a52 70%,#a8605a 86%,#e08a5e 100%)}
+.mb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:40px;text-align:center}
+.mb-hi{font-family:"AD Ruqaa","Aref Ruqaa",var(--disp);font-size:150px;font-weight:700;line-height:1.7;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.35)}
+.mb-dt{margin-top:6px;font-size:28px;color:rgba(255,255,255,.88)}
+.mb-cards{margin-top:46px;display:grid;grid-template-columns:repeat(4,390px);gap:26px}
+.mb-c{all:unset;cursor:pointer;box-sizing:border-box;text-align:start;border-radius:var(--r-lg);background:rgba(6,10,24,.46);border:1px solid rgba(255,255,255,.16);padding:26px 30px;min-height:262px;display:flex;flex-direction:column;gap:8px;transition:transform .16s ease-out}
+.mb-k{font-size:22px;font-weight:500;color:var(--accent)}
+.mb-row{display:flex;align-items:center;gap:14px}
+.mb-row svg{width:60px;height:60px;color:#ffe2a0}
+.mb-v{font-size:46px;font-weight:600;line-height:1.2}
+.mb-v.sm{font-size:36px}
+.mb-s{font-size:28px;color:var(--muted);line-height:1.35}
+.mb-g{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.mb-g div{font-size:28px;font-weight:600;line-height:1.3}
+.mb-g small{display:block;font-size:22px;font-weight:500;color:var(--muted)}
+.mb-occ{margin-top:36px;font-size:28px;color:rgba(255,255,255,.9);min-height:36px}
+.mb-occ b{color:#ffd27a;font-weight:600}
+.mb-act{margin-top:26px;display:flex;gap:16px}
+.mb-c{position:relative;overflow:hidden;isolation:isolate}
+.mb-th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.mb-c.has-img{justify-content:flex-end;border-color:rgba(255,255,255,.24)}
+.mb-c.has-img::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,10,24,.08) 0%,rgba(6,10,24,.5) 42%,rgba(6,10,24,.9) 100%)}
+.mb-c.has-img .mb-s{color:rgba(255,255,255,.86)}
+.mb-pl{display:flex;align-items:center;gap:10px}
+.mb-pl svg{width:28px;height:28px;flex:none;color:var(--accent)}
+/* جديد */
+.panel.nw{width:1240px}
+.nw-list{display:flex;flex-direction:column;gap:14px}
+.nw-it{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:26px;padding:16px 22px;border-radius:var(--r-md);background:rgba(255,255,255,.05);transition:transform .16s ease-out}
+.nw-ic{flex:none;width:96px;height:96px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--tv)}
+.nw-ic svg{width:60px;height:60px;color:#fff}
+.nw-it b{display:block;font-size:36px;font-weight:600}
+.nw-it small{display:block;font-size:22px;color:var(--muted);margin-top:4px;line-height:1.45}
+.nw-ft{display:flex;justify-content:flex-end;margin-top:22px}
+.nw-it:focus{transform:scale(1.02)}
+/* the quiet screen shows what the radio is playing */
+.amb-r{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.9)}
+.amb-r:empty{display:none}
+.amb-r .rd-eq{height:26px;color:var(--accent)}
+/* the glass layout's weather widget: the four days fit whole under the temperature */
+.wx-now{margin-top:0}
+.wx-t{line-height:.9}
+.wx-days{padding-top:8px}
+.wd{gap:0}
+.wd svg{width:28px;height:28px}
 </style>
 
 </head><body>
@@ -1099,11 +1294,15 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
       <div class="wm"><b>Othio <i>TV</i></b><small>OTHIO</small></div>
     </div>
     <div class="actions" data-row>
+      <button class="netchip glass" id="bSmart" hidden></button>
       <div class="st-now" id="stNow"><span class="st-pr" id="stP"></span><span class="st-wx" id="stWx"></span><b id="stT"></b></div>
       <button class="round glass mic" id="bMic" aria-label="البحث بالصوت" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button class="netchip glass io-chip" id="bPhone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg><span>من جوالك</span></button>
       <button class="netchip glass io-chip" id="bXbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg><span>إكس بوكس</span></button>
       <button class="netchip glass io-chip" id="bDish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg><span>الدش</span></button>
+      <button class="netchip glass io-chip" id="bRadio" aria-label="إذاعة القرآن"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg></button>
+      <button class="netchip glass io-chip" id="bCal" aria-label="التقويم"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg></button>
+      <button class="netchip glass io-chip" id="bWxD" aria-label="الطقس بالتفصيل"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg></button>
       <button class="netchip glass" id="bNet" aria-label="الشبكة" hidden><span id="netIc"></span><span id="netT"></span></button>
       <button class="round glass" id="bWall" aria-label="الخلفية">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 9"/></svg>
@@ -1251,6 +1450,9 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
       <button class="tv-t" id="tMovies" data-sh="movies"><span class="tv-a a-movies"></span><span class="tv-l">الأفلام</span></button>
       <button class="tv-t" id="tSeries" data-sh="series"><span class="tv-a a-series"></span><span class="tv-l">المسلسلات</span></button>
       <button class="tv-t" id="tFood" data-sh="food"><span class="tv-a a-food"><img class="thumb" id="tFoodImg" alt="" hidden></span><span class="tv-l">طبخة اليوم</span></button>
+      <button class="tv-t" id="tRadio" data-sh="radio"><span class="tv-a a-radio"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg><span class="tv-lv rd-lv"></span></span><span class="tv-l">إذاعة القرآن</span></button>
+      <button class="tv-t" id="tCal" data-sh="cal"><span class="tv-a a-cal"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg><span class="tv-lv cal-lv"></span></span><span class="tv-l">التقويم</span></button>
+      <button class="tv-t" id="tWx" data-sh="wx"><span class="tv-a a-wx"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg><span class="tv-lv wz-lv"></span></span><span class="tv-l">الطقس</span></button>
       <button class="tv-t" id="tPhone" data-sh="phone"><span class="tv-a a-phone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg></span><span class="tv-l">من جوالك</span></button>
       <button class="tv-t" id="tXbox" data-sh="xbox"><span class="tv-a a-xbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg></span><span class="tv-l">إكس بوكس</span></button>
       <button class="tv-t" id="tDish" data-sh="dish"><span class="tv-a a-dish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg></span><span class="tv-l">الدش</span></button>
@@ -1528,7 +1730,71 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><circle cx="12" cy="10" r="2.8"/><path d="M10 16.5h4M12 4.9v.6"/></svg><div><b>ريموت الجوال</b><span>صوّر الرمز بكاميرا جوالك: أسهم وOK ورجوع، والصوت، وتكتب أو تتكلم من كيبورد الجوال مثل «شغّل SSC 1»، وترسل صور وفيديو</span></div></div>
       <div class="row-g"><button class="btn" id="sRemote">اعرض الرمز</button></div>
     </section>
+    <section class="set-card">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 6.5v2.5M6.2 9.2l1.7 1.7M17.8 9.2l-1.7 1.7"/></svg><div><b>صباح الخير</b><span>الطقس والصلاة ومباريات فرقك وطبخة اليوم، أول ما تفتح التلفزيون الصبح</span></div></div>
+      <div class="tg-list"><button class="tg" id="tgMorning" aria-pressed="true"><span><b>اعرضها كل صباح</b><small>مرة وحدة في اليوم، بعد الفجر</small></span><i></i></button></div>
+      <div class="row-g"><button class="btn" id="sMorningTry">جرّبها الحين</button></div>
+    </section>
     <div class="row-g set-foot"><button class="btn" id="sTv">إعدادات التلفزيون</button><button class="btn" id="sNet">الشبكة</button><span class="ver" id="sVer"></span></div>
+  </div>
+</div>
+
+<div class="ov osc" id="ovRadio" hidden>
+  <div class="osc-top"><h3 class="osc-t">إذاعة القرآن الكريم</h3><button class="btn" data-close>رجوع</button></div>
+  <div class="rd-side"><h4>المحطات</h4><div class="rd-grid" id="rdGrid"></div></div>
+  <div class="rd-hero">
+    <div class="rd-art"><svg viewBox="0 0 440 440" aria-hidden="true"><defs><radialGradient id="rdG" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#9ff3e6"/><stop offset=".55" stop-color="#2fbfae"/><stop offset="1" stop-color="#0b5a52"/></radialGradient></defs><g><path class="rd-rip" d="M220.0 70.0L263.9 113.9L326.1 113.9L326.1 176.1L370.0 220.0L326.1 263.9L326.1 326.1L263.9 326.1L220.0 370.0L176.1 326.1L113.9 326.1L113.9 263.9L70.0 220.0L113.9 176.1L113.9 113.9L176.1 113.9Z"/><path class="rd-rip" d="M220.0 70.0L263.9 113.9L326.1 113.9L326.1 176.1L370.0 220.0L326.1 263.9L326.1 326.1L263.9 326.1L220.0 370.0L176.1 326.1L113.9 326.1L113.9 263.9L70.0 220.0L113.9 176.1L113.9 113.9L176.1 113.9Z"/><path class="rd-rip" d="M220.0 70.0L263.9 113.9L326.1 113.9L326.1 176.1L370.0 220.0L326.1 263.9L326.1 326.1L263.9 326.1L220.0 370.0L176.1 326.1L113.9 326.1L113.9 263.9L70.0 220.0L113.9 176.1L113.9 113.9L176.1 113.9Z"/><path class="rd-rip" d="M220.0 70.0L263.9 113.9L326.1 113.9L326.1 176.1L370.0 220.0L326.1 263.9L326.1 326.1L263.9 326.1L220.0 370.0L176.1 326.1L113.9 326.1L113.9 263.9L70.0 220.0L113.9 176.1L113.9 113.9L176.1 113.9Z"/></g><circle class="rd-ring" cx="220" cy="220" r="200"/><path class="rd-core" d="M220.0 108.0L252.8 140.8L299.2 140.8L299.2 187.2L332.0 220.0L299.2 252.8L299.2 299.2L252.8 299.2L220.0 332.0L187.2 299.2L140.8 299.2L140.8 252.8L108.0 220.0L140.8 187.2L140.8 140.8L187.2 140.8Z" fill="url(#rdG)"/><circle cx="220" cy="220" r="38" fill="#04282a"/><circle cx="220" cy="220" r="38" fill="none" stroke="#9ff3e6" stroke-width="3"/><g fill="none" stroke="#9ff3e6" stroke-width="4" stroke-linecap="round"><path d="M206 206a20 20 0 0 0 0 28M234 206a20 20 0 0 1 0 28"/></g><circle cx="220" cy="220" r="6" fill="#9ff3e6"/></svg></div>
+    <div class="rd-name" id="rdName"></div>
+    <div class="rd-tag" id="rdTag"></div>
+    <div class="rd-st" id="rdSt"></div>
+    <div class="rd-ctl"><button class="btn pri" id="rdPlay"></button><button class="btn" id="rdSleep"></button></div>
+  </div>
+</div>
+
+<div class="ov osc" id="ovCal" hidden>
+  <div class="osc-top"><span></span><button class="btn" data-close>رجوع</button></div>
+  <div class="cl-main">
+    <div class="cl-head"><div><div class="cl-mt" id="clMt"></div><div class="cl-gm" id="clGm"></div></div>
+      <div class="cl-nav"><button class="btn" id="clPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>الشهر السابق</span></button><button class="btn" id="clToday">اليوم</button><button class="btn" id="clNext"><span>الشهر التالي</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div></div>
+    <div class="cl-wd" id="clWd"></div>
+    <div class="cl-grid" id="clGrid"></div>
+  </div>
+  <div class="cl-side">
+    <div class="cl-rm" id="clRm" hidden></div>
+    <div class="cl-day" id="clDay"></div>
+    <div class="cl-oh">المناسبات القادمة</div>
+    <div class="cl-occ" id="clOcc"></div>
+  </div>
+</div>
+
+<div class="ov osc" id="ovWx" hidden>
+  <div class="osc-top"><div class="osc-h"><h3 class="osc-t" id="wxCity">الطقس</h3><span class="osc-k" id="wxUpd"></span></div><button class="btn" data-close>رجوع</button></div>
+  <div class="wz-now"><span id="wxNI"></span><div class="wz-big" id="wxNT"></div><div><div class="wz-desc" id="wxND"></div><div class="wz-mm" id="wxNM"></div></div></div>
+  <div class="wz-facts" id="wxFacts"></div>
+  <div class="wz-ch" id="wxCh"></div>
+  <div class="wz-days" id="wxDd"></div>
+</div>
+
+<div class="ov osc" id="ovMorning" hidden>
+  <div class="mb">
+    <div class="mb-hi" id="mbHi">صباح الخير</div>
+    <div class="mb-dt" id="mbDt"></div>
+    <div class="mb-cards"><button class="mb-c" id="mbWx"></button><button class="mb-c" id="mbPr"></button><button class="mb-c" id="mbMt"></button><button class="mb-c" id="mbFd"></button></div>
+    <div class="mb-occ" id="mbOcc"></div>
+    <div class="mb-act"><button class="btn pri" data-close>يالله نبدأ</button><button class="btn" id="mbRdGo">إذاعة القرآن</button></div>
+  </div>
+</div>
+
+<div class="ov" id="ovNew" hidden>
+  <div class="panel glass nw">
+    <div class="rec-top"><h3 class="pt">جديد في Othio TV</h3></div>
+    <div class="nw-list">
+      <button class="nw-it" data-go="radio"><span class="nw-ic a-radio"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg></span><span><b>إذاعة القرآن الكريم</b><small>إذاعة القرآن من السعودية و١٥ محطة لكبار القرّاء. تكمل وأنت تتصفح، وتوقف لحالها وقت الأذان.</small></span></button>
+      <button class="nw-it" data-go="cal"><span class="nw-ic a-cal"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg></span><span><b>التقويم الهجري</b><small>الشهر كامل بأطوار القمر والأيام البيض، والمناسبات وكم باقي عليها. وفي رمضان عدّاد للإفطار والسحور.</small></span></button>
+      <button class="nw-it" data-go="wx"><span class="nw-ic a-wx"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg></span><span><b>الطقس بالتفصيل</b><small>حرارة الـ٢٤ ساعة الجاية، وتوقعات ٧ أيام، والرياح والغبار والشروق والغروب.</small></span></button>
+      <button class="nw-it" data-go="mb"><span class="nw-ic a-food"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 92h96"/><path d="M30 92a30 30 0 0 1 60 0"/><path d="M60 28v14M27 47l10 10M93 47l-10 10M10 70h10M100 70h10"/></svg></span><span><b>صباح الخير</b><small>أول ما تفتح التلفزيون الصبح: الطقس، والصلاة الجاية، ومباريات فرقك، وطبخة اليوم في شاشة وحدة.</small></span></button>
+    </div>
+    <div class="nw-ft"><button class="btn pri" data-close>تمام</button></div>
   </div>
 </div>
 
@@ -1558,7 +1824,7 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
     <div class="amb-clk"><span id="ambT"></span><small id="ambAp"></small></div>
     <div class="amb-d" id="ambD"></div>
     <i class="amb-rule"></i>
-    <div class="amb-l"><span class="amb-p" id="ambP"></span><span class="amb-w" id="ambW"></span></div>
+    <div class="amb-l"><span class="amb-p" id="ambP"></span><span class="amb-w" id="ambW"></span><span class="amb-r" id="ambR"></span></div>
   </div>
 </div>
 
@@ -2510,12 +2776,13 @@ async function loadWeather(){
   try{const j=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(3)}&longitude=${l.lng.toFixed(3)}&current=temperature_2m,weather_code,is_day,cloud_cover,visibility,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4`);
     const c=j.current,w=WX[c.weather_code]||["—","cloud"];
     Object.assign(wxNow,{code:c.weather_code,day:c.is_day,temp:c.temperature_2m,cloud:c.cloud_cover,vis:c.visibility,hum:c.relative_humidity_2m,wind:c.wind_speed_10m,txt:w[0],ic:w[1]});
+    if(j.daily&&j.daily.temperature_2m_max&&j.daily.temperature_2m_max[0]!=null){wxNow.hi=j.daily.temperature_2m_max[0];wxNow.lo=j.daily.temperature_2m_min[0]}
     $("#wxT").textContent=AR(Math.round(c.temperature_2m))+"°";$("#wxD").textContent=w[0];$("#wxI").innerHTML=wxIcon(w[1],c.is_day);
     const d=j.daily,box=$("#wxDays");box.innerHTML="";
     for(let i=0;i<Math.min(4,d.time.length);i++){const ww=WX[d.weather_code[i]]||["","cloud"],dt=new Date(d.time[i]+"T12:00:00");
       const lb=i===0?"اليوم":i===1?"غداً":dt.toLocaleDateString("ar-SA",{weekday:"long"});
       box.insertAdjacentHTML("beforeend",`<div class="wd"><span>${lb}</span>${wxIcon(ww[1],true)}<b>${AR(Math.round(d.temperature_2m_max[i]))}°<small> ${AR(Math.round(d.temperature_2m_min[i]))}°</small></b></div>`)}
-    wxWords();wxApply();loadDust();
+    wxWords();wxApply();loadDust();try{wxLive()}catch(e){}
   }catch(e){if($("#wxT").textContent==="—"){$("#wxD").textContent=isApp?"تعذّر جلب الطقس":"الطقس يظهر في التطبيق";}}
 }
 
@@ -2700,6 +2967,7 @@ async function haramVid(){
   liveVid=m[1];liveVidAt=Date.now();return liveVid;
 }
 function openLive(){
+  radioStop();
   if(isApp&&typeof window.Android.playLive==="function"){
     if(!(liveVid&&Date.now()-liveVidAt<15*60e3))toast("جاري فتح بث الحرم…");
     haramVid().then(v=>window.Android.playLive(v,"الحرم المكي")).catch(()=>viaBack(()=>window.Android.openUrl(LIVE_URL),"يوتيوب"));
@@ -2710,7 +2978,7 @@ function openLive(){
 if(isApp)setTimeout(()=>haramVid().catch(()=>{}),9000); // ready before the first press
 let adTimer=null;
 function adhan(name){
-  hideGl();hideAmbient();
+  hideGl();hideAmbient();radioStop();
   if(isApp&&window.Android.adhanFront){try{window.Android.adhanFront()}catch(e){}}
   while(layers.length)closeOv();
   $("#adName").textContent=name;openOv($("#ovAdhan"),"#adGo");
@@ -2782,7 +3050,7 @@ function renderRecent(){
 }
 function addRecent(it){recent=[it,...recent.filter(x=>keyOf(x)!==keyOf(it))].slice(0,12);store.set("abudana_recent",JSON.stringify(recent))}
 function playList(list,idx,live){
-  if(!XT||!list.length)return;addRecent(list[idx]);
+  if(!XT||!list.length)return;radioStop();addRecent(list[idx]);
   if(isApp&&window.Android.playList){window.Android.playList(JSON.stringify(list.map(x=>({t:x.name,u:streamUrl(x),l:x.icon||""}))),idx,!!live);return}
   toast("التشغيل يشتغل داخل تطبيق التلفزيون");
 }
@@ -3086,7 +3354,7 @@ function inputFor(role,L){const R=IN_ROLE[role];L=L||tvInputs();const id=store.g
   return(id&&L.find(i=>i.id===id))||L.find(R.auto)||(role==="dish"?L.find(i=>i.type===0):null)||null}
 const inKind=i=>i.type===0?"قنوات التلفزيون (الدش أو الهوائي)":i.type===1007?"HDMI":i.parent?"جهاز على HDMI":"";
 function switchInput(role){
-  const R=IN_ROLE[role];
+  const R=IN_ROLE[role];if(canInputs())radioStop();
   if(!canInputs()){toast("التحويل إلى "+R.name+" يشتغل على التلفزيون");return}
   const i=inputFor(role);if(!i){pickInput(role);return}
   goInput(i,R);
@@ -3111,7 +3379,7 @@ $("#sInX").onclick=()=>pickInput("xbox");$("#sInD").onclick=()=>pickInput("dish"
    One dock of big tiles; the area above it (the top shelf) shows what the focused tile is about, over its picture when it has one.
    The prayer widget and the verse move into the shelf of the Haram tile; time and weather sit as plain type in the top bar. */
 let LAYOUT=store.get("abudana_layout")||"atv",shelfMode="haram",shCur=null,shFlip=false;
-const TINT={live:"linear-gradient(120deg,rgba(150,24,62,.55),rgba(0,0,0,0) 70%)",movies:"linear-gradient(120deg,rgba(4,81,158,.55),rgba(0,0,0,0) 70%)",
+const TINT={radio:"linear-gradient(120deg,rgba(16,140,120,.55),rgba(0,0,0,0) 70%)",cal:"linear-gradient(120deg,rgba(70,86,120,.6),rgba(0,0,0,0) 70%)",wx:"linear-gradient(120deg,rgba(40,130,210,.55),rgba(0,0,0,0) 70%)",live:"linear-gradient(120deg,rgba(150,24,62,.55),rgba(0,0,0,0) 70%)",movies:"linear-gradient(120deg,rgba(4,81,158,.55),rgba(0,0,0,0) 70%)",
   series:"linear-gradient(120deg,rgba(10,112,122,.55),rgba(0,0,0,0) 70%)",xbox:"linear-gradient(120deg,rgba(30,96,40,.6),rgba(0,0,0,0) 70%)",
   dish:"linear-gradient(120deg,rgba(30,64,130,.6),rgba(0,0,0,0) 70%)",match:"linear-gradient(120deg,rgba(18,96,60,.5),rgba(0,0,0,0) 70%)"};
 const TILE_ART={match:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tastS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020c07"/><stop offset=".55" stop-color="#08261a"/><stop offset="1" stop-color="#0c3b25"/></linearGradient><linearGradient id="tastP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7a4b"/><stop offset="1" stop-color="#0d5634"/></linearGradient><radialGradient id="tastL"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".22" stop-color="#fff2c6" stop-opacity=".42"/><stop offset="1" stop-color="#fff2c6" stop-opacity="0"/></radialGradient><linearGradient id="tastC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".16"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient></defs><rect width="306" height="184" fill="url(#tastS)"/><path d="M0 74h306v30H0z" fill="#0a2318"/><g fill="#ffe9b0" opacity=".28"><circle cx="20" cy="84" r="1"/><circle cx="44" cy="90" r="1"/><circle cx="66" cy="82" r="1"/><circle cx="92" cy="92" r="1"/><circle cx="118" cy="86" r="1"/><circle cx="140" cy="94" r="1"/><circle cx="166" cy="84" r="1"/><circle cx="190" cy="90" r="1"/><circle cx="214" cy="82" r="1"/><circle cx="238" cy="93" r="1"/><circle cx="262" cy="86" r="1"/><circle cx="286" cy="91" r="1"/></g><path d="M30 30L70 100h12L42 30zM276 30l-40 70h-12l40-70z" fill="url(#tastC)"/><path d="M70 100h166l110 84H-40z" fill="url(#tastP)"/><path d="M98 100h28l-37 84h-56zM153 100h27l40 84h-56zM208 100h28l84 84h-56z" fill="#fff" opacity=".05"/><g fill="none" stroke="#e6ffef" stroke-opacity=".72" stroke-width="1.5"><path d="M70 100h166M70 100l-110 84M236 100l110 84M30.7 130h244.6M113 100l-3 10h86l-3-10"/><ellipse cx="153" cy="130" rx="40" ry="10"/></g><g fill="#0b2a1c"><rect x="28" y="30" width="3" height="70"/><rect x="275" y="30" width="3" height="70"/></g><g fill="#eaf6ee"><rect x="17" y="22" width="25" height="9" rx="2"/><rect x="264" y="22" width="25" height="9" rx="2"/></g><circle cx="29.5" cy="26" r="46" fill="url(#tastL)"/><circle cx="276.5" cy="26" r="46" fill="url(#tastL)"/></svg>',movies:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tacnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#011938"/><stop offset="1" stop-color="#000818"/></linearGradient><radialGradient id="tacnG" cx=".5" cy=".28" r=".62"><stop offset="0" stop-color="#4e9dfe" stop-opacity=".5"/><stop offset="1" stop-color="#4e9dfe" stop-opacity="0"/></radialGradient><linearGradient id="tacnS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7b0"/><stop offset=".6" stop-color="#e99bb8"/><stop offset="1" stop-color="#3a8df0"/></linearGradient><linearGradient id="tacnC" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#022f61"/><stop offset=".5" stop-color="#0d4c9c"/><stop offset="1" stop-color="#022f61"/></linearGradient><linearGradient id="tacnP" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a4cbfd" stop-opacity=".2"/><stop offset="1" stop-color="#a4cbfd" stop-opacity="0"/></linearGradient></defs><rect width="306" height="184" fill="url(#tacnB)"/><rect width="306" height="184" fill="url(#tacnG)"/><path d="M146 184l-82-80h178l-82 80z" fill="url(#tacnP)"/><rect x="66" y="26" width="174" height="78" rx="5" fill="url(#tacnS)"/><path d="M66 86c26-14 44-6 62-16s34-14 54-4 36 4 58-6v40H66z" fill="#0153a4" opacity=".85"/><path d="M66 94c34-8 60 2 88-6s52-2 86-8v28H66z" fill="#023a74"/><circle cx="196" cy="48" r="9" fill="#fff4dc" opacity=".9"/><path d="M0 0h58c-6 40 6 92-6 184H0z" fill="url(#tacnC)"/><path d="M306 0h-58c6 40-6 92 6 184h52z" fill="url(#tacnC)"/><g stroke="#012045" stroke-width="2" opacity=".6"><path d="M18 0c-4 60 4 120-2 184M38 0c-5 60 5 120-3 184M288 0c4 60-4 120 2 184M268 0c5 60-5 120 3 184"/></g><path d="M0 0h306v12c-46 8-104 4-153 9C104 17 46 20 0 12z" fill="#003b78"/><g fill="#000512"><path d="M20 160q14-14 28 0v24H20zM56 160q14-14 28 0v24H56zM92 160q14-14 28 0v24H92zM128 160q14-14 28 0v24h-28zM164 160q14-14 28 0v24h-28zM200 160q14-14 28 0v24h-28zM236 160q14-14 28 0v24h-28zM272 160q14-14 28 0v24h-28z"/></g><g fill="none" stroke="#5ba4fe" stroke-opacity=".35" stroke-width="1.2"><path d="M20 160q14-14 28 0M56 160q14-14 28 0M92 160q14-14 28 0M128 160q14-14 28 0M164 160q14-14 28 0M200 160q14-14 28 0M236 160q14-14 28 0M272 160q14-14 28 0"/></g></svg>',series:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="tasrB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d5b63"/><stop offset="1" stop-color="#03191e"/></linearGradient><radialGradient id="tasrG" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#5fe0d8" stop-opacity=".3"/><stop offset="1" stop-color="#5fe0d8" stop-opacity="0"/></radialGradient><linearGradient id="tasrF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3e6e"/><stop offset=".62" stop-color="#d97f73"/><stop offset="1" stop-color="#f6c18a"/></linearGradient></defs><rect width="306" height="184" fill="url(#tasrB)"/><rect width="306" height="184" fill="url(#tasrG)"/><rect x="88" y="44" width="136" height="84" rx="11" fill="#0a3f46" transform="rotate(-10 156 86)"/><rect x="88" y="44" width="136" height="84" rx="11" fill="#13707a" transform="rotate(-4 156 86)"/><g transform="rotate(3 156 88)"><rect x="86" y="48" width="140" height="86" rx="11" fill="url(#tasrF)"/><path d="M86 116c20-10 36-4 54-12s34-6 50 0 26 0 36-4v23a11 11 0 0 1-11 11H97a11 11 0 0 1-11-11z" fill="#37182a" opacity=".85"/><circle cx="190" cy="68" r="7" fill="#fff3d6"/><circle cx="156" cy="90" r="17" fill="#000" opacity=".35"/><path d="M151 81l14 9-14 9z" fill="#fff"/><rect x="98" y="124" width="116" height="4" rx="2" fill="#fff" opacity=".28"/><rect x="98" y="124" width="64" height="4" rx="2" fill="#fff"/></g></svg>',live:'<svg class="art" viewBox="0 0 306 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="talvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14030a"/><stop offset=".6" stop-color="#3b0818"/><stop offset="1" stop-color="#5e0f27"/></linearGradient><radialGradient id="talvR"><stop offset="0" stop-color="#ff5470" stop-opacity=".95"/><stop offset=".3" stop-color="#ff5470" stop-opacity=".35"/><stop offset="1" stop-color="#ff5470" stop-opacity="0"/></radialGradient></defs><rect width="306" height="184" fill="url(#talvB)"/><g fill="none" stroke="#ffd3dd" stroke-linecap="round" stroke-width="2.4"><path d="M129 40a28 28 0 0 1 0-28M177 12a28 28 0 0 1 0 28" stroke-opacity=".75"/><path d="M114 50a44 44 0 0 1 0-48M192 2a44 44 0 0 1 0 48" stroke-opacity=".45"/><path d="M99 60a62 62 0 0 1 0-68M207-8a62 62 0 0 1 0 68" stroke-opacity=".22"/></g><g fill="none" stroke="#ffc9d6" stroke-width="2.2" stroke-linejoin="round"><path d="M153 28l-24 132M153 28l24 132"/><path d="M146 66h14M140 98h26M134 130h38M146 66l20 32M160 66l-20 32M140 98l32 32M166 98l-32 32"/></g><circle cx="153" cy="26" r="24" fill="url(#talvR)"/><circle cx="153" cy="26" r="4.5" fill="#ff6a83"/><g fill="#0c0206"><path d="M0 184v-26h22v-10h30v14h20v-22h26v44zM196 184v-30h24v-16h30v20h18v-12h38v38z"/><path d="M98 184v-18h14a12 12 0 0 1 24 0h10v18z"/><rect x="232" y="104" width="7" height="40"/><path d="M229 104l6.5-12 6.5 12z"/></g><g fill="#ffcf7a" opacity=".75"><rect x="8" y="166" width="3" height="4"/><rect x="30" y="156" width="3" height="4"/><rect x="40" y="166" width="3" height="4"/><rect x="80" y="152" width="3" height="4"/><rect x="204" y="162" width="3" height="4"/><rect x="214" y="152" width="3" height="4"/><rect x="258" y="166" width="3" height="4"/><rect x="286" y="160" width="3" height="4"/></g></svg>'};
@@ -3153,6 +3421,12 @@ function setShelf(mode,bg){
     s=(n?`${AR(n)} ${n>2&&n<11?"ملفات":"ملف"} وصلت من جوالك · `:"")+"صور وفيديو من جوالك تطلع على الشاشة على طول";tint="linear-gradient(120deg,rgba(180,70,40,.55),rgba(0,0,0,0) 70%)"}
   else if(mode==="xbox"||mode==="dish"){const R=IN_ROLE[mode],i=canInputs()?inputFor(mode):null;k="المصادر";t=R.name;
     s=!canInputs()?"التحويل يشتغل على التلفزيون":i?`${i.label} · اضغط OK للتحويل`:"اضغط OK واختر المدخل اللي عليه "+R.name;tint=TINT[mode]}
+  else if(mode==="radio"){const on=rdOn(),r=RADIO[rdI>=0?rdI:rdLast()];k="إذاعة القرآن الكريم";t=on?r.n:"استمع للقرآن الكريم";
+    s=on?(rdState==="playing"?"يبث الآن":"جاري الاتصال…")+" · اضغط OK للمحطات":`إذاعة القرآن من السعودية و${AR(RADIO.length-1)} محطة لكبار القرّاء · اضغط OK للاستماع`;tint=TINT.radio}
+  else if(mode==="cal"){const n0=new Date(),h=HF?hdate(n0):null,f=occNext();k="التقويم الهجري";t=h?`${AR(h.d)} ${HM[h.m-1]} ${AR(h.y)}`:"التقويم";
+    s=[`${WD[n0.getDay()]} ${AR(n0.getDate())} ${GM[n0.getMonth()]}`,f?(f.i===0?"اليوم "+f.o.n:`${f.o.n} ${daysAr(f.i)}`):""].filter(Boolean).join(" · ");tint=TINT.cal}
+  else if(mode==="wx"){const tt=txtOf("#wxT"),D=wxDays0();k=esc("الطقس · "+curLoc().name);t=tt&&tt!=="—"?`${tt} ${txtOf("#wxD")}`:"الطقس";
+    s=[D?`العظمى ${AR(Math.round(D[0]))}° · الصغرى ${AR(Math.round(D[1]))}°`:"","اضغط OK للتفاصيل"].filter(Boolean).join(" · ");tint=TINT.wx}
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html){e.innerHTML=v;wireLogos(e)}else e.textContent=v}};
   set("#shK",k,true);set("#shT",t);set("#shS",s);set("#shM",m,true);
   if(bg!==false)shelfBg(img,tint);
@@ -3166,6 +3440,9 @@ $("#tLive").onclick=()=>$("#cLive").click();
 $("#tMovies").onclick=()=>$("#cMovies").click();
 $("#tSeries").onclick=()=>$("#cSeries").click();
 $("#tFood").onclick=()=>$("#cFood").click();
+$("#tRadio").onclick=$("#bRadio").onclick=()=>openRadio();
+$("#tCal").onclick=$("#bCal").onclick=()=>openCal();
+$("#tWx").onclick=$("#bWxD").onclick=()=>openWx();
 function syncTop(){
   if(LAYOUT==="glass")return;
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html)e.innerHTML=v;else e.textContent=v}};
@@ -3196,6 +3473,7 @@ const SHP=(()=>{const c=75,k=c*.5523,P=(fn,rot)=>{let d="";for(let i=0;i<360;i++
   capsule:"M45 0H105C129.85 0 150 20.15 150 45V105C150 129.85 129.85 150 105 150H45C20.15 150 0 129.85 0 105V45C0 20.15 20.15 0 45 0Z"}})();
 /* tile icons in the app's line style (120 grid, stroke 5) */
 const LOOK_IC={
+ radio:'<circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/>',cal:'<rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/>',wx:'<circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/>',
  kaaba:'<path d="M22 38L60 24L98 38V84L60 98L22 84Z"/><path d="M22 38L60 52L98 38M60 52V98"/><path d="M22 51L60 65L98 51"/>',
  ball:'<circle cx="60" cy="60" r="47.5"/><path d="M60 37.5L81.5 53L73.25 78.25H46.75L38.5 53Z"/><path d="M60 37.5V13.75M81.5 53L104 45.75M73.25 78.25L87.25 97.5M46.75 78.25L32.75 97.5M38.5 53L16 45.75"/>',
  tv:'<rect x="15" y="36" width="90" height="62" rx="10"/><path d="M40 15L60 35L80 15"/>',
@@ -3208,7 +3486,8 @@ const LOOK_IC={
 /* per tile: shape, icon, shape colour, icon ink, glass tint (the app's own hue for that tile) */
 const TILE_LOOK={tHaram:["arch","kaaba","#AFC3FF","#14214D","44,78,168"],tMatch:["circle","ball","#8FE3B0","#06331C","24,150,96"],tLive:["squircle","tv","#FF9FB8","#4F0A24","206,44,86"],
  tMovies:["cookie4","film","#95C3FD","#002956","58,108,226"],tSeries:["clover","series","#8FE4E8","#053A40","20,164,172"],tFood:["cookie12","pot","#FFC47A","#4A2604","228,142,32"],
- tPhone:["capsule","phone","#FFB199","#5A1A0A","232,106,74"],tXbox:["burst","pad","#A7E28A","#173D0B","70,160,60"],tDish:["cookie6","dish","#9CC3FF","#0E2A5C","40,120,200"]};
+ tPhone:["capsule","phone","#FFB199","#5A1A0A","232,106,74"],tXbox:["burst","pad","#A7E28A","#173D0B","70,160,60"],tDish:["cookie6","dish","#9CC3FF","#0E2A5C","40,120,200"],
+ tRadio:["sunny","radio","#8FE8DA","#063A35","26,168,146"],tCal:["squircle","cal","#C8D3EA","#1A2740","96,112,148"],tWx:["circle","wx","#A6DCFF","#0B3557","54,150,220"]};
 const XP_WX={clear:["#F7D58A","#4A3208"],part:["#F4D9A6","#4A3208"],cloud:["#D9D3E8","#172A42"],fog:["#E4DFD3","#3A3428"],dust:["#EBC08F","#4A2B12"],
  sandstorm:["#F0AE72","#4A2208"],rain:["#A9D2F5","#0F2A48"],storm:["#9FC6F8","#002652"],snow:["#D9ECFB","#163550"],hot:["#FFB27A","#4F1F04"]};
 (function dockLook(){
@@ -3594,6 +3873,7 @@ $("#sUsage").onclick=()=>A("openUsageSettings");
 let backGo=null;
 /* another app: the TV only brings you back afterwards when the auto-launch is on, so offer it first (once a day) */
 function viaBack(go,what){
+  {const g0=go;go=()=>{radioStop();g0()}}
   let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}
   const asked=store.get("abudana_backask"),today=new Date().toDateString();
   const mode=autoMode(st);
@@ -3706,9 +3986,13 @@ function runCommand(raw){
   if(has(/اعدادات/)){ui(()=>{clearUi();openSettingsPanel()});return}
   if(has(/فرقي|فريقي|الفرق اللي اتابع|اتابعها|تنبيهات المباريات/)){ui(()=>{clearUi();openTeams()});return}
   if(has(/مباراتين|ماتشين|مباريتين|شاشتين|مع بعض/)){ui(()=>{clearUi();openMatches(0);mvSet(true)});return}
+  if(/^(?:صباح الخير|صباحو|صباح النور|مساء الخير)/.test(x)&&x.length<24){ui(()=>{clearUi();openMorning()});return}
+  if(rdOn()&&has(/(?:وقف|اوقف|طفي|اطفي|سكر|بند|سكت|اسكت)\s*(?:ال)?(?:اذاعه|راديو|قران)/)){radioStop();toast("وقفت الإذاعة");return}
+  {const ri=sayRadio(x);if(ri!=null){ui(()=>{clearUi();openRadio(ri)});return}}
+  if(has(/التقويم|التاريخ الهجري|الشهر الهجري|المناسبات/)||has(/متي|كم باقي|كم بقي/)&&has(/رمضان|العيد|عيد الفطر|عيد الاضحي|عرفه|عاشورا|التاسيس|اليوم الوطني|راس السنه/)){ui(()=>{clearUi();openCal()});return}
   const mw=has(/مبار|ماتش|نتيجه|نتايج|نتائج|الدوري|جدول|كوره/);
   // things to know
-  if(!mw&&has(/الطقس|الجو |الجو$|درجه الحراره|الحراره|مطر/)){sayWeather();return}
+  if(!mw&&has(/الطقس|الجو |الجو$|درجه الحراره|الحراره|مطر|غبار/)){sayWeather();if(!/^(?:وش|كم|هل|شلون|كيف|متي)/.test(x))ui(()=>{clearUi();openWx()});return}
   const ask=has(/متي|كم باقي|كم بقي|وقت|موعد/);
   if(!mw&&!ask&&has(/الحرم|مكه|الكعبه|القران|قران|تلاوه/)){openLive();return}
   const pn=has(/الفجر|الظهر|العصر|المغرب/)||has(/العشا/)&&!has(/ناكل|اكل|طبخ|وصفه|وش العشا|عشانا|عشاكم/);
@@ -3753,8 +4037,8 @@ function sayText(t){
   if(!ambOn&&ae&&ae.tagName==="INPUT"&&vis(ae)&&document.visibilityState!=="hidden"){ae.value=t;ae.dispatchEvent(new Event("input",{bubbles:true}));toast("«"+t+"»");return}
   runCommand(t);
 }
-window.abuDanaVoice=t=>runCommand(t);
-window.abuDanaVoiceFail=()=>toast("البحث بالصوت ما اشتغل في هذا التلفزيون · تقدر تتكلم من مايك كيبورد الجوال في صفحة الريموت");
+window.abuDanaVoice=t=>{rdUnduck();runCommand(t)};
+window.abuDanaVoiceFail=()=>{rdUnduck();toast("البحث بالصوت ما اشتغل في هذا التلفزيون · تقدر تتكلم من مايك كيبورد الجوال في صفحة الريموت")};
 $("#bMic").onclick=()=>{if(isApp&&typeof window.Android.voice==="function")A("voice");else toast("البحث بالصوت يشتغل على التلفزيون")};
 if(isApp)$("#bMic").hidden=false;
 
@@ -3991,6 +4275,7 @@ function tick(force){
   }
   const dk=now.toDateString();
   prayers.forEach(p=>{const d=now-p.t,id=dk+p.id;if(d>=0&&d<60000&&fired!==id){fired=id;store.set("abudana_fired",id);adhan(p.n)}});
+  try{othioTick(now)}catch(e){}
 }
 
 /* ---------- keep screen awake ---------- */
@@ -4023,6 +4308,354 @@ async function chGo(){
   chShow(AR(n),it.name);chHide(1200);playList(list,list.indexOf(it),true);
 }
 
+
+/* ---------- Othio v16: إذاعة القرآن الكريم، التقويم الهجري، الطقس بالتفصيل، صباح الخير ---------- */
+const HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const WD=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function oNoon(d){const x=new Date(d);x.setHours(12,0,0,0);return x}
+function oAdd(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}
+const EQ_OFF='<span class="rd-eq"><i></i><i></i><i></i></span>',EQ_ON='<span class="rd-eq on"><i></i><i></i><i></i></span>';
+const IC_PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const IC_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>';
+const IC_TIMER='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg>';
+const CAL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>';
+
+/* ----- إذاعة القرآن الكريم: the streams of mp3quran.net and the Saudi Quran radio ----- */
+const RADIO=[
+ {n:"إذاعة القرآن الكريم",tag:"بث مباشر",hero:"بث مباشر من المملكة العربية السعودية",u:"https://stream.radiojar.com/0tpy1h0kxtzuv",say:/اذاعه القران|اذاعه السعوديه|اذاعه المملكه/},
+ {n:"مشاري العفاسي",u:"https://backup.qurango.net/radio/mishary_alafasi",say:/عفاسي|مشاري/},
+ {n:"ماهر المعيقلي",u:"https://backup.qurango.net/radio/maher",say:/معيقلي|ماهر/},
+ {n:"عبدالرحمن السديس",u:"https://backup.qurango.net/radio/abdulrahman_alsudaes",say:/سديس/},
+ {n:"سعود الشريم",u:"https://backup.qurango.net/radio/saud_alshuraim",say:/شريم/},
+ {n:"سعد الغامدي",u:"https://backup.qurango.net/radio/saad_alghamdi",say:/غامدي/},
+ {n:"أحمد العجمي",u:"https://backup.qurango.net/radio/ahmad_alajmy",say:/عجمي/},
+ {n:"ناصر القطامي",u:"https://backup.qurango.net/radio/nasser_alqatami",say:/قطامي/},
+ {n:"عبدالباسط عبدالصمد",tag:"مرتل",u:"https://backup.qurango.net/radio/abdulbasit_abdulsamad",say:/عبد ?الباسط/},
+ {n:"عبدالباسط عبدالصمد",tag:"مجود",u:"https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad",say:/عبد ?الباسط.*مجود|مجود.*عبد ?الباسط/},
+ {n:"محمد صديق المنشاوي",tag:"مرتل",u:"https://backup.qurango.net/radio/mohammed_siddiq_alminshawi",say:/منشاوي/},
+ {n:"محمد صديق المنشاوي",tag:"مجود",u:"https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad",say:/منشاوي.*مجود|مجود.*منشاوي/},
+ {n:"محمود خليل الحصري",u:"https://backup.qurango.net/radio/mahmoud_khalil_alhussary",say:/حصري/},
+ {n:"تلاوات خاشعة",tag:"قرّاء منوّعون",u:"https://backup.qurango.net/radio/salma",say:/خاشعه|تلاوات/},
+ {n:"تفسير القرآن الكريم",u:"https://backup.qurango.net/radio/tafseer",say:/تفسير/},
+ {n:"الرقية الشرعية",u:"https://backup.qurango.net/radio/roqiah",say:/رقيه/}];
+const RD_ST={loading:"جاري الاتصال…",playing:"يبث الآن",paused:"متوقفة",error:"ما قدرت أوصل للمحطة · جرّب مرة ثانية أو اختر محطة ثانية",idle:"اختر محطة واضغط OK"};
+const RD_SLEEP=[0,15,30,60,90];
+let rdA=null,rdI=-1,rdState="idle",rdTry=0,rdRetryT=null,rdDuck=false,rdSleep=0,rdSleepAt=0,rdFadeT=null,rdAtt=0,rdFailed=0;
+function rdLast(){const i=parseInt(store.get("abudana_radio"),10);return i>=0&&i<RADIO.length?i:0}
+function rdOn(){return rdState==="playing"||rdState==="loading"}
+function rdAudio(){
+  if(rdA)return rdA;
+  rdA=new Audio();rdA.preload="none";
+  rdA.addEventListener("playing",()=>{if(!rdOn())return;rdTry=0;rdSet("playing")});
+  rdA.addEventListener("waiting",()=>{if(rdState==="playing")rdSet("loading")});
+  rdA.addEventListener("error",()=>rdFail(rdAtt));
+  rdA.addEventListener("ended",()=>rdFail(rdAtt));
+  return rdA;
+}
+function radioPlay(i){
+  if(i==null)i=rdI>=0?rdI:rdLast();
+  i=Math.max(0,Math.min(RADIO.length-1,i|0));
+  const a=rdAudio();rdI=i;rdTry=0;clearTimeout(rdRetryT);clearInterval(rdFadeT);rdFadeT=null;store.set("abudana_radio",String(i));
+  a.volume=rdDuck?.15:1;a.src=RADIO[i].u;rdSet("loading");const at=++rdAtt;
+  try{const p=a.play();if(p&&p.catch)p.catch(e=>{if(rdI===i&&!(e&&e.name==="AbortError"))rdFail(at)})}catch(e){rdFail(at)}
+}
+/* a dropped stream: try again twice, then say so */
+function rdFail(at){
+  if(!rdOn()||at!==rdAtt||rdFailed===at)return;rdFailed=at;
+  if(rdTry<2){rdTry++;rdSet("loading");clearTimeout(rdRetryT);const i=rdI;
+    rdRetryT=setTimeout(()=>{if(!rdOn()||rdI!==i)return;const at2=++rdAtt;try{const a=rdAudio();a.src=RADIO[i].u;const p=a.play();if(p&&p.catch)p.catch(e=>{if(!(e&&e.name==="AbortError"))rdFail(at2)})}catch(e){rdFail(at2)}},1500*rdTry);return}
+  rdHalt();rdSet("error");
+}
+function rdHalt(){clearTimeout(rdRetryT);rdAtt++;clearInterval(rdFadeT);rdFadeT=null;if(!rdA)return;try{rdA.pause();rdA.removeAttribute("src");rdA.load();rdA.volume=rdDuck?.15:1}catch(e){}}
+function radioPause(){if(!rdOn())return;rdHalt();rdSet("paused")}
+function radioStop(){if(!rdOn()&&!rdSleepAt)return;rdSleep=0;rdSleepAt=0;rdHalt();rdSet(rdI>=0?"paused":"idle")}
+function rdFadeStop(){
+  clearInterval(rdFadeT);const a=rdA;if(!a){radioStop();return}
+  rdFadeT=setInterval(()=>{const v=Math.max(0,a.volume-.06);a.volume=v;if(v<=0){radioStop();toast("وقفت الإذاعة مثل ما طلبت")}},300);
+}
+function rdUnduck(){if(!rdDuck)return;rdDuck=false;if(rdA&&!rdFadeT)rdA.volume=1}
+window.othioDuck=()=>{if(!rdOn())return;rdDuck=true;if(rdA)rdA.volume=.15};
+window.othioAway=()=>radioStop();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")radioStop();else rdUnduck()});
+function rdSleepLabel(){
+  const b=$("#rdSleep");if(!b)return;const left=rdSleepAt?Math.max(1,Math.ceil((rdSleepAt-Date.now())/60e3)):0;
+  sv(b,`${IC_TIMER}<span>${rdSleepAt&&rdOn()?"يوقف "+leftAr(left):"مؤقت الإيقاف"}</span>`,true);
+}
+function rdSet(st){
+  rdState=st;const on=rdOn(),r=RADIO[rdI>=0?rdI:rdLast()];
+  $("#ovRadio").classList.toggle("on",st==="playing");
+  sv($("#rdName"),r.n);sv($("#rdTag"),r.hero||r.tag||"");
+  const se=$("#rdSt");se.className="rd-st"+(st==="error"?" err":st==="paused"||st==="idle"?" idle":"");
+  sv(se,(st==="playing"?EQ_ON:"")+`<span>${esc(RD_ST[st])}</span>`,true);
+  sv($("#rdPlay"),on?`${IC_PAUSE}<span>إيقاف مؤقت</span>`:`${IC_PLAY}<span>تشغيل</span>`,true);
+  $$("#rdGrid .rd-s").forEach(b=>{const c=+b.dataset.i===rdI&&st!=="idle";b.classList.toggle("cur",c);const q=b.querySelector(".rd-eq");if(q)q.classList.toggle("on",c&&st==="playing")});
+  rdSleepLabel();
+  sv($("#tRadio .rd-lv"),on?(st==="playing"?EQ_ON:EQ_OFF)+"<span>يبث</span>":"",true);
+  sv($("#ambR"),on?(st==="playing"?EQ_ON:EQ_OFF)+`<span>${esc(r.n)}</span>`:"",true);
+  smartChip();
+  if(shelfMode==="radio")setShelf("radio",$("#dock").contains(document.activeElement));
+}
+$("#rdGrid").innerHTML=RADIO.map((r,i)=>`<button class="rd-s" data-i="${i}"><b>${esc(r.n)}</b>${r.tag?`<small>${esc(r.tag)}</small>`:""}${EQ_OFF}</button>`).join("");
+$$("#rdGrid .rd-s").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===rdI&&rdOn()){radioPause();return}radioPlay(i)});
+$("#rdPlay").onclick=()=>{if(rdOn())radioPause();else radioPlay()};
+$("#rdSleep").onclick=()=>{
+  rdSleep=RD_SLEEP[(RD_SLEEP.indexOf(rdSleep)+1)%RD_SLEEP.length];rdSleepAt=rdSleep?Date.now()+rdSleep*60e3:0;
+  if(rdSleep&&!rdOn())radioPlay();rdSleepLabel();toast(rdSleep?`تتوقف الإذاعة ${leftAr(rdSleep)}`:"ألغيت مؤقت الإيقاف")};
+function openRadio(i){rdSet(rdState);openOv($("#ovRadio"),`#rdGrid .rd-s[data-i="${i!=null?i:rdI>=0?rdI:rdLast()}"]`);if(i!=null)radioPlay(i)}
+/* «شغّل العفاسي», «إذاعة القرآن», «الراديو» */
+function sayRadio(x){
+  const want=/اذاعه|راديو/.test(x);
+  if(!want&&(/مسلسل|فلم|فيلم|قناه|قنوات|مبار|ماتش/.test(x)||x.length>40))return null;
+  let best=null,bl=0;RADIO.forEach((r,i)=>{const m=r.say.exec(x);if(m&&m[0].length>bl){bl=m[0].length;best=i}});
+  if(best!=null)return best;
+  return want?(rdI>=0?rdI:rdLast()):null;
+}
+
+/* ----- التقويم الهجري (Umm al-Qura, as the TV's own calendar computes it) ----- */
+function hStart(d){const x=oNoon(d);return oAdd(x,1-hdate(x).d)}
+function hLen(s){return hdate(oAdd(s,29)).d===1?29:30}
+const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+const OCC_H={"1-1":["رأس السنة","رأس السنة الهجرية"],"1-10":["عاشوراء","يوم عاشوراء"],"9-1":["رمضان","أول رمضان"],"10-1":["العيد","عيد الفطر"],"12-9":["عرفة","يوم عرفة"],"12-10":["العيد","عيد الأضحى"]};
+const OCC_G={"2-22":["التأسيس","يوم التأسيس"],"9-23":["الوطني","اليوم الوطني"]};
+function occAt(d,h){return OCC_H[h.m+"-"+h.d]||OCC_G[(d.getMonth()+1)+"-"+d.getDate()]||null}
+/* the next occasion of the old list (رمضان، العيدين، عرفة، رأس السنة، عاشوراء), once a day */
+let onK="",onV=null;
+function occNext(){const n=new Date(),k=n.toDateString();if(k!==onK){onK=k;onV=null;try{if(HF)onV=nextOcc(oNoon(n),OCC)}catch(e){}}return onV}
+function moonName(d){return d<=6?"هلال":d<=8?"التربيع الأول":d<=12?"أحدب متزايد":d<=15?"بدر":d<=20?"أحدب متناقص":d<=23?"التربيع الأخير":d<=28?"هلال متناقص":"محاق"}
+/* the lit part of the moon: phase p in [0,1), lit on the right while it grows, on the left while it wanes */
+function moonPath(p,cx,cy,r){
+  if(p<.015||p>.985)return"";
+  if(Math.abs(p-.5)<.015)return`M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx} ${cy+r}A${r} ${r} 0 1 1 ${cx} ${cy-r}Z`;
+  const wax=p<.5,rx=Math.abs(Math.cos(2*Math.PI*p))*r,cres=wax?p<.25:p>.75,top=`${cx} ${cy-r}`,bot=`${cx} ${cy+r}`;
+  return`M${top}A${r} ${r} 0 0 ${wax?1:0} ${bot}A${rx.toFixed(2)} ${r} 0 0 ${wax?(cres?0:1):(cres?1:0)} ${top}Z`;
+}
+function moonSvg(d){const q=moonPath((d-.3)/29.53,50,50,46);return`<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="mo-d" cx="50" cy="50" r="46"/>${q?`<path class="mo-l" d="${q}"/>`:""}</svg>`}
+function agoAr(n){return n===1?"أمس":n===2?"قبل يومين":n<=10?`قبل ${AR(n)} أيام`:`قبل ${AR(n)} يوماً`}
+let clS=null;
+function clDay(dt){
+  const h=hdate(dt),o=occAt(dt,h),diff=Math.round((oNoon(dt)-oNoon(new Date()))/864e5),tags=[`<span>${moonName(h.d)}</span>`];
+  if(h.d>=13&&h.d<=15)tags.push("<span>من الأيام البيض</span>");
+  if(o)tags.push(`<span class="o">${esc(o[1])}</span>`);
+  if(diff===0)tags.unshift('<span class="o">اليوم</span>');else tags.push(`<span>${diff>0?daysAr(diff):agoAr(-diff)}</span>`);
+  sv($("#clDay"),`${moonSvg(h.d)}<div><div class="cl-dh">${WD[dt.getDay()]} ${AR(h.d)} ${HM[h.m-1]}</div><div class="cl-dg">${AR(dt.getDate())} ${GM[dt.getMonth()]} ${AR(dt.getFullYear())}</div><div class="cl-tags">${tags.join("")}</div></div>`,true);
+}
+function clUpcoming(){
+  const t0=oNoon(new Date()),out=[],seen={};
+  for(let i=0;i<400&&out.length<5;i++){const d=oAdd(t0,i),h=hdate(d),o=occAt(d,h);if(!o||seen[o[1]])continue;seen[o[1]]=1;out.push({d,h,o,i})}
+  return out;
+}
+function renderCal(){
+  const s=clS,n=hLen(s),h=hdate(s),off=s.getDay(),t0=oNoon(new Date()),e=oAdd(s,n-1);
+  sv($("#clMt"),HM[h.m-1]+" "+AR(h.y));
+  const g1=GM[s.getMonth()],g2=GM[e.getMonth()];
+  sv($("#clGm"),s.getMonth()===e.getMonth()?`${g1} ${AR(s.getFullYear())}`:s.getFullYear()===e.getFullYear()?`${g1} – ${g2} ${AR(e.getFullYear())}`:`${g1} ${AR(s.getFullYear())} – ${g2} ${AR(e.getFullYear())}`);
+  let html="";for(let i=0;i<off;i++)html+='<span class="cl-d x"></span>';
+  let todayIn=0;
+  for(let d=1;d<=n;d++){const dt=oAdd(s,d-1),o=occAt(dt,{m:h.m,d}),gd=dt.getDate(),td=sameDay(dt,t0);if(td)todayIn=d;
+    html+=`<button class="cl-d${td?" td":""}${d>=13&&d<=15?" wh":""}${h.m===9?" rm":""}" data-d="${d}"><b>${AR(d)}</b><small>${gd===1||d===1?AR(gd)+" "+GM[dt.getMonth()]:AR(gd)}</small>${moonSvg(d)}${o?`<em>${esc(o[0])}</em>`:""}</button>`}
+  const rows=Math.ceil((off+n)/7);for(let i=off+n;i<rows*7;i++)html+='<span class="cl-d x"></span>';
+  const g=$("#clGrid");g.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;g.innerHTML=html;
+  $$("#clGrid .cl-d[data-d]").forEach(b=>b.addEventListener("focus",()=>clDay(oAdd(s,+b.dataset.d-1))));
+  clDay(oAdd(s,(todayIn||1)-1));
+}
+function clShow(dt){clS=hStart(dt);renderCal();focusEl($(`#clGrid .cl-d[data-d="${hdate(oNoon(dt)).d}"]`))}
+function clShift(k){clS=k>0?oAdd(clS,hLen(clS)):hStart(oAdd(clS,-1));renderCal()}
+$("#clWd").innerHTML=WD.map((w,i)=>`<span${i>=5?' class="we"':""}>${w}</span>`).join("");
+$("#clPrev").onclick=()=>clShift(-1);
+$("#clNext").onclick=()=>clShift(1);
+$("#clToday").onclick=()=>clShow(new Date());
+$("#ovCal").onKey=k=>{if(/^(?:PageUp|ChannelUp|MediaRewind)$/.test(k)){clShift(-1);return true}if(/^(?:PageDown|ChannelDown|MediaFastForward)$/.test(k)){clShift(1);return true}return false};
+/* in Ramadan: the iftar and the suhoor, counting down */
+function rmNow(now){
+  if(!HF||!today)return null;
+  const h=hdate(now),fj=today[0].t,mg=today[4].t;
+  if(now>=mg){if(hdate(oAdd(now,1)).m!==9)return null;const f2=prayersFor(oAdd(now,1))[0].t;return{k:"السحور",v:fmtT(f2),s:"حتى أذان الفجر "+leftAr(Math.ceil((f2-now)/60e3)),d:hdate(oAdd(now,1)).d}}
+  if(h.m!==9)return null;
+  if(now<fj)return{k:"السحور",v:fmtT(fj),s:"حتى أذان الفجر "+leftAr(Math.ceil((fj-now)/60e3)),d:h.d};
+  return{k:"الإفطار",v:fmtT(mg),s:"أذان المغرب "+leftAr(Math.ceil((mg-now)/60e3)),d:h.d};
+}
+function clRam(){
+  const box=$("#clRm"),q=rmNow(new Date());box.hidden=!q;if(!q)return;
+  sv(box,`<div class="cl-rk">رمضان مبارك · اليوم ${AR(q.d)} من رمضان</div><div class="cl-rv"><span>${q.k}</span><b>${esc(q.v)}</b></div><div class="cl-rs">${esc(q.s)}</div>`,true);
+}
+function openCal(dt){
+  if(!HF){toast("التقويم الهجري ما يشتغل على هذا الجهاز");return}
+  const d=dt||new Date();clS=hStart(d);renderCal();clRam();
+  $("#clOcc").innerHTML=clUpcoming().map(x=>`<button class="cl-o" data-t="${+x.d}"><span><b>${esc(x.o[1])}</b><small>${AR(x.h.d)} ${HM[x.h.m-1]} · ${AR(x.d.getDate())} ${GM[x.d.getMonth()]}</small></span><i>${x.i===0?"اليوم":esc(daysAr(x.i))}</i></button>`).join("");
+  $$("#clOcc .cl-o").forEach(b=>b.onclick=()=>clShow(new Date(+b.dataset.t)));
+  openOv($("#ovCal"),`#clGrid .cl-d[data-d="${hdate(oNoon(d)).d}"]`);
+}
+
+/* ----- الطقس بالتفصيل (open-meteo: now, 7 days, and hour by hour) ----- */
+let wxDD=jget("abudana_wxd",null),wxSel=0;
+if(!wxDD||!wxDD.j||!(Date.now()-wxDD.at<6*3600e3))wxDD=null;
+function wxFresh(){const l=curLoc();return wxDD&&Math.abs(wxDD.lat-l.lat)<.05&&Math.abs(wxDD.lng-l.lng)<.05?wxDD:null}
+async function wxDetail(force){
+  const c=wxFresh();if(!force&&c&&Date.now()-c.at<20*60e3)return c.j;
+  const l=curLoc(),u=`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(3)}&longitude=${l.lng.toFixed(3)}&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&timezone=auto&forecast_days=7`;
+  const j=await getJSON(u);
+  if(!j||!j.daily||!Array.isArray(j.daily.time)||!j.daily.time.length)throw new Error("no forecast");
+  wxDD={at:Date.now(),j,lat:l.lat,lng:l.lng};store.set("abudana_wxd",JSON.stringify(wxDD));return j;
+}
+/* today's high and low, from whichever forecast arrived */
+function wxDays0(){const c=wxFresh(),D=c&&c.j.daily;if(D&&D.temperature_2m_max&&D.temperature_2m_max[0]!=null)return[D.temperature_2m_max[0],D.temperature_2m_min[0]];
+  return wxNow.hi!=null&&wxNow.lo!=null?[wxNow.hi,wxNow.lo]:null}
+const wxNum=v=>v==null||!isFinite(v)?"—":AR(Math.round(v));
+function dustAr(d){return d<100?"خفيف":d<300?"متوسط":d<600?"كثيف":"عاصفة"}
+function wxPts(){
+  const c=wxFresh(),j=c&&c.j,H=j&&j.hourly;if(!H||!Array.isArray(H.time)||!Array.isArray(H.temperature_2m))return null;
+  const T=H.time.map(t=>new Date(t));let a;
+  if(wxSel===0){const now=Date.now();a=T.findIndex(t=>+t>now-3600e3)}else{const d0=new Date(j.daily.time[wxSel]+"T00:00:00");a=T.findIndex(t=>+t>=+d0)}
+  if(a<0)return null;
+  const out=[];for(let i=a;i<Math.min(a+25,T.length);i++)if(H.temperature_2m[i]!=null)out.push({t:T[i],v:H.temperature_2m[i],c:H.weather_code?H.weather_code[i]:null,d:H.is_day?H.is_day[i]:1,p:H.precipitation_probability?H.precipitation_probability[i]||0:0});
+  return out.length>=6?out:null;
+}
+function wxChart(){
+  const box=$("#wxCh"),P=wxPts();
+  if(!P){sv(box,`<div class="wz-none">${wxFresh()?"التوقع بالساعة ما وصل":"جاري جلب التوقعات…"}</div>`,true);return}
+  const W=1728,Hh=300,px=40,top=64,bot=170,n=P.length,vs=P.map(p=>p.v),mx=Math.max(...vs),mn=Math.min(...vs),r=Math.max(3,mx-mn);
+  const X=i=>W-px-(W-2*px)*i/(n-1),Y=v=>bot-(v-mn)/r*(bot-top),pts=P.map((p,i)=>[X(i),Y(p.v)]),f=v=>v.toFixed(1);
+  let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for(let i=0;i<n-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n-1,i+2)];
+    d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
+  let lab="";
+  if(wxSel===0)lab+=`<path class="wzn" d="M${f(pts[0][0])} ${top-30}V${bot+20}"/>`;
+  P.forEach((p,i)=>{if(i%3)return;const[x,y]=pts[i],hh=p.t.getHours(),w=WX[p.c]||["","cloud"];
+    lab+=`<circle class="wzd" cx="${f(x)}" cy="${f(y)}" r="6"/><text class="wzt" x="${f(x)}" y="${f(y-20)}">${wxNum(p.v)}°</text>`;
+    if(p.p>=20)lab+=`<text class="wzp" x="${f(x)}" y="${bot+30}">${AR(p.p)}٪</text>`;
+    lab+=wxIcon(w[1],p.d).replace('<svg viewBox="0 0 64 64"',`<svg class="wzi" x="${f(x-20)}" y="${bot+42}" width="40" height="40" viewBox="0 0 64 64"`);
+    lab+=`<text class="wzh" x="${f(x)}" y="${Hh-6}">${i===0&&wxSel===0?"الحين":AR(hh%12||12)+" "+(hh<12?"ص":"م")}</text>`});
+  sv(box,`<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><defs><linearGradient id="wxFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient></defs><path d="${d}L${f(pts[n-1][0])} ${bot+24}L${f(pts[0][0])} ${bot+24}Z" fill="url(#wxFill)"/><path class="wzl" d="${d}"/>${lab}</svg>`,true);
+}
+function renderWx(){
+  const cc=wxFresh(),j=cc&&cc.j,c=j&&j.current,D=j&&j.daily,ov=$("#ovWx"),k=wxNow.code!=null?wxKind(true):"clear";
+  const day=c&&c.is_day!=null?c.is_day:wxNow.day,dusty=k==="dust"||k==="sandstorm",code=c&&c.weather_code!=null?c.weather_code:wxNow.code,w=WX[code]||[wxNow.txt||"—",wxNow.ic||"cloud"];
+  ov.classList.toggle("night",!day);ov.classList.toggle("dust",dusty);ov.classList.toggle("rain",k==="rain"||k==="storm");
+  sv($("#wxCity"),curLoc().name);sv($("#wxUpd"),cc?"آخر تحديث "+fmtT(new Date(cc.at)):"");
+  sv($("#wxNI"),wxIcon(dusty?"dust":k==="fog"?"fog":w[1],day),true);
+  sv($("#wxNT"),(c&&c.temperature_2m!=null?wxNum(c.temperature_2m):wxNum(wxNow.temp))+"°");
+  sv($("#wxND"),dusty?WX_NAME[k]:w[0]);
+  const m=wxDays0();sv($("#wxNM"),m?`العظمى ${wxNum(m[0])}° · الصغرى ${wxNum(m[1])}°`:"");
+  const F=[["الإحساس",c&&c.apparent_temperature!=null?wxNum(c.apparent_temperature)+"°":"—"],
+    ["الرطوبة",c&&c.relative_humidity_2m!=null?wxNum(c.relative_humidity_2m)+"٪":wxNow.hum!=null?wxNum(wxNow.hum)+"٪":"—"],
+    ["الرياح",(c&&c.wind_speed_10m!=null?wxNum(c.wind_speed_10m):wxNow.wind!=null?wxNum(wxNow.wind):"—")+" كم/س"],
+    wxNow.dust!=null&&wxNow.dust>=50?["الغبار",dustAr(+wxNow.dust)]:["احتمال المطر",D&&D.precipitation_probability_max?wxNum(D.precipitation_probability_max[0])+"٪":"—"],
+    ["الشروق",D&&D.sunrise?fmtT(new Date(D.sunrise[0])):today?fmtT(today[1].t):"—"],
+    ["الغروب",D&&D.sunset?fmtT(new Date(D.sunset[0])):today?fmtT(today[4].t):"—"]];
+  sv($("#wxFacts"),F.map(x=>`<div class="wz-f"><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join(""),true);
+  let days="";
+  if(D&&Array.isArray(D.time)&&D.temperature_2m_max){
+    const N=Math.min(7,D.time.length),mx=D.temperature_2m_max.slice(0,N),mn=D.temperature_2m_min.slice(0,N),hi=Math.max(...mx),lo=Math.min(...mn),sp=Math.max(1,hi-lo);
+    if(wxSel>=N)wxSel=0;
+    for(let i=0;i<N;i++){const dt=new Date(D.time[i]+"T12:00:00"),ww=WX[D.weather_code[i]]||["","cloud"];
+      days+=`<button class="wz-dy${i===wxSel?" sel":""}" data-i="${i}"><span>${i===0?"اليوم":i===1?"بكرة":WD[dt.getDay()]}</span>${wxIcon(ww[1],1)}<span class="mm">${wxNum(mx[i])}° <em>${wxNum(mn[i])}°</em></span><span class="rg"><i style="right:${((mn[i]-lo)/sp*100).toFixed(1)}%;width:${(Math.max(.04,(mx[i]-mn[i])/sp)*100).toFixed(1)}%"></i></span></button>`}}
+  const box=$("#wxDd"),had=box.contains(document.activeElement),ai=had?document.activeElement.dataset.i:null;
+  if(box._v!==days){box._v=days;box.innerHTML=days;if(had){const fb=$(`#wxDd .wz-dy[data-i="${ai}"]`)||$("#wxDd .wz-dy");if(fb)focusEl(fb);else focusEl($("#ovWx [data-close]"))}}
+  wxChart();
+}
+$("#wxDd").addEventListener("focusin",e=>{const b=e.target.closest(".wz-dy");if(!b||+b.dataset.i===wxSel)return;wxSel=+b.dataset.i;$$("#wxDd .wz-dy").forEach(x=>x.classList.toggle("sel",x===b));wxChart()});
+function openWx(){
+  wxSel=0;renderWx();openOv($("#ovWx"),"#wxDd .wz-dy");
+  const t0=Date.now();
+  wxDetail().then(()=>{if(!$("#ovWx").hidden){renderWx();const ae=document.activeElement,still=ae===$("#ovWx [data-close]")&&lastAct<t0;
+    if(still||!$("#ovWx").contains(ae))focusEl($("#wxDd .wz-dy.sel")||$("#wxDd .wz-dy")||$("#ovWx [data-close]"))}})
+    .catch(()=>{if(!$("#ovWx").hidden){if(!wxFresh())sv($("#wxCh"),'<div class="wz-none">ما قدرت أجيب التوقعات · تأكد من الإنترنت</div>',true)}});
+}
+
+/* ----- صباح الخير ----- */
+let mbAt=0,mbArmAt=Date.now(),prevAmb=false,mbDay="";
+function mbGames(){
+  const D=sp.days[0],L=D&&D.list&&D.at?stripList(D.list):null;
+  if(!L)return`<span class="mb-k">مباريات اليوم</span><span class="mb-s">جاري جلب المباريات…</span>`;
+  const mine=L.filter(m=>favOf(m)&&m.state!=="post").slice(0,2);
+  if(mine.length)return`<span class="mb-k">مباريات فرقك اليوم</span><span class="mb-g">${mine.map(m=>`<div>${escT(m.home.ar)} × ${escT(m.away.ar)}<small>${escT(mState(m)[0])}${m.ch?" · "+escT(arD(m.ch)):""}</small></div>`).join("")}</span>`;
+  const n=L.filter(m=>m.state!=="post").length;
+  return`<span class="mb-k">مباريات اليوم</span><span class="mb-v">${n?AR(n)+" "+(n>2&&n<11?"مباريات":"مباراة"):"ولا مباراة"}</span><span class="mb-s">${myTeams.length?"فرقك ما تلعب اليوم":"اختر فرقك من الإعدادات وتطلع مبارياتهم هنا"}</span>`;
+}
+function mbFill(){
+  const now=new Date(),h=HF?hdate(now):null,l=curLoc();
+  sv($("#mbHi"),now.getHours()<12?"صباح الخير":"مساء الخير");
+  sv($("#mbDt"),[`${WD[now.getDay()]} ${AR(now.getDate())} ${GM[now.getMonth()]}`,h?`${AR(h.d)} ${HM[h.m-1]} ${AR(h.y)}`:"",l.name].filter(Boolean).join(" · "));
+  const tt=txtOf("#wxT"),m=wxDays0();
+  sv($("#mbWx"),`<span class="mb-k">الطقس</span><span class="mb-row">${$("#wxI").innerHTML}<span class="mb-v">${esc(tt&&tt!=="—"?tt:"—")}</span></span><span class="mb-s">${esc([txtOf("#wxD"),m?`العظمى ${wxNum(m[0])}° الصغرى ${wxNum(m[1])}°`:""].filter(Boolean).join(" · "))}</span>`,true);
+  const n=today?nextPrayerAt(now):null;
+  sv($("#mbPr"),n?`<span class="mb-k">الصلاة الجاية</span><span class="mb-v">${esc(n.n)}</span><span class="mb-s">${esc(fmtT(n.t))}<br>${esc(leftAr(Math.ceil((n.t-now)/60e3)))}</span>`:'<span class="mb-k">الصلاة الجاية</span>',true);
+  sv($("#mbMt"),mbGames(),true);
+  let mk="l",r=null;try{mk=mealNow();r=todays(mk)}catch(e){}
+  const fd=$("#mbFd");fd.dataset.k=mk;
+  sv(fd,`<img class="mb-th" alt="" hidden><span class="mb-k">${MEAL[mk]} اليوم</span><span class="mb-v sm">${esc(r?dishName(r):"…")}</span><span class="mb-s mb-pl">${PLAY_SVG}<span>شاهد الطريقة بالفيديو</span></span>`,true);
+  if(r){const im=fd.querySelector(".mb-th"),put=v=>{fd.classList.add("has-img");setThumb(im,v,r.sh,()=>fd.classList.remove("has-img"))},v=vidOf(r);
+    if(v)put(v);else videoFor(r).then(x=>{if(!$("#ovMorning").hidden&&fd.dataset.k===mk)put(x)}).catch(()=>{})}
+  const f=occNext();sv($("#mbOcc"),f?(f.i===0?`اليوم <b>${esc(f.o.n)}</b>`:`<b>${esc(f.o.n)}</b> ${esc(daysAr(f.i))}`):"",true);
+}
+function openMorning(auto){
+  mbFill();mbAt=Date.now();if(auto){mbDay=new Date().toDateString();store.set("abudana_mbd",mbDay)}
+  openOv($("#ovMorning"),".mb-act .btn.pri");
+  wxDetail().then(()=>{if(!$("#ovMorning").hidden)mbFill()}).catch(()=>{});
+}
+function morningDue(now){
+  const dk=now.toDateString();if(store.get("abudana_mb")==="0"||!today||mbDay===dk||store.get("abudana_mbd")===dk)return false;
+  if(now-today[0].t<15*60e3||now>=today[2].t||now.getHours()>=12)return false;
+  if(document.visibilityState==="hidden"||layers.length||ambOn||glOn||!$("#iptv").hidden)return false;
+  const sp0=$("#splash");return!(sp0&&!sp0.hidden&&!sp0.classList.contains("out"));
+}
+$("#mbWx").onclick=()=>openWx();
+$("#mbPr").onclick=()=>openPray();
+$("#mbMt").onclick=()=>openMatches(0);
+$("#mbFd").onclick=()=>{const k=$("#mbFd").dataset.k||mealNow();showRecipe(k,todays(k),true);openOv($("#ovRec"),"#rPlay")};
+$("#mbRdGo").onclick=()=>openRadio();
+function mbToggleSync(){$("#tgMorning").setAttribute("aria-pressed",String(store.get("abudana_mb")!=="0"))}
+$("#tgMorning").onclick=()=>{store.set("abudana_mb",store.get("abudana_mb")==="0"?"1":"0");mbToggleSync();toast(store.get("abudana_mb")==="0"?"وقفت شاشة صباح الخير":"تطلع شاشة صباح الخير كل صباح")};
+$("#sMorningTry").onclick=()=>openMorning(false);
+mbToggleSync();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden")mbArmAt=Date.now()});
+
+/* ----- the smart chip: the radio on air, Ramadan's iftar and suhoor, dust or rain now, an occasion close by ----- */
+let smK="",smGo=null,ocK="",ocV="";
+function smOcc(){const n=new Date(),k=n.toDateString();if(k!==ocK){ocK=k;ocV="";const f=occNext();if(f&&f.i<=21)ocV=f.i===0?(OCC_TODAY[f.o.n]||f.o.n):`${f.o.n} ${daysAr(f.i)}`}return ocV}
+function smartChip(){
+  const b=$("#bSmart");if(!b)return;
+  let key="",html="",go=null;
+  if(rdOn()){const r=RADIO[rdI];key="rd"+rdI+rdState;html=(rdState==="playing"?EQ_ON:EQ_OFF)+`<span>${esc(r.n)}</span>`;go=()=>openRadio()}
+  else{const q=rmNow(new Date());
+    if(q){html=MOON_SVG+`<span>${esc(q.k==="الإفطار"?q.k+" "+q.s.replace(/^أذان المغرب /,""):q.k+" حتى "+q.v)}</span>`;key="rm"+html;go=()=>openCal()}
+    else{const wk=wxNow.code!=null?wxKind(true):"";
+      if(/^(?:dust|sandstorm|rain|storm|snow)$/.test(wk)){key="wx"+wk;html=wxIcon(wk==="sandstorm"?"dust":wk,wxNow.day)+`<span>${esc(WX_NAME[wk])} الحين</span>`;go=()=>openWx()}
+      else{const o=smOcc();if(o){key="oc"+o;html=CAL_SVG+`<span>${esc(o)}</span>`;go=()=>openCal()}}}}
+  smGo=go;
+  if(key!==smK){smK=key;const had=document.activeElement===b;b.innerHTML=html;b.hidden=!html;if(had&&!html)focusDefault();try{glassSync($(".actions"))}catch(e){}}
+}
+$("#bSmart").onclick=()=>{if(smGo)smGo()};
+
+/* ----- live tiles ----- */
+function calLive(){const t=$("#tCal");if(!t||!HF)return;const h=hdate(new Date());sv(t.querySelector(".cal-lv"),`${moonSvg(h.d)}<b>${AR(h.d)}</b><small>${HM[h.m-1]}</small>`,true);t.classList.add("lv")}
+function wxLive(){const t=$("#tWx");if(!t)return;const tt=txtOf("#wxT"),lv=t.querySelector(".wz-lv"),on=!!tt&&tt!=="—";
+  sv(lv,on?`${$("#wxI").innerHTML}<b>${esc(tt)}</b>`:"",true);t.classList.toggle("lv",on)}
+
+/* ----- one tick a second: the chip, the tiles, the sleep timer, Ramadan's countdown, the morning screen ----- */
+let obMin=-1;
+function othioTick(now){
+  if(prevAmb&&!ambOn)mbArmAt=Date.now();prevAmb=ambOn;
+  if(now.getMinutes()!==obMin){obMin=now.getMinutes();calLive()}
+  if(now.getSeconds()%5===0||obMin===-1)wxLive();
+  smartChip();
+  if(rdSleepAt&&rdOn()&&Date.now()>=rdSleepAt&&!rdFadeT){rdSleepAt=0;rdSleep=0;rdFadeStop()}
+  if(rdSleepAt&&!$("#ovRadio").hidden)rdSleepLabel();
+  if(!$("#ovCal").hidden)clRam();
+  if(!$("#ovMorning").hidden){const top=layers[layers.length-1];if(top&&top.el.id==="ovMorning"&&Date.now()-Math.max(lastAct,mbAt)>180e3)closeOv()}
+  else if(Date.now()-mbArmAt<10*60e3&&morningDue(now)){mbArmAt=0;openMorning(true)}
+}
+
+/* ----- «جديد»: once, after this update ----- */
+function maybeNew(){
+  if(store.get("abudana_new16"))return;
+  if(layers.length||ambOn||document.visibilityState==="hidden"||!$("#iptv").hidden){setTimeout(maybeNew,5000);return}
+  store.set("abudana_new16","1");openOv($("#ovNew"),".nw-it");
+}
+$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;if(g==="radio")openRadio();else if(g==="cal")openCal();else if(g==="wx")openWx();else openMorning(false)});
+rdSet("idle");calLive();
+
 /* ---------- start ---------- */
 if(isApp)enableSound();
 $$(".cr-y").forEach(e=>e.textContent=String(new Date().getFullYear()));
@@ -4033,7 +4666,7 @@ tick(true);loadPhotos();applyWall(wallSel,false);renderHomeCards();renderRecent(
 try{document.fonts.ready.then(()=>glassSync())}catch(e){}
 setTimeout(loadApps,250);detectLocation();setTimeout(refreshRecipes,2500);setTimeout(spTick,1200);setInterval(refreshRecipes,3600e3);
 setInterval(tick,1000);setInterval(detectLocation,6*3600e3);setInterval(loadWeather,30*60e3);setInterval(renderNet,15000);wake();
-setTimeout(focusDefault,150);setTimeout(dockWhole,400);try{document.fonts.ready.then(()=>{dockWhole();tkSig="";syncTicker()})}catch(e){}
+setTimeout(focusDefault,150);setTimeout(maybeNew,2600);setTimeout(dockWhole,400);try{document.fonts.ready.then(()=>{dockWhole();tkSig="";syncTicker()})}catch(e){}
 })();
 </script>
 
