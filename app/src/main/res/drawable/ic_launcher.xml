@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Othio TV: blue squircle with a smiling screen (same art as the OTHIO "tvbase" icon) -->
+<!-- Othio TV: turquoise squircle with a smiling screen (same art as the OTHIO "tvbase" icon) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="400" android:viewportHeight="400">
     <group>
         <clip-path android:pathData="M200,0C340,0 400,60 400,200S340,400 200,400 0,340 0,200 60,0 200,0Z"/>
-        <path android:fillColor="#5A7DFF" android:pathData="M0,0h400v400h-400z"/>
-        <!-- light corner, standing in for the blue gradient (vector gradients need API 24) -->
-        <path android:fillColor="#6FC6FF" android:fillAlpha="0.55" android:pathData="M400,0L400,400L0,400Z"/>
-        <path android:fillColor="#6FC6FF" android:fillAlpha="0.35" android:pathData="M400,120L400,400L120,400Z"/>
+        <path android:fillColor="#1FAE9F" android:pathData="M0,0h400v400h-400z"/>
+        <!-- light corner, standing in for the turquoise gradient (vector gradients need API 24) -->
+        <path android:fillColor="#5FE0CC" android:fillAlpha="0.55" android:pathData="M400,0L400,400L0,400Z"/>
+        <path android:fillColor="#5FE0CC" android:fillAlpha="0.35" android:pathData="M400,120L400,400L120,400Z"/>
     </group>
     <path android:strokeColor="#FFFFFF" android:strokeWidth="22" android:fillColor="#00000000"
         android:pathData="M122,96H278A44,44 0 0 1 322,140V222A44,44 0 0 1 278,266H122A44,44 0 0 1 78,222V140A44,44 0 0 1 122,96Z"/>
