@@ -185,6 +185,8 @@ public class MainActivity extends Activity {
     /** Google's voice input in Arabic; the words go to the page, which turns them into an action. */
     private void startVoice() {
         runOnUiThread(() -> {
+            // the Quran radio goes quiet while the voice search listens
+            if (web != null) web.evaluateJavascript("window.othioDuck&&window.othioDuck()", null);
             try {
                 Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -760,6 +762,8 @@ public class MainActivity extends Activity {
     protected void onStop() {
         super.onStop();
         try { unregisterReceiver(pkgReceiver); } catch (Exception ignored) { }
+        // another app or the TV's own player is in front, or the TV went to standby: the Quran radio stops
+        if (web != null) web.evaluateJavascript("window.othioAway&&window.othioAway()", null);
     }
 
     @Override
