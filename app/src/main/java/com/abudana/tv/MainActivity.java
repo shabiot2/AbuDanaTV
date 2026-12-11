@@ -4,14 +4,23 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.media.AudioManager;
+import android.os.SystemClock;
+import android.speech.RecognizerIntent;
+import android.widget.Toast;
+import android.media.tv.TvContract;
+import android.media.tv.TvInputInfo;
+import android.media.tv.TvInputManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -45,8 +54,12 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
+    /** YouTube, kooora and ESPN serve their plain web pages to a desktop browser. */
+    static final String DESKTOP_UA =
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
     private WebView web;
     private UploadServer upload;
+    private static final int REQ_VOICE = 4242;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,6 +100,123 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
     }
 
+    /** The phone page's server: the same address every time (kept in prefs), so the phone's bookmark keeps working. */
+    private synchronized UploadServer ensureUpload() {
+        if (upload != null) return upload;
+        SharedPreferences rp = getSharedPreferences("remote", MODE_PRIVATE);
+        String token = rp.getString("token", null);
+        if (token == null || token.length() < 8) {
+            token = UploadServer.newToken(8);
+            rp.edit().putString("token", token).apply();
+        }
+        upload = new UploadServer(new File(getFilesDir(), "bg"), new File(getFilesDir(), "media"), token, new UploadServer.Listener() {
+            @Override
+            public void onPhoto(File f) {
+                js("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(Uri.fromFile(f).toString()) + ")");
+            }
+
+            @Override
+            public void onMedia(File f) {
+                js("window.abuDanaMedia&&window.abuDanaMedia(" + JSONObject.quote(UploadServer.describe(f)) + ")");
+            }
+
+            @Override
+            public void onCommand(String c) {
+                if (c.startsWith("key:")) remoteKey(c.substring(4));
+                else if (c.startsWith("vol:")) remoteVolume(c.substring(4));
+                else js("window.abuDanaCmd&&window.abuDanaCmd(" + JSONObject.quote(c) + ")");
+            }
+        });
+        return upload;
+    }
+
+    /** Once the phone page has been used, it answers whenever the launcher runs. */
+    private void autoStartRemote() {
+        if (!getSharedPreferences("remote", MODE_PRIVATE).getBoolean("used", false)) return;
+        new Thread(() -> {
+            try {
+                UploadServer u = ensureUpload();
+                if (!u.isRunning()) u.start();
+            } catch (Exception ignored) { }
+        }, "abudana-remote-start").start();
+    }
+
+    private void js(final String code) {
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
+    }
+
+    /** A key from the phone: to whichever screen of this app is in front, else to the TV through the accessibility service. */
+    private void remoteKey(final String k) {
+        runOnUiThread(() -> {
+            if ("home".equals(k)) {
+                HomeWatchService.openLauncher(this, "remote");
+                return;
+            }
+            int code;
+            switch (k) {
+                case "up": code = KeyEvent.KEYCODE_DPAD_UP; break;
+                case "down": code = KeyEvent.KEYCODE_DPAD_DOWN; break;
+                case "left": code = KeyEvent.KEYCODE_DPAD_LEFT; break;
+                case "right": code = KeyEvent.KEYCODE_DPAD_RIGHT; break;
+                case "ok": code = KeyEvent.KEYCODE_DPAD_CENTER; break;
+                case "back": code = KeyEvent.KEYCODE_BACK; break;
+                case "playpause": code = KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE; break;
+                default: return;
+            }
+            Activity a = Front.get();
+            if (a != null) {
+                long t = SystemClock.uptimeMillis();
+                a.dispatchKeyEvent(new KeyEvent(t, t, KeyEvent.ACTION_DOWN, code, 0));
+                a.dispatchKeyEvent(new KeyEvent(t, t + 30, KeyEvent.ACTION_UP, code, 0));
+                return;
+            }
+            HomeWatchService.global(k);
+        });
+    }
+
+    private void remoteVolume(String v) {
+        try {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            int dir = "up".equals(v) ? AudioManager.ADJUST_RAISE : "down".equals(v) ? AudioManager.ADJUST_LOWER : AudioManager.ADJUST_TOGGLE_MUTE;
+            if (am != null) am.adjustSuggestedStreamVolume(dir, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI);
+        } catch (Exception ignored) { }
+    }
+
+    /** Google's voice input in Arabic; the words go to the page, which turns them into an action. */
+    private void startVoice() {
+        runOnUiThread(() -> {
+            try {
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ar-SA")
+                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ar-SA")
+                        .putExtra(RecognizerIntent.EXTRA_PROMPT, "قل اللي تبيه")
+                        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
+                startActivityForResult(i, REQ_VOICE);
+            } catch (Exception e) {
+                js("window.abuDanaVoiceFail&&window.abuDanaVoiceFail()");
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != REQ_VOICE) return;
+        ArrayList<String> r = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (res == RESULT_OK && r != null && !r.isEmpty()) js("window.abuDanaVoice&&window.abuDanaVoice(" + JSONObject.quote(r.get(0)) + ")");
+    }
+
+    private static ArrayList<String[]> parseList(JSONArray arr) {
+        ArrayList<String[]> list = new ArrayList<>();
+        if (arr == null) return list;
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o != null) list.add(new String[]{o.optString("t"), o.optString("u"), o.optString("l")});
+        }
+        return list;
+    }
+
     private void openExternal(String url) {
         Uri uri = Uri.parse(url);
         // Prefer the YouTube app on Android TV / Google TV
@@ -108,6 +238,49 @@ public class MainActivity extends Activity {
     }
 
     public class Bridge {
+        /** The TV's inputs (HDMI ports, the devices on them, the built-in tuner) as [{id,label,type,pass,parent}]. */
+        @JavascriptInterface
+        public String getInputs() {
+            JSONArray out = new JSONArray();
+            try {
+                TvInputManager tim = (TvInputManager) getSystemService(Context.TV_INPUT_SERVICE);
+                if (tim == null) return "[]";
+                for (TvInputInfo info : tim.getTvInputList()) {
+                    try {
+                        if (info.isHidden(MainActivity.this)) continue;
+                        CharSequence custom = info.loadCustomLabel(MainActivity.this);
+                        CharSequence label = info.loadLabel(MainActivity.this);
+                        String name = custom != null && custom.length() > 0 ? custom.toString() : (label != null ? label.toString() : "");
+                        JSONObject o = new JSONObject();
+                        o.put("id", info.getId());
+                        o.put("label", name);
+                        o.put("type", info.getType());
+                        o.put("pass", info.isPassthroughInput());
+                        o.put("parent", info.getParentId() == null ? "" : info.getParentId());
+                        out.put(o);
+                    } catch (Exception ignored) { }
+                }
+            } catch (Exception ignored) { }
+            return out.toString();
+        }
+
+        /** Shows one of the TV's inputs through the TV's own player (as before 1.0.31: the in-app view stayed black on
+         *  TCL); the watch brings the launcher back when the device is switched off. */
+        @JavascriptInterface
+        public void openInput(final String id) {
+            openInputNamed(id, "");
+        }
+
+        @JavascriptInterface
+        public void openInputNamed(final String id, final String name) {
+            if (id == null || id.isEmpty()) return;
+            runOnUiThread(() -> {
+                boolean pass = InputActivity.isPassthrough(MainActivity.this, id);
+                ReturnService.start(MainActivity.this);
+                InputActivity.openTvPlayer(MainActivity.this, id, pass);
+            });
+        }
+
         @JavascriptInterface
         public void openUrl(final String url) {
             runOnUiThread(() -> openExternal(url));
@@ -173,10 +346,212 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) { }
         }
 
-        /** Brings this screen back in front of the player so the adhan alert is seen. */
+        /** Voice input (the mic button on screen, or the remote's search key). */
+        @JavascriptInterface
+        public void voice() {
+            startVoice();
+        }
+
+        /** A followed team's goal or kick-off. Shown over the player when it is in front ("player"), as a toast over
+         *  other apps ("toast"), or left to the page when the launcher itself is in front ("web"). */
+        @JavascriptInterface
+        public String notify(String json) {
+            try {
+                JSONObject o = new JSONObject(json);
+                final String title = o.optString("title"), sub = o.optString("sub");
+                final ArrayList<String[]> offer = parseList(o.optJSONArray("fam"));
+                final int idx = o.optInt("idx", 0);
+                final Activity a = Front.get();
+                if (a instanceof PlayerActivity) {
+                    runOnUiThread(() -> ((PlayerActivity) a).showAlert(title, sub, offer, idx));
+                    return "player";
+                }
+                if (a instanceof MultiActivity) {
+                    runOnUiThread(() -> ((MultiActivity) a).showAlert(title, sub));
+                    return "multi";
+                }
+                if (a == MainActivity.this) return "web";
+                runOnUiThread(() -> Toast.makeText(getApplicationContext(), sub.isEmpty() ? title : title + "\n" + sub, Toast.LENGTH_LONG).show());
+                return "toast";
+            } catch (Exception e) {
+                return "web";
+            }
+        }
+
+        /** Two channels at once: [{fam:[{t,u,l}], idx}, {fam, idx}]. */
+        @JavascriptInterface
+        public void playMulti(String json) {
+            try {
+                JSONArray arr = new JSONArray(json);
+                ArrayList<MultiActivity.Pane> ps = new ArrayList<>();
+                for (int i = 0; i < arr.length() && ps.size() < 2; i++) {
+                    JSONObject o = arr.getJSONObject(i);
+                    MultiActivity.Pane p = new MultiActivity.Pane();
+                    p.fam = parseList(o.optJSONArray("fam"));
+                    p.idx = Math.max(0, Math.min(o.optInt("idx", 0), Math.max(0, p.fam.size() - 1)));
+                    if (!p.fam.isEmpty()) ps.add(p);
+                }
+                if (ps.size() < 2) return;
+                MultiActivity.panes = ps;
+                runOnUiThread(() -> {
+                    PlayerActivity.closeIfOpen();
+                    startActivity(new Intent(MainActivity.this, MultiActivity.class));
+                });
+            } catch (Exception ignored) { }
+        }
+
+        /** A request from the phone that opens something on the home screen: bring it in front (keeping what the page opens). */
+        @JavascriptInterface
+        public void front() {
+            runOnUiThread(() -> {
+                if (Front.get() == MainActivity.this) return;
+                HomeWatchService.openLauncher(MainActivity.this, "cmd");
+            });
+        }
+
+        /** Brings this screen back in front of the player so the adhan alert is seen (the Haram's live stream stays). */
         @JavascriptInterface
         public void adhanFront() {
-            runOnUiThread(PlayerActivity::closeIfOpen);
+            runOnUiThread(() -> {
+                PlayerActivity.closeIfOpen();
+                InputActivity.closeIfOpen();
+                if (!YouTubeActivity.liveOpen()) YouTubeActivity.closeIfOpen();
+            });
+        }
+
+        /** Plays a YouTube video (a recipe's method) inside the app. */
+        @JavascriptInterface
+        public void playYouTube(final String id, final String title) {
+            if (id == null || !id.matches("[A-Za-z0-9_-]{11}")) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(MainActivity.this, YouTubeActivity.class)
+                            .putExtra("v", id).putExtra("t", title == null ? "" : title));
+                } catch (Exception e) {
+                    openExternal("https://www.youtube.com/watch?v=" + id);
+                }
+            });
+        }
+
+        /** The Haram's live stream inside the app (YouTube's embedded player); the YouTube app if it may not play here. */
+        @JavascriptInterface
+        public void playLive(final String id, final String title) {
+            if (id == null || !id.matches("[A-Za-z0-9_-]{11}")) return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(MainActivity.this, YouTubeActivity.class)
+                            .putExtra("v", id).putExtra("t", title == null ? "" : title).putExtra("live", true));
+                } catch (Exception e) {
+                    openExternal("https://www.youtube.com/watch?v=" + id);
+                }
+            });
+        }
+
+        /** Auto-launch state for the settings screen: {on, boot, home, input, ver}. */
+        @JavascriptInterface
+        public String getAutoStatus() {
+            JSONObject o = new JSONObject();
+            try {
+                SharedPreferences p = HomeWatchService.prefs(MainActivity.this);
+                o.put("on", HomeWatchService.isEnabled(MainActivity.this));
+                o.put("overlay", ReturnService.canReturn(MainActivity.this));
+                o.put("usage", ReturnService.hasUsage(MainActivity.this));
+                o.put("boot", p.getBoolean("on_boot", true));
+                o.put("home", p.getBoolean("on_home", true));
+                o.put("input", p.getBoolean("on_input", true));
+                o.put("ver", getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
+            } catch (Exception ignored) { }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public void setPref(String key, boolean value) {
+            if (!"on_boot".equals(key) && !"on_home".equals(key) && !"on_input".equals(key)) return;
+            HomeWatchService.prefs(MainActivity.this).edit().putBoolean(key, value).apply();
+        }
+
+        /** The TV's accessibility settings, where the auto-launch service is switched on or off. */
+        @JavascriptInterface
+        public void openAccessibility(boolean enabling) {
+            SharedPreferences.Editor e = HomeWatchService.prefs(MainActivity.this).edit();
+            if (enabling) e.putLong("await_enable", System.currentTimeMillis()); else e.remove("await_enable");
+            e.apply();
+            runOnUiThread(() -> {
+                String[] actions = {Settings.ACTION_ACCESSIBILITY_SETTINGS, Settings.ACTION_SETTINGS};
+                for (String a : actions) {
+                    try {
+                        startActivity(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** "Display over other apps" for this app (lets it come back by itself on TVs that block the accessibility
+         *  service); falls back to the list of special app access, then this app's page. */
+        @JavascriptInterface
+        public void openOverlaySettings() {
+            HomeWatchService.prefs(MainActivity.this).edit().putLong("await_overlay", System.currentTimeMillis()).apply();
+            runOnUiThread(() -> {
+                Uri me = Uri.parse("package:" + getPackageName());
+                Intent[] tries = {
+                        new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, me),
+                        new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION),
+                        new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me),
+                        new Intent(Settings.ACTION_SETTINGS)};
+                for (Intent i : tries) {
+                    try {
+                        startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** "Usage access" (lets it see that the TV's home screen came up after another app). */
+        @JavascriptInterface
+        public void openUsageSettings() {
+            runOnUiThread(() -> {
+                Intent[] tries = {
+                        new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.parse("package:" + getPackageName())),
+                        new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
+                        new Intent(Settings.ACTION_SETTINGS)};
+                for (Intent i : tries) {
+                    try {
+                        startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        return;
+                    } catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** This app's page in the TV settings (where restricted settings can be allowed). */
+        @JavascriptInterface
+        public void openAppInfo() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                    catch (Exception ignored) { }
+                }
+            });
+        }
+
+        /** The TV's original home screen; the auto-launch leaves it alone for three minutes. */
+        @JavascriptInterface
+        public void openStockHome() {
+            HomeWatchService.prefs(MainActivity.this).edit()
+                    .putLong("pause_until", System.currentTimeMillis() + 3 * 60_000L).apply();
+            runOnUiThread(() -> {
+                ComponentName c = HomeWatchService.stockHome(MainActivity.this);
+                if (c == null) return;
+                try {
+                    startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                            .setComponent(c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception ignored) { }
+            });
         }
 
         /** Fetches a URL natively (no browser CORS limits) and hands the text back to the page. */
@@ -192,8 +567,12 @@ public class MainActivity extends Activity {
                         c.setInstanceFollowRedirects(false);
                         c.setConnectTimeout(15000);
                         c.setReadTimeout(30000);
-                        c.setRequestProperty("User-Agent", PlayerActivity.UA);
+                        String host = Uri.parse(target).getHost();
+                        boolean desk = host != null && (host.equals("youtube.com") || host.endsWith(".youtube.com")
+                                || host.endsWith("kooora.com") || host.endsWith("espn.com"));
+                        c.setRequestProperty("User-Agent", desk ? DESKTOP_UA : PlayerActivity.UA);
                         c.setRequestProperty("Accept", "*/*");
+                        if (desk) c.setRequestProperty("Accept-Language", "ar,en;q=0.8");
                         code = c.getResponseCode();
                         if (code >= 300 && code < 400) {
                             String loc = c.getHeaderField("Location");
@@ -228,14 +607,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String startUpload() {
             try {
-                if (upload == null) {
-                    upload = new UploadServer(new File(getFilesDir(), "bg"), f -> {
-                        final String u = Uri.fromFile(f).toString();
-                        runOnUiThread(() -> {
-                            if (web != null) web.evaluateJavascript("window.abuDanaPhoto&&window.abuDanaPhoto(" + JSONObject.quote(u) + ")", null);
-                        });
-                    });
-                }
+                getSharedPreferences("remote", MODE_PRIVATE).edit().putBoolean("used", true).apply();
+                ensureUpload();
                 String url = upload.start();
                 JSONObject o = new JSONObject();
                 if (url == null) {
@@ -252,10 +625,9 @@ public class MainActivity extends Activity {
             }
         }
 
+        /** Kept for older pages: the phone page's server stays on, since it is the phone remote too. */
         @JavascriptInterface
-        public void stopUpload() {
-            if (upload != null) upload.stop();
-        }
+        public void stopUpload() { }
 
         /** The photos sent from the phone, newest first. */
         @JavascriptInterface
@@ -275,6 +647,22 @@ public class MainActivity extends Activity {
                 }
             }
             return arr.toString();
+        }
+
+        /** The photos and videos shared from the phone, newest first. */
+        @JavascriptInterface
+        public String listMedia() {
+            return UploadServer.listMedia(new File(getFilesDir(), "media"));
+        }
+
+        @JavascriptInterface
+        public void deleteMedia(String name) {
+            UploadServer.deleteMedia(new File(getFilesDir(), "media"), name);
+        }
+
+        @JavascriptInterface
+        public void clearMedia() {
+            UploadServer.clearMedia(new File(getFilesDir(), "media"));
         }
 
         @JavascriptInterface
@@ -376,6 +764,11 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        int kc = event.getKeyCode();
+        if (kc == KeyEvent.KEYCODE_SEARCH || kc == KeyEvent.KEYCODE_VOICE_ASSIST || kc == KeyEvent.KEYCODE_ASSIST) {
+            if (event.getAction() == KeyEvent.ACTION_UP) startVoice();
+            return true;
+        }
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             // Back closes the open panel inside the page; on the home screen it does nothing (launcher behaviour)
             if (event.getAction() == KeyEvent.ACTION_UP) {
@@ -389,8 +782,26 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Front.set(this);
+        HomeWatchService.clearWatch(this);
+        ReturnService.start(this);
+        autoStartRemote();
         web.onResume();
-        web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged()", null);
+        web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged();"
+                + "window.abuDanaSettingsRefresh&&window.abuDanaSettingsRefresh()", null);
+    }
+
+    /** Home key / auto-launch / launcher icon while already running: back to the home screen. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        // right after the auto-launch is switched on, stay on the settings screen to show it worked;
+        // a request from the phone ("cmd") keeps what the page has just opened
+        String why = intent.getStringExtra("why");
+        if (web != null && !"enabled".equals(why) && !"cmd".equals(why)) {
+            web.evaluateJavascript("window.abuDanaHome&&window.abuDanaHome()", null);
+        }
     }
 
     @Override
@@ -401,7 +812,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        // keep timers alive so the adhan alert still fires
+        // keep timers alive so the adhan alert (and goal alerts over the player) still fire
+        Front.clear(this);
         super.onPause();
     }
 }

@@ -29,12 +29,14 @@ jobs:
           mkdir -p $d
           base=https://raw.githubusercontent.com/google/fonts/main/ofl
           curl -fsSL "$base/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf" -o $d/ReadexPro.ttf || echo "ReadexPro not found"
+          curl -fsSL "$base/reemkufi/ReemKufi%5Bwght%5D.ttf" -o $d/ReemKufi.ttf || echo "ReemKufi not found"
+          curl -fsSL "$base/arefruqaa/ArefRuqaa-Bold.ttf" -o $d/ArefRuqaa-Bold.ttf || echo "ArefRuqaa not found"
           curl -fsSL "$base/quicksand/Quicksand%5Bwght%5D.ttf" -o $d/Quicksand.ttf || echo "Quicksand not found"
           curl -fsSL "$base/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf" -o $d/BalooBhaijaan2.ttf || echo "BalooBhaijaan2 not found"
           find $d -type f -size -2k -delete
           ls -l $d
 
-      # Amiri (for adhkar) and Amiri Quran (for the mushaf text), from the font's own releases
+      # Amiri (naskh text) and Amiri Quran (for the mushaf text), from the font's own releases
       - name: Amiri fonts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -53,22 +55,66 @@ jobs:
           find $d -type f -size -2k -delete
           ls -l $d
 
-      # Exact Uthmani text for the verse of the day and the adhkar (nothing typed by hand)
+      # Exact Uthmani text for the verse of the day (nothing typed by hand)
       - name: Quran text
         run: python3 tools/build_quran.py app/src/main/assets/quran.js
 
+      # Recipe videos: the cooking channels' latest videos, and a how-to video for each built-in recipe
+      - name: Recipes
+        run: python3 tools/build_recipes.py app/src/main/assets/recipes_seed.js app/src/main/assets/index.html
+
+      # small video stills in the log, only when the commit message asks for them with [stills]
+      - name: Stills for checking the screens
+        if: contains(github.event.head_commit.message, '[stills]')
+        run: python3 tools/build_recipes.py --stills-to-log app/src/main/assets/recipes_seed.js
+
+      # real HD stills (the Makkah live frame, recipe videos) in the log, only when the commit message asks with [hdstills:ID]
+      - name: HD stills for checking the screens
+        if: contains(github.event.head_commit.message, '[hdstills')
+        continue-on-error: true
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: python3 tools/hd_stills.py
+
+      # today's matches as the TV will show them (kooora's channels + ESPN's scores); never fails the build
+      - name: Sports check
+        continue-on-error: true
+        run: node tools/sports_check.js ${{ contains(github.event.head_commit.message, '[samples]') && '--samples' || '' }}
+
+      # one signing key from build to build (kept in the Actions cache while builds are less than a week
+      # apart), so an update installs over the app on the TV and keeps its settings
+      - uses: actions/cache@v4
+        with:
+          path: ~/.abudana-key
+          key: abudana-signing-v1
+
+      - name: Signing key
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
+        run: |
+          mkdir -p ~/.abudana-key
+          if [ ! -f ~/.abudana-key/release.p12 ]; then
+            keytool -genkeypair -keystore ~/.abudana-key/release.p12 -storetype PKCS12 -storepass abudana-tv \
+              -keypass abudana-tv -alias abudana -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Abu Dana TV"
+          fi
+          echo "ABU_KEYSTORE=$HOME/.abudana-key/release.p12" >> "$GITHUB_ENV"
+          keytool -list -v -keystore ~/.abudana-key/release.p12 -storepass abudana-tv | grep -m1 "SHA256"
+
+      # a commit marked [probe] only runs the checks above: no APK, no release
       - name: Build
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
         run: gradle assembleRelease --no-daemon
 
       - name: Rename
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk OthioTV.apk
           # the old file names stay so links that already point at them keep working
           cp OthioTV.apk AbuDanaTV.apk
           cp OthioTV.apk tv.apk
 
-      # every branch gets a downloadable build; only main publishes a release
+      # every branch gets a downloadable build; only the release branch publishes to the TV's link
       - uses: actions/upload-artifact@v4
+        if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
         with:
           name: OthioTV-apk
           path: OthioTV.apk
@@ -76,7 +122,7 @@ jobs:
       # Publishes the APK as a GitHub Release so it gets a fixed direct link:
       # https://github.com/<user>/<repo>/releases/latest/download/AbuDanaTV.apk
       - uses: softprops/action-gh-release@v2
-        if: github.ref == 'refs/heads/main'
+        if: ${{ github.ref == 'refs/heads/release' && !contains(github.event.head_commit.message, '[probe]') }}
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Othio TV ${{ github.run_number }}
