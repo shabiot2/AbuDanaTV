@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="acc_label">أبو دانة – التشغيل التلقائي</string>
-    <string name="acc_desc">يفتح واجهة أبو دانة تلقائياً عند تشغيل التلفزيون، ويرجّعك لها عند الضغط على زر الهوم. لا يقرأ أي شيء من الشاشة ولا يجمع أي بيانات.</string>
+    <string name="acc_label">Othio TV – التشغيل التلقائي</string>
+    <string name="acc_desc">يفتح واجهة Othio TV تلقائياً عند تشغيل التلفزيون، ويرجّعك لها عند الضغط على زر الهوم. لا يقرأ أي شيء من الشاشة ولا يجمع أي بيانات.</string>
 </resources>

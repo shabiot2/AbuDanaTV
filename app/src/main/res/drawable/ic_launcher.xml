@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Othio TV: turquoise squircle with a smiling screen (same art as the OTHIO "tvbase" icon) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
-    android:viewportWidth="100" android:viewportHeight="100">
-    <path android:fillColor="#0D1311" android:pathData="M0,0h100v100h-100z"/>
-    <path android:strokeColor="#CFA95E" android:strokeWidth="3" android:fillColor="#00000000"
-        android:pathData="M22,22h56v56h-56z"/>
-    <path android:strokeColor="#CFA95E" android:strokeWidth="3" android:fillColor="#00000000"
-        android:pathData="M50,10.4L89.6,50L50,89.6L10.4,50z"/>
-    <path android:strokeColor="#ECD29A" android:strokeWidth="3" android:fillColor="#00000000"
-        android:pathData="M44,42L36,50L44,58M56,42L64,50L56,58"/>
+    android:viewportWidth="400" android:viewportHeight="400">
+    <group>
+        <clip-path android:pathData="M200,0C340,0 400,60 400,200S340,400 200,400 0,340 0,200 60,0 200,0Z"/>
+        <path android:fillColor="#1FAE9F" android:pathData="M0,0h400v400h-400z"/>
+        <!-- light corner, standing in for the turquoise gradient (vector gradients need API 24) -->
+        <path android:fillColor="#5FE0CC" android:fillAlpha="0.55" android:pathData="M400,0L400,400L0,400Z"/>
+        <path android:fillColor="#5FE0CC" android:fillAlpha="0.35" android:pathData="M400,120L400,400L120,400Z"/>
+    </group>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="22" android:fillColor="#00000000"
+        android:pathData="M122,96H278A44,44 0 0 1 322,140V222A44,44 0 0 1 278,266H122A44,44 0 0 1 78,222V140A44,44 0 0 1 122,96Z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="22" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M160,312H240"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="16" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M164,196Q200,228 236,196"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M250,128L255,145L272,150L255,155L250,172L245,155L228,150L245,145Z"/>
 </vector>

@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=1920,user-scalable=no">
-<title>أبو دانة TV</title>
+<title>Othio TV</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@200..600&family=Reem+Kufi:wght@500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Quicksand:wght@500;600;700&family=Readex+Pro:wght@200..600&family=Reem+Kufi:wght@500..700&display=swap">
 <style>
 :root{--r-sm:16px;--r-md:24px;--r-lg:40px}
 body.lg,body.xp{--r-sm:20px;--r-md:32px;--r-lg:48px}
@@ -14,18 +14,19 @@ body.cn{--r-sm:12px;--r-md:22px;--r-lg:32px}
 @font-face{font-family:"AD Readex";src:url("fonts/ReadexPro.ttf") format("truetype");font-weight:160 700;font-display:swap}
 @font-face{font-family:"AD Kufi";src:url("fonts/ReemKufi.ttf") format("truetype");font-weight:400 700;font-display:swap}
 @font-face{font-family:"AD Ruqaa";src:url("fonts/ArefRuqaa-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"OT Quicksand";src:url("fonts/Quicksand.ttf") format("truetype");font-weight:300 700;font-display:swap}
 @font-face{font-family:"AD Naskh";src:url("fonts/Amiri-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"AD Quran";src:url("fonts/AmiriQuran.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"AD Baloo";src:url("fonts/BalooBhaijaan2.ttf") format("truetype");font-weight:400 800;font-display:swap}
 :root{
-  --accent:#f6c76e; --accent-ink:#1b1406;
+  --accent:#56d8c6; --accent-ink:#04282a;
   --glass:rgba(9,12,22,.64); --glass-2:rgba(8,11,20,.8); --edge:rgba(255,255,255,.15);
   --text:#fbf7ee; --muted:rgba(251,247,238,.84); --faint:rgba(251,247,238,.62);
   --gild:color-mix(in srgb,var(--accent) 72%,transparent);
   --live:#ef4b52; --ok:#4fd18b; --bad:#ff9a8f;
   --ui:"AD Readex","Readex Pro","IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
   --disp:"AD Kufi","Reem Kufi","Readex Pro",Tahoma,sans-serif;
-  --logo:"AD Ruqaa","Aref Ruqaa","Amiri",serif;
+  --logo:"OT Quicksand","Quicksand","Segoe UI",sans-serif;
   --naskh:"AD Naskh","Amiri","Noto Naskh Arabic",serif;
   --quran:"AD Quran","AD Naskh","Amiri Quran","Amiri",serif;
   color-scheme:dark;
@@ -34,7 +35,7 @@ body.cn{--r-sm:12px;--r-md:22px;--r-lg:32px}
 [hidden]{display:none!important}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:#04060c;color:var(--text);font-family:var(--ui);font-weight:500;direction:rtl;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{background:#05191c;color:var(--text);font-family:var(--ui);font-weight:500;direction:rtl;overflow:hidden;-webkit-font-smoothing:antialiased}
 body.web{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
 img{max-width:100%}
 #wrap{position:relative;width:100%;height:100%;overflow:hidden}
@@ -57,9 +58,11 @@ input:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 3
 #home::-webkit-scrollbar{display:none}
 .top{display:flex;align-items:center;justify-content:space-between;height:72px;margin-bottom:12px}
 .brand{display:flex;align-items:center;gap:16px}
-.brand svg{width:66px;height:66px;flex:none}
-.brand b{display:block;font-family:var(--logo);font-weight:700;font-size:46px;line-height:1;color:var(--accent);text-shadow:0 2px 5px rgba(0,0,0,.45)}
-.brand small{display:block;font-size:22px;color:var(--muted);margin-top:4px}
+.brand svg{width:66px;height:66px;flex:none;filter:drop-shadow(0 8px 22px rgba(20,170,150,.45))}
+.brand .wm{direction:ltr;text-align:left}
+.brand b{display:block;font-family:var(--logo);font-weight:700;font-size:48px;line-height:1;color:#fff;letter-spacing:.01em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.brand b i,.sp-wm i{font-style:normal;background:linear-gradient(135deg,#5fe0cc,#a6f2e4);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.brand small{display:block;font-family:var(--logo);font-weight:600;font-size:16px;color:var(--muted);letter-spacing:.5em;margin-top:8px}
 .actions{display:flex;gap:16px}
 .round{all:unset;cursor:pointer;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--edge)}
 .round svg{width:30px;height:30px}
@@ -408,7 +411,7 @@ img.lb:not(.sh){object-view-box:inset(12.5% 0)}
 .wt .lbl{position:absolute;inset:auto 0 0 0;padding:30px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:22px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wt.act{display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03))}
 .wt.act svg{width:58px;height:58px;color:var(--accent);margin-bottom:30px}
-.wt.on::after{content:"";position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315110a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
+.wt.on::after{content:"";position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304282a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/22px no-repeat}
 .up{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;width:1280px}
 .up-qr{width:380px;height:380px;border-radius:var(--r-md);background:#fff;display:grid;place-items:center;padding:26px}
 .up-qr img{width:100%;height:100%;image-rendering:pixelated}
@@ -681,12 +684,12 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
 .mr.fav{box-shadow:inset -6px 0 0 var(--accent)}
 .mr.fav:focus{box-shadow:inset -6px 0 0 var(--accent),0 0 0 4px #fff}
 #mList.picking .mr[data-ok="0"]{opacity:.36}
-.mr.mv1{background:rgba(246,199,110,.2);border-color:var(--accent)}
+.mr.mv1{background:rgba(86,216,198,.2);border-color:var(--accent)}
 .mr.mv1 .mr-st .mst{background:var(--accent);color:var(--accent-ink)}
 .m-foot.hl{color:var(--accent);font-size:22px;font-weight:600}
 /* alert card: a goal, a kick-off, a reminder; above everything, the quiet screen included */
 .gl{position:absolute;top:28px;left:50%;z-index:65;display:flex;align-items:center;gap:26px;width:max-content;min-width:860px;max-width:1340px;padding:22px 34px 26px 28px;border-radius:var(--r-md);
-  background:rgba(10,13,24,.96);border:1px solid rgba(246,199,110,.5);box-shadow:0 34px 80px -24px rgba(0,0,0,.8);transform:translate(-50%,0);
+  background:rgba(10,13,24,.96);border:1px solid rgba(86,216,198,.5);box-shadow:0 34px 80px -24px rgba(0,0,0,.8);transform:translate(-50%,0);
   transition:transform .5s cubic-bezier(.2,.9,.3,1.08),opacity .3s ease;overflow:hidden}
 .gl.off{transform:translate(-50%,-150%);opacity:0}
 .gl-ic{flex:none;display:flex;align-items:center;gap:10px}
@@ -712,7 +715,7 @@ body.intro #sugSec,body.intro #matchSec{animation:rise .9s .7s cubic-bezier(.2,.
 .tm b{font-size:22px;font-weight:600;line-height:1.25;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .tm i{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:none;place-items:center}
 .tm i svg{width:24px;height:24px}
-.tm[aria-pressed="true"]{background:rgba(246,199,110,.14);border-color:var(--gild)}
+.tm[aria-pressed="true"]{background:rgba(86,216,198,.14);border-color:var(--gild)}
 .tm[aria-pressed="true"] i{display:grid}
 .tm:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px #fff,0 24px 50px -20px rgba(0,0,0,.8);z-index:2}
 .tm-msg{grid-column:1/-1;align-self:center;text-align:center;font-size:28px;color:var(--muted);padding:80px 0;line-height:1.6}
@@ -776,7 +779,7 @@ body.lg .lq.glass{--tn:rgba(255,255,255,0);background-color:transparent;
   background-image:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 34%,rgba(255,255,255,0) 60%),linear-gradient(var(--tn),var(--tn)),linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),linear-gradient(rgba(26,14,8,.2),rgba(26,14,8,.2)),var(--blur,none);
   background-size:auto,auto,auto,auto,1920px 1080px;background-position:0 0,0 0,0 0,0 0,calc(var(--gx) * -1) calc(var(--gy) * -1);background-repeat:no-repeat;
   border:1.5px solid rgba(255,255,255,.24);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.08),0 22px 44px -18px rgba(0,0,0,.5)}
-body.lg .lq.glass:focus{outline:none;transform:scale(1.03);border-color:rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 46px rgba(255,227,191,.42),0 30px 56px -20px rgba(0,0,0,.7);z-index:3}
+body.lg .lq.glass:focus{outline:none;transform:scale(1.03);border-color:rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 46px rgba(86,216,198,.42),0 30px 56px -20px rgba(0,0,0,.7);z-index:3}
 body.lg .actions{gap:20px;align-items:center}
 body.lg .round{width:76px;height:76px}
 body.lg .round svg{width:34px;height:34px}
@@ -849,19 +852,19 @@ body.lg .tv-shp{display:none}
 body.lg .tv-ic{display:block;width:72px;height:72px;margin:0 auto;color:#FFF6EA}
 body.lg .tv-l{top:auto;bottom:26px;left:6px;right:6px;opacity:1;font-size:28px;font-weight:500;color:#FFF6EA;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 body.lg .tv-t:focus{transform:scale(1.1)}
-body.lg .tv-t:focus .tv-a.lq.glass{--tn:rgba(var(--lt),.5);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 1.5px rgba(255,255,255,.95),0 0 48px 4px rgba(255,227,191,.42),0 30px 50px -20px rgba(0,0,0,.6)}
+body.lg .tv-t:focus .tv-a.lq.glass{--tn:rgba(var(--lt),.5);border-color:rgba(255,255,255,.95);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 1.5px rgba(255,255,255,.95),0 0 48px 4px rgba(86,216,198,.42),0 30px 50px -20px rgba(0,0,0,.6)}
 body.lg .tv-t:focus::after{content:attr(data-hint);position:absolute;top:calc(100% + 12px);left:-60px;right:-60px;text-align:center;font-size:22px;font-weight:400;color:rgba(255,246,234,.75);text-shadow:0 1px 3px rgba(0,0,0,.5)}
 
 /* أشكال: a flat night, each tile shaped by what it is, the next prayer as a big countdown */
-body.xp #stage{background:#071C37;--blur:none!important}
+body.xp #stage{background:#05201F;--blur:none!important}
 body.xp #sky,body.xp #wallImg,body.xp #shade,body.xp .vig,body.xp #bWall,body.xp .st-now{display:none!important}
 body.xp .actions{gap:20px;align-items:center}
-body.xp .round.glass{width:76px;height:76px;background:#10325B;border:0;box-shadow:none}
+body.xp .round.glass{width:76px;height:76px;background:#0B3D3A;border:0;box-shadow:none}
 body.xp .round.glass:focus{box-shadow:0 0 0 4px #fff}
 body.xp .round svg,body.xp .round.mic svg{width:34px;height:34px;color:#fff}
 body.xp .xp-main{display:block;position:relative;height:600px;margin-top:22px;font-family:var(--rnd);color:#fff}
 .xp-arch{all:unset;cursor:pointer;position:absolute;top:0;right:0;width:460px;height:600px;border-radius:230px 230px var(--r-lg) var(--r-lg);overflow:hidden;background:#0B0D18;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.xp-arch:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 6px #071C37,0 0 0 11px #fff}
+.xp-arch:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 6px #05201F,0 0 0 11px #fff}
 .xp-scrim{position:absolute;left:0;right:0;bottom:0;height:280px;background:linear-gradient(180deg,rgba(11,13,24,0),rgba(11,13,24,.92))}
 .xp-live{position:absolute;top:74px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 22px;border-radius:var(--r-md);background:#FF4D5A;font-size:28px;font-weight:600;white-space:nowrap}
 .xp-live i{width:12px;height:12px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
@@ -870,15 +873,15 @@ body.xp .xp-main{display:block;position:relative;height:600px;margin-top:22px;fo
 .xp-at small{font-size:28px;font-weight:500;color:rgba(255,255,255,.8)}
 .xp-pray{position:absolute;top:20px;right:504px;width:560px;height:560px}
 .xp-pray svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.xp-pray .d{fill:#F7C76C}
-.xp-pray .w{fill:none;stroke:#2B1A00;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
-.xp-pray .k{fill:none;stroke:rgba(43,26,0,.2);stroke-width:13;stroke-linecap:round}
-.xp-cd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:20px;color:#2B1A00}
+.xp-pray .d{fill:#56D8C6}
+.xp-pray .w{fill:none;stroke:#04282A;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.xp-pray .k{fill:none;stroke:rgba(4,40,42,.2);stroke-width:13;stroke-linecap:round}
+.xp-cd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:20px;color:#04282A}
 .xp-cd b{font-size:46px;font-weight:600;line-height:1.3}
 .xp-cd span{font-size:220px;font-weight:800;line-height:.92;font-variant-numeric:tabular-nums}
 .xp-cd span.hm{font-size:150px;line-height:1.1}
-.xp-cd small{font-size:36px;font-weight:600;color:rgba(43,26,0,.85)}
-.xp-cd em{font-style:normal;font-size:28px;font-weight:500;color:rgba(43,26,0,.6)}
+.xp-cd small{font-size:36px;font-weight:600;color:rgba(4,40,42,.85)}
+.xp-cd em{font-style:normal;font-size:28px;font-weight:500;color:rgba(4,40,42,.6)}
 .xp-clock{position:absolute;top:0;right:1104px;display:flex;flex-direction:column;align-items:flex-start}
 .xp-time{display:flex;align-items:baseline;gap:12px}
 .xp-time b{font-size:150px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
@@ -893,12 +896,12 @@ body.xp .xp-main{display:block;position:relative;height:600px;margin-top:22px;fo
 .xp-wc .ic svg{width:46px;height:46px;display:block}
 .xp-wc b{font-size:80px;font-weight:800;line-height:1}
 .xp-wc small{font-size:28px;font-weight:600;opacity:.8}
-.xp-chip{position:absolute;top:320px;right:1104px;display:flex;align-items:center;gap:10px;padding:6px 22px;border-radius:var(--r-md);background:#10325B;color:rgba(255,255,255,.9);font-size:28px;font-weight:600;white-space:nowrap}
+.xp-chip{position:absolute;top:320px;right:1104px;display:flex;align-items:center;gap:10px;padding:6px 22px;border-radius:var(--r-md);background:#0B3D3A;color:rgba(255,255,255,.9);font-size:28px;font-weight:600;white-space:nowrap}
 .xp-chip:empty{display:none}
 .xp-chip i{width:12px;height:12px;border-radius:50%;background:#FF4D5A}
 .xp-pill{all:unset;box-sizing:border-box;position:absolute;top:390px;left:0;width:624px;height:196px;border-radius:98px;display:flex;align-items:center;justify-content:space-between;padding:0 40px 0 22px;background:#8FE3B0;color:#06331C;font-family:var(--rnd);cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .xp-pill[hidden]{display:none}
-.xp-pill:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 6px #071C37,0 0 0 11px #fff}
+.xp-pill:focus{outline:none;transform:scale(1.02);box-shadow:0 0 0 6px #05201F,0 0 0 11px #fff}
 .xp-min{width:118px;height:118px;border-radius:50%;background:#06331C;color:#8FE3B0;display:grid;place-items:center;font-size:46px;font-weight:600;flex:none;white-space:nowrap}
 .xp-min.t{font-size:28px}
 .xp-sl{display:flex;align-items:center;gap:14px}
@@ -999,7 +1002,7 @@ body.cn #tFood.has-img .tv-a::after{opacity:1;background:linear-gradient(180deg,
 
 /* the network chip and the dock's ends in the new looks */
 body.lg .netchip.lq.glass{height:76px;box-sizing:border-box;color:#FFF6EA}
-body.xp .netchip.glass{height:76px;box-sizing:border-box;background:#10325B;border:0;box-shadow:none}
+body.xp .netchip.glass{height:76px;box-sizing:border-box;background:#0B3D3A;border:0;box-shadow:none}
 body.cn .netchip.glass{height:64px;box-sizing:border-box;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);box-shadow:none}
 body.xp .netchip.glass:focus,body.cn .netchip.glass:focus{box-shadow:0 0 0 4px #fff}
 body.has-tk.lg .tv-t:focus::after{display:none}
@@ -1040,9 +1043,46 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
 .ticker{background:linear-gradient(180deg,rgba(6,8,16,.96),#05070e)}
 /* settings: the extra step for coming back after other apps */
 .set-more{display:grid;gap:12px;margin-top:14px}
+/* ---------- Othio: splash, rights line, channel number ---------- */
+#splash{position:absolute;inset:0;z-index:90;display:grid;place-items:center;background:radial-gradient(90% 90% at 50% 40%,#127a72 0%,#0a4643 48%,#04201f 100%);transition:opacity .55s ease}
+#splash.out{opacity:0;pointer-events:none}
+.sp-in{display:grid;justify-items:center;gap:30px;animation:spPop .9s cubic-bezier(.2,.9,.3,1.25) both}
+.sp-in svg{width:260px;height:260px;filter:drop-shadow(0 30px 70px rgba(60,220,195,.5))}
+.sp-wm{font-family:var(--logo);font-weight:700;font-size:92px;line-height:1;color:#fff;direction:ltr;letter-spacing:.01em}
+@keyframes spPop{0%{opacity:0;transform:scale(.82) translateY(18px)}100%{opacity:1;transform:none}}
+.credit{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 2px;font-size:22px;color:var(--muted);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.credit svg{width:36px;height:36px;flex:none}
+.credit .cr-wm{font-family:var(--logo);font-weight:700;color:var(--text);letter-spacing:.02em}
+.credit .cr-sep{color:var(--faint)}
+.sp-cr{position:absolute;bottom:46px;left:0;right:0;margin:0;animation:spPop 1s .25s both}
+#chNum{position:absolute;top:44px;left:64px;z-index:65;min-width:260px;padding:22px 34px 26px;border-radius:36px;display:grid;justify-items:center;gap:2px;
+  background:linear-gradient(160deg,rgba(31,174,159,.94),rgba(10,96,90,.95));border:1px solid rgba(255,255,255,.35);box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+#chNum small{font-size:22px;color:rgba(255,255,255,.84)}
+#chNum b{font-family:var(--disp);font-size:96px;line-height:1.05;letter-spacing:.04em}
+#chNum span{font-size:22px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chNum span:empty{display:none}
 </style>
 
 </head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gTV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1fae9f"/><stop offset="1" stop-color="#5fe0cc"/></linearGradient>
+    <linearGradient id="gO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fc4b2"/><stop offset="1" stop-color="#7ee8d6"/></linearGradient>
+    <symbol id="othioO" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="74" fill="none" stroke="url(#gO)" stroke-width="30"/>
+      <path d="M72 116 Q100 140 128 116" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+      <path d="M132 64 L136 77 L149 81 L136 85 L132 98 L128 85 L115 81 L128 77 Z" fill="#a6f2e4"/>
+    </symbol>
+    <symbol id="tvbase" viewBox="0 0 400 400">
+      <path d="M200 0C340 0 400 60 400 200S340 400 200 400 0 340 0 200 60 0 200 0Z" fill="url(#gTV)"/>
+      <rect x="78" y="96" width="244" height="170" rx="44" fill="none" stroke="#fff" stroke-width="22"/>
+      <path d="M160 312 H240" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+      <path d="M164 196 Q200 228 236 196" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+      <path d="M250 128 L255 145 L272 150 L255 155 L250 172 L245 155 L228 150 L245 145 Z" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
 
 <div id="wrap"><div id="stage">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -1055,15 +1095,8 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
 <main class="view" id="home">
   <header class="top">
     <div class="brand">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <g fill="none" stroke="var(--accent)" stroke-width="3">
-          <rect x="22" y="22" width="56" height="56" rx="4"/>
-          <rect x="22" y="22" width="56" height="56" rx="4" transform="rotate(45 50 50)"/>
-          <circle cx="50" cy="50" r="17" stroke-width="2"/>
-        </g>
-        <text x="50" y="57.5" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="var(--text)">&lt;/&gt;</text>
-      </svg>
-      <div><b>أبو دانة</b><small>للبرمجة</small></div><span class="b-tv">TV</span>
+      <svg viewBox="0 0 400 400" aria-hidden="true"><use href="#tvbase"/></svg>
+      <div class="wm"><b>Othio <i>TV</i></b><small>OTHIO</small></div>
     </div>
     <div class="actions" data-row>
       <div class="st-now" id="stNow"><span class="st-pr" id="stP"></span><span class="st-wx" id="stWx"></span><b id="stT"></b></div>
@@ -1242,7 +1275,13 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
     <div class="sec-h"><h2>تطبيقاتك</h2><span>الأكثر استخداماً أولاً</span></div>
     <div class="apps" id="appsRow" data-row></div>
   </section>
+  <footer class="credit"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#othioO"/></svg><span class="cr-wm" dir="ltr">© <span class="cr-y">2026</span> Othio</span><span class="cr-sep">·</span><span>جميع الحقوق محفوظة</span></footer>
 </main>
+<div id="chNum" hidden><small>رقم القناة</small><b id="chNumV"></b><span id="chNumS"></span></div>
+<div id="splash" aria-hidden="true">
+  <div class="sp-in"><svg viewBox="0 0 400 400"><use href="#tvbase"/></svg><div class="sp-wm">Othio <i>TV</i></div></div>
+  <div class="credit sp-cr"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#othioO"/></svg><span class="cr-wm" dir="ltr">© <span class="cr-y">2026</span> Othio</span><span class="cr-sep">·</span><span>جميع الحقوق محفوظة</span></div>
+</div>
 
 <section class="view" id="iptv" hidden>
   <div class="iv-wrap" id="ivWrap">
@@ -1436,28 +1475,28 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
     <section class="set-card">
       <div class="set-h">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
-        <div><b>التشغيل التلقائي</b><span>يفتح «أبو دانة» أول ما يشتغل التلفزيون، ويرجّعك له بعد أي برنامج</span></div>
+        <div><b>التشغيل التلقائي</b><span>يفتح «Othio TV» أول ما يشتغل التلفزيون، ويرجّعك له بعد أي برنامج</span></div>
         <span class="st" id="stAuto"><i></i><span id="stAutoT">غير مفعّل</span></span>
       </div>
       <div class="set-sub" id="autoOff">
         <ol class="set-steps">
           <li>اضغط «تفعيل» وتنفتح صفحة «الظهور فوق التطبيقات الأخرى»</li>
-          <li>اختر «أبو دانة TV» وشغّله</li>
+          <li>اختر «Othio TV» وشغّله</li>
           <li>ارجع بزر الرجوع، وتتغيّر الحالة هنا إلى «مفعّل»</li>
         </ol>
         <div class="row-g"><button class="btn pri" id="sEnable">تفعيل</button><button class="btn" id="sAcc">من «سهولة الاستخدام»</button><button class="btn" id="sAppInfo">معلومات التطبيق</button></div>
-        <p class="set-note">إذا ما انفتحت الصفحة: الإعدادات ← التطبيقات ← الوصول الخاص للتطبيقات (Special app access) ← الظهور فوق التطبيقات الأخرى (Display over other apps) ← أبو دانة TV.</p>
+        <p class="set-note">إذا ما انفتحت الصفحة: الإعدادات ← التطبيقات ← الوصول الخاص للتطبيقات (Special app access) ← الظهور فوق التطبيقات الأخرى (Display over other apps) ← Othio TV.</p>
       </div>
       <div class="set-sub" id="autoOn" hidden>
         <div class="tg-list">
           <button class="tg" id="tgBoot" aria-pressed="true"><span><b>عند تشغيل التلفزيون</b><small>يفتح بعد التشغيل وبعد الخروج من وضع الاستعداد</small></span><i></i></button>
-          <button class="tg" id="tgHome" aria-pressed="true"><span><b>بعد أي برنامج وزر الهوم</b><small>تطلع من يوتيوب أو أي تطبيق، أو تضغط الهوم، ويرجّعك لأبو دانة بدل الواجهة الأصلية</small></span><i></i></button><button class="tg" id="tgInput" aria-pressed="true"><span><b>لما تطفي جهاز HDMI</b><small>تطفي الإكس بوكس أو الرسيفر ويرجع أبو دانة بنفسه</small></span><i></i></button>
+          <button class="tg" id="tgHome" aria-pressed="true"><span><b>بعد أي برنامج وزر الهوم</b><small>تطلع من يوتيوب أو أي تطبيق، أو تضغط الهوم، ويرجّعك لـ Othio TV بدل الواجهة الأصلية</small></span><i></i></button><button class="tg" id="tgInput" aria-pressed="true"><span><b>لما تطفي جهاز HDMI</b><small>تطفي الإكس بوكس أو الرسيفر ويرجع Othio TV بنفسه</small></span><i></i></button>
         </div>
         <div class="set-more" id="autoUsage" hidden>
-          <p class="set-note">عشان يرجّعك بعد يوتيوب وأي برنامج: فعّل لأبو دانة «الوصول إلى بيانات الاستخدام» (Usage access) من نفس صفحة «الوصول الخاص للتطبيقات».</p>
+          <p class="set-note">عشان يرجّعك بعد يوتيوب وأي برنامج: فعّل لـ Othio TV «الوصول إلى بيانات الاستخدام» (Usage access) من نفس صفحة «الوصول الخاص للتطبيقات».</p>
           <div class="row-g"><button class="btn" id="sUsage">فعّل الوصول لبيانات الاستخدام</button></div>
         </div>
-        <p class="set-note" id="autoTcl" hidden>إذا ما فتح أول ما يشتغل التلفزيون: افتح تطبيق <bdi>Safety Guard</bdi>، ثم <bdi>Permission Shield</bdi>، ثم <bdi>Auto Launch Permission</bdi>، وخلّ «أبو دانة TV» مسموح (<bdi>Opened</bdi>).</p>
+        <p class="set-note" id="autoTcl" hidden>إذا ما فتح أول ما يشتغل التلفزيون: افتح تطبيق <bdi>Safety Guard</bdi>، ثم <bdi>Permission Shield</bdi>، ثم <bdi>Auto Launch Permission</bdi>، وخلّ «Othio TV» مسموح (<bdi>Opened</bdi>).</p>
         <div class="row-g"><button class="btn" id="sStock">افتح الواجهة الأصلية</button><button class="btn" id="sDisable">إيقاف التشغيل التلقائي</button></div>
       </div>
     </section>
@@ -1495,8 +1534,8 @@ body.lg .tv-t:focus .tv-a.lq.glass{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.
 
 <div class="ov" id="ovBack" hidden>
   <div class="panel glass bk-p">
-    <div class="rec-top" style="margin:0 0 16px"><h3 class="pt">خلّ أبو دانة يرجع بنفسه</h3><button class="btn" data-close>رجوع</button></div>
-    <p class="bk-t">التلفزيون ما يرجّعك لأبو دانة بعد ما تطلع من <b id="bkWhat"></b> إلا إذا <span id="bkNeed">فعّلت «التشغيل التلقائي»</span>. تفعّله مرة وحدة ويكفي.</p>
+    <div class="rec-top" style="margin:0 0 16px"><h3 class="pt">خلّ Othio TV يرجع بنفسه</h3><button class="btn" data-close>رجوع</button></div>
+    <p class="bk-t">التلفزيون ما يرجّعك لـ Othio TV بعد ما تطلع من <b id="bkWhat"></b> إلا إذا <span id="bkNeed">فعّلت «التشغيل التلقائي»</span>. تفعّله مرة وحدة ويكفي.</p>
     <div class="row-g"><button class="btn pri" id="bkOn">فعّله الحين</button><button class="btn" id="bkGo">افتحه بدون تفعيل</button><button class="btn" id="bkNever">لا تذكرني</button></div>
   </div>
 </div>
@@ -1856,8 +1895,16 @@ function wxClouds(c,kind,sa,warm){
   }
   c.save();c.filter="blur(2.5px)";c.drawImage(off,0,0,W,H);c.restore();
 }
+function wOthio(c){
+  vgrad(c,["#041618","#07302f","#0b4643","#0f5a54"]);
+  glow(c,W*.8,H*.16,430,"rgba(86,216,198,.34)");
+  glow(c,W*.1,H*.88,470,"rgba(126,232,214,.2)");
+  glow(c,W*.48,H*1.08,560,"rgba(31,174,159,.38)");
+  const r=rng(31);for(let i=0;i<16;i++){const x=r()*W,y=r()*H,rad=16+r()*74;c.fillStyle=`rgba(190,255,240,${(.02+r()*.045).toFixed(3)})`;c.beginPath();c.arc(x,y,rad,0,Math.PI*2);c.fill()}
+  stars(c,.4,.62,90,11);
+}
 const WALLS=[
-  {id:"sky",name:"الطقس",acc:"#f6c76e",draw:liveSky},
+  {id:"sky",name:"الطقس",acc:"#56d8c6",draw:liveSky},
   {id:"dusk",name:"جبال الغسق",acc:"#f7b6cf",draw:wDusk},
   {id:"desert",name:"فجر الصحراء",acc:"#ffc98a",draw:wDesert},
   {id:"sea",name:"بحر القمر",acc:"#bcd7ff",draw:wSea},
@@ -1872,9 +1919,10 @@ const WALLS=[
   {id:"raml",name:"رمل",acc:"#ffd08f",draw:c=>{vgrad(c,["#39162b","#9c5a57","#f0ac67"]);sunDisc(c,300,330,true);dunes(c)}},
   {id:"kiswa",name:"كسوة",acc:"#e3bd72",draw:c=>{vgrad(c,["#08090a","#121210","#1d1a13"]);glow(c,W*.25,H*.1,520,"rgba(227,189,114,.12)");pattern8(c,"rgba(227,189,114,.07)")}},
   {id:"zumurrud",name:"زمرّد",acc:"#ecd08a",draw:c=>{vgrad(c,["#03120c","#072a1d","#0b3a28"]);glow(c,480,560,620,"rgba(236,208,138,.18)");pattern8(c,"rgba(236,208,138,.055)")}},
+  {id:"othio",name:"فيروز Othio",acc:"#56d8c6",draw:wOthio},
   {id:"annabi",name:"عنّابي",acc:"#f6b8a0",draw:c=>{vgrad(c,["#13070b","#33101c","#5c1a2e"]);glow(c,820,110,480,"rgba(246,184,160,.2)");glow(c,120,520,420,"rgba(120,40,90,.3)")}}
 ];
-const ACC0="#f6c76e";
+const ACC0="#56d8c6";
 /* glass: one blurred copy of the wallpaper, positioned under every panel */
 const blurCv=document.createElement("canvas");blurCv.width=480;blurCv.height=270;
 function makeBlur(src){try{const c=blurCv.getContext("2d");c.save();c.filter="blur(9px) saturate(1.35)";c.drawImage(src,-30,-17,540,304);c.restore();
@@ -1887,7 +1935,7 @@ let wallSel=store.get("abudana_wall")||(()=>{const o=store.get("abudana_skin2");
 if(store.get("abudana_wxtheme")!=="1"){store.set("abudana_wxtheme","1");if(wallSel!=="w:sky"){wallSel="w:sky";store.set("abudana_wall","w:sky")}}
 const wallById=id=>WALLS.find(w=>w.id===id)||WALLS[0];
 function drawWallTo(cv,w){const c=cv.getContext("2d");c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.clearRect(0,0,W,H);try{w.draw(c)}catch(e){}c.setTransform(1,0,0,1,0,0)}
-function setAccent(hex){const s=document.documentElement.style;s.setProperty("--accent",hex);s.setProperty("--accent-ink","#15110a")}
+function setAccent(hex){const s=document.documentElement.style;s.setProperty("--accent",hex);s.setProperty("--accent-ink","#04282a")}
 function hsl2hex(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
 function accentFrom(img){try{const cv=document.createElement("canvas");cv.width=48;cv.height=27;const c=cv.getContext("2d");c.drawImage(img,0,0,48,27);const d=c.getImageData(0,0,48,27).data;
   let ax=0,ay=0,ws=0;
@@ -2369,7 +2417,7 @@ var wxNow={code:null,day:1,temp:null,cloud:null,vis:null,hum:null,wind:null,dust
 var wxForce=null,wxForceT=0,wxPvT=0,wxFxKind,wxFlT=0;
 var WXFX=store.get("abudana_wxfx")!=="0";       // rain and snow falling, the storm flash
 const WX_NAME={clear:"صحو",part:"غيوم خفيفة",cloud:"غائم",fog:"ضباب",dust:"غبار",sandstorm:"عاصفة غبار",rain:"مطر",storm:"رعد ومطر",snow:"ثلج",hot:"حر شديد"};
-const WX_ACC={clear:"#f6c76e",part:"#f4cd88",cloud:"#e6d7b6",fog:"#ebe3cf",dust:"#ffc078",sandstorm:"#ffb066",rain:"#a3d3ff",storm:"#95c3ff",snow:"#d6edff",hot:"#ffaa5c"};
+const WX_ACC={clear:"#56d8c6",part:"#62dccb",cloud:"#8fdccf",fog:"#a9e3d9",dust:"#4fd1bf",sandstorm:"#45c7b6",rain:"#7ee8d6",storm:"#6fd9e0",snow:"#bff3ea",hot:"#3fcfb9"};
 /* the weather now in one word (a preview from the settings wins for its half minute, unless real is asked) */
 function wxKind(real){
   if(!real&&wxForce&&Date.now()<wxForceT)return wxForce;
@@ -2686,7 +2734,7 @@ function appTile(a){
 }
 function loadApps(){
   const row=$("#appsRow");
-  if(!(isApp&&window.Android.getApps)){row.innerHTML='<div class="note">تطبيقات التلفزيون تظهر هنا داخل تطبيق أبو دانة على الشاشة.</div>';return}
+  if(!(isApp&&window.Android.getApps)){row.innerHTML='<div class="note">تطبيقات التلفزيون تظهر هنا داخل تطبيق Othio TV على الشاشة.</div>';return}
   const keep=document.activeElement&&row.contains(document.activeElement)?document.activeElement.dataset.pkg||"__more":null;
   try{apps=JSON.parse(window.Android.getApps())}catch(e){apps=[]}
   apps.sort((a,b)=>(usage[b.pkg]||0)-(usage[a.pkg]||0)||a.label.localeCompare(b.label,"ar"));
@@ -2990,6 +3038,7 @@ function navigate(dir){
   homeNav(dir);
 }
 function goBack(){
+  if(!$("#chNum").hidden){clearTimeout(chT);$("#chNum").hidden=true;chBuf="";return true}
   if(glOn){hideGl();return true}
   if(ambOn){hideAmbient();return true}
   if(layers.length){const top=layers[layers.length-1].el;if(top.onBack&&top.onBack())return true;if(top.id==="ovAdhan")clearInterval(adTimer);closeOv();return true}
@@ -3006,6 +3055,7 @@ document.addEventListener("keydown",e=>{
   if(glOn&&glGo&&k==="Enter"){e.preventDefault();const f=glGo;hideGl();hideAmbient();f();return}
   if(ambOn&&!/^(?:Audio|Volume)/.test(k)){e.preventDefault();hideAmbient();return}
   {const top=layers[layers.length-1];if(top&&top.el.onKey&&top.el.onKey(k)){e.preventDefault();return}}
+  if(!inInput&&/^[0-9]$/.test(k)&&!layers.length&&($("#iptv").hidden||$("#ivSeries").hidden&&$("#ivLogin").hidden)){e.preventDefault();chDigit(k);return}
   const d={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[k];
   if(d){if(inInput&&(d==="left"||d==="right")&&ae.value)return;e.preventDefault();navigate(d);return}
   if(k==="Enter"&&ae&&ae.classList&&(ae.classList.contains("it")||ae.classList.contains("ph"))){
@@ -3949,8 +3999,36 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){wake();ti
 window.abuDanaAppsChanged=loadApps;
 let gsT=0;$("#home").addEventListener("scroll",()=>{if(!gsT)gsT=requestAnimationFrame(()=>{gsT=0;glassSync($("#home"))})},{passive:true});
 
+/* ---------- Othio: a live channel by its number from the remote's digits ---------- */
+let chBuf="",chT=null;
+function chShow(v,t){$("#chNumV").textContent=v;$("#chNumS").textContent=t||"";$("#chNum").hidden=false}
+function chHide(ms){clearTimeout(chT);chT=setTimeout(()=>{$("#chNum").hidden=true;chBuf=""},ms)}
+function chDigit(d){
+  if(!XT){toast("سجّل اشتراكك أول، وبعدها تقدر تفتح القنوات بالرقم");return}
+  if(chBuf.length>=5)chBuf="";chBuf+=d;chShow(AR(+chBuf));
+  clearTimeout(chT);chT=setTimeout(chGo,1600);
+}
+async function chGo(){
+  const n=+chBuf;if(!n){chHide(0);return}
+  let list=null;
+  if(!$("#iptv").hidden&&curSec==="live"&&items.some(x=>+x.num===n))list=items.filter(x=>x.sec==="live");
+  else{
+    if(!allBy.live)chShow(AR(n),"جاري البحث…");
+    let all;try{all=await iptvLive()}catch(e){chShow(AR(n),"تعذّر جلب القنوات");chHide(1800);return}
+    all=all.filter(x=>+x.num>0).sort((a,b)=>a.num-b.num);const i=all.findIndex(x=>+x.num===n);
+    if(i>=0)list=all.slice(Math.max(0,i-50),i+51);
+  }
+  const it=list&&list.find(x=>+x.num===n);
+  if(!it){chShow(AR(n),"ما فيه قناة بهذا الرقم");chHide(1800);return}
+  chShow(AR(n),it.name);chHide(1200);playList(list,list.indexOf(it),true);
+}
+
 /* ---------- start ---------- */
 if(isApp)enableSound();
+$$(".cr-y").forEach(e=>e.textContent=String(new Date().getFullYear()));
+function hideSplash(){const sp=$("#splash");if(!sp||sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>{sp.hidden=true},650)}
+setTimeout(hideSplash,1500);document.addEventListener("keydown",hideSplash,{once:true});
+$("#appsRow").addEventListener("focusin",()=>{const h=$("#home");h.scrollTop=h.scrollHeight});
 tick(true);loadPhotos();applyWall(wallSel,false);renderHomeCards();renderRecent();loadWeather();renderNet();glassSync();
 try{document.fonts.ready.then(()=>glassSync())}catch(e){}
 setTimeout(loadApps,250);detectLocation();setTimeout(refreshRecipes,2500);setTimeout(spTick,1200);setInterval(refreshRecipes,3600e3);
