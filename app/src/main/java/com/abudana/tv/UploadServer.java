@@ -640,49 +640,50 @@ final class UploadServer {
     private static final String PAGE = """
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#0b0f1c">
-<title>ريموت أبو دانة TV</title>
+<meta name="theme-color" content="#06201f">
+<title>ريموت Othio TV</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#0b0f1c;color:#f8f4ea;min-height:100vh;padding:18px 16px 36px}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#06201f;color:#f2fbf9;min-height:100vh;padding:18px 16px 36px}
 .c{max-width:460px;margin:0 auto}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.b{font-size:16px;color:#f6c76e;font-weight:700}
+.b{font-size:16px;color:#56d8c6;font-weight:700}
 .tabs{display:flex;gap:4px;background:#121829;border-radius:14px;padding:4px}
-.tabs button{border:0;background:none;color:#b9b4a8;font:inherit;font-size:15px;padding:9px 14px;border-radius:10px}
-.tabs button.on{background:#f6c76e;color:#1b1406;font-weight:700}
-.pad{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:22px auto 24px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#1f2843,#121829);box-shadow:inset 0 0 0 1px #2a3350,0 18px 40px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.pad button{position:absolute;width:33%;height:33%;border:0;border-radius:50%;background:none;color:#f8f4ea;font-size:28px;display:grid;place-items:center}
+.tabs button{border:0;background:none;color:#a9c9c3;font:inherit;font-size:15px;padding:9px 14px;border-radius:10px}
+.tabs button.on{background:#56d8c6;color:#04282a;font-weight:700}
+.pad{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:22px auto 24px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#1f2843,#121829);box-shadow:inset 0 0 0 1px #1f5d57,0 18px 40px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pad button{position:absolute;width:33%;height:33%;border:0;border-radius:50%;background:none;color:#f2fbf9;font-size:28px;display:grid;place-items:center}
 .pad button:active{background:rgba(246,199,110,.2)}
 .pad .u{top:1%;left:33.5%}.pad .d{bottom:1%;left:33.5%}.pad .l{left:1%;top:33.5%}.pad .r{right:1%;top:33.5%}
-.pad .ok{top:33.5%;left:33.5%;background:#f6c76e;color:#1b1406;font-size:20px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.pad .ok{top:33.5%;left:33.5%;background:#56d8c6;color:#04282a;font-size:20px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .pad .ok:active{background:#ffd98f}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;user-select:none;-webkit-user-select:none}
-.row button{border:0;border-radius:16px;background:#1b2236;color:#f8f4ea;font:inherit;font-size:16px;padding:16px 4px;touch-action:manipulation}
-.row button:active{background:#2a3350}
+.row button{border:0;border-radius:16px;background:#0b302e;color:#f2fbf9;font:inherit;font-size:16px;padding:16px 4px;touch-action:manipulation}
+.row button:active{background:#1f5d57}
 .say{display:flex;gap:8px;margin-top:22px}
-.say input{flex:1;min-width:0;border:1px solid #2a3350;border-radius:14px;background:#121829;color:#f8f4ea;font:inherit;font-size:17px;padding:14px}
-.say button{border:0;border-radius:14px;background:#f6c76e;color:#1b1406;font:inherit;font-size:16px;font-weight:700;padding:0 18px}
+.say input{flex:1;min-width:0;border:1px solid #1f5d57;border-radius:14px;background:#121829;color:#f2fbf9;font:inherit;font-size:17px;padding:14px}
+.say button{border:0;border-radius:14px;background:#56d8c6;color:#04282a;font:inherit;font-size:16px;font-weight:700;padding:0 18px}
 .tip{color:#8f8a80;font-size:13.5px;margin-top:8px;line-height:1.7}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ex button{border:1px solid #2a3350;background:none;color:#d8d2c4;border-radius:99px;padding:8px 12px;font:inherit;font-size:14px}
+.ex button{border:1px solid #1f5d57;background:none;color:#cfe9e4;border-radius:99px;padding:8px 12px;font:inherit;font-size:14px}
 h1{font-size:26px;margin:14px 0 6px}
-p{color:#b9b4a8;margin:0 0 18px;line-height:1.6}
-.pick{display:block;text-align:center;border-radius:20px;padding:22px;background:#f6c76e;color:#1b1406;font-size:20px;font-weight:700;cursor:pointer}
+p{color:#a9c9c3;margin:0 0 18px;line-height:1.6}
+.pick{display:block;text-align:center;border-radius:20px;padding:22px;background:#56d8c6;color:#04282a;font-size:20px;font-weight:700;cursor:pointer}
 .it{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:16px;background:#121829}
 .it img,.it video{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#000;flex:none}
 .it .m{flex:1;min-width:0}
 .it .n{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:6px;border-radius:6px;background:#2a3146;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:#f6c76e;transition:width .2s}
-.it .s{font-size:14px;color:#b9b4a8;margin-top:6px}
+.bar{height:6px;border-radius:6px;background:#16403c;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#56d8c6;transition:width .2s}
+.it .s{font-size:14px;color:#a9c9c3;margin-top:6px}
 .ok2 .s{color:#4fd18b}.err .s{color:#ff9a8f}.err .bar i{background:#ff9a8f}
-h2{font-size:17px;color:#b9b4a8;font-weight:500;margin:26px 0 10px}
-.wl{display:block;padding:16px;border:2px dashed #3a4256;border-radius:16px;text-align:center;cursor:pointer;color:#d8d2c4}
+h2{font-size:17px;color:#a9c9c3;font-weight:500;margin:26px 0 10px}
+.wl{display:block;padding:16px;border:2px dashed #2f7f77;border-radius:16px;text-align:center;cursor:pointer;color:#cfe9e4}
 #ws{margin-top:10px;font-size:15px;min-height:1.4em}
+.cr{margin-top:30px;text-align:center;font-size:13px;color:#7fa9a2}
 </style></head><body><div class="c">
-<div class="hd"><div class="b">أبو دانة TV</div><div class="tabs"><button data-t="rc" class="on">ريموت</button><button data-t="sh">صور وفيديو</button></div></div>
+<div class="hd"><div class="b">Othio TV</div><div class="tabs"><button data-t="rc" class="on">ريموت</button><button data-t="sh">صور وفيديو</button></div></div>
 <section id="rc">
 <div class="pad"><button class="u" data-k="up" aria-label="فوق">▲</button><button class="l" data-k="left" aria-label="يسار">◀</button><button class="ok" data-k="ok">OK</button><button class="r" data-k="right" aria-label="يمين">▶</button><button class="d" data-k="down" aria-label="تحت">▼</button></div>
 <div class="row"><button data-k="back">رجوع</button><button data-k="home">الرئيسية</button><button data-k="playpause">تشغيل / إيقاف</button></div>
@@ -700,6 +701,7 @@ h2{font-size:17px;color:#b9b4a8;font-weight:500;margin:26px 0 10px}
 <label class="wl">اختر صورة تصير خلفية الشاشة<input id="w" type="file" accept="image/*" hidden></label>
 <div id="ws"></div>
 </section>
+<div class="cr"><span dir="ltr">© Othio</span> · جميع الحقوق محفوظة</div>
 </div>
 <script>
 var base=location.pathname;while(base.length>1&&base.charAt(base.length-1)==='/')base=base.slice(0,-1);

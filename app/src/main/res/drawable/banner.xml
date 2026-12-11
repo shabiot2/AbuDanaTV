@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Othio TV banner for the Android TV home row -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="320dp" android:height="180dp"
     android:viewportWidth="320" android:viewportHeight="180">
-    <path android:fillColor="#0D1311" android:pathData="M0,0h320v180h-320z"/>
-    <path android:strokeColor="#CFA95E" android:strokeWidth="4" android:fillColor="#00000000"
-        android:pathData="M125,55h70v70h-70z"/>
-    <path android:strokeColor="#CFA95E" android:strokeWidth="4" android:fillColor="#00000000"
-        android:pathData="M160,40.5L209.5,90L160,139.5L110.5,90z"/>
-    <path android:strokeColor="#ECD29A" android:strokeWidth="4" android:fillColor="#00000000"
-        android:pathData="M153,80L143,90L153,100M167,80L177,90L167,100"/>
+    <path android:fillColor="#1FAE9F" android:pathData="M0,0h320v180h-320z"/>
+    <path android:fillColor="#5FE0CC" android:fillAlpha="0.5" android:pathData="M320,0L320,180L40,180Z"/>
+    <path android:fillColor="#5FE0CC" android:fillAlpha="0.3" android:pathData="M320,60L320,180L160,180Z"/>
+    <group android:translateX="88" android:translateY="18" android:scaleX="0.36" android:scaleY="0.36">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="22" android:fillColor="#00000000"
+            android:pathData="M122,96H278A44,44 0 0 1 322,140V222A44,44 0 0 1 278,266H122A44,44 0 0 1 78,222V140A44,44 0 0 1 122,96Z"/>
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="22" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M160,312H240"/>
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="16" android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M164,196Q200,228 236,196"/>
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M250,128L255,145L272,150L255,155L250,172L245,155L228,150L245,145Z"/>
+    </group>
 </vector>
