@@ -1266,9 +1266,11 @@ body.cn .wz-lv b{font-size:46px}
 :is(#appsRow,#allApps) .app-t.ic::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.2),transparent 62%);pointer-events:none}
 .app-t .ap-ic{position:relative;width:84px;height:84px;margin-bottom:30px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.42))}
 .app-t .ap-ic img{width:100%;height:100%;object-fit:contain}
+.app-t .ap-ic.w img{border-radius:22%}
 .app-t .ap-in{position:relative;font-family:var(--disp);font-size:46px;font-weight:600;margin-bottom:30px}
 /* the assistant */
-#ovAi{background:radial-gradient(70% 70% at 85% 0%,#0d4a44 0%,#06201f 45%,#031012 100%)}
+#ovAi{background:#071a1b}
+body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is not drawn */
 .ai-hd{display:flex;align-items:center;gap:22px}
 .ai-av{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#56d8c6,#0b4a44);box-shadow:0 0 0 6px rgba(86,216,198,.14)}
 .ai-av svg{width:58px;height:58px;color:#fff}
@@ -1282,11 +1284,7 @@ body.cn .wz-lv b{font-size:46px}
 .ai-m.err{border-color:rgba(255,170,120,.55);color:#ffd9c4}
 .ai-m p{margin:0}.ai-m p+p,.ai-m p+ul,.ai-m ul+p{margin-top:12px}
 .ai-m ul{margin:0;padding-inline-start:34px}
-.ai-m.dots{display:flex;gap:10px;padding:26px 30px}
-.ai-m.dots i{width:14px;height:14px;border-radius:50%;background:var(--accent);animation:aiDot 1.1s ease-in-out infinite}
-.ai-m.dots i:nth-child(2){animation-delay:.18s}.ai-m.dots i:nth-child(3){animation-delay:.36s}
-@keyframes aiDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.ai-m.dots i{animation:none;opacity:.7}}
+.ai-m.dots{color:var(--accent)}
 .ai-hi{margin:auto;display:grid;gap:14px;text-align:center;max-width:1100px}
 .ai-hi b{font-family:var(--disp);font-size:46px;font-weight:600}
 .ai-hi span{font-size:28px;color:var(--muted)}
@@ -1296,14 +1294,14 @@ body.cn .wz-lv b{font-size:46px}
 .ai-bar input{flex:1;min-width:0;font:inherit;font-size:28px;color:inherit;padding:18px 26px;border-radius:var(--r-md);background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);outline:none}
 .ai-bar input:focus{border-color:var(--accent);background:rgba(255,255,255,.12)}
 .ai-bar .btn svg{width:28px;height:28px}
-.ai-set{position:absolute;top:212px;bottom:52px;right:240px;left:240px;padding:34px 44px;border-radius:var(--r-lg);display:flex;flex-direction:column;gap:18px;overflow-y:auto;z-index:4}
+.ai-set{position:absolute;top:212px;bottom:52px;right:240px;left:240px;padding:34px 44px;border-radius:var(--r-lg);background:#0d2426;border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:18px;overflow-y:auto;z-index:4}
 .ai-set h4{margin:0;font-size:36px;font-weight:600}
 .ai-set>p{margin:0;font-size:22px;color:var(--muted)}
 .ai-pvs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.ai-pv{all:unset;cursor:pointer;box-sizing:border-box;padding:18px 20px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1);display:grid;gap:6px;align-content:start;transition:transform .16s ease-out}
+.ai-pv{all:unset;cursor:pointer;box-sizing:border-box;padding:18px 20px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.1);display:grid;gap:6px;align-content:start}
 .ai-pv b{font-size:28px}.ai-pv small{font-size:22px;color:var(--faint);line-height:1.4}
 .ai-pv[aria-pressed="true"]{border-color:var(--accent);background:rgba(86,216,198,.14)}
-.ai-pv:focus{outline:none;box-shadow:0 0 0 4px var(--accent);transform:scale(1.03)}
+.ai-pv:focus{outline:none;box-shadow:0 0 0 4px var(--accent)}
 .ai-row{display:flex;gap:14px;align-items:center}
 .ai-row label{flex:none;width:190px;font-size:22px;color:var(--muted)}
 .ai-row input{flex:1;min-width:0;font:inherit;font-size:28px;color:inherit;padding:14px 22px;border-radius:var(--r-sm);background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);outline:none}
@@ -1892,7 +1890,7 @@ body.cn .wz-lv b{font-size:46px}
     <div class="ai-chips" id="aiChips"></div>
     <form class="ai-bar" id="aiForm" autocomplete="off"><button class="btn" type="button" id="aiMic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>تكلّم</span></button><input id="aiIn" type="text" enterkeyhint="send" placeholder="اكتب سؤالك هنا… أو اضغط «تكلّم»" autocomplete="off" spellcheck="false"><button class="btn pri" type="submit" id="aiGo">أرسل</button></form>
   </div>
-  <div class="ai-set glass" id="aiSet" hidden>
+  <div class="ai-set" id="aiSet" hidden>
     <h4>مصدر الذكاء</h4>
     <div class="ai-pvs" id="aiPvs"></div>
     <p>المفاتيح تنحفظ على التلفزيون فقط. أسهل طريقة: انسخ المفتاح في جوالك والصقه في صفحة الريموت («من جوالك»)، وينحفظ لحاله.</p>
@@ -3045,7 +3043,7 @@ function openOv(el,sel){/* a panel opened from another panel always lands on top
   const top=layers.reduce((m,l)=>Math.max(m,parseInt(getComputedStyle(l.el).zIndex)||30),0);
   layers.push({el,prev:document.activeElement});el.style.zIndex="";el.hidden=false;
   const own=parseInt(getComputedStyle(el).zIndex)||30;if(top>=own)el.style.zIndex=String(top+1);glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0]);syncTicker()}
-function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
+function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovAi")document.body.classList.remove("ai-on");if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
 function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else if(document.body.classList.contains("cn")){setShelf("haram");focusEl($("#cnWatch"))}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
@@ -3138,7 +3136,7 @@ let apps=[],usage=jget("abudana_usage",{});
 function appTile(a){
   const b=document.createElement("button");b.className="app-t";b.dataset.pkg=a.pkg;
   if(a.bu)b.innerHTML=`<img alt="" src="${a.bu}"><span class="lbl"></span>`;
-  else if(a.iu){b.classList.add("ic");b.style.setProperty("--c1",a.c1||"#34505a");b.style.setProperty("--c2",a.c2||"#0d1719");b.innerHTML=`<span class="ap-ic"><img alt="" src="${a.iu}"></span><span class="lbl"></span>`}
+  else if(a.iu){b.classList.add("ic");b.style.setProperty("--c1",a.c1||"#34505a");b.style.setProperty("--c2",a.c2||"#0d1719");b.innerHTML=`<span class="ap-ic${a.web?" w":""}"><img alt="" src="${a.iu}"></span><span class="lbl"></span>`}
   else if(a.icon)b.innerHTML=`<img class="${a.banner?"":"ico"}" alt="" src="data:image/png;base64,${a.icon}"><span class="lbl"></span>`;
   else{b.classList.add("ic");b.style.setProperty("--c1","#34505a");b.style.setProperty("--c2","#0d1719");b.innerHTML=`<span class="ap-in"></span><span class="lbl"></span>`;b.querySelector(".ap-in").textContent=String(a.label||"؟").trim().charAt(0)}
   b.querySelector(".lbl").textContent=a.label;
@@ -3154,6 +3152,9 @@ function loadApps(){
   row.innerHTML="";apps.slice(0,14).forEach(a=>row.appendChild(appTile(a)));
   const m=document.createElement("button");m.className="app-t more";m.dataset.pkg="__more";m.textContent="كل التطبيقات";m.onclick=openAllApps;row.appendChild(m);
   if(keep){const t=row.querySelector(`[data-pkg="${CSS.escape(keep)}"]`);focusEl(t||row.querySelector("button"))}
+  if(!$("#ovApps").hidden){const g=$("#allApps"),k=document.activeElement&&g.contains(document.activeElement)?document.activeElement.dataset.pkg:null;
+    g.innerHTML="";[...apps].sort((a,b)=>a.label.localeCompare(b.label,"ar")).forEach(a=>g.appendChild(appTile(a)));
+    if(k){const t=g.querySelector(`[data-pkg="${CSS.escape(k)}"]`);focusEl(t||g.querySelector("button"))}}
 }
 function openAllApps(){const g=$("#allApps");g.innerHTML="";[...apps].sort((a,b)=>a.label.localeCompare(b.label,"ar")).forEach(a=>g.appendChild(appTile(a)));openOv($("#ovApps"))}
 
@@ -4196,7 +4197,7 @@ function runCommand(raw){
 /* from the phone: into the focused box (the IPTV search, the login), else as a request */
 function sayText(t){
   t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();
-  for(const p of["gemini","claude","openai"])if(AI_P[p].rx.test(t)){AIC.k[p]=t;AIC.p=p;aiSave();A("front");toast(`حفظت مفتاح ${AI_P[p].n} ✓ · ${aiName()} جاهز`);if(aiOpen()){if(!$("#aiSet").hidden)aiCfgFill();else openAi()}return}
+  for(const p of["gemini","openai"])if(AI_P[p].rx.test(t)){AIC.k[p]=t;AIC.p=p;aiSave();A("front");toast(`حفظت مفتاح ${AI_P[p].n} ✓ · ${aiName()} جاهز`);if(aiOpen()){if(!$("#aiSet").hidden)aiCfgFill();else openAi()}return}
   if(/username=/i.test(t)&&/password=/i.test(t)){const r=parseServer(t);if(r&&r.fromLink){A("front");xtLoginWith(r);return}}
   {const mc=/(?:^|[^0-9a-f])((?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2})(?![0-9a-f])/i.exec(t),u=/(https?:\/\/\S+)/i.exec(t);
    if(mc&&u){A("front");iptvFromPhone({w:"mac",s:u[1],mac:mc[1]});return}
@@ -4850,18 +4851,17 @@ const jparse=t=>{try{return JSON.parse(t)}catch(e){return null}};
 /* ===== the assistant ===== */
 var AI_P={
   free:{n:"مجاني",d:"يشتغل بدون مفتاح، وأحياناً يكون بطيء"},
-  gemini:{n:"Gemini",d:"من Google، ويبحث في جوجل لحظياً. مفتاحه مجاني من aistudio.google.com",m:"gemini-flash-latest",rx:/^AIza[\w-]{30,}$/},
-  claude:{n:"Claude",d:"من Anthropic. المفتاح من console.anthropic.com",m:"claude-sonnet-5-5",rx:/^sk-ant-[\w-]{20,}$/},
+  gemini:{n:"Gemini",d:"من Google، سريع وخفيف ويبحث في جوجل لحظياً. مفتاحه مجاني من aistudio.google.com",m:"gemini-flash-lite-latest",rx:/^AIza[\w-]{30,}$/},
   openai:{n:"ChatGPT",d:"من OpenAI. المفتاح من platform.openai.com",m:"gpt-5-mini",rx:/^sk-(?!ant-)[\w-]{20,}$/}
 };
 var AIC=jget("abudana_ai",{});if(!AIC||typeof AIC!=="object")AIC={};
 if(!AI_P[AIC.p])AIC.p="free";if(!AIC.k||typeof AIC.k!=="object")AIC.k={};if(!AIC.m||typeof AIC.m!=="object")AIC.m={};
 var aiLog=jget("abudana_ai_log",[]);if(!Array.isArray(aiLog))aiLog=[];
-aiLog=aiLog.filter(x=>x&&(x.r==="u"||x.r==="a")&&typeof x.t==="string").slice(-20);
+aiLog=aiLog.filter(x=>x&&(x.r==="u"||x.r==="a")&&typeof x.t==="string").slice(-12);
 var aiBusy=false,aiSeq=0,aiActing=false;
 function aiSave(){store.set("abudana_ai",JSON.stringify(AIC))}
 function aiName(){return String(AIC.name||"").trim().slice(0,16)||"سند"}
-function aiPersist(){store.set("abudana_ai_log",JSON.stringify(aiLog.filter(x=>!x.err).slice(-20)))}
+function aiPersist(){store.set("abudana_ai_log",JSON.stringify(aiLog.filter(x=>!x.err).slice(-12)))}
 function aiOpen(){return!$("#ovAi").hidden}
 function aiTop(){const t=layers[layers.length-1];return!!t&&t.el.id==="ovAi"&&$("#aiSet").hidden}
 
@@ -4875,15 +4875,15 @@ function aiContext(){
   T(()=>{const n=nextPrayerAt(Date.now());return n&&n.n?`الصلاة الجاية: ${n.n} الساعة ${fmtT(n.t)}`:""});
   T(()=>wxNow&&wxNow.temp!=null?`الطقس الآن: ${Math.round(wxNow.temp)}° ${txtOf("#wxD")}`.trim():"");
   T(()=>{const D=wxDays0();return D?`العظمى اليوم ${Math.round(D[0])}° والصغرى ${Math.round(D[1])}°`:""});
-  T(()=>{const M=(sp.days[0]&&sp.days[0].list)||[];return M.length?"مباريات اليوم: "+M.slice(0,16).map(m=>`${m.home.ar} × ${m.away.ar} (${arD(m.comp)}) ${played(m)?`${m.home.score||0}-${m.away.score||0} `:""}${mState(m)[0]}${m.ch?" على "+arD(m.ch):""}`).join("؛ "):""});
-  T(()=>{const M=((sp.days[-1]&&sp.days[-1].list)||[]).filter(played);return M.length?"نتائج أمس: "+M.slice(0,12).map(m=>`${m.home.ar} ${m.home.score||0}-${m.away.score||0} ${m.away.ar}`).join("؛ "):""});
+  T(()=>{const M=(sp.days[0]&&sp.days[0].list)||[];return M.length?"مباريات اليوم: "+M.slice(0,10).map(m=>`${m.home.ar} × ${m.away.ar} (${arD(m.comp)}) ${played(m)?`${m.home.score||0}-${m.away.score||0} `:""}${mState(m)[0]}${m.ch?" على "+arD(m.ch):""}`).join("؛ "):""});
+  T(()=>{const M=((sp.days[-1]&&sp.days[-1].list)||[]).filter(played);return M.length?"نتائج أمس: "+M.slice(0,8).map(m=>`${m.home.ar} ${m.home.score||0}-${m.away.score||0} ${m.away.ar}`).join("؛ "):""});
   T(()=>"طبخات اليوم في التطبيق: "+[["b","الفطور"],["l","الغداء"],["d","العشاء"]].map(([k,n])=>n+": "+dishName(todays(k))).join("، "));
-  T(()=>apps.length?"التطبيقات المثبتة على التلفزيون: "+apps.slice(0,40).map(a=>a.label).join("، "):"");
+  T(()=>apps.length?"التطبيقات المثبتة على التلفزيون: "+apps.slice(0,20).map(a=>a.label).join("، "):"");
   T(()=>XT?"عنده اشتراك IPTV مفعّل (قنوات وأفلام ومسلسلات)":"ما سجّل اشتراك IPTV");
   return L.join("\n");
 }
 function aiSystem(){
-  return `أنت «${aiName()}»، المساعد الذكي في تطبيق Othio TV على تلفزيون عائلة سعودية. تكلّم باللهجة السعودية البيضاء بأسلوب ودود ومحترم، وجاوب باختصار يناسب شاشة التلفزيون (من سطرين إلى ستة أسطر، وأطول فقط إذا طُلب منك)، بدون جداول. احترم الدين والعادات ولا تقترح محتوى غير لائق للعائلة. إذا ما تعرف شي قل ما أعرف بدل التخمين.
+  return `أنت «${aiName()}»، المساعد الذكي في تطبيق Othio TV على تلفزيون عائلة سعودية. تكلّم باللهجة السعودية البيضاء بأسلوب ودود ومحترم، وجاوب باختصار يناسب شاشة التلفزيون (من سطرين إلى ستة أسطر، وأطول فقط إذا طُلب منك)، بدون جداول. احترم الدين والعادات ولا تقترح محتوى غير لائق للعائلة. إذا ما تعرف شي قل ما أعرف بدل التخمين. لا تذكر اسم أي شركة أو نموذج ذكاء اصطناعي، أنت «${aiName()}» فقط.
 معلومات حيّة من التطبيق (استخدمها إذا احتجتها):
 ${aiContext()}
 تقدر تشغّل أشياء في التطبيق: إذا طلب المستخدم تشغيل أو فتح شي (قناة، الحرم، المباريات، ملخص مباراة، الطقس، التقويم، إذاعة القرآن، تطبيق مثبت، موقع في المتصفح، طبخة اليوم) أضف في آخر ردك سطراً واحداً بهذا الشكل: [[أمر: نص الأمر]] مثل [[أمر: شغّل SSC 1]] أو [[أمر: افتح يوتيوب]] أو [[أمر: ملخص مباراة الهلال]] أو [[أمر: افتح موقع sabq.org]] أو [[أمر: إذاعة العفاسي]]. لا تكتب أمر إلا إذا طلبه المستخدم.`;
@@ -4896,22 +4896,19 @@ async function aiCall(msgs){
   const ok=(r,t)=>r.code===200&&t&&String(t).trim()?String(t).trim():null;
   if(P!=="free"&&!key)throw new Error("nokey");
   if(P==="gemini"){
-    const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-    const base={systemInstruction:{parts:[{text:sys}]},contents:msgs.map(x=>({role:x.r==="u"?"user":"model",parts:[{text:x.t}]})),generationConfig:{temperature:.7,maxOutputTokens:1500}};
-    for(const search of[true,false]){ // with Google search first; a model without it is asked again plainly
-      const r=await httpReq("POST",url,{"Content-Type":"application/json","x-goog-api-key":key},JSON.stringify(search?Object.assign({tools:[{google_search:{}}]},base):base)),j=jparse(r.body);
+    const base={systemInstruction:{parts:[{text:sys}]},contents:msgs.map(x=>({role:x.r==="u"?"user":"model",parts:[{text:x.t}]})),generationConfig:{temperature:.7,maxOutputTokens:700}};
+    // the light model first; if Google retires a name, the next one answers
+    const models=AIC.m.gemini?[model]:[model,"gemini-flash-latest","gemini-2.5-flash-lite"];
+    for(const mdl of models)for(const search of[true,false]){ // with Google search first; a model without it is asked again plainly
+      const r=await httpReq("POST",`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`,{"Content-Type":"application/json","x-goog-api-key":key},JSON.stringify(search?Object.assign({tools:[{google_search:{}}]},base):base),45000),j=jparse(r.body);
       const t=ok(r,j&&((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join(""));if(t)return t;
-      if(search&&r.code===400)continue;throw fail(r,j);
+      if(search&&r.code===400)continue;if(r.code===404&&mdl!==models[models.length-1])break;throw fail(r,j);
     }
   }
-  if(P==="claude"){
-    const r=await httpReq("POST","https://api.anthropic.com/v1/messages",{"Content-Type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01"},JSON.stringify({model,max_tokens:1500,system:sys,messages:oa})),j=jparse(r.body);
-    const t=ok(r,j&&(j.content||[]).map(c=>c.text||"").join(""));if(t)return t;throw fail(r,j);
-  }
-  const chat=m=>JSON.stringify({model:m,messages:[{role:"system",content:sys},...oa]});
+  const chat=m=>JSON.stringify({model:m,max_tokens:700,messages:[{role:"system",content:sys},...oa]});
   const said=j=>j&&(((j.choices||[])[0]||{}).message||{}).content;
   if(P==="openai"){
-    const r=await httpReq("POST","https://api.openai.com/v1/chat/completions",{"Content-Type":"application/json","Authorization":"Bearer "+key},chat(model)),j=jparse(r.body);
+    const r=await httpReq("POST","https://api.openai.com/v1/chat/completions",{"Content-Type":"application/json","Authorization":"Bearer "+key},JSON.stringify({model,messages:[{role:"system",content:sys},...oa]}),45000),j=jparse(r.body);
     const t=ok(r,said(j));if(t)return t;throw fail(r,j);
   }
   let reached=false;
@@ -4939,7 +4936,7 @@ function aiAsk(q){
   if(aiBusy){toast(aiName()+" يكتب ردّه… لحظة");return}
   aiLog=aiLog.filter(x=>!x.err);aiLog.push({r:"u",t:q});aiLog=aiLog.slice(-20);aiPersist();
   $("#aiIn").value="";aiBusy=true;aiRender(true);
-  const my=++aiSeq,hist=aiLog.slice(-12);while(hist.length&&hist[0].r!=="u")hist.shift();
+  const my=++aiSeq,hist=aiLog.slice(-6);while(hist.length&&hist[0].r!=="u")hist.shift();
   aiCall(hist).then(t=>{
     if(my!==aiSeq)return;
     const acts=[];t=aiClean(t).replace(/\[\[\s*(?:أمر|امر)\s*[:：]\s*([^\]\n]{1,90})\]\]/g,(m,a)=>{acts.push(a.trim());return""}).trim();
@@ -4956,9 +4953,9 @@ function aiMd(t){
 }
 function aiRender(thinking){
   const box=$("#aiLog");
-  box.innerHTML=aiLog.length?aiLog.map(x=>`<div class="ai-m ${x.r==="u"?"me":"bot"}${x.err?" err":""}">${aiMd(x.t)}</div>`).join("")
+  box.innerHTML=aiLog.length?aiLog.slice(-12).map(x=>`<div class="ai-m ${x.r==="u"?"me":"bot"}${x.err?" err":""}">${aiMd(x.t)}</div>`).join("")
     :`<div class="ai-hi"><b>هلا والله! أنا ${escT(aiName())}</b><span>اسألني أي شي: طبخة، مباراة، معلومة، قصة للأطفال… أو قل لي «شغّل قناة» وأشغّلها لك.</span></div>`;
-  if(thinking)box.insertAdjacentHTML("beforeend",'<div class="ai-m bot dots"><i></i><i></i><i></i></div>');
+  if(thinking)box.insertAdjacentHTML("beforeend",`<div class="ai-m bot dots">${escT(aiName())} يكتب…</div>`);
   box.scrollTop=box.scrollHeight;
 }
 const AI_CHIPS=["وش أطبخ اليوم؟","لخّص لي مباريات اليوم","كيف الجو بكرة؟","اقترح لي فيلم عائلي","متى الأذان الجاي؟","قصة قصيرة للأطفال"];
@@ -4967,7 +4964,7 @@ function aiLabels(){const n=aiName();$("#tAi .tv-l").textContent=n;$("#bAi").set
 function openAi(q){
   aiLabels();$("#aiSub").textContent="مساعدك الذكي · "+(AI_P[AIC.p]||AI_P.free).n;
   $("#aiSet").hidden=true;$(".ai-main").hidden=false;aiChips();aiRender(aiBusy);
-  if(!aiOpen()){hideAmbient();openOv($("#ovAi"),q||aiLog.length?"#aiIn":".ai-chip")}
+  if(!aiOpen()){hideAmbient();document.body.classList.add("ai-on");openOv($("#ovAi"),q||aiLog.length?"#aiIn":".ai-chip")}
   if(q)aiAsk(q);
 }
 function aiCfg(on){

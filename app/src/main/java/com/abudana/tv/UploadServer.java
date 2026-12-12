@@ -689,7 +689,7 @@ h2{font-size:17px;color:#a9c9c3;font-weight:500;margin:26px 0 10px}
 <div class="row"><button data-k="back">رجوع</button><button data-k="home">الرئيسية</button><button data-k="playpause">تشغيل / إيقاف</button></div>
 <div class="row"><button data-v="down">صوت −</button><button data-v="mute">كتم</button><button data-v="up">صوت +</button></div>
 <form class="say" id="say"><input id="q" type="text" enterkeyhint="send" placeholder="اكتب أو تكلّم: شغّل SSC 1 · يا سند وش أطبخ؟" autocomplete="off"><button>أرسل</button></form>
-<div class="tip">اضغط زر المايك في كيبورد جوالك وتكلّم، أو اسأل المساعد سند أي سؤال. ولاشتراك IPTV الصق هنا سطر الاشتراك أو رابط M3U أو رابط البورتال مع الماك، ومفتاح الذكاء الاصطناعي (Gemini أو Claude) ينحفظ لحاله. وإذا كانت في التلفزيون خانة كتابة مفتوحة (مثل البحث)، الكلام ينكتب فيها.</div>
+<div class="tip">اضغط زر المايك في كيبورد جوالك وتكلّم، أو اسأل المساعد سند أي سؤال. ولاشتراك IPTV الصق هنا سطر الاشتراك أو رابط M3U أو رابط البورتال مع الماك، ومفتاح الذكاء الاصطناعي (Gemini) ينحفظ لحاله. وإذا كانت في التلفزيون خانة كتابة مفتوحة (مثل البحث)، الكلام ينكتب فيها.</div>
 <div class="ex"><button>مباريات اليوم</button><button>الحرم المكي</button><button>شغّل SSC 1</button><button>إكس بوكس</button><button>طبخة اليوم</button><button>يا سند اقترح فيلم عائلي</button><button>المتصفح</button></div>
 </section>
 <section id="sh" hidden>
