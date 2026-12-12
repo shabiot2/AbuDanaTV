@@ -797,27 +797,39 @@ public class MainActivity extends Activity {
 
     private static final Map<String, JSONObject> APP_CACHE = new java.util.HashMap<>();
 
-    /** An app for the home screen: its icon from Google Play when the app found one (kept on the TV), else the
-     *  icon and TV banner as the system launcher draws them, and two tones of the icon's colour for the tile. */
+    /** An app for the home screen, in this order: its Google Play icon when one was found (kept on the TV);
+     *  else its own original icon from its resources, read with its own theme so nothing is left out (the TV's
+     *  launcher would hand back a themed circle with the logo shrunk inside); else its TV banner; else the icon
+     *  the system gives. Icons come in one rounded shape, on two tones of their own colour. */
     private static JSONObject describeApp(PackageManager pm, ResolveInfo ri, String pkg, File webIcon) throws Exception {
         JSONObject o = new JSONObject();
         o.put("pkg", pkg);
         o.put("label", String.valueOf(ri.loadLabel(pm)));
+        android.content.pm.ActivityInfo info = ri.activityInfo;
         Bitmap ib = null;
         if (webIcon != null && webIcon.exists()) {
             ib = BitmapFactory.decodeFile(webIcon.getAbsolutePath());
             if (ib != null) o.put("web", true);
         }
         if (ib == null) {
-            Drawable banner = null;
-            try { banner = ri.activityInfo.loadBanner(pm); } catch (Exception ignored) { }
-            if (banner == null) {
-                try { banner = pm.getApplicationBanner(pkg); } catch (Exception ignored) { }
+            Drawable d = original(pm, info, ri.getIconResource());
+            if (d != null) {
+                Bitmap b = iconBitmap(d);
+                if (drawn(b)) ib = b;
             }
-            o.put("banner", banner != null);
-            if (banner != null) o.put("bu", "data:image/webp;base64," + encode(render(banner, 480, 270), true));
+        }
+        if (ib == null) {
+            int bres = info.banner != 0 ? info.banner : (info.applicationInfo != null ? info.applicationInfo.banner : 0);
+            Drawable banner = original(pm, info, bres);
+            if (banner == null) {
+                try { banner = info.loadBanner(pm); } catch (Exception ignored) { }
+            }
+            if (banner != null) {
+                o.put("banner", true);
+                o.put("bu", "data:image/webp;base64," + encode(render(banner, 480, 270), true));
+            }
             Drawable icon = ri.loadIcon(pm);
-            if (icon != null) ib = render(icon, 192, 192);
+            if (icon != null) ib = iconBitmap(icon);
         }
         if (ib != null) {
             o.put("iu", "data:image/png;base64," + encode(ib, false));
@@ -828,17 +840,68 @@ public class MainActivity extends Activity {
         return o;
     }
 
+    /** A drawable straight from the app's own resources at the sharpest density, with the app's theme. */
+    private static Drawable original(PackageManager pm, android.content.pm.ActivityInfo info, int res) {
+        if (res == 0 || info == null || info.applicationInfo == null) return null;
+        try {
+            android.content.res.Resources r = pm.getResourcesForApplication(info.applicationInfo);
+            android.content.res.Resources.Theme th = r.newTheme();
+            int t = info.getThemeResource();
+            if (t != 0) th.applyStyle(t, true);
+            return r.getDrawableForDensity(res, android.util.DisplayMetrics.DENSITY_XXXHIGH, th);
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    /** 192 px; an adaptive icon is cut to the same rounded square as the web icons (its layers are 108 dp with
+     *  the visible 72 dp in the middle, so they are drawn half as large again, centred). */
+    private static Bitmap iconBitmap(Drawable d) {
+        final int S = 192;
+        if (android.os.Build.VERSION.SDK_INT >= 26 && d instanceof android.graphics.drawable.AdaptiveIconDrawable) {
+            android.graphics.drawable.AdaptiveIconDrawable a = (android.graphics.drawable.AdaptiveIconDrawable) d;
+            Bitmap b = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(b);
+            android.graphics.Path p = new android.graphics.Path();
+            p.addRoundRect(new android.graphics.RectF(0, 0, S, S), S * 0.22f, S * 0.22f, android.graphics.Path.Direction.CW);
+            c.clipPath(p);
+            int pad = S / 4;
+            Drawable bg = a.getBackground(), fg = a.getForeground();
+            if (bg != null) { bg.setBounds(-pad, -pad, S + pad, S + pad); bg.draw(c); }
+            if (fg != null) { fg.setBounds(-pad, -pad, S + pad, S + pad); fg.draw(c); }
+            return b;
+        }
+        return render(d, S, S);
+    }
+
+    /** enough of it is drawn: a blank or half-missing icon is not used */
+    private static boolean drawn(Bitmap b) {
+        Bitmap s = Bitmap.createScaledBitmap(b, 32, 32, true);
+        int on = 0;
+        for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) if (Color.alpha(s.getPixel(x, y)) > 40) on++;
+        return on > 32 * 32 / 5;
+    }
+
     // ---------- icons looked up on the web ----------
     private static final java.util.concurrent.ExecutorService ICON_POOL = java.util.concurrent.Executors.newSingleThreadExecutor();
     private static final java.util.Set<String> ICON_ASKED = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
-    private static final java.util.regex.Pattern OG_IMAGE =
-            java.util.regex.Pattern.compile("property=\"og:image\"\\s+content=\"(https://play-lh\\.googleusercontent\\.com/[^\"=\\s]+)");
+    private static final java.util.regex.Pattern[] ICON_RX = {
+            java.util.regex.Pattern.compile("<meta[^>]*?property=\"og:image\"[^>]*?content=\"(https://play-lh\\.googleusercontent\\.com/[^\"=\\s]+)"),
+            java.util.regex.Pattern.compile("<meta[^>]*?content=\"(https://play-lh\\.googleusercontent\\.com/[^\"=\\s]+)[^\"]*\"[^>]*?property=\"og:image\""),
+            java.util.regex.Pattern.compile("<img[^>]*?src=\"(https://play-lh\\.googleusercontent\\.com/[^\"=\\s]+)[^\"]*\"[^>]*?alt=\"Icon image\""),
+            java.util.regex.Pattern.compile("<img[^>]*?alt=\"Icon image\"[^>]*?src=\"(https://play-lh\\.googleusercontent\\.com/[^\"=\\s]+)")};
     private final android.os.Handler iconUi = new android.os.Handler(android.os.Looper.getMainLooper());
     private final Runnable appsPing = () -> { if (web != null) web.evaluateJavascript("window.abuDanaAppsChanged&&window.abuDanaAppsChanged()", null); };
 
     private File iconDir() {
         File d = new File(getFilesDir(), "icons");
         if (!d.exists()) d.mkdirs();
+        File v = new File(d, "look2");
+        if (!v.exists()) { // a new way of looking: earlier "not on Play" notes are forgotten
+            File[] old = d.listFiles();
+            if (old != null) for (File f : old) if (f.getName().endsWith(".none")) f.delete();
+            try { new java.io.FileOutputStream(v).close(); } catch (Exception ignored) { }
+        }
         return d;
     }
 
@@ -849,59 +912,64 @@ public class MainActivity extends Activity {
         for (final String pkg : pkgs) {
             final File png = new File(dir, pkg + ".png"), none = new File(dir, pkg + ".none");
             if (png.exists() || ICON_ASKED.contains(pkg)) continue;
-            if (none.exists() && System.currentTimeMillis() - none.lastModified() < 7L * 86400000L) continue;
+            if (none.exists() && System.currentTimeMillis() - none.lastModified() < 3L * 86400000L) continue;
             ICON_ASKED.add(pkg);
             ICON_POOL.execute(() -> {
-                boolean got = false;
+                int got = -1;
                 try { got = playIcon(pkg, png); } catch (Throwable ignored) { }
-                if (got) {
+                if (got == 1) {
                     none.delete();
                     iconUi.post(() -> { iconUi.removeCallbacks(appsPing); iconUi.postDelayed(appsPing, 1500); });
-                } else {
+                } else if (got == 0) { // Play answered and has no icon for it: ask again in a few days
                     try { new java.io.FileOutputStream(none).close(); } catch (Exception ignored) { }
                 }
             });
         }
     }
 
-    private static boolean playIcon(String pkg, File out) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL("https://play.google.com/store/apps/details?id=" + android.net.Uri.encode(pkg) + "&hl=en").openConnection();
+    /** 1: found and kept; 0: Play has nothing for this app; -1: could not ask (no network…) */
+    private static int playIcon(String pkg, File out) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL("https://play.google.com/store/apps/details?id=" + android.net.Uri.encode(pkg) + "&hl=en&gl=US").openConnection();
         c.setConnectTimeout(12000);
-        c.setReadTimeout(15000);
+        c.setReadTimeout(20000);
         c.setRequestProperty("User-Agent", DESKTOP_UA);
-        c.setRequestProperty("Accept-Language", "en");
-        if (c.getResponseCode() != 200) { c.disconnect(); return false; }
+        c.setRequestProperty("Accept-Language", "en-US,en;q=0.8");
+        int code = c.getResponseCode();
+        if (code == 404) { c.disconnect(); return 0; }
+        if (code != 200) { c.disconnect(); return -1; }
         String found = null;
         InputStream in = c.getInputStream();
         byte[] buf = new byte[16384];
         StringBuilder win = new StringBuilder();
         int n, total = 0;
-        while ((n = in.read(buf)) > 0 && total < 1500000) { // the tag is in the page head: read only that far
+        while (found == null && (n = in.read(buf)) > 0 && total < 2500000) {
             total += n;
             win.append(new String(buf, 0, n, StandardCharsets.ISO_8859_1));
-            java.util.regex.Matcher m = OG_IMAGE.matcher(win);
-            if (m.find()) { found = m.group(1); break; }
-            if (win.length() > 8192) win.delete(0, win.length() - 8192);
+            for (java.util.regex.Pattern p : ICON_RX) {
+                java.util.regex.Matcher m = p.matcher(win);
+                if (m.find()) { found = m.group(1); break; }
+            }
+            if (win.length() > 12288) win.delete(0, win.length() - 12288);
         }
         in.close();
         c.disconnect();
-        if (found == null) return false;
+        if (found == null) return 0;
         HttpURLConnection ic = (HttpURLConnection) new URL(found + "=s256").openConnection();
         ic.setConnectTimeout(12000);
-        ic.setReadTimeout(15000);
+        ic.setReadTimeout(20000);
         ic.setRequestProperty("User-Agent", DESKTOP_UA);
-        if (ic.getResponseCode() != 200) { ic.disconnect(); return false; }
+        if (ic.getResponseCode() != 200) { ic.disconnect(); return -1; }
         InputStream is = ic.getInputStream();
         Bitmap b = BitmapFactory.decodeStream(is);
         is.close();
         ic.disconnect();
-        if (b == null || b.getWidth() < 48) return false;
-        Bitmap s = Bitmap.createScaledBitmap(b, 192, 192, true);
+        if (b == null || b.getWidth() < 48) return 0;
+        Bitmap sc = Bitmap.createScaledBitmap(b, 192, 192, true);
         File tmp = new File(out.getPath() + ".tmp");
         java.io.FileOutputStream fo = new java.io.FileOutputStream(tmp);
-        s.compress(Bitmap.CompressFormat.PNG, 100, fo);
+        sc.compress(Bitmap.CompressFormat.PNG, 100, fo);
         fo.close();
-        return tmp.renameTo(out);
+        return tmp.renameTo(out) ? 1 : -1;
     }
 
     private static Bitmap render(Drawable d, int w, int h) {
@@ -945,8 +1013,8 @@ public class MainActivity extends Activity {
         int base = w > 0 ? Color.rgb((int) (r / w), (int) (g / w), (int) (bl / w)) : 0xFF34424A;
         Color.colorToHSV(base, hsv);
         float h = hsv[0], sat = Math.min(hsv[1], 0.85f), v = hsv[2];
-        int c1 = Color.HSVToColor(new float[]{h, sat * 0.92f, Math.max(0.40f, Math.min(0.68f, v * 0.95f))});
-        int c2 = Color.HSVToColor(new float[]{h, Math.min(1f, sat * 1.05f), Math.max(0.10f, Math.min(0.22f, v * 0.36f))});
+        int c1 = Color.HSVToColor(new float[]{h, sat * 0.72f, Math.max(0.30f, Math.min(0.50f, v * 0.75f))});
+        int c2 = Color.HSVToColor(new float[]{h, Math.min(1f, sat * 0.9f), Math.max(0.08f, Math.min(0.16f, v * 0.3f))});
         return new int[]{c1, c2};
     }
 
