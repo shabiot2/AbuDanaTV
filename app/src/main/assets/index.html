@@ -1263,7 +1263,8 @@ body.cn .wz-lv b{font-size:46px}
 .a-web{--tv:linear-gradient(160deg,#3a9ae0,#0b2e52)}
 /* apps: the TV banner when the app has one, else its icon on a tone of its own colour */
 :is(#appsRow,#allApps) .app-t.ic{background:linear-gradient(155deg,var(--c1),var(--c2));border-color:rgba(255,255,255,.16)}
-:is(#appsRow,#allApps) .app-t.ic::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.2),transparent 62%);pointer-events:none}
+:is(#appsRow,#allApps) .app-t.ic::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.12),transparent 62%);pointer-events:none}
+.app-t.bn .lbl{display:none} /* a TV banner already carries the app's name */
 .app-t .ap-ic{position:relative;width:84px;height:84px;margin-bottom:30px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.42))}
 .app-t .ap-ic img{width:100%;height:100%;object-fit:contain}
 .app-t .ap-ic.w img{border-radius:22%}
@@ -3135,7 +3136,7 @@ $("#adStay").onclick=closeOv;
 let apps=[],usage=jget("abudana_usage",{});
 function appTile(a){
   const b=document.createElement("button");b.className="app-t";b.dataset.pkg=a.pkg;
-  if(a.bu)b.innerHTML=`<img alt="" src="${a.bu}"><span class="lbl"></span>`;
+  if(a.bu){b.classList.add("bn");b.innerHTML=`<img alt="" src="${a.bu}"><span class="lbl"></span>`}
   else if(a.iu){b.classList.add("ic");b.style.setProperty("--c1",a.c1||"#34505a");b.style.setProperty("--c2",a.c2||"#0d1719");b.innerHTML=`<span class="ap-ic${a.web?" w":""}"><img alt="" src="${a.iu}"></span><span class="lbl"></span>`}
   else if(a.icon)b.innerHTML=`<img class="${a.banner?"":"ico"}" alt="" src="data:image/png;base64,${a.icon}"><span class="lbl"></span>`;
   else{b.classList.add("ic");b.style.setProperty("--c1","#34505a");b.style.setProperty("--c2","#0d1719");b.innerHTML=`<span class="ap-in"></span><span class="lbl"></span>`;b.querySelector(".ap-in").textContent=String(a.label||"؟").trim().charAt(0)}
