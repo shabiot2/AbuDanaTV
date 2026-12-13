@@ -1343,6 +1343,34 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
 .xt-saved{display:flex;flex-direction:column;gap:12px}
 .xt-saved .btn{width:100%;box-sizing:border-box;justify-content:space-between;gap:20px}
 .xt-saved small{font-size:22px;color:var(--faint)}
+
+/* ---------- the adhkar ---------- */
+/* ---------- adhkar reader ---------- */
+#ovAdk{padding:0;place-items:stretch;background:radial-gradient(90% 80% at 50% 40%,rgba(10,36,34,.8),rgba(3,8,10,.92)),var(--blur,none) 0 0/1920px 1080px no-repeat,#03080a}
+.adk{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:40px 80px 44px;box-sizing:border-box}
+.adk-top{display:flex;align-items:center;gap:24px}
+.adk-title{flex:1;text-align:center;font-family:var(--disp);font-size:36px;color:var(--accent)}
+.adk-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;min-height:0;padding:16px 40px}
+.adk-note{font-size:22px;color:var(--accent);min-height:1.4em}
+.adk-txt{font-family:var(--naskh);font-size:46px;line-height:1.95;max-width:1560px;text-wrap:pretty}
+.adk-txt.q{font-family:var(--quran)}
+.adk-bsm{display:block;font-size:.82em;color:var(--accent);margin-bottom:.15em}
+.adk-foot{display:flex;align-items:center;gap:40px}
+.adk-cnt{all:unset;cursor:pointer;flex:none;width:156px;height:156px;border-radius:50%;position:relative;display:grid;place-items:center;transition:transform .14s ease-out}
+.adk-cnt svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.adk-cnt circle{fill:none;stroke-width:9}
+.adk-cnt .bgc{stroke:rgba(255,255,255,.14)}
+.adk-cnt .fgc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .25s}
+.adk-cnt b{font-size:60px;font-weight:500;line-height:1}
+.adk-cnt small{position:absolute;bottom:24px;font-size:22px;color:var(--muted)}
+.adk-cnt:focus{outline:none;transform:scale(1.06);box-shadow:0 0 0 4px var(--accent)}
+.adk-cnt.done b{color:var(--ok);font-size:36px}
+.adk-mid{flex:1;display:grid;gap:12px}
+.adk-prog{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.adk-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.adk-hint{font-size:22px;color:var(--faint)}
+.adk-pos{font-size:28px;color:var(--muted);min-width:120px;text-align:left}
+.a-adk{--tv:linear-gradient(160deg,#3fae8c,#0a3a2e)}
 </style>
 
 </head><body>
@@ -1387,7 +1415,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
       <button class="netchip glass io-chip" id="bPhone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg><span>من جوالك</span></button>
       <button class="netchip glass io-chip" id="bXbox"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 38h40c14 0 23 9 26 23l5 22c2 10-4 17-13 17-6 0-10-3-13-9l-4-7H39l-4 7c-3 6-7 9-13 9-9 0-15-7-13-17l5-22c3-14 12-23 26-23z"/><path d="M37 56v18M28 65h18"/><circle cx="80" cy="58" r="3.6" fill="currentColor"/><circle cx="90" cy="70" r="3.6" fill="currentColor"/></svg><span>إكس بوكس</span></button>
       <button class="netchip glass io-chip" id="bDish"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 36a46 46 0 0 0 58 58z"/><path d="M56 64l24-24"/><circle cx="84" cy="36" r="6"/><path d="M48 94l-8 16h40l-8-16"/><path d="M84 18a18 18 0 0 1 18 18M84 6a30 30 0 0 1 30 30"/></svg><span>الدش</span></button>
-      <button class="netchip glass io-chip" id="bAi" aria-label="سند"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></button>
+      <button class="netchip glass io-chip" id="bAi" aria-label="سند"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 28h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 17V86H26a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z"/><path d="M42 57h.01M60 57h.01M78 57h.01" stroke-width="9"/></svg></button>
       <button class="netchip glass io-chip" id="bRadio" aria-label="إذاعة القرآن"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg></button>
       <button class="netchip glass io-chip" id="bCal" aria-label="التقويم"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg></button>
       <button class="netchip glass io-chip" id="bWxD" aria-label="الطقس بالتفصيل"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg></button>
@@ -1539,9 +1567,10 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
       <button class="tv-t" id="tSeries" data-sh="series"><span class="tv-a a-series"></span><span class="tv-l">المسلسلات</span></button>
       <button class="tv-t" id="tFood" data-sh="food"><span class="tv-a a-food"><img class="thumb" id="tFoodImg" alt="" hidden></span><span class="tv-l">طبخة اليوم</span></button>
       <button class="tv-t" id="tRadio" data-sh="radio"><span class="tv-a a-radio"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/></svg><span class="tv-lv rd-lv"></span></span><span class="tv-l">إذاعة القرآن</span></button>
+      <button class="tv-t" id="tAdk" data-sh="adk"><span class="tv-a a-adk"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="26" r="9"/><circle cx="86" cy="38" r="9"/><circle cx="96" cy="64" r="9"/><circle cx="84" cy="90" r="9"/><circle cx="34" cy="38" r="9"/><circle cx="24" cy="64" r="9"/><circle cx="36" cy="90" r="9"/><path d="M60 99v15M53 114h14"/></svg></span><span class="tv-l">الأذكار</span></button>
       <button class="tv-t" id="tCal" data-sh="cal"><span class="tv-a a-cal"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/></svg><span class="tv-lv cal-lv"></span></span><span class="tv-l">التقويم</span></button>
       <button class="tv-t" id="tWx" data-sh="wx"><span class="tv-a a-wx"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/></svg><span class="tv-lv wz-lv"></span></span><span class="tv-l">الطقس</span></button>
-      <button class="tv-t" id="tAi" data-sh="ai"><span class="tv-a a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></span><span class="tv-l">سند</span></button>
+      <button class="tv-t" id="tAi" data-sh="ai"><span class="tv-a a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 28h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 17V86H26a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z"/><path d="M42 57h.01M60 57h.01M78 57h.01" stroke-width="9"/></svg></span><span class="tv-l">سند</span></button>
       <button class="tv-t" id="tApps" data-sh="apps"><span class="tv-a a-apps"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/></svg></span><span class="tv-l">التطبيقات</span></button>
       <button class="tv-t" id="tWeb" data-sh="web"><span class="tv-a a-web"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/></svg></span><span class="tv-l">المتصفح</span></button>
       <button class="tv-t" id="tPhone" data-sh="phone"><span class="tv-a a-phone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg></span><span class="tv-l">من جوالك</span></button>
@@ -1883,7 +1912,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
 </div>
 
 <div class="ov osc" id="ovAi" hidden>
-  <div class="osc-top"><div class="ai-hd"><span class="ai-av"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></span><div><h3 class="osc-t" id="aiName">سند</h3><small id="aiSub"></small></div></div>
+  <div class="osc-top"><div class="ai-hd"><span class="ai-av"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 28h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 17V86H26a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z"/><path d="M42 57h.01M60 57h.01M78 57h.01" stroke-width="9"/></svg></span><div><h3 class="osc-t" id="aiName">سند</h3><small id="aiSub"></small></div></div>
     <div class="row-g"><button class="btn" id="aiNew">محادثة جديدة</button><button class="btn" id="aiCfg">الإعدادات</button><button class="btn" data-close>رجوع</button></div></div>
   <div class="ai-main">
     <div class="ai-log scr" id="aiLog" tabindex="0"></div>
@@ -1906,7 +1935,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
   <div class="panel glass mc">
     <div class="mc-top"><span class="mc-comp" id="mcComp"></span><button class="btn" data-close>رجوع</button></div>
     <div class="mc-score" id="mcScore"></div>
-    <div class="mc-act" id="mcAct"><button class="btn pri" id="mcRecap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>ملخص الأهداف</span></button><button class="btn" id="mcEspn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>لقطات ESPN</span></button><button class="btn" id="mcAsk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.5 3c.7 4.3 2.7 6.3 7 7-4.3.7-6.3 2.7-7 7-.7-4.3-2.7-6.3-7-7 4.3-.7 6.3-2.7 7-7z"/><path d="M18.5 15c.3 1.8 1.1 2.6 2.9 2.9-1.8.3-2.6 1.1-2.9 2.9-.3-1.8-1.1-2.6-2.9-2.9 1.8-.3 2.6-1.1 2.9-2.9z"/></svg><span>تحليل سند</span></button><button class="btn" id="mcWatch" hidden><span>شغّل القناة</span></button></div>
+    <div class="mc-act" id="mcAct"><button class="btn pri" id="mcRecap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>ملخص الأهداف</span></button><button class="btn" id="mcEspn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>لقطات ESPN</span></button><button class="btn" id="mcAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4.5 3.5V16H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/></svg><span>تحليل سند</span></button><button class="btn" id="mcWatch" hidden><span>شغّل القناة</span></button></div>
     <div class="mc-body">
       <div class="mc-col"><h4>الأهداف</h4><div class="mc-goals" id="mcGoals"></div></div>
       <div class="mc-col"><h4>الإحصائيات</h4><div class="mc-stats" id="mcStats"></div></div>
@@ -1915,11 +1944,27 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
   </div>
 </div>
 
+<div class="ov" id="ovAdk" hidden>
+  <div class="adk">
+    <div class="adk-top" id="adkTop">
+      <div class="tabs" id="adkTabs"><button class="tab" data-s="m">الصباح</button><button class="tab" data-s="e">المساء</button><button class="tab" data-s="p">بعد الصلاة</button><button class="tab" data-s="s">النوم</button></div>
+      <div class="adk-title" id="adkTitle"></div>
+      <button class="btn" id="adkClose" data-close>رجوع</button>
+    </div>
+    <div class="adk-body"><div class="adk-note" id="adkNote"></div><div class="adk-txt" id="adkTxt"></div></div>
+    <div class="adk-foot">
+      <button class="adk-cnt" id="adkCnt" aria-label="عدّ"><svg viewBox="0 0 160 160" aria-hidden="true"><circle class="bgc" cx="80" cy="80" r="72"/><circle class="fgc" id="adkRing" cx="80" cy="80" r="72" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></svg><b id="adkNum"></b><small>OK</small></button>
+      <div class="adk-mid"><div class="adk-prog"><i id="adkBar"></i></div><div class="adk-hint">OK للعدّ · ◀ ▶ للتنقّل بين الأذكار · ▲ لاختيار نوع الأذكار</div></div>
+      <span class="adk-pos" id="adkPos"></span>
+    </div>
+  </div>
+</div>
+
 <div class="ov" id="ovNew" hidden>
   <div class="panel glass nw">
     <div class="rec-top"><h3 class="pt">جديد في Othio TV</h3></div>
     <div class="nw-list">
-      <button class="nw-it" data-go="ai"><span class="nw-ic a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/></svg></span><span><b>سند، مساعدك الذكي</b><small>اسأله أي شي بالكلام أو من جوالك، ويشغّل لك القنوات والتطبيقات</small></span></button>
+      <button class="nw-it" data-go="ai"><span class="nw-ic a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 28h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 17V86H26a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z"/><path d="M42 57h.01M60 57h.01M78 57h.01" stroke-width="9"/></svg></span><span><b>سند، مساعدك الذكي</b><small>اسأله أي شي بالكلام أو من جوالك، ويشغّل لك القنوات والتطبيقات</small></span></button>
       <button class="nw-it" data-go="mc"><span class="nw-ic a-match"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M60 42l17 12-6 20H49l-6-20zM60 20v22M77 54l20-6M71 74l12 18M49 74L37 92M43 54l-20-6"/></svg></span><span><b>ملخص الأهداف والتحليل</b><small>في المباريات، اضغط OK على أي مباراة منتهية</small></span></button>
       <button class="nw-it" data-go="apps"><span class="nw-ic a-apps"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/></svg></span><span><b>التطبيقات بأيقونات احترافية</b><small>كل تطبيق بأيقونته الأصلية وبلونه</small></span></button>
       <button class="nw-it" data-go="web"><span class="nw-ic a-web"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/></svg></span><span><b>المتصفح</b><small>مؤشر يتحرك بالريموت، وبحث بالصوت</small></span></button>
@@ -3043,7 +3088,7 @@ function openOv(el,sel){/* a panel opened from another panel always lands on top
   const top=layers.reduce((m,l)=>Math.max(m,parseInt(getComputedStyle(l.el).zIndex)||30),0);
   layers.push({el,prev:document.activeElement});el.style.zIndex="";el.hidden=false;
   const own=parseInt(getComputedStyle(el).zIndex)||30;if(top>=own)el.style.zIndex=String(top+1);glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0]);syncTicker()}
-function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovAi")document.body.classList.remove("ai-on");if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
+function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovAdk")clearTimeout(adkT);if(top.el.id==="ovAi")document.body.classList.remove("ai-on");if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
 function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else if(document.body.classList.contains("cn")){setShelf("haram");focusEl($("#cnWatch"))}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
@@ -3446,6 +3491,7 @@ function navigate(dir){
   if(layers.length){const top=layers[layers.length-1].el;
     if(top.dataset.nav==="rows"){rowsNav(top,dir);return}
     if(top.id==="ovRec"){recNav(dir);return}
+    if(top.id==="ovAdk"){adkNav(dir);return}
     geoMove(top,dir);return}
   if(!$("#iptv").hidden){
     if(!$("#ivSeries").hidden){geoMove($("#ivSeries"),dir);return}
@@ -3575,6 +3621,7 @@ function setShelf(mode,bg){
     s=[`${WD[n0.getDay()]} ${AR(n0.getDate())} ${GM[n0.getMonth()]}`,f?(f.i===0?"اليوم "+f.o.n:`${f.o.n} ${daysAr(f.i)}`):""].filter(Boolean).join(" · ");tint=TINT.cal}
   else if(mode==="wx"){const tt=txtOf("#wxT"),D=wxDays0();k=esc("الطقس · "+curLoc().name);t=tt&&tt!=="—"?`${tt} ${txtOf("#wxD")}`:"الطقس";
     s=[D?`العظمى ${AR(Math.round(D[0]))}° · الصغرى ${AR(Math.round(D[1]))}°`:"","اضغط OK للتفاصيل"].filter(Boolean).join(" · ");tint=TINT.wx}
+  else if(mode==="adk"){const st=adkNow();k="الأذكار";t=ADK[st].n;s=`${dhikrCount(adkItems(st).length)} · اضغط OK للبدء`;tint="linear-gradient(120deg,rgba(40,150,110,.55),rgba(0,0,0,0) 70%)"}
   else if(mode==="ai"){k="المساعد الذكي";t=aiName();s=`اسأله أي شي، أو قل له «شغّل قناة» · ${(AI_P[AIC.p]||AI_P.free).n} · اضغط OK`;tint="linear-gradient(120deg,rgba(40,170,150,.55),rgba(0,0,0,0) 70%)"}
   else if(mode==="apps"){k="التطبيقات";t="كل تطبيقاتك";s=(apps.length?`${AR(apps.length)} تطبيق على التلفزيون · `:"")+"اضغط OK";tint="linear-gradient(120deg,rgba(70,92,120,.55),rgba(0,0,0,0) 70%)"}
   else if(mode==="web"){k="المتصفح";t="تصفّح الإنترنت";s="مؤشر يتحرك بالريموت، وبحث بالصوت · اضغط OK";tint="linear-gradient(120deg,rgba(40,120,200,.55),rgba(0,0,0,0) 70%)"}
@@ -3624,7 +3671,8 @@ const SHP=(()=>{const c=75,k=c*.5523,P=(fn,rot)=>{let d="";for(let i=0;i<360;i++
   capsule:"M45 0H105C129.85 0 150 20.15 150 45V105C150 129.85 129.85 150 105 150H45C20.15 150 0 129.85 0 105V45C0 20.15 20.15 0 45 0Z"}})();
 /* tile icons in the app's line style (120 grid, stroke 5) */
 const LOOK_IC={
- spark:'<path d="M58 16c3.6 21.6 13.8 31.8 35.4 35.4C71.8 55 61.6 65.2 58 86.8 54.4 65.2 44.2 55 22.6 51.4 44.2 47.8 54.4 37.6 58 16z"/><path d="M92 74c1.6 8.4 5.6 12.4 14 14-8.4 1.6-12.4 5.6-14 14-1.6-8.4-5.6-12.4-14-14 8.4-1.6 12.4-5.6 14-14z"/>',
+ beads:'<circle cx="60" cy="26" r="9"/><circle cx="86" cy="38" r="9"/><circle cx="96" cy="64" r="9"/><circle cx="84" cy="90" r="9"/><circle cx="34" cy="38" r="9"/><circle cx="24" cy="64" r="9"/><circle cx="36" cy="90" r="9"/><path d="M60 99v15M53 114h14"/>',
+ bubble:'<path d="M26 28h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 17V86H26a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z"/><path d="M42 57h.01M60 57h.01M78 57h.01" stroke-width="9"/>',
  apps:'<rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/>',
  web:'<circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/>',
  radio:'<circle cx="60" cy="60" r="10"/><path d="M39 39a30 30 0 0 0 0 42M81 39a30 30 0 0 1 0 42M24 24a51 51 0 0 0 0 72M96 24a51 51 0 0 1 0 72"/>',cal:'<rect x="16" y="24" width="88" height="82" rx="14"/><path d="M16 48h88M40 13v22M80 13v22"/><path d="M72 64.2A16 16 0 1 0 72 93.8A15.4 15.4 0 0 1 72 64.2Z"/>',wx:'<circle cx="82" cy="32" r="13"/><path d="M82 9v5M105 32h-5M98 16l-4 4M66 16l4 4"/><path d="M30 100h52a19 19 0 0 0 0-38 25 25 0 0 0-48-5A22 22 0 0 0 30 100z"/>',
@@ -3641,8 +3689,8 @@ const LOOK_IC={
 const TILE_LOOK={tHaram:["arch","kaaba","#AFC3FF","#14214D","44,78,168"],tMatch:["circle","ball","#8FE3B0","#06331C","24,150,96"],tLive:["squircle","tv","#FF9FB8","#4F0A24","206,44,86"],
  tMovies:["cookie4","film","#95C3FD","#002956","58,108,226"],tSeries:["clover","series","#8FE4E8","#053A40","20,164,172"],tFood:["cookie12","pot","#FFC47A","#4A2604","228,142,32"],
  tPhone:["capsule","phone","#FFB199","#5A1A0A","232,106,74"],tXbox:["burst","pad","#A7E28A","#173D0B","70,160,60"],tDish:["cookie6","dish","#9CC3FF","#0E2A5C","40,120,200"],
- tRadio:["sunny","radio","#8FE8DA","#063A35","26,168,146"],tCal:["squircle","cal","#C8D3EA","#1A2740","96,112,148"],tWx:["circle","wx","#A6DCFF","#0B3557","54,150,220"],
- tAi:["burst","spark","#7FE6D6","#04332E","38,186,164"],tApps:["cookie6","apps","#FFD48F","#4A2C05","226,160,48"],tWeb:["circle","web","#9DD0FF","#08305A","44,132,220"]};
+ tRadio:["sunny","radio","#8FE8DA","#063A35","26,168,146"],tAdk:["cookie12","beads","#9EE6C6","#0A3A2E","48,170,130"],tCal:["squircle","cal","#C8D3EA","#1A2740","96,112,148"],tWx:["circle","wx","#A6DCFF","#0B3557","54,150,220"],
+ tAi:["squircle","bubble","#7FE6D6","#04332E","38,186,164"],tApps:["cookie6","apps","#FFD48F","#4A2C05","226,160,48"],tWeb:["circle","web","#9DD0FF","#08305A","44,132,220"]};
 const XP_WX={clear:["#F7D58A","#4A3208"],part:["#F4D9A6","#4A3208"],cloud:["#D9D3E8","#172A42"],fog:["#E4DFD3","#3A3428"],dust:["#EBC08F","#4A2B12"],
  sandstorm:["#F0AE72","#4A2208"],rain:["#A9D2F5","#0F2A48"],storm:["#9FC6F8","#002652"],snow:["#D9ECFB","#163550"],hot:["#FFB27A","#4F1F04"]};
 (function dockLook(){
@@ -4137,6 +4185,8 @@ function runCommand(raw){
   toast("«"+t+"»");
   {const nm=sayNorm(aiName()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),am=new RegExp("^(?:يا |اسال |سوال )?"+nm+"(?:[ ،,]+|$)").exec(x);
    if(am&&!aiActing){const q=x.slice(am[0].length).trim();ui(()=>{if(!aiOpen())clearUi();openAi(q)});return}}
+  {const ak=/(?:^|\s)(?:ال)?اذكار(?:\s|$)/.test(x);
+   if(ak){const st=/صباح/.test(x)?"m":/مسا/.test(x)?"e":/نوم/.test(x)?"s":/صلا/.test(x)?"p":undefined;ui(()=>{clearUi();adkOpen(st)});return}}
   if(/^(?:افتح |شغل )?(?:المتصفح|متصفح|الانترنت)$/.test(b0)){openBrowser("");return}
   {const w=/^(?:افتح |ادخل |روح )?(?:موقع|الموقع)\s+(.+)$/.exec(b0);if(w){openBrowser(siteOf(w[1]));return}}
   {const g=/^(?:ابحث|دور|بحث)\s+(?:في|ب|على)\s*(?:جوجل|قوقل|غوغل|google|النت|الانترنت)\s+(?:عن\s+)?(.+)$/.exec(b0);if(g){openBrowser(g[1]);return}}
@@ -4197,7 +4247,7 @@ function runCommand(raw){
 /* from the phone: into the focused box (the IPTV search, the login), else as a request */
 function sayText(t){
   t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();
-  for(const p of["gemini","openai"])if(AI_P[p].rx.test(t)){AIC.k[p]=t;AIC.p=p;aiSave();A("front");toast(`حفظت مفتاح ${AI_P[p].n} ✓ · ${aiName()} جاهز`);if(aiOpen()){if(!$("#aiSet").hidden)aiCfgFill();else openAi()}return}
+  for(const p of["gemini","adv","openai"])if(AI_P[p].rx.test(t)){AIC.k[p]=t;AIC.p=p;aiSave();A("front");toast(`حفظت مفتاح ${AI_P[p].n} ✓ · ${aiName()} جاهز`);if(aiOpen()){if(!$("#aiSet").hidden)aiCfgFill();else openAi()}return}
   if(/username=/i.test(t)&&/password=/i.test(t)){const r=parseServer(t);if(r&&r.fromLink){A("front");xtLoginWith(r);return}}
   {const mc=/(?:^|[^0-9a-f])((?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2})(?![0-9a-f])/i.exec(t),u=/(https?:\/\/\S+)/i.exec(t);
    if(mc&&u){A("front");iptvFromPhone({w:"mac",s:u[1],mac:mc[1]});return}
@@ -4851,6 +4901,7 @@ const jparse=t=>{try{return JSON.parse(t)}catch(e){return null}};
 /* ===== the assistant ===== */
 var AI_P={
   free:{n:"مجاني",d:"يشتغل بدون مفتاح، وأحياناً يكون بطيء"},
+  adv:{n:"متقدم",d:"أقوى المصادر، يشتغل بمفتاح خاص تلصقه هنا أو ترسله من جوالك",m:atob("Y2xhdWRlLWhhaWt1LTUtNQ=="),rx:/^sk-ant-[\w-]{20,}$/},
   gemini:{n:"Gemini",d:"من Google، سريع وخفيف ويبحث في جوجل لحظياً. مفتاحه مجاني من aistudio.google.com",m:"gemini-flash-lite-latest",rx:/^AIza[\w-]{30,}$/},
   openai:{n:"ChatGPT",d:"من OpenAI. المفتاح من platform.openai.com",m:"gpt-5-mini",rx:/^sk-(?!ant-)[\w-]{20,}$/}
 };
@@ -4883,18 +4934,23 @@ function aiContext(){
   return L.join("\n");
 }
 function aiSystem(){
-  return `أنت «${aiName()}»، المساعد الذكي في تطبيق Othio TV على تلفزيون عائلة سعودية. تكلّم باللهجة السعودية البيضاء بأسلوب ودود ومحترم، وجاوب باختصار يناسب شاشة التلفزيون (من سطرين إلى ستة أسطر، وأطول فقط إذا طُلب منك)، بدون جداول. احترم الدين والعادات ولا تقترح محتوى غير لائق للعائلة. إذا ما تعرف شي قل ما أعرف بدل التخمين. لا تذكر اسم أي شركة أو نموذج ذكاء اصطناعي، أنت «${aiName()}» فقط.
+  return `أنت «${aiName()}»، المساعد الذكي في تطبيق Othio TV على تلفزيون عائلة سعودية. تكلّم باللهجة السعودية البيضاء بأسلوب ودود ومحترم، وجاوب باختصار يناسب شاشة التلفزيون (من سطرين إلى ستة أسطر، وأطول فقط إذا طُلب منك)، بدون جداول. احترم الدين والعادات ولا تقترح محتوى غير لائق للعائلة. إذا ما تعرف شي قل ما أعرف بدل التخمين. لا تذكر اسم أي شركة أو نموذج ذكاء اصطناعي، وإذا سألك أحد من صنعك أو وش اللي وراك قل إنك «${aiName()}» مساعد Othio TV وبس.
 معلومات حيّة من التطبيق (استخدمها إذا احتجتها):
 ${aiContext()}
-تقدر تشغّل أشياء في التطبيق: إذا طلب المستخدم تشغيل أو فتح شي (قناة، الحرم، المباريات، ملخص مباراة، الطقس، التقويم، إذاعة القرآن، تطبيق مثبت، موقع في المتصفح، طبخة اليوم) أضف في آخر ردك سطراً واحداً بهذا الشكل: [[أمر: نص الأمر]] مثل [[أمر: شغّل SSC 1]] أو [[أمر: افتح يوتيوب]] أو [[أمر: ملخص مباراة الهلال]] أو [[أمر: افتح موقع sabq.org]] أو [[أمر: إذاعة العفاسي]]. لا تكتب أمر إلا إذا طلبه المستخدم.`;
+تقدر تشغّل أشياء في التطبيق: إذا طلب المستخدم تشغيل أو فتح شي (قناة، الحرم، المباريات، ملخص مباراة، الطقس، التقويم، إذاعة القرآن، تطبيق مثبت، موقع في المتصفح، طبخة اليوم) أضف في آخر ردك سطراً واحداً بهذا الشكل: [[أمر: نص الأمر]] مثل [[أمر: شغّل SSC 1]] أو [[أمر: افتح يوتيوب]] أو [[أمر: ملخص مباراة الهلال]] أو [[أمر: افتح موقع sabq.org]] أو [[أمر: إذاعة العفاسي]] أو [[أمر: أذكار المساء]]. لا تكتب أمر إلا إذا طلبه المستخدم.`;
 }
 async function aiCall(msgs){
+  msgs=msgs.reduce((a,x)=>{const l=a[a.length-1];if(l&&l.r===x.r)l.t+="\n"+x.t;else a.push({r:x.r,t:x.t});return a},[]); // turns must alternate
   const P=AIC.p,key=String(AIC.k[P]||"").trim(),model=String(AIC.m[P]||"").trim()||(AI_P[P]&&AI_P[P].m)||"",sys=aiSystem();
   const oa=msgs.map(x=>({role:x.r==="u"?"user":"assistant",content:x.t}));
   const fail=(r,j)=>{const e=j&&j.error,m=e&&(typeof e==="string"?e:e.message)||j&&j.message;
     return new Error(!r.code?"net":r.code===200?"empty":r.code===401||r.code===403?"key":r.code===429||r.code===503||r.code===529?"busy":m?String(m).slice(0,180):"http "+r.code)};
   const ok=(r,t)=>r.code===200&&t&&String(t).trim()?String(t).trim():null;
   if(P!=="free"&&!key)throw new Error("nokey");
+  if(P==="adv"){
+    const r=await httpReq("POST",atob("aHR0cHM6Ly9hcGkuYW50aHJvcGljLmNvbS92MS9tZXNzYWdlcw=="),{"Content-Type":"application/json","x-api-key":key,[atob("YW50aHJvcGljLXZlcnNpb24=")]:"2023-06-01"},JSON.stringify({model,max_tokens:700,system:sys,messages:oa}),45000),j=jparse(r.body);
+    const t=ok(r,j&&(j.content||[]).map(c=>c.text||"").join(""));if(t)return t;throw fail(r,j);
+  }
   if(P==="gemini"){
     const base={systemInstruction:{parts:[{text:sys}]},contents:msgs.map(x=>({role:x.r==="u"?"user":"model",parts:[{text:x.t}]})),generationConfig:{temperature:.7,maxOutputTokens:700}};
     // the light model first; if Google retires a name, the next one answers
@@ -4977,11 +5033,12 @@ function aiCfgFill(){
     b.innerHTML=`<b>${escT(AI_P[p].n)}</b><small>${escT(AI_P[p].d)}</small>`;
     b.onclick=()=>{AIC.p=p;aiSave();aiCfgFill();$("#aiSub").textContent="مساعدك الذكي · "+AI_P[p].n};box.appendChild(b)});
   $$("#aiPvs .ai-pv").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===AIC.p)));
+  $("#aiSub").textContent="مساعدك الذكي · "+(AI_P[AIC.p]||AI_P.free).n;
   const P=AIC.p,k=String(AIC.k[P]||"");
   $$("#aiSet .ai-row").forEach((r,i)=>{if(i!==1)r.hidden=P==="free"});
   $("#aiKey").value="";$("#aiKey").placeholder=P==="free"?"":`الصق مفتاح ${AI_P[P].n} هنا`;
-  $("#aiKeySt").textContent=P==="free"?"المجاني ما يحتاج مفتاح.":k?`المفتاح محفوظ: ${k.slice(0,6)}…${k.slice(-4)}`:"ما فيه مفتاح محفوظ.";
-  $("#aiNm").value=aiName();$("#aiMd").value=AIC.m[P]||"";$("#aiMd").placeholder=(AI_P[P]&&AI_P[P].m)||"";
+  $("#aiKeySt").textContent=P==="free"?"المجاني ما يحتاج مفتاح.":k?`المفتاح محفوظ: ••••${k.slice(-4)}`:"ما فيه مفتاح محفوظ.";
+  $("#aiNm").value=aiName();$("#aiMd").value=AIC.m[P]||"";$("#aiMd").placeholder=P==="adv"?"تلقائي":(AI_P[P]&&AI_P[P].m)||"";
 }
 $("#aiForm").addEventListener("submit",e=>{e.preventDefault();aiAsk($("#aiIn").value)});
 $("#aiMic").onclick=()=>{if(isApp&&typeof window.Android.voice==="function")A("voice");else toast("الكلام يشتغل على التلفزيون · أو اكتب من صفحة الريموت في جوالك")};
@@ -5283,6 +5340,111 @@ $("#mcAsk").onclick=()=>{
 };
 aiLabels();
 
+/* ---------- adhkar ---------- */
+const ADK={
+ m:{n:"أذكار الصباح",t:"الصباح",items:[
+  {q:"2:255",c:1,note:"آية الكرسي"},{s:112,c:3},{s:113,c:3},{s:114,c:3},
+  {t:"أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، ربِّ أعوذ بك من الكسل وسوء الكبر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",c:1},
+  {t:"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور",c:1},
+  {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",c:1,note:"سيد الاستغفار"},
+  {t:"اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك",c:4},
+  {t:"اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
+  {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت",c:3},
+  {t:"حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",c:7},
+  {t:"اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي",c:1},
+  {t:"اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجرّه إلى مسلم",c:1},
+  {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
+  {t:"رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً",c:3},
+  {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",c:1},
+  {t:"أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين",c:1},
+  {t:"سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته",c:3},
+  {t:"اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً",c:1},
+  {t:"سبحان الله وبحمده",c:100},
+  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",c:10},
+  {t:"أستغفر الله وأتوب إليه",c:100},
+  {t:"اللهم صلّ وسلّم على نبينا محمد",c:10}]},
+ e:{n:"أذكار المساء",t:"المساء",items:[
+  {q:"2:255",c:1,note:"آية الكرسي"},{s:112,c:3},{s:113,c:3},{s:114,c:3},
+  {t:"أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، ربِّ أعوذ بك من الكسل وسوء الكبر، ربِّ أعوذ بك من عذاب في النار وعذاب في القبر",c:1},
+  {t:"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",c:1},
+  {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",c:1,note:"سيد الاستغفار"},
+  {t:"اللهم إني أمسيت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك",c:4},
+  {t:"اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
+  {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت. اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت",c:3},
+  {t:"حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم",c:7},
+  {t:"اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي، ومن خلفي، وعن يميني، وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي",c:1},
+  {t:"اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجرّه إلى مسلم",c:1},
+  {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
+  {t:"رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً",c:3},
+  {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين",c:1},
+  {t:"أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين",c:1},
+  {t:"أعوذ بكلمات الله التامات من شر ما خلق",c:3},
+  {t:"سبحان الله وبحمده",c:100},
+  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",c:10},
+  {t:"اللهم صلّ وسلّم على نبينا محمد",c:10}]},
+ p:{n:"أذكار بعد الصلاة",t:"بعد الصلاة",items:[
+  {t:"أستغفر الله",c:3},
+  {t:"اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام",c:1},
+  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد",c:1},
+  {t:"سبحان الله",c:33},{t:"الحمد لله",c:33},{t:"الله أكبر",c:33},
+  {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1,note:"تمام المئة"},
+  {q:"2:255",c:1,note:"آية الكرسي"},
+  {s:112,c:1,note:"ثلاث مرات بعد الفجر والمغرب"},{s:113,c:1,note:"ثلاث مرات بعد الفجر والمغرب"},{s:114,c:1,note:"ثلاث مرات بعد الفجر والمغرب"}]},
+ s:{n:"أذكار النوم",t:"النوم",items:[
+  {q:"2:255",c:1,note:"آية الكرسي"},
+  {r:["2:285","2:286"],c:1,note:"آخر آيتين من سورة البقرة"},
+  {s:112,c:3,note:"يجمع كفيه وينفث فيهما ويقرأ ثم يمسح بهما جسده"},{s:113,c:3},{s:114,c:3},
+  {t:"باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين",c:1},
+  {t:"اللهم قني عذابك يوم تبعث عبادك",c:3},
+  {t:"باسمك اللهم أموت وأحيا",c:1},
+  {t:"سبحان الله",c:33},{t:"الحمد لله",c:33},{t:"الله أكبر",c:34}]}
+};
+const SURA_LEN={112:4,113:5,114:6};
+const adkKeys=it=>it.q?[it.q]:it.r?it.r:it.s?Array.from({length:SURA_LEN[it.s]},(_,i)=>it.s+":"+(i+1)):[];
+const adkItems=set=>ADK[set].items.filter(it=>it.t||hasQ(adkKeys(it)));
+const countAr=n=>({3:"ثلاث مرات",4:"أربع مرات",7:"سبع مرات",10:"عشر مرات",100:"مئة مرة"}[n]||`${AR(n)} مرة`);
+const dhikrCount=n=>n>=11?`${AR(n)} ذكراً`:`${AR(n)} أذكار`;
+function adkNow(){if(!today)return"m";const n=new Date();if(n>=today[0].t&&n<today[2].t)return"m";if(n>=today[2].t&&n<today[3].t)return"p";if(n>=today[3].t&&n<today[5].t)return"e";return"s"}
+let adkSet="m",adkIdx=0,adkLeft=-1,adkT=null;
+function adkSave(){store.set("abudana_adk",JSON.stringify({day:new Date().toDateString(),set:adkSet,i:adkIdx,left:adkLeft}))}
+function adkRestore(set){adkSet=set;const st=jget("abudana_adk",null);if(st&&st.day===new Date().toDateString()&&st.set===set){adkIdx=st.i|0;adkLeft=st.left|0}else{adkIdx=0;adkLeft=-1}}
+function renderAdkTile(){if(!$("#adkT"))return;const set=adkNow(),n=adkItems(set).length,st=jget("abudana_adk",null);
+  $("#adkT").textContent=ADK[set].n;
+  $("#adkS").textContent=st&&st.day===new Date().toDateString()&&st.set===set&&st.i>0?`وصلت ${AR(Math.min(st.i+1,n))} من ${AR(n)}`:`${dhikrCount(n)} · اضغط للبدء`}
+function renderAdk(){
+  const items=adkItems(adkSet);adkIdx=Math.max(0,Math.min(adkIdx,items.length-1));const it=items[adkIdx];
+  if(adkLeft<0||adkLeft>it.c)adkLeft=it.c;
+  $$("#adkTabs .tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.s===adkSet));
+  $("#adkTitle").textContent=ADK[adkSet].n;
+  const tx=$("#adkTxt");
+  if(it.t){tx.className="adk-txt";tx.textContent=it.t}
+  else{tx.className="adk-txt q";tx.innerHTML=(it.s&&QT._basmala?`<span class="adk-bsm">${esc(QT._basmala)}</span>`:"")+ayahHtml(adkKeys(it))}
+  const note=it.note||(it.s?"سورة "+SURA[it.s]:"");
+  $("#adkNote").textContent=[note,it.c>1?"تُقال "+countAr(it.c):""].filter(Boolean).join(" · ");
+  $("#adkNum").textContent=adkLeft===0?"تم":AR(adkLeft);
+  $("#adkCnt").classList.toggle("done",adkLeft===0);
+  $("#adkRing").setAttribute("stroke-dashoffset",String(Math.round(1000*adkLeft/it.c)));
+  $("#adkBar").style.width=((adkIdx+(adkLeft===0?1:0))/items.length*100)+"%";
+  $("#adkPos").textContent=`${AR(adkIdx+1)} / ${AR(items.length)}`;
+  fitLater(tx,it.t&&it.t.length<40?72:58,28,600);
+  adkSave();
+}
+function adkOpen(set){adkRestore(set||adkNow());renderAdk();openOv($("#ovAdk"),"#adkCnt")}
+function adkCount(){
+  const items=adkItems(adkSet);if(adkLeft<=0)return;adkLeft--;renderAdk();
+  if(adkLeft===0){clearTimeout(adkT);adkT=setTimeout(()=>{if($("#ovAdk").hidden)return;
+    if(adkIdx<items.length-1){adkIdx++;adkLeft=-1;renderAdk()}else toast("تقبّل الله · أكملت "+ADK[adkSet].n)},550)}
+}
+function adkStep(d){const items=adkItems(adkSet),j=adkIdx+d;if(j<0||j>=items.length)return;clearTimeout(adkT);adkIdx=j;adkLeft=-1;renderAdk()}
+$("#adkCnt").onclick=adkCount;
+$$("#adkTabs .tab").forEach(t=>t.onclick=()=>{adkRestore(t.dataset.s);renderAdk()});
+function adkNav(dir){
+  const el=document.activeElement,top=$("#adkTop");
+  if(el===$("#adkCnt")){if(dir==="left")adkStep(1);else if(dir==="right")adkStep(-1);else if(dir==="up")focusEl($("#adkTabs .tab[aria-selected='true']"));return}
+  if(top.contains(el)){if(dir==="down")focusEl($("#adkCnt"));else geoMove(top,dir);return}
+  focusEl($("#adkCnt"));
+}
+$("#tAdk").onclick=()=>adkOpen();
 /* ---------- start ---------- */
 if(isApp)enableSound();
 $$(".cr-y").forEach(e=>e.textContent=String(new Date().getFullYear()));

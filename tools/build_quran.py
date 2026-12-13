@@ -12,6 +12,8 @@ VERSES = ["13:28", "94:5-6", "2:152", "2:153", "2:201", "3:139", "11:115", "14:7
           "25:74", "17:24", "26:80", "33:41-42", "40:60", "50:16", "51:56", "55:13", "93:5", "29:69",
           "2:45", "3:8", "14:40", "18:10", "23:118", "28:24", "12:86", "9:51"]
 
+ADHKAR = ["2:255", "2:285", "2:286"] + [f"112:{i}" for i in range(1, 5)] + [f"113:{i}" for i in range(1, 6)] + [f"114:{i}" for i in range(1, 7)]
+
 
 def expand(ref):
     s, r = ref.split(":")
@@ -45,6 +47,7 @@ def main(out_path):
     keys = []
     for ref in VERSES:
         keys += expand(ref)
+    keys += ADHKAR
     keys = list(dict.fromkeys(keys))
     out, basmala = {}, None
     for k in keys:
