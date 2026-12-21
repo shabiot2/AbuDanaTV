@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><body><script src="hart.js"></script><script src="art.js"></script><script>
+window.make=(n,W,H)=>{const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+ if(n==="haram"){drawHart(cv,1920,1080,772,392,1.02,W/1920)}else if(n==="stadium")stadium(c,W,H);else if(n==="cinema")cinema(c,W,H);else if(n==="court")court(c,W,H);else if(n==="wall")wall(c,W,H);else if(n==="sanad")halo(c,W,H,[[24,150,134],[190,255,244],[24,120,112],1]);else if(n==="settings")halo(c,W,H,[[110,96,60],[255,232,180],[96,110,112]]);else if(n==="sources")sources(c,W,H);else if(n==="tiles")tiles(c,W,H);else balloons(c,W,H);
+ return cv.toDataURL("image/webp",window.Q||.86)}
+</script>

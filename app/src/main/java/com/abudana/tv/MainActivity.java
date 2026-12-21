@@ -58,13 +58,16 @@ public class MainActivity extends Activity {
     /** YouTube, kooora and ESPN serve their plain web pages to a desktop browser. */
     static final String DESKTOP_UA =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+    private static java.lang.ref.WeakReference<MainActivity> me = new java.lang.ref.WeakReference<>(null);
     private WebView web;
     private UploadServer upload;
+    private long asleepAt = 0;
     private static final int REQ_VOICE = 4242;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        me = new java.lang.ref.WeakReference<>(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -240,7 +243,69 @@ public class MainActivity extends Activity {
         } catch (ActivityNotFoundException ignored) { }
     }
 
+    /** A timer went off (see Timers): the page shows what it is for. */
+    static void timer(String name) {
+        MainActivity m = me.get();
+        if (m == null || m.web == null) return; // a new page finds it over by the time it kept
+        m.web.evaluateJavascript("window.othioTimer&&window.othioTimer(" + JSONObject.quote(name) + ")", null);
+    }
+
+    /** Everything stops, the screen goes dark, and the TV goes to standby where the accessibility service may ask for it. */
+    private void goSleep() {
+        asleepAt = SystemClock.elapsedRealtime();
+        Timers.closePlayers();
+        try { // another app's video or music pauses when it loses the sound
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am != null) am.requestAudioFocus(f -> { }, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
+        } catch (Exception ignored) { }
+        if (Front.get() != this) HomeWatchService.openLauncher(this, "cmd");
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        dim(0f);
+        iconUi.postDelayed(() -> { if (asleepAt > 0) HomeWatchService.standby(); }, 2500);
+    }
+
+    private void wakeUp() {
+        if (asleepAt == 0) return;
+        asleepAt = 0;
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        dim(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE);
+    }
+
+    private void dim(float b) {
+        WindowManager.LayoutParams p = getWindow().getAttributes();
+        p.screenBrightness = b;
+        getWindow().setAttributes(p);
+    }
+
     public class Bridge {
+        /** The page's timers that must go off over a player or another app: "sleep" and "kids" (milliseconds; 0 takes it off). */
+        @JavascriptInterface
+        public void timer(String name, String ms) {
+            if (!"sleep".equals(name) && !"kids".equals(name)) return;
+            try { Timers.set(MainActivity.this, name, Long.parseLong(ms)); } catch (NumberFormatException ignored) { }
+        }
+
+        @JavascriptInterface
+        public void sleepNow() { runOnUiThread(MainActivity.this::goSleep); }
+
+        @JavascriptInterface
+        public void awake() { runOnUiThread(MainActivity.this::wakeUp); }
+
+        /** What the TV has: its memory in MB and whether Android counts it as a low-memory device. */
+        @JavascriptInterface
+        public String device() {
+            JSONObject o = new JSONObject();
+            try {
+                android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+                android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                am.getMemoryInfo(mi);
+                o.put("ram", mi.totalMem / 1048576L);
+                o.put("low", am.isLowRamDevice());
+                o.put("sdk", android.os.Build.VERSION.SDK_INT);
+            } catch (Exception ignored) { }
+            return o.toString();
+        }
+
         /** The TV's inputs (HDMI ports, the devices on them, the built-in tuner) as [{id,label,type,pass,parent}]. */
         @JavascriptInterface
         public String getInputs() {
@@ -1076,6 +1141,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Front.set(this);
+        if (asleepAt > 0 && SystemClock.elapsedRealtime() - asleepAt > 15_000L) wakeUp();
         HomeWatchService.clearWatch(this);
         ReturnService.start(this);
         autoStartRemote();

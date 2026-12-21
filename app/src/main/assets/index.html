@@ -180,7 +180,7 @@ img.lb:not(.sh){object-view-box:inset(12.5% 0)}
 .mst.pre{color:var(--accent)}
 .mst.end{color:var(--faint)}
 .mst.off{color:var(--bad)}
-@keyframes blink{to{visibility:hidden}}
+@keyframes blink{to{opacity:0}}
 .mt-r{display:flex;align-items:center;gap:12px;min-width:0}
 .tl{flex:none;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:22px;font-weight:600;color:var(--muted);overflow:hidden;position:relative}
 .tl img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
@@ -1371,6 +1371,172 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
 .adk-hint{font-size:22px;color:var(--faint)}
 .adk-pos{font-size:28px;color:var(--muted);min-width:120px;text-align:left}
 .a-adk{--tv:linear-gradient(160deg,#3fae8c,#0a3a2e)}
+
+/* ================= ديوان: the home since v21 =================
+   The house's sections down the right side, the prayer dial and the clock on the left, what the focused card is about
+   between them over its own picture, and two rows that are always in sight: what is on now, and the apps. Nothing here is
+   blurred and nothing moves by itself, so a set with little memory runs it as smoothly as a big one. */
+#dwBg,#dwRail,#dw,#dwWx,#bSleep{display:none}
+#bSleep:not([hidden]){display:flex}#bSleep svg{width:28px;height:28px}
+body.dw{--accent:#35d6c3;--accent-ink:#03211d;--gold:#f2bc57;--text:#f4f8f8;--muted:rgba(226,240,240,.78);--faint:rgba(226,240,240,.6);--edge:rgba(214,240,240,.13);--glass-2:#121d20;--r-sm:16px;--r-md:26px;--r-lg:38px;--gr:#080d0f}
+body.dw #stage{background:var(--gr);--blur:none!important}
+body.dw:not(.wl-s) #sky,body.dw:not(.wl-i) :is(#wallImg,#shade){display:none!important}
+body.dw :is(.vig,#wxFx,#shelfBg,.brand,.shelf,.lg-main,.xp-main,.cn-hero,.widgets,.widgets2,#cardsSec,#dockSec,#sugSec,#ticker){display:none!important}
+
+body.dw #dwBg{display:block;position:absolute;inset:0;overflow:hidden}
+#dwBg>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease}
+#dwBg>.on{opacity:1}#dwBg>#dwTi.on{opacity:.62}
+#dwBg>img{object-fit:cover;object-position:50% 34%;max-width:none}
+#dwBg>.dw-scrim{opacity:1;background:
+ linear-gradient(270deg,var(--gr) 0%,var(--gr) 13%,rgba(8,13,15,.93) 26%,rgba(8,13,15,.76) 40%,rgba(8,13,15,.36) 52%,rgba(8,13,15,0) 66%),
+ linear-gradient(90deg,rgba(8,13,15,.7) 0%,rgba(8,13,15,0) 30%),
+ linear-gradient(0deg,var(--gr) 0%,var(--gr) 36%,rgba(8,13,15,.8) 47%,rgba(8,13,15,0) 68%)}
+body.dw.below #dwBg>*:not(.dw-scrim){opacity:0!important}
+
+body.dw #home{display:flex;flex-direction:column;padding:0 316px 40px 64px}
+body.dw #home>*{flex:none}
+body.dw #dw{display:block;position:relative;height:800px;order:0}
+body.dw #appsSec{order:1}body.dw #recentSec{order:2}body.dw #matchSec{order:3}body.dw .credit{order:9}
+
+/* the sections */
+body.dw #dwRail{display:flex;flex-direction:column;justify-content:space-between;position:absolute;top:0;right:0;bottom:0;width:284px;padding:30px 22px 26px 24px;z-index:3}
+#iptv:not([hidden])~#dwRail{display:none!important}body.amb-on #dwRail{visibility:hidden}
+.dw-logo{display:flex;align-items:center;gap:14px;direction:ltr;justify-content:center;height:66px;margin-bottom:6px;font-family:var(--logo);font-weight:700;font-size:37px;color:#fff;white-space:nowrap}
+.dw-logo svg{width:54px;height:54px;flex:none}.dw-logo i{font-style:normal;color:#8cf0e2}
+.dw-it{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:20px;height:70px;padding:0 22px;border-radius:24px;font-size:28px;font-weight:500;color:rgba(232,244,244,.8);white-space:nowrap}
+.dw-it svg{width:38px;height:38px;flex:none}
+.dw-it.on{color:#fff}.dw-it.on svg{color:var(--accent)}
+.dw-it:focus,.dw-it:focus svg{color:var(--accent-ink)}.dw-it:focus{background:var(--accent);font-weight:600}
+
+/* the prayer dial */
+.dw-dial{position:absolute;left:0;top:48px;width:432px;height:432px}
+.dw-dial>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dw-dial text{font-family:var(--ui);font-size:22px;font-weight:500;fill:rgba(220,236,236,.78)}
+.dw-dial text.nx{fill:var(--gold);font-weight:700;font-size:26px}
+.dw-clk{position:absolute;inset:0;text-align:center;white-space:nowrap;line-height:1.1}
+.dw-clk>*{position:absolute;right:0;left:0}
+.dw-clk .t{top:98px;display:flex;align-items:flex-start;justify-content:center;gap:10px;font-size:94px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff}.dw-clk .t small{font-size:30px;font-weight:500;color:var(--muted);margin-top:12px}
+.dw-clk .d{top:217px;font-size:22px;color:var(--muted);line-height:1.5}.dw-clk .d+.d{top:249px}
+.dw-clk em{top:318px;font-style:normal;font-size:30px;font-weight:500;color:#fff}.dw-clk em b{color:var(--gold);font-weight:700}
+.dw-clk .a{top:364px;font-size:23px;font-weight:500;color:var(--muted)}
+
+/* what the focused card is about */
+.dw-hero{position:absolute;right:0;left:500px;top:128px;height:398px;text-shadow:0 2px 18px rgba(4,10,12,.75);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:right}
+.dw-k{display:flex;align-items:center;gap:14px;font-size:29px;font-weight:600;color:var(--accent);min-height:44px}
+.dw-k.live{color:#fff}.dw-k i{width:14px;height:14px;border-radius:50%;background:var(--live)}
+.dw-h{margin:6px 0 0;font-size:82px;font-weight:700;line-height:1.2;color:#fff;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
+.dw-h.kf{font-family:var(--disp);font-size:138px;line-height:1.22;-webkit-line-clamp:1;padding-bottom:.13em;margin-bottom:-.1em}.dw-h.lg{font-size:58px;line-height:1.32}
+.dw-s{margin:10px 0 0;font-size:31px;font-weight:400;line-height:1.5;color:rgba(238,247,247,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.dw-s:empty{display:none}
+.dw-ok{display:flex;align-items:center;gap:16px;margin-top:20px;font-size:29px;font-weight:600;color:#fff;min-height:54px}.dw-ok:empty{display:none}
+.dw-ok kbd{text-shadow:none;display:grid;place-items:center;height:54px;padding:0 20px;border-radius:99px;background:#fff;color:#0a1619;font-family:var(--logo);font-weight:700;font-size:27px}
+.dw-mt{display:flex;align-items:center;gap:24px;margin-top:18px;font-size:54px;font-weight:700;color:#fff;white-space:nowrap}
+
+.dw-mt.sm{font-size:42px;gap:20px}.dw-mt.xs{font-size:33px;gap:16px}.dw-mt .tl{width:104px;height:104px;font-size:36px}.dw-mt b{text-shadow:none;display:grid;place-items:center;min-width:88px;height:108px;padding:0 14px;border-radius:22px;background:#fff;color:#0a1619;font-size:72px;font-weight:700;font-variant-numeric:tabular-nums}.dw-mt b+b{margin-right:-10px}.dw-mt u{text-decoration:none;font-size:56px;font-weight:500;color:var(--muted)}
+
+#dwIc{position:absolute;left:566px;top:196px;width:232px;height:232px;object-fit:contain;border-radius:56px;opacity:0;transition:opacity .3s ease;pointer-events:none}#dwIc.on{opacity:1}body.dw.below #dwIc{opacity:0}
+
+/* the two rows */
+.dw-row{position:absolute;right:0;left:0;bottom:0}
+.dw-row h2,body.dw .sec-h h2{margin:0 4px 12px;font-family:var(--ui);font-size:32px;font-weight:600;color:#fff;text-shadow:none}
+.dw-now{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:16px 18px 26px;margin:-16px -18px 0;scroll-padding:18px}.dw-now::-webkit-scrollbar{display:none}
+body.dw .dw-now .sg{flex:0 0 290.4px;height:180px;box-shadow:none;background:#16262a}
+body.dw .dw-now .sg::after{background:linear-gradient(0deg,rgba(5,10,12,.95) 0%,rgba(5,10,12,.78) 34%,rgba(5,10,12,0) 78%)}
+body.dw .dw-now .sg-x{right:18px;left:14px;bottom:13px;gap:0}body.dw .dw-now .sg.po .sg-x{left:14px}
+body.dw .dw-now .sg-why{font-size:22px;white-space:nowrap}body.dw .dw-now .sg-why i{animation:none}body.dw .dw-now .sg-t{font-size:26px;-webkit-line-clamp:1;line-height:1.6;margin-bottom:-6px}body.dw .dw-now .sg-s{display:none}
+body.dw .dw-now .sg.po .sg-bg{filter:none;transform:none;object-position:50% 22%}body.dw .dw-now .sg-po{display:none}
+body.dw .dw-now .sg-art.match{padding-top:20px;gap:12px;background:rgba(4,20,14,.58)}body.dw .dw-now .sg-art.match .tl{width:54px;height:54px}body.dw .dw-now .sg-art.match>.sg-sc>b{font-size:34px;line-height:54px;width:60px;text-align:center}body.dw .dw-now .sg-art.match .sc2{gap:6px}body.dw .dw-now .sg-art.match .sc2 i{display:none}body.dw .dw-now .sg-art.match .sc2>b{min-width:46px;height:54px;line-height:54px;padding:0 8px;border-radius:13px;background:#fff;color:#0a1619;font-family:var(--ui);font-size:32px;font-weight:700}
+body.dw .dw-now .sg-art.logo{padding-bottom:58px;background:linear-gradient(160deg,#234a5e,#0b1a22)}
+.sg-art.dwi{display:grid;place-items:center;padding-bottom:60px;background:linear-gradient(150deg,#a5672a,#2b1708)}.sg-art.dwi svg{width:76px;height:76px;color:#fff}
+body.dw :is(.dw-now .sg,.app-t,.mt,.sg):focus{transform:scale(1.05);box-shadow:0 0 0 5px #fff}
+body.dw .sec{margin:0 0 24px}body.dw .sec-h{margin:0}body.dw .sec-h span{display:none}
+body.dw .apps{gap:22px;padding:16px 18px 20px;margin:-16px -18px 0;scroll-padding:18px}
+body.dw #appsRow .app-t{flex:0 0 238.4px;height:134px;border:0;box-shadow:none}body.dw #appsRow .app-t:focus{box-shadow:0 0 0 5px #fff}
+body.dw #appsRow .app-t .ap-ic{width:76px;height:76px;margin-bottom:28px;filter:none}body.dw .app-t .lbl{font-size:22px;padding:6px 10px 8px}
+body.dw .app-t.more{font-family:var(--ui);font-size:26px;background:#16262a}
+
+/* the line above the picture: the weather, the microphone, the sleep timer, the network */
+body.dw .top{position:absolute;top:42px;right:316px;height:60px;margin:0;z-index:3}
+body.dw .actions{gap:14px;align-items:center}
+body.dw :is(.st-now,#bPhone,#bXbox,#bDish,#bAi,#bRadio,#bCal,#bWxD,#bWall,#bSettings){display:none!important}
+body.dw .top :is(.round,.netchip).glass{height:60px;padding:0 22px;background:rgba(20,34,38,.82);border:0;box-shadow:none;color:#fff;font-size:25px}body.dw .top .round.glass{width:60px;padding:0}body.dw .top .round svg{width:29px;height:29px;color:#fff}
+body.dw .top :is(.round,.netchip).glass::before{display:none}
+body.dw .top :is(.round,.netchip).glass:focus,body.dw .top :is(.round,.netchip).glass:focus :is(svg,small,span){background:#fff;color:#0a1619;box-shadow:none}body.dw .top .netchip.warn{color:#ffd27a}
+body.dw #bSleep:not(:has(span)){width:60px;padding:0;justify-content:center}
+body.dw .top #dwWx:focus small{color:#44575c}
+body.dw #dwWx:not([hidden]){display:flex;align-items:center;gap:12px;order:-1}#dwWx svg{width:36px;height:36px}#dwWx span{font-size:30px;font-weight:600}#dwWx small{font-size:25px;color:var(--muted)}#dwWx small:empty{display:none}
+
+/* pages in this look: flat, one level above the ground, with larger type */
+body.dw .ov{background:rgba(3,6,7,.84)}
+body.dw .panel.glass,body.dw .login.glass{background:#0f181b;border:0;box-shadow:none}body.dw :is(.panel,.login).glass::before,body.dw :is(.panel,.login).glass::after{display:none}
+body.dw #iptv{background:var(--gr)}
+body.dw .btn{font-size:26px;padding:15px 30px;border:0;background:rgba(214,240,240,.12)}body.dw .btn.pri{background:var(--accent);color:var(--accent-ink)}
+body.dw .tab{font-size:26px;padding:12px 32px}body.dw .chip{font-size:26px;border:0}body.dw .panel h3.pt{font-family:var(--ui);font-weight:700;font-size:48px}
+body.dw :is(.btn,.chip,.tab,.cat,.it,.tg,.mr,.round,.netchip,.ep,.lib-it,.nw-it,.wt):focus{box-shadow:0 0 0 5px #fff}
+body.dw .panel .rec-top{gap:20px}
+body.dw .cat{font-size:28px;padding:14px 22px;color:rgba(232,244,244,.84)}body.dw .iv-body{grid-template-columns:400px minmax(0,1fr)}body.dw .iv-cats{border:0;box-shadow:none}
+body.dw .iv-info b{font-family:var(--ui);font-size:36px}body.dw .iv-info span{font-size:27px}body.dw .iv-search,body.dw .iv-acc,body.dw .iv-hint{font-size:25px}body.dw .iv-hint{color:var(--muted)}
+body.dw .it{border:0;box-shadow:none}body.dw .it.ch{height:182px;gap:14px}body.dw .it.ch img{max-height:88px}body.dw .it.ch .nm{font-size:26px;line-height:1.35}body.dw .it .no{font-size:23px}
+body.dw .it.po .nm{font-size:25px;line-height:1.4}body.dw .it.po .rt{font-size:23px}body.dw .iv-grid.posters{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}body.dw .it.po{height:352px}
+body.dw .ep{font-size:27px;border:0}body.dw :is(.ser-meta,.ser-plot,.ep .ed){font-size:26px}body.dw .ser-info h3{font-family:var(--ui);font-size:56px}
+body.dw .mr{border:0;padding:15px 26px}body.dw .mr-t{font-size:33px}body.dw :is(.mr-ch,.mr-com,.mst,.m-g small,.m-upd){font-size:26px}body.dw .m-g{font-size:31px}body.dw .m-foot{font-size:23px}
+body.dw :is(.rec-col ul,.rec-col ol,.rec-desc){font-size:29px;line-height:1.6;gap:12px}body.dw .rec-col h4{font-family:var(--ui);font-weight:600;font-size:34px}body.dw .meta span,body.dw .rec-side .eyebrow,body.dw .src{font-size:24px}body.dw .rec-side .btn.pri{font-size:28px}body.dw .rec-side h3{font-family:var(--ui);font-weight:700}
+body.dw .lib-it b{font-family:var(--ui);font-size:28px}body.dw .lib-it small{font-size:24px}
+body.dw .set-card{border:0}body.dw .set-h b{font-family:var(--ui)}body.dw .set-h>div>span,body.dw .set-note,body.dw .set-steps{font-size:25px}body.dw .tg{border:0}body.dw .tg b{font-size:28px}body.dw .tg small{font-size:24px;line-height:1.5}
+body.dw :is(.login p,.login label,.login input,.lg-msg){font-size:26px}body.dw .login h3{font-family:var(--ui)}
+body.dw .ai-chips{padding:12px 10px;margin:0 -10px}body.dw .ai-chips .chip{font-size:26px}
+body.dw .nw-it small{font-size:26px}body.dw .nw-it{border:0}
+body.dw #toast{font-size:28px;padding:18px 40px;background:#f4f8f8;color:#0a1619;border:0;font-weight:600}
+
+body.dw .sheet.glass{background:#0f181b;border:0;box-shadow:none}body.dw .sheet.glass::before,body.dw .sheet.glass::after{display:none}body.dw .sh-h b{font-size:36px}body.dw .sh-h span{font-size:25px}
+
+/* a section that holds a few things, as large tiles */
+.panel.hub{width:auto;max-width:100%;padding:44px 52px 54px}
+.hub-g{display:flex;gap:24px;margin-top:32px}
+.hub-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:282px;height:300px;border-radius:36px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,var(--ia),var(--ib));color:#fff;overflow:hidden;isolation:isolate;transition:transform .16s ease-out}
+.hub-t>svg{width:92px;height:92px}.hub-t.pic{justify-content:flex-end}.hub-t>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-2;max-width:none}.hub-t.pic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,10,12,.94) 8%,rgba(5,10,12,0) 62%)}
+.hub-t b{display:block;font-size:32px;font-weight:600;line-height:1.35}.hub-t small{display:block;font-size:24px;color:rgba(255,255,255,.86);margin-top:4px;line-height:1.4;white-space:nowrap}.hub-t small:empty{display:none}
+.hub-g.six{gap:20px}.hub-g.six .hub-t{width:248px;padding:26px 24px}.hub-g.six .hub-t b{font-size:29px}
+.hub-t:focus{transform:scale(1.05);box-shadow:0 0 0 5px #fff}
+
+/* the verse of the day, by itself */
+.vb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:130px 180px 90px;text-align:center;background:linear-gradient(rgba(5,12,14,.7),rgba(5,12,14,.88)),#080d0f url(art/court.webp) 50% 0/cover no-repeat}
+.vb h3{position:absolute;top:56px;right:72px;margin:0;font-size:46px;font-weight:700}.vb .btn{position:absolute;top:52px;left:72px}
+.vb-t{font-family:var(--quran);font-size:74px;line-height:2;max-width:1540px;text-wrap:balance}.vb-t.dh{font-family:var(--naskh)}.vb-r{font-size:33px;color:var(--gold,#f2bc57)}
+
+/* ---------- ركن الأطفال ---------- */
+.kd{position:absolute;inset:0;padding:50px 72px 0;display:flex;flex-direction:column;gap:26px;background:#0d3f74 url(art/balloons.webp) 50% 0/cover no-repeat;color:#fff}
+.kd::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,42,84,.34) 0%,rgba(8,42,84,.6) 36%,rgba(6,32,66,.88) 100%)}.kd>*{position:relative}
+.kd-top{display:flex;align-items:center;gap:20px}.kd-top h3{flex:1;margin:0;font-family:"AD Baloo",var(--ui);font-size:78px;font-weight:800;line-height:1.1}
+.kd-top #kdLock,.kd-top #kdOut{box-sizing:border-box;height:78px;border-radius:99px;background:rgba(255,255,255,.22);border:0;font-size:28px;padding:0 38px;color:#fff}
+.kd-time{display:flex;align-items:center;gap:14px;font-family:"AD Baloo",var(--ui);font-size:38px;font-weight:700;color:#ffe08a;padding-inline-end:12px}.kd-time svg{width:42px;height:42px}
+#kdBody{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;overflow-y:auto;scrollbar-width:none;padding:0 26px 60px;margin:0 -26px}#kdBody::-webkit-scrollbar{display:none}
+.kd-sec h4{margin:0 0 12px;font-family:"AD Baloo",var(--ui);font-size:40px;font-weight:700;line-height:1.3}
+.kd-row{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding:20px 26px;margin:-20px -26px 0;scroll-padding:26px}.kd-row::-webkit-scrollbar{display:none}
+.kd-t{all:unset;box-sizing:border-box;cursor:pointer;position:relative;flex:0 0 372px;height:236px;border-radius:44px;overflow:hidden;background:#2f7fc4;color:#fff;transition:transform .16s ease-out;isolation:isolate;scroll-margin:84px 0 24px}
+.kd-t>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;max-width:none}
+.kd-t b{position:absolute;right:0;left:0;bottom:0;padding:54px 24px 16px;font-family:"AD Baloo",var(--ui);font-size:29px;font-weight:700;line-height:1.3;background:linear-gradient(0deg,rgba(6,24,48,.9) 20%,rgba(6,24,48,0))}
+.kd-t.vd b,.kd-t.po b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd-t.po{flex-basis:232px;height:330px;border-radius:36px}.kd-t.po b{font-size:26px;text-align:center}
+.kd-t.ch{flex-basis:264px;height:206px;background:#fff}.kd-t.ch img{position:absolute;top:24px;right:52px;width:160px;height:104px;object-fit:contain;max-width:none}.kd-t.ch b{padding:0 14px 16px;color:#0f3764;background:none;text-align:center;font-size:27px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kd-t.ap{flex-basis:236px;height:206px;background:rgba(255,255,255,.2)}.kd-t.ap img{position:absolute;top:22px;right:64px;width:108px;height:108px;border-radius:28px;object-fit:cover;max-width:none}.kd-t.ap b{padding:0 12px 16px;text-align:center;background:none;font-size:27px}
+.kd-t:focus{transform:scale(1.07);box-shadow:0 0 0 8px #ffe08a}
+.kd-note{font-size:34px;line-height:1.7;max-width:1200px;margin:40px 0 0}
+.kd-end{position:absolute!important;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0a2348;font-family:"AD Baloo",var(--ui);text-align:center}
+.kd.over .kd-end{display:flex}.kd.over .kd-top,.kd.over #kdBody{visibility:hidden}.kd-end svg{width:240px;height:240px}.kd-end b{font-size:92px;font-weight:800;line-height:1.2}.kd-end span{font-size:42px}.kd-end .btn{margin-top:34px;border-radius:99px;font-size:30px;padding:18px 44px;background:rgba(255,255,255,.18);border:0;color:#fff}
+.panel.kdp{width:1180px;display:grid;gap:32px}.kdp h4{margin:0 0 16px;font-size:30px;font-weight:600}.kdp .row-g{gap:14px}.kdp .btn{font-size:26px}
+.kdp .btn.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.kd-ck{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;display:none;place-items:center;background:var(--accent);color:var(--accent-ink)}.kd-ck svg{width:26px;height:26px}[aria-pressed="true"]>.kd-ck{display:grid}#kidApps .app-t[aria-pressed="false"]{opacity:.55}#kidApps .app-t:focus{opacity:1}
+.panel.pinp{width:760px;text-align:center;display:grid;gap:26px}.pinp p{margin:0;font-size:27px;line-height:1.5;color:var(--muted);min-height:41px}
+.pin-d{display:flex;justify-content:center;gap:24px;direction:ltr}.pin-d i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.5)}.pin-d i.on{background:var(--accent);box-shadow:none}
+.pin-g{display:grid;grid-template-columns:repeat(3,150px);gap:16px;justify-content:center;direction:ltr}#pinG .btn{height:96px;font-size:44px;padding:0;font-weight:600}#pinG .btn:nth-child(10),#pinG .btn:nth-child(12){font-size:28px}
+
+/* ---------- the sleep timer's last screen ---------- */
+#slp{position:absolute;inset:0;z-index:300;background:#000;display:none;place-items:center;text-align:center;color:rgba(255,255,255,.3)}#slp.on{display:grid}#slp b{display:block;font-size:130px;font-weight:300;line-height:1.2}#slp span{font-size:32px}
+
+/* TVs with little memory */
+body.lite *,body.lite *::before,body.lite *::after{transition:none!important;animation-duration:.01s!important;animation-iteration-count:1!important}
+/* the glass dashboard has more buttons than its top line can hold: the name stays on one line */
+.brand b{white-space:nowrap}body:not(.atv):not(.dw) .actions{gap:11px}body:not(.atv):not(.dw) .actions .io-chip{padding-inline:20px}
 </style>
 
 </head><body>
@@ -1402,6 +1568,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
 <div class="vig" aria-hidden="true"></div>
 <div id="shelfBg" aria-hidden="true"><img alt="" id="shA"><img alt="" id="shB"><canvas class="hart" id="cnArt"></canvas><div class="sh-tint" id="shTint"></div><div class="sh-scrim"></div></div>
 
+<div id="dwBg" aria-hidden="true"><div id="dwTi"></div><canvas id="dwBl" width="48" height="27"></canvas><img alt="" id="dwA"><img alt="" id="dwB"><div class="dw-scrim"></div></div>
 <main class="view" id="home">
   <header class="top">
     <div class="brand">
@@ -1409,7 +1576,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
       <div class="wm"><b>Othio <i>TV</i></b><small>OTHIO</small></div>
     </div>
     <div class="actions" data-row>
-      <button class="netchip glass" id="bSmart" hidden></button>
+      <button class="netchip glass" id="bSmart" hidden></button><button class="netchip glass" id="dwWx" aria-label="الطقس بالتفصيل" hidden></button><button class="netchip glass" id="bSleep" aria-label="مؤقت النوم" hidden></button>
       <div class="st-now" id="stNow"><span class="st-pr" id="stP"></span><span class="st-wx" id="stWx"></span><b id="stT"></b></div>
       <button class="round glass mic" id="bMic" aria-label="البحث بالصوت" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button class="netchip glass io-chip" id="bPhone"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="20" width="44" height="80" rx="9"/><path d="M42 89h12"/><path d="M82 46a20 20 0 0 1 20 20M82 28a38 38 0 0 1 38 38"/></svg><span>من جوالك</span></button>
@@ -1428,6 +1595,13 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
       </button>
     </div>
   </header>
+
+  <!-- ديوان -->
+  <section id="dw">
+    <div class="dw-dial"><svg id="dwDial" viewBox="0 0 432 432" aria-hidden="true"></svg><div class="dw-clk"><span class="t"><b id="dwT" style="font-weight:inherit"></b><small id="dwAp"></small></span><span class="d" id="dwD"></span><span class="d" id="dwHj"></span><em id="dwN"></em><span class="a" id="dwAd"></span></div></div>
+    <img id="dwIc" alt=""><div class="dw-hero"><div class="dw-k" id="dwK"></div><div id="dwH"></div><p class="dw-s" id="dwS"></p><div class="dw-ok" id="dwO"></div></div>
+    <div class="dw-row"><h2>الحين</h2><div class="dw-now" id="dwNow" data-row></div></div>
+  </section>
 
   <!-- Apple TV–style top shelf: what the focused tile is about -->
   <section class="shelf" id="shelf" data-mode="haram">
@@ -1593,7 +1767,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
     <div class="apps" id="recentRow" data-row></div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="appsSec">
     <div class="sec-h"><h2>تطبيقاتك</h2><span>الأكثر استخداماً أولاً</span></div>
     <div class="apps" id="appsRow" data-row></div>
   </section>
@@ -1661,6 +1835,7 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
     </div>
   </div>
 </section>
+<nav id="dwRail" aria-label="الأقسام"></nav>
 
 <div class="ov" id="ovAdhan" hidden>
   <div class="adhan">
@@ -1830,7 +2005,8 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
     </section>
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M2.5 13.5h19M7 17h2.5M11.5 17H14M16.5 17H19"/></svg><div><b>شكل الواجهة</b><span>تتغيّر فوراً، وترجع لها من هنا متى ما بغيت</span></div></div>
-      <div class="row-g" id="lyBtns"><button class="btn" data-ly="atv">على طريقة Apple TV</button><button class="btn" data-ly="glass">لوحة الأدوات الزجاجية</button><button class="btn" data-ly="lg">زجاج</button><button class="btn" data-ly="xp">أشكال</button><button class="btn" data-ly="cn">سينما</button></div>
+      <div class="row-g" id="lyBtns"><button class="btn" data-ly="dw">ديوان</button><button class="btn" data-ly="atv">على طريقة Apple TV</button><button class="btn" data-ly="glass">لوحة الأدوات الزجاجية</button><button class="btn" data-ly="lg">زجاج</button><button class="btn" data-ly="xp">أشكال</button><button class="btn" data-ly="cn">سينما</button><button class="btn" id="sWall">الخلفية</button></div>
+      <div class="tg-list"><button class="tg" id="tgLite" aria-pressed="false"><span><b>خفيف على التلفزيون</b><small>بدون حركات وتأثيرات، يناسب التلفزيونات اللي ذاكرتها قليلة</small></span><i></i></button></div>
     </section>
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M9 10.5h6M13 8l2.5 2.5L13 13"/></svg><div><b>المصادر</b><span>اختر مدخل إكس بوكس ومدخل الدش مرة وحدة، وبعدها تحوّل لهم بضغطة</span></div></div>
@@ -1851,6 +2027,14 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M14.6 7a3.6 3.6 0 1 0 2.4 5.3 3 3 0 0 1-2.4-5.3z"/></svg><div><b>الشاشة الهادئة</b><span>إذا تركت التلفزيون على الواجهة: ساعة كبيرة مع الصلاة الجاية والطقس، فوق صور العائلة اللي ترسلها من جوالك، وتخفت بالليل</span></div></div>
       <div class="row-g" id="ambBtns"><button class="btn" data-amb="5">بعد ٥ دقائق</button><button class="btn" data-amb="10">بعد ١٠ دقائق</button><button class="btn" data-amb="30">بعد ٣٠ دقيقة</button><button class="btn" data-amb="0">إيقاف</button><button class="btn" id="sAmbTry">جرّبها الحين</button></div>
+    </section>
+    <section class="set-card">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/></svg><div><b>مؤقت النوم</b><span id="slpNote">يوقف كل شي وتطفى الشاشة لحالها</span></div></div>
+      <div class="row-g" id="slpBtns"><button class="btn" data-sl="15">ربع ساعة</button><button class="btn" data-sl="30">نص ساعة</button><button class="btn" data-sl="60">ساعة</button><button class="btn" data-sl="90">ساعة ونص</button><button class="btn" data-sl="0">إلغاء</button></div>
+    </section>
+    <section class="set-card">
+      <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9.5" r="7"/><path d="M12 16.5c-1.500 1.800 1.500 2.800 0 4.800M9.400 8h.01M14.600 8h.01M9 11c1.500 2.100 4.500 2.100 6 0"/></svg><div><b>ركن الأطفال</b><span>اللي تختاره لهم وبس، بوقت محدد ورقم سري</span></div></div>
+      <div class="row-g"><button class="btn" id="sKids">افتحه</button></div>
     </section>
     <section class="set-card">
       <div class="set-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><circle cx="12" cy="10" r="2.8"/><path d="M10 16.5h4M12 4.9v.6"/></svg><div><b>ريموت الجوال</b><span>صوّر الرمز بكاميرا جوالك: أسهم وOK ورجوع، والصوت، وتكتب أو تتكلم من كيبورد الجوال مثل «شغّل SSC 1»، وترسل صور وفيديو</span></div></div>
@@ -1964,11 +2148,10 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
   <div class="panel glass nw">
     <div class="rec-top"><h3 class="pt">جديد في Othio TV</h3></div>
     <div class="nw-list">
-      <button class="nw-it" data-go="ai"><span class="nw-ic a-ai"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 28h68a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H58l-20 17V86H26a12 12 0 0 1-12-12V40a12 12 0 0 1 12-12z"/><path d="M42 57h.01M60 57h.01M78 57h.01" stroke-width="9"/></svg></span><span><b>سند، مساعدك الذكي</b><small>اسأله أي شي بالكلام أو من جوالك، ويشغّل لك القنوات والتطبيقات</small></span></button>
-      <button class="nw-it" data-go="mc"><span class="nw-ic a-match"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M60 42l17 12-6 20H49l-6-20zM60 20v22M77 54l20-6M71 74l12 18M49 74L37 92M43 54l-20-6"/></svg></span><span><b>ملخص الأهداف والتحليل</b><small>في المباريات، اضغط OK على أي مباراة منتهية</small></span></button>
-      <button class="nw-it" data-go="apps"><span class="nw-ic a-apps"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="20" width="32" height="32" rx="9"/><rect x="68" y="20" width="32" height="32" rx="9"/><rect x="20" y="68" width="32" height="32" rx="9"/><rect x="68" y="68" width="32" height="32" rx="9"/></svg></span><span><b>التطبيقات بأيقونات احترافية</b><small>كل تطبيق بأيقونته الأصلية وبلونه</small></span></button>
-      <button class="nw-it" data-go="web"><span class="nw-ic a-web"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="60" r="40"/><path d="M20 60h80M60 20c-11 11-16 25-16 40s5 29 16 40M60 20c11 11 16 25 16 40s-5 29-16 40M28 38h64M28 82h64"/></svg></span><span><b>المتصفح</b><small>مؤشر يتحرك بالريموت، وبحث بالصوت</small></span></button>
-      <button class="nw-it" data-go="iptv"><span class="nw-ic a-live"><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="34" width="92" height="62" rx="10"/><path d="M44 106h32M60 96v10M46 14l14 18 14-18"/></svg></span><span><b>طرق اشتراك جديدة</b><small>بالكود، أو رابط M3U، أو الماك، وحساباتك المحفوظة</small></span></button>
+      <button class="nw-it" data-go="home"><span class="nw-ic" style="background:linear-gradient(150deg,#128a7a,#063a35)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22L24 8l16 14v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M19 42V30h10v12"/></svg></span><span><b>شكل جديد: ديوان</b><small>الأقسام على اليمين، والوقت والصلاة على اليسار، وكل شي أكبر وأوضح</small></span></button>
+      <button class="nw-it" data-go="kids"><span class="nw-ic" style="background:linear-gradient(150deg,#2f8fd0,#0e4a86)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="14.500"/><path d="M24 33.500c-3 3.500 3 5.500 0 9.500M18.700 16h.01M29.300 16h.01"/><path d="M17.800 22c3 4.400 9.400 4.400 12.400 0"/></svg></span><span><b>ركن الأطفال</b><small>اللي تختاره لهم وبس، بوقت محدد ورقم سري</small></span></button>
+      <button class="nw-it" data-go="sleep"><span class="nw-ic" style="background:linear-gradient(150deg,#3f6794,#16263c)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40.500 28.500A17.300 17.300 0 1 1 19.500 7.500a13.600 13.600 0 0 0 21 21z"/></svg></span><span><b>مؤقت النوم</b><small>يوقف كل شي ويطفي الشاشة لحاله</small></span></button>
+      <button class="nw-it" data-go="look"><span class="nw-ic" style="background:linear-gradient(150deg,#c98a2b,#4a2f0c)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="5"/><path d="M15 42h18M24 35v7"/></svg></span><span><b>تبي الشكل القديم؟</b><small>كل الأشكال السابقة موجودة في الإعدادات</small></span></button>
     </div>
     <div class="nw-ft"><button class="btn pri" data-close>تمام</button></div>
   </div>
@@ -1981,6 +2164,27 @@ body.ai-on #home{visibility:hidden} /* the chat is light: the screen under it is
     <div class="row-g"><button class="btn pri" id="bkOn">فعّله الحين</button><button class="btn" id="bkGo">افتحه بدون تفعيل</button><button class="btn" id="bkNever">لا تذكرني</button></div>
   </div>
 </div>
+
+<div class="ov" id="ovHub" data-nav="rows" hidden><div class="panel glass hub"><div class="rec-top" style="margin:0" data-row><h3 class="pt" id="hubT"></h3><button class="btn" data-close>رجوع</button></div><div class="hub-g" id="hubG" data-row></div></div></div>
+
+<div class="ov osc" id="ovVerse" hidden><div class="vb"><h3 id="vbK"></h3><button class="btn" data-close>رجوع</button><div class="vb-t" id="vbT"></div><div class="vb-r" id="vbR"></div></div></div>
+
+<div class="ov osc" id="ovKids" data-nav="rows" hidden>
+  <div class="kd" id="kd">
+    <div class="kd-top" data-row><h3>ركن الأطفال</h3><span class="kd-time" id="kdTime" hidden></span><button class="btn" id="kdLock">اقفله على الأطفال</button><button class="btn" id="kdOut">رجوع</button></div>
+    <div id="kdBody"></div>
+    <div class="kd-end" data-row><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M150 118A62 62 0 1 1 88 44a50 50 0 0 0 62 74z" fill="#ffe08a"/><g fill="#fff"><circle cx="148" cy="52" r="5"/><circle cx="172" cy="84" r="3.500"/><circle cx="120" cy="30" r="3.500"/></g></svg><b>خلص وقت التلفزيون</b><span>يلا نلعب شي ثاني!</span><button class="btn" id="kdMore">للوالدين</button></div>
+  </div>
+</div>
+<div class="ov" id="ovKidSet" data-nav="rows" hidden><div class="panel glass kdp">
+  <div class="rec-top" style="margin:0" data-row><h3 class="pt">قبل ما تعطيهم الريموت</h3><button class="btn" data-close>رجوع</button></div>
+  <div><h4>كم وقتهم؟</h4><div class="row-g" id="kdMin" data-row></div></div>
+  <div><h4>وش اللي يطلع لهم؟</h4><div class="row-g" id="kdSrc" data-row></div></div>
+  <div class="row-g" data-row><button class="btn" id="kdApps"></button><button class="btn" id="kdPin">غيّر الرقم السري</button><button class="btn pri" id="kdGo">ابدأ واقفل</button></div>
+</div></div>
+<div class="ov" id="ovKidApps" hidden><div class="panel glass"><div class="rec-top"><h3 class="pt">اختر تطبيقات الأطفال</h3><button class="btn" data-close>تم</button></div><div class="allapps" id="kidApps"></div></div></div>
+<div class="ov" id="ovPin" hidden><div class="panel glass pinp"><h3 class="pt" id="pinT"></h3><p id="pinS"></p><div class="pin-d" id="pinD"><i></i><i></i><i></i><i></i></div><div class="pin-g" id="pinG"></div></div></div>
+<div id="slp" aria-hidden="true"><div><b id="slpT"></b><span>تصبحون على خير</span></div></div>
 
 <div class="ov" id="ovPray" hidden>
   <div class="panel glass pray-p">
@@ -2394,7 +2598,7 @@ function showImage(url,onFail){
   im.onerror=()=>{if(t===imgToken&&onFail)onFail()};
   im.src=url;
 }
-function redrawWall(){if(wallSel.startsWith("w:")){drawWallTo(sky,wallById(wallSel.slice(2)));makeBlur(sky)}}
+function redrawWall(){if(document.body.classList.contains("dw"))return;if(wallSel.startsWith("w:")){drawWallTo(sky,wallById(wallSel.slice(2)));makeBlur(sky)}}
 async function loadBing(){
   const day=new Date().toDateString(),c=jget("abudana_bing",null);
   if(c&&c.day===day&&c.url)return c;
@@ -2404,7 +2608,7 @@ async function loadBing(){
   store.set("abudana_bing",JSON.stringify(b));return b;
 }
 function applyWall(sel,save){
-  wallSel=sel;if(save!==false)store.set("abudana_wall",sel);if(sel!=="w:sky")wxFxSet(null);
+  wallSel=sel;if(save!==false)store.set("abudana_wall",sel);if(sel!=="w:sky")wxFxSet(null);if(isDw()&&save!==false)setTimeout(()=>{dwPicK="-";dwBgNow({wall:"own"})},60);
   if(sel.startsWith("w:")){showDrawn(wallById(sel.slice(2)));return}
   if(sel==="bing"){loadBing().then(b=>{if(wallSel!=="bing")return;showImage(b.url,()=>{toast("تعذّر تحميل صورة اليوم");showDrawn(WALLS[0])});updateBingTile(b)})
     .catch(()=>{if(wallSel==="bing"){toast("صورة اليوم تحتاج اتصال بالإنترنت");showDrawn(WALLS[0])}});return}
@@ -3090,7 +3294,7 @@ function openOv(el,sel){/* a panel opened from another panel always lands on top
   const own=parseInt(getComputedStyle(el).zIndex)||30;if(top>=own)el.style.zIndex=String(top+1);glassSync(el);focusEl((sel&&el.querySelector(sel))||focusablesIn(el)[0]);syncTicker()}
 function closeOv(){const top=layers.pop();if(!top)return false;top.el.hidden=true;if(top.el.id==="ovAdhan")clearInterval(adTimer);if(top.el.id==="ovMatch")mvSet(false);if(top.el.id==="ovAdk")clearTimeout(adkT);if(top.el.id==="ovAi")document.body.classList.remove("ai-on");if(top.el.id==="ovView")clearTimeout(vwT);syncTicker();
   if(vis(top.prev))focusEl(top.prev);else focusDefault();return true}
-function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else if(document.body.classList.contains("cn")){setShelf("haram");focusEl($("#cnWatch"))}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
+function focusDefault(){if(!$("#iptv").hidden){const g=gridItems()[0]||$("#ivTabs .tab");focusEl(g)}else if(document.body.classList.contains("dw"))focusEl($("#dwNow .sg")||$("#dwRail .dw-it.on"));else if(document.body.classList.contains("cn")){setShelf("haram");focusEl($("#cnWatch"))}else focusEl(document.body.classList.contains("atv")?$("#tHaram"):$("#cHaram"))}
 $$("[data-close]").forEach(b=>b.onclick=closeOv);
 function geoMove(root,dir){
   const list=focusablesIn(root),cur=document.activeElement;
@@ -3201,7 +3405,7 @@ function loadApps(){
     g.innerHTML="";[...apps].sort((a,b)=>a.label.localeCompare(b.label,"ar")).forEach(a=>g.appendChild(appTile(a)));
     if(k){const t=g.querySelector(`[data-pkg="${CSS.escape(k)}"]`);focusEl(t||g.querySelector("button"))}}
 }
-function openAllApps(){const g=$("#allApps");g.innerHTML="";[...apps].sort((a,b)=>a.label.localeCompare(b.label,"ar")).forEach(a=>g.appendChild(appTile(a)));openOv($("#ovApps"))}
+function openAllApps(){const g=$("#allApps");g.innerHTML="";[...apps].sort((a,b)=>a.label.localeCompare(b.label,"ar")).forEach(a=>g.appendChild(appTile(a)));openOv($("#ovApps"),".allapps .app-t")}
 
 /* ---------- IPTV (Xtream Codes) ---------- */
 let XT=jget("abudana_xt",null),XTinfo=null;
@@ -3497,7 +3701,7 @@ function navigate(dir){
     if(!$("#ivSeries").hidden){geoMove($("#ivSeries"),dir);return}
     if(!$("#ivLogin").hidden){geoMove($("#ivLogin"),dir);return}
     ivNav(dir);return}
-  homeNav(dir);
+  if(isDw())dwNav(dir);else homeNav(dir);
 }
 function goBack(){
   if(!$("#chNum").hidden){clearTimeout(chT);$("#chNum").hidden=true;chBuf="";return true}
@@ -3505,12 +3709,14 @@ function goBack(){
   if(ambOn){hideAmbient();return true}
   if(layers.length){const top=layers[layers.length-1].el;if(top.onBack&&top.onBack())return true;if(top.id==="ovAdhan")clearInterval(adTimer);closeOv();return true}
   if(!$("#iptv").hidden){if(!$("#ivSeries").hidden){closeSeries();return true}closeIptv();return true}
+  if(isDw()){const f=$("#dwNow .sg");if(f&&document.activeElement!==f){$("#home").scrollTop=0;focusEl(f);return true}}
   return false;
 }
 window.abuDanaBack=goBack;
 let enterAt=0,longDone=false;
 document.addEventListener("keydown",e=>{
   enableSound();lastAct=Date.now();
+  if(slOn){e.preventDefault();slWake();return}
   const k=e.key,c=e.keyCode,ae=document.activeElement,inInput=!!ae&&ae.tagName==="INPUT";
   const isBack=k==="Escape"||k==="GoBack"||k==="BrowserBack"||c===10009||c===461||(k==="Backspace"&&!inInput);
   if(isBack){if(goBack())e.preventDefault();return}
@@ -3533,7 +3739,7 @@ document.addEventListener("keyup",e=>{
 document.addEventListener("pointerdown",enableSound,{once:true});
 
 /* ---------- home actions ---------- */
-$("#bWall").onclick=openSheet;
+$("#bWall").onclick=openSheet;$("#sWall").onclick=()=>{closeOv();openSheet()};
 $("#bNet").onclick=()=>{if(isApp&&window.Android.openNetSettings)window.Android.openNetSettings()};
 if(isApp){$("#bSettings").hidden=false;$("#bSettings").onclick=openSettingsPanel}
 
@@ -3572,7 +3778,7 @@ $("#sInX").onclick=()=>pickInput("xbox");$("#sInD").onclick=()=>pickInput("dish"
 /* ---------- Apple TV–style home ----------
    One dock of big tiles; the area above it (the top shelf) shows what the focused tile is about, over its picture when it has one.
    The prayer widget and the verse move into the shelf of the Haram tile; time and weather sit as plain type in the top bar. */
-let LAYOUT=store.get("abudana_layout")||"atv",shelfMode="haram",shCur=null,shFlip=false;
+var LITE=false;let LAYOUT=store.get("abudana_layout")||"dw",shelfMode="haram",shCur=null,shFlip=false;
 const TINT={radio:"linear-gradient(120deg,rgba(16,140,120,.55),rgba(0,0,0,0) 70%)",cal:"linear-gradient(120deg,rgba(70,86,120,.6),rgba(0,0,0,0) 70%)",wx:"linear-gradient(120deg,rgba(40,130,210,.55),rgba(0,0,0,0) 70%)",live:"linear-gradient(120deg,rgba(150,24,62,.55),rgba(0,0,0,0) 70%)",movies:"linear-gradient(120deg,rgba(4,81,158,.55),rgba(0,0,0,0) 70%)",
   series:"linear-gradient(120deg,rgba(10,112,122,.55),rgba(0,0,0,0) 70%)",xbox:"linear-gradient(120deg,rgba(30,96,40,.6),rgba(0,0,0,0) 70%)",
   dish:"linear-gradient(120deg,rgba(30,64,130,.6),rgba(0,0,0,0) 70%)",match:"linear-gradient(120deg,rgba(18,96,60,.5),rgba(0,0,0,0) 70%)"};
@@ -3630,7 +3836,7 @@ function setShelf(mode,bg){
   if(bg!==false)shelfBg(img,tint);
 }
 $("#dock").addEventListener("focusin",e=>{const b=e.target.closest(".tv-t");if(b&&b.dataset.sh!==shelfMode||b&&!shCur)setShelf(b.dataset.sh)});
-document.addEventListener("focusin",e=>{const t=e.target,below=$("#home").contains(t)&&!!t.closest(".sec")&&!$("#dock").contains(t);
+document.addEventListener("focusin",e=>{const t=e.target,below=$("#home").contains(t)&&!!t.closest(".sec")&&!$("#dock").contains(t)&&!(LAYOUT==="dw"&&t.closest("#appsSec"));
  if(below&&(LAYOUT==="atv"||LAYOUT==="cn"))shelfBg(null,null);document.body.classList.toggle("below",below);if(LAYOUT==="cn")cnSel()});
 $("#tHaram").onclick=()=>$("#cHaram").click();
 $("#tMatch").onclick=()=>openMatches(0);
@@ -3642,7 +3848,7 @@ $("#tRadio").onclick=$("#bRadio").onclick=()=>openRadio();
 $("#tCal").onclick=$("#bCal").onclick=()=>openCal();
 $("#tWx").onclick=$("#bWxD").onclick=()=>openWx();
 function syncTop(){
-  if(LAYOUT==="glass")return;
+  if(LAYOUT==="glass"||isDw())return;
   const set=(sel,v,html)=>{const e=$(sel);if(e._v!==v){e._v=v;if(html)e.innerHTML=v;else e.textContent=v}};
   set("#stT",(txtOf("#clkT")+" "+txtOf("#clkA")).trim());
   const wk=wxKind(true);set("#stWx",($("#wxI").innerHTML||"")+`<span>${esc(txtOf("#wxT"))}</span>`+(wxNow.code!=null&&wk!=="clear"&&wk!=="part"?`<small>${esc(WX_NAME[wk])}</small>`:""),true);
@@ -3658,7 +3864,7 @@ const txtOf=sel=>{const e=$(sel);return e?e.textContent.trim():""};
  All three keep body.atv, so the dock with its live tiles, the shelf logic and the rows below work as in the Apple TV layout;
  what they add is filled in every second by syncLooks() from what the page already knows. */
 const LOOKS=["lg","xp","cn"],isLook=()=>LOOKS.indexOf(LAYOUT)>=0;
-const LY_NAME={atv:"على طريقة Apple TV",glass:"لوحة الأدوات الزجاجية",lg:"زجاج",xp:"أشكال",cn:"سينما"};
+const LY_NAME={dw:"ديوان",atv:"على طريقة Apple TV",glass:"لوحة الأدوات الزجاجية",lg:"زجاج",xp:"أشكال",cn:"سينما"};
 const sv=(el,v,html)=>{if(!el||el._v===v)return;el._v=v;if(html)el.innerHTML=v;else el.textContent=v};
 /* tile shapes on a 150 box (Material-style: arch, circle, squircle, cookies, clover, burst) */
 const SHP=(()=>{const c=75,k=c*.5523,P=(fn,rot)=>{let d="";for(let i=0;i<360;i++){const a=i/360*2*Math.PI,r=fn(a)*c;d+=(i?"L":"M")+(c+r*Math.cos(a+(rot||0))).toFixed(1)+" "+(c+r*Math.sin(a+(rot||0))).toFixed(1)}return d+"Z"};
@@ -3840,9 +4046,223 @@ function syncLooks(){
 }
 function openPray(){const q=prayNow();if(!q)return;$("#prayL").innerHTML=dayHtml(q);$("#prayN").textContent=q.next.n+" "+leftAr(q.left);openOv($("#ovPray"),"[data-close]")}
 
+/* ---------- ديوان (v21) ----------
+   The home as a list of the house's sections, the prayer dial with the clock, what the focused card is about over its own
+   picture, and two rows that are always in sight: what is on now, and the apps. The pictures come drawn with the app
+   (tools/art makes them), nothing is blurred and nothing moves by itself, so a TV with little memory runs it smoothly. */
+var dwPicK="",dwFlip=false,dwRow=[],dwKeys="",dwSig="",dwDk="",dwBackTo=null,dwAt=0,dwFk="",dwPics={};
+const isDw=()=>LAYOUT==="dw",ART=n=>"art/"+n+".webp";
+const DWI={
+ home:'<path d="M8 22L24 8l16 14v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M19 42V30h10v12"/>',
+ live:'<rect x="5" y="14" width="38" height="26" rx="5.5"/><path d="M16 5.5l8 8.5 8-8.5"/>',
+ movies:'<path d="M6 21h36v16a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M6 21l-1.4-6.6L39.8 7.2l1.4 6.6z"/><path d="M15.5 19l4-7.6M26 16.9l4-7.6"/>',
+ series:'<rect x="6" y="18" width="36" height="23" rx="5"/><path d="M11 12h26M16 6h16"/><path d="M21 24.5v10l8.5-5z" fill="currentColor"/>',
+ match:'<circle cx="24" cy="24" r="18.5"/><path d="M24 15.8l7.6 5.5-2.9 8.9h-9.4l-2.9-8.9z"/><path d="M24 15.8V5.5M31.6 21.3l9.8-3.2M28.7 30.2l6 8.4M19.3 30.2l-6 8.4M16.4 21.3l-9.8-3.2"/>',
+ pray:'<path d="M10 42V27.5C10 19 24 16.5 24 8c0 8.500 14 11 14 19.500V42z"/><path d="M4.500 42h39M19.500 42v-7.500a4.500 4.500 0 0 1 9 0V42"/>',
+ food:'<path d="M8 23h32v5a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 28z"/><path d="M4 23h40M17 15c-2.200-3 2.200-5 0-8M24.500 15c-2.200-3 2.200-5 0-8M32 15c-2.200-3 2.200-5 0-8"/>',
+ apps:'<rect x="7" y="7" width="14" height="14" rx="4.200"/><rect x="27" y="7" width="14" height="14" rx="4.200"/><rect x="7" y="27" width="14" height="14" rx="4.200"/><rect x="27" y="27" width="14" height="14" rx="4.200"/>',
+ kids:'<circle cx="24" cy="19" r="14.500"/><path d="M24 33.500c-3 3.500 3 5.500 0 9.500M18.700 16h.01M29.300 16h.01"/><path d="M17.800 22c3 4.400 9.400 4.400 12.400 0"/>',
+ src:'<rect x="5" y="9" width="38" height="25" rx="5.500"/><path d="M24 15v12.500M18.500 22.500l5.500 5.500 5.500-5.500M15 41.500h18"/>',
+ ai:'<path d="M9.500 8h29a5.500 5.500 0 0 1 5.500 5.500v15.500a5.500 5.500 0 0 1-5.500 5.500H24l-9.500 7.500v-7.500h-5A5.500 5.500 0 0 1 4 29V13.500A5.500 5.500 0 0 1 9.500 8z"/><path d="M24 13.500l2 5.800 5.800 2-5.800 2-2 5.800-2-5.800-5.800-2 5.800-2z" fill="currentColor" stroke-width="1.600"/>',
+ set:'<path d="M6 15h16M35 15h7M6 33h7M26 33h16"/><circle cx="28.500" cy="15" r="5.700"/><circle cx="19.500" cy="33" r="5.700"/>',
+ book:'<path d="M24 12c-4.500-3.500-11-4.500-19-3.500v28c8-1 14.500 0 19 3.500 4.500-3.500 11-4.500 19-3.500v-28c-8-1-14.500 0-19 3.500z"/><path d="M24 12v28"/>',
+ moon:'<path d="M40.500 28.500A17.300 17.300 0 1 1 19.500 7.500a13.600 13.600 0 0 0 21 21z"/>',
+ clock:'<circle cx="24" cy="24" r="18.500"/><path d="M24 13.500V24l7 4.200"/>',
+ lock:'<rect x="9" y="21" width="30" height="21" rx="5.500"/><path d="M15.500 21v-5.500a8.500 8.500 0 0 1 17 0V21M24 29.500v4.500"/>'};
+const dwi=n=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DWI[n]||""}</svg>`;
+const dwi2=n=>`<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOOK_IC[n]||""}</svg>`;
+const DW_S=[["home","الرئيسية"],["live","القنوات"],["movies","الأفلام"],["series","المسلسلات"],["match","المباريات"],["pray","العبادات"],["food","الطبخ"],["apps","التطبيقات"],["kids","الأطفال"],["src","المصادر"],["ai","سند"],["set","الإعدادات"]];
+$("#dwRail").innerHTML='<div class="dw-logo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#othioO"/></svg><span>Othio <i>TV</i></span></div>'
+ +DW_S.map(s=>`<button class="dw-it${s[0]==="home"?" on":""}" data-s="${s[0]}">${dwi(s[0])}<span>${s[1]}</span></button>`).join("");
+$$("#dwRail .dw-it").forEach(b=>b.onclick=()=>dwOpen(b.dataset.s));
+
+function dwOpen(s){
+ if(s==="home"){$("#home").scrollTop=0;focusEl($("#dwNow .sg"));return}
+ if(s==="live")$("#cLive").click();else if(s==="movies")$("#cMovies").click();else if(s==="series")$("#cSeries").click();
+ else if(s==="match")openMatches(0);else if(s==="food")$("#cFood").click();else if(s==="apps")openAllApps();else if(s==="ai")openAi();
+ else if(s==="set")openSettingsPanel();else if(s==="kids")openKids();
+ else if(s==="pray"){const q=prayNow(),on=rdOn();openHub("العبادات",[
+   {i:"kaaba",b:"الحرم المكي",s:"بث حي من مكة",img:"haram-s",go:()=>$("#cHaram").click()},
+   {i2:"pray",b:"مواقيت اليوم",s:q?`${q.next.n} ${fmtT(q.next.t)}`:"",c:["#c98a2b","#4a2f0c"],go:openPray},
+   {i:"radio",b:"إذاعة القرآن",s:on?"تبث الآن":`${AR(RADIO.length)} محطة`,c:["#128a7a","#063a35"],go:()=>openRadio()},
+   {i2:"book",b:txtOf("#vsK")||"آية اليوم",s:txtOf("#vsR").split(" · ")[0].slice(0,18),c:["#8c6a2c","#33240b"],go:openVerse},
+   {i:"beads",b:"الأذكار",s:ADK[adkNow()].n,c:["#2b8f63","#0a3a2e"],go:()=>adkOpen()},
+   {i:"cal",b:"التقويم الهجري",s:txtOf("#hDate").replace(/\s*هـ$/,""),c:["#3f6794","#16263c"],go:()=>openCal()}])}
+ else if(s==="src"){const nm=r=>{const i=canInputs()?inputFor(r):null;return i?i.label:"اختر المدخل"};openHub("المصادر",[
+   {i:"pad",b:"إكس بوكس",s:nm("xbox"),c:["#3f8f35","#143a10"],go:()=>switchInput("xbox")},
+   {i:"dish",b:"الدش",s:nm("dish"),c:["#2f73c0","#0e2a5c"],go:()=>switchInput("dish")},
+   {i:"phone",b:"من جوالك",s:"صور وفيديو وريموت",c:["#cf6a45","#4a1a0c"],go:openMedia},
+   {i:"web",b:"المتصفح",s:"أي موقع تبيه",c:["#2a8fa8","#0a3340"],go:()=>openBrowser("")}])}
+}
+/* a section that holds a few things shows them as large tiles */
+function openHub(t,L){
+ $("#hubT").textContent=t;const g=$("#hubG");g.innerHTML="";g.classList.toggle("six",L.length>5);
+ L.forEach(x=>{const b=document.createElement("button");b.className="hub-t"+(x.img?" pic":"");if(x.c){b.style.setProperty("--ia",x.c[0]);b.style.setProperty("--ib",x.c[1])}
+  b.innerHTML=(x.img?`<img alt="" src="${ART(x.img)}">`:x.i2?dwi(x.i2):dwi2(x.i))+`<span><b>${escT(x.b)}</b><small>${escT(x.s||"")}</small></span>`;b.onclick=x.go;g.appendChild(b)});
+ openOv($("#ovHub"),".hub-t");
+}
+
+function openVerse(){const t=$("#vbT");t.className="vb-t"+($("#vsT").classList.contains("dh")?" dh":"");t.innerHTML=$("#vsT").innerHTML;$("#vbR").textContent=txtOf("#vsR").replace(" · ","، ");$("#vbK").textContent=txtOf("#vsK");openOv($("#ovVerse"),"[data-close]");fitLater(t,74,34,600)}
+
+/* ----- the picture behind: one of the drawn places, a photo, or a poster turned into soft colour ----- */
+var dwBgT=0;
+function dwBg(b){clearTimeout(dwBgT);if(!dwPicK)dwBgNow(b);else dwBgT=setTimeout(()=>dwBgNow(b),LITE?170:90)}
+function dwBgNow(b){
+ b=Object.assign({},b);const sig=(b.art||"")+"|"+(b.pic||"")+"|"+(b.po||"")+"|"+(b.css||"")+"|"+(b.wall||"")+(b.wall==="own"?wallSel:"");if(sig===dwPicK)return;dwPicK=sig;dwWall(b.wall||"");
+ const A=dwFlip?$("#dwB"):$("#dwA"),B=dwFlip?$("#dwA"):$("#dwB"),bl=$("#dwBl"),ti=$("#dwTi");
+ ti.style.background=b.css||"none";ti.classList.toggle("on",!!b.css);
+ if(b.po){dwSoft(b.po,sig)}else bl.classList.remove("on");
+ const url=b.art?ART(b.art):b.pic||"";
+ if(!url){A.classList.remove("on");B.classList.remove("on");return}
+ const show=()=>{if(dwPicK!==sig)return;A.classList.add("on");B.classList.remove("on");dwFlip=!dwFlip};
+ A.onload=()=>{if(b.next&&A.naturalWidth<=160){A.src=b.next;b.next=null;return}show()};
+ A.onerror=()=>{if(b.next){A.src=b.next;b.next=null}else if(dwPicK===sig)B.classList.remove("on")};
+ if(A.getAttribute("src")===url&&A.complete&&A.naturalWidth>160)show();else A.src=url;
+}
+/* the wallpaper shows where nothing has a picture of its own: the one the user chose, or the sky with the weather as it is now */
+const dwOwn=b=>wallSel!=="w:sky"?{wall:"own"}:b;
+function dwWall(k){
+ const b=document.body.classList,w=wallSel.startsWith("w:");
+ if(k){b.toggle("wl-s",k==="sky"||w);b.toggle("wl-i",k!=="sky"&&!w);sky.hidden=!(k==="sky"||w);if(k==="sky"||w)drawWallTo(sky,k==="sky"?WALLS[0]:wallById(wallSel.slice(2)))}
+ else setTimeout(()=>{if(!/\|(?:sky|own.*)$/.test(dwPicK)){b.remove("wl-s","wl-i")}},450);
+}
+function dwSoft(u,sig){
+ const im=new Image();im.onload=()=>{if(dwPicK!==sig)return;const cv=$("#dwBl"),c=cv.getContext("2d"),r=Math.max(48/im.naturalWidth,27/im.naturalHeight);
+  c.clearRect(0,0,48,27);c.drawImage(im,(48-im.naturalWidth*r)/2,(27-im.naturalHeight*r)*.3,im.naturalWidth*r,im.naturalHeight*r);cv.classList.add("on")};
+ im.onerror=()=>$("#dwBl").classList.remove("on");im.src=u;
+}
+/* the largest still YouTube keeps of a video; the card's own picture where there is no larger one */
+const dwStill=v=>v?{pic:`https://i.ytimg.com/vi/${v}/maxresdefault.jpg`,next:`https://i.ytimg.com/vi/${v}/hqdefault.jpg`}:{css:"radial-gradient(60% 80% at 38% 30%,#8a5420,rgba(8,13,15,0))"};
+
+/* ----- what the focused card is about ----- */
+function dwHero(o){
+ if(!o)return;const h=$("#dwH"),K=$("#dwK");
+ sv(K,(o.live?"<i></i>":"")+escT(o.k||""),true);K.classList.toggle("live",!!o.live);
+ const cls=o.m?"dw-mt"+(o.n>27?" xs":o.n>19?" sm":""):"dw-h"+(o.kf?" kf":String(o.t||"").length>24?" lg":"");if(h.className!==cls)h.className=cls;
+ const v=o.m||escT(o.t||"");if(h._v!==v){h._v=v;h.innerHTML=v;if(o.m)wireLogos(h)}
+ sv($("#dwS"),o.s||"");sv($("#dwO"),o.ok?`<kbd>OK</kbd><span>${escT(o.ok)}</span>`:"",true);
+ const ic=$("#dwIc");if(o.ic){if(ic.getAttribute("src")!==o.ic)ic.src=o.ic;ic.classList.add("on")}else ic.classList.remove("on");
+ dwBg(o.bg);
+}
+function dwMatchHero(m){
+ const[st,k]=mState(m),pl=played(m),lg=t=>logoHtml(t);
+ return{n:m.home.ar.length+m.away.ar.length,live:k==="live",k:(k==="live"?"مباشر، ":k==="pre"?"تبدأ ":"")+st,
+  m:`<span>${escT(m.home.ar)}</span>${lg(m.home)}${pl?`<b>${scoreHtml(m.home,m)}</b><b>${scoreHtml(m.away,m)}</b>`:"<u>×</u>"}${lg(m.away)}<span>${escT(m.away.ar)}</span>`,
+  s:[arD(m.comp),m.ch?"على "+arD(m.ch):""].filter(Boolean).join("، "),ok:m.ch?"شاهد المباراة":"كل المباريات",bg:{art:"stadium"}};
+}
+function dwCards(){
+ const S=buildSug(),now=Date.now(),L=(sp.days[0]&&sp.days[0].list)||[],out=[],h=new Date().getHours();
+ const add=x=>{if(x&&!out.some(y=>y.k===x.k))out.push(x)},lead=re=>S.filter(x=>re.test(x.k));
+ let q=null;try{q=prayNow()}catch(e){}
+ const hs=S.find(x=>x.k==="haram");
+ add({k:"haram",live:true,why:hs?hs.why:"<i></i>بث مباشر",t:"الحرم المكي",img:ART("haram-s"),go:()=>$("#cHaram").click(),
+  hero:{live:true,k:"بث مباشر من المسجد الحرام",t:"الحرم المكي",kf:1,s:q?`صلاة ${q.next.n} ${leftAr(q.left)}`:"",ok:"شاهد البث",bg:{art:"haram"}}});
+ lead(/^m:/).forEach(x=>{const m=L.find(y=>"m:"+y.key===x.k);if(m){x.img=ART("stadium-s");x.hero=dwMatchHero(m)}else x.hero={k:"مباريات اليوم",t:x.t,bg:{art:"stadium"}}});
+ const M=lead(/^m:/);add(M[0]);
+ if(!M.length){const n=L.filter(m=>m.state==="pre"&&m.t>now).sort((a,b)=>(!!favOf(b)-!!favOf(a))||a.t-b.t)[0];
+  if(n)add({k:"m:"+n.key,why:escT(mState(n)[0]),t:`${escT(n.home.ar)} × ${escT(n.away.ar)}`,img:ART("stadium-s"),art:matchArt(n),go:()=>n.ch&&n.t-Date.now()<30*60e3?watchMatch(n):openMatches(0,n.key),hero:Object.assign(dwMatchHero(n),{ok:"تفاصيل المباراة"})})}
+ const R0=lead(/^r:/);R0.forEach(x=>{const lv=/^r:live/.test(x.k);x.hero={k:lv?"قناتك الأخيرة":"كمّل المشاهدة",t:x.t.replace(/&amp;/g,"&").replace(/&quot;/g,'"'),s:lv?"بث مباشر من اشتراكك":x.s,ok:lv?"افتح القناة":"كمّل من هنا",bg:lv?{art:"wall"}:x.po?{po:x.po}:{art:"cinema"}}});
+ add(R0.find(x=>/^r:live/.test(x.k))||R0[0]);
+ const f=S.find(x=>x.k==="food");if(f){const r=todays(mealNow()),v=vidOf(r);f.hero={k:txtOf("#cFoodK"),t:txtOf("#cFoodT"),s:arD(txtOf("#cFoodS")).replace(/^[^\u0600-\u06FF]+/,"").replace(/\s*·\s*/g,"، "),ok:"شاهد الطريقة",bg:v?dwStill(v):f.img?{pic:f.img}:dwStill("")};if(!f.img)f.art=`<span class="sg-art dwi">${dwi("food")}</span>`;add(f)}
+ // the adhkar in their time, the Quran radio otherwise
+ const st=adkNow(),ad=st==="m"||st==="e"||h>=21||h<4;
+ if(ad&&!rdOn())add({k:"adk",why:"وقتها الحين",t:ADK[st].n,img:ART("court-s"),go:()=>adkOpen(),hero:{k:"الأذكار",t:ADK[st].n,s:dhikrCount(adkItems(st).length),ok:"ابدأ",bg:{art:"court"}}});
+ else{const r=RADIO[rdI>=0?rdI:rdLast()];add({k:"radio",live:rdOn(),why:rdOn()?"<i></i>تبث الآن":"استمع",t:"إذاعة القرآن",img:ART("court-s"),go:()=>openRadio(),hero:{live:rdOn(),k:rdOn()?"تبث الآن":"على مدار الساعة",t:"إذاعة القرآن الكريم",s:rdOn()?r.n:`${AR(RADIO.length)} محطة لكبار القرّاء`,ok:"افتح المحطات",bg:{art:"court"}}})}
+ M.slice(1).forEach(add);R0.forEach(add);
+ lead(/^n:/).forEach(x=>{x.hero={k:"أضيف حديثاً",t:x.t.replace(/&amp;/g,"&").replace(/&quot;/g,'"'),s:x.s,ok:"شاهد الفيلم",bg:x.po?{po:x.po}:{art:"cinema"}};add(x)});
+ if(out.length<5)add({k:"kids",why:"بوقت محدد",t:"ركن الأطفال",img:ART("balloons-s"),go:openKids,hero:dwSection("kids")});
+ if(out.length<5){let f=null;try{f=occNext()}catch(e){}if(f)add({k:"occ",why:f.i===0?"اليوم":escT(daysAr(f.i)),t:escT(f.o.n),img:ART("moon-s"),go:()=>openCal(),hero:{k:f.i===0?"اليوم":daysAr(f.i),t:f.o.n,s:txtOf("#hDate"),ok:"افتح التقويم",bg:{art:"court"}}})}
+ if(out.length<5&&!XT)add({k:"iptv",why:"مرة وحدة",t:"سجّل اشتراكك",img:ART("wall-s"),go:()=>openIptv("live"),hero:{k:"القنوات والأفلام",t:"سجّل اشتراكك",s:"بيانات الاشتراك أو كود أو رابط، ومن جوالك أسهل",ok:"افتح",bg:{art:"wall"}}});
+ return out.slice(0,LITE?8:14);
+}
+function dwNowRow(){
+ const S=dwCards(),row=$("#dwNow"),keys=S.map(x=>x.k).join("~"),sig=S.map(x=>[x.k,x.why,x.t,x.img||"",x.logo||"",x.po||""].join("|")).join("~");dwRow=S;
+ if(keys===dwKeys&&sig!==dwSig)[...row.children].forEach((b,i)=>{const x=S[i],w=b.querySelector(".sg-why"),t=b.querySelector(".sg-t"),sc=b.querySelector(".sg-sc");b.onclick=x.go;
+  if(w){sv(w,x.why,true);w.classList.toggle("live",!!x.live)}if(t)sv(t,x.t,true);
+  if(sc&&x.art){const d=document.createElement("div");d.innerHTML=x.art;const n=d.querySelector(".sg-sc");if(n&&n.innerHTML!==sc.innerHTML)sc.innerHTML=n.innerHTML}});
+ else if(keys!==dwKeys){const fk=row.contains(document.activeElement)?document.activeElement.dataset.k:null;
+  row.innerHTML="";S.forEach(x=>row.appendChild(sugCard(x)));wireLogos(row);
+  if(fk){const b=[...row.children].find(b=>b.dataset.k===fk)||row.children[0];focusEl(b)}}
+ else [...row.children].forEach((b,i)=>{b.onclick=S[i].go});
+ dwKeys=keys;dwSig=sig;
+}
+function dwSection(s){
+ const n=k=>+(store.get("abudana_cnt_"+k)||0),iv=(k,t,w,art)=>({k:XT?"من اشتراكك":"IPTV",t,s:XT?(n(k)?plural(n(k),"قسم واحد","قسمين","أقسام","قسم"):w):"سجّل اشتراكك مرة وحدة وتطلع هنا",ok:"افتح",bg:{art}});
+ if(s==="live")return iv("live","القنوات","بث مباشر","wall");
+ if(s==="movies")return iv("movie","الأفلام","مكتبة الأفلام","cinema");
+ if(s==="series")return iv("series","المسلسلات","مواسم وحلقات","cinema");
+ if(s==="match"){const L=(sp.days[0]&&sp.days[0].list)||[],lv=L.filter(m=>m.state==="in").length,up=L.filter(m=>m.state==="pre").length;
+  return{live:lv>0,k:lv?`${lv===1?"مباراة وحدة":lv===2?"مباراتين":AR(lv)+" مباريات"} الحين`:"مباريات اليوم",t:"المباريات",s:up?`باقي ${up===1?"مباراة":up===2?"مباراتين":AR(up)+(up<11?" مباريات":" مباراة")} اليوم`:"النتائج وجدول بكرة",ok:"افتح",bg:{art:"stadium"}}}
+ if(s==="pray")return{k:txtOf("#hDate"),t:"العبادات",s:"الحرم، المواقيت، إذاعة القرآن، الأذكار، التقويم",ok:"افتح",bg:{art:"court"}};
+ if(s==="food"){const c=dwRow.find(x=>x.k==="food");return c?c.hero:{t:"الطبخ",k:"طبخة اليوم",bg:dwStill("")}}
+ if(s==="apps")return{k:apps.length?plural(apps.length,"تطبيق واحد","تطبيقين","تطبيقات","تطبيق")+" على التلفزيون":"",t:"كل التطبيقات",s:"",ok:"افتح",bg:dwOwn({art:"tiles"})};
+ if(s==="kids")return{k:"وقت محدد ورقم سري",t:"ركن الأطفال",s:"قنواتهم وأفلامهم وتطبيقاتهم وبس",ok:"افتح",bg:{art:"balloons"}};
+ if(s==="src")return{k:"حوّل من هنا",t:"المصادر",s:"إكس بوكس، الدش، من جوالك، المتصفح",ok:"افتح",bg:dwOwn({art:"sources"})};
+ if(s==="ai")return{k:"مساعدك",t:aiName(),s:"اسأله أي شي، أو قل له «شغّل قناة»",ok:"كلّمه",bg:dwOwn({art:"sanad"})};
+ if(s==="set")return{k:"",t:"الإعدادات",s:"الشكل، التشغيل التلقائي، مؤقت النوم، الطقس، فرقك",ok:"افتح",bg:dwOwn({art:"settings"})};
+ return dwRow[0]&&dwRow[0].hero;
+}
+function dwFocus(){
+ const el=document.activeElement;let o=null;
+ if($("#dwNow").contains(el)){const x=dwRow.find(y=>y.k===el.dataset.k);o=x&&x.hero}
+ else if($("#dwRail").contains(el))o=dwSection(el.dataset.s);
+ else if($("#appsRow").contains(el)&&el.dataset.pkg){const a=apps.find(x=>x.pkg===el.dataset.pkg);
+  o=a?{k:"تطبيق",t:a.label,s:usage[a.pkg]?"من أكثر تطبيقاتك استخداماً":"",ok:"افتح",ic:a.iu||"",bg:dwOwn({css:`radial-gradient(64% 84% at 38% 26%,${a.c1||"#2b4a55"},rgba(8,13,15,0))`})}:dwSection("apps")}
+ else if(el===$("#dwWx")){const D=wxDays0();o={k:"الطقس في "+curLoc().name,t:`${txtOf("#wxT")} ${wxNow.code!=null?WX_NAME[wxKind(true)]||"":""}`.trim(),s:D?`العظمى ${AR(Math.round(D[0]))}°، الصغرى ${AR(Math.round(D[1]))}°`:"",ok:"التفاصيل",bg:{wall:"sky"}}}
+ else if(!$("#dwH")._v&&dwRow[0])o=dwRow[0].hero;
+ if(o)dwHero(o);
+}
+
+/* ----- the prayer dial: the day in five parts, each running from one prayer to the next ----- */
+function dwDial(q){
+ if(!q)return;const now=q.now,key=Math.floor(now/60e3)+q.next.n;if(key===dwDk)return;dwDk=key;
+ const P=(today||[]).filter(p=>!p.sun);if(P.length<5)return;
+ const A0=-132,SW=264,GAP=11,seg=(SW-GAP*4)/5,C=216,R=182,W=19,pt=(r,d)=>{const a=d*Math.PI/180;return[(C+Math.sin(a)*r).toFixed(1),(C-Math.cos(a)*r).toFixed(1)]};
+ const arc=(r,d0,d1)=>{const a=pt(r,d0),b=pt(r,Math.max(d1,d0+.2));return`M${a[0]} ${a[1]}A${r} ${r} 0 ${d1-d0>180?1:0} 1 ${b[0]} ${b[1]}`};
+ const T=P.map(p=>+p.t),n=+now,before=n<T[0],cur=before?4:T.filter(t=>t<=n).length-1,k=Math.max(.02,Math.min(1,q.frac));
+ let s='<defs><radialGradient id="dwPl" cx="50%" cy="36%" r="66%"><stop offset="0" stop-color="#142327" stop-opacity=".97"/><stop offset=".7" stop-color="#0b1417" stop-opacity=".95"/><stop offset="1" stop-color="#070d0f" stop-opacity=".95"/></radialGradient>'
+  +'<linearGradient id="dwRm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f3f3"/><stop offset=".2" stop-color="#5f7277"/><stop offset=".45" stop-color="#1f2c30"/><stop offset=".62" stop-color="#53666b"/><stop offset=".82" stop-color="#26353a"/><stop offset="1" stop-color="#a9bcbf"/></linearGradient></defs>'
+  +`<circle cx="${C}" cy="${C}" r="209" fill="url(#dwPl)"/><circle cx="${C}" cy="${C}" r="209" fill="none" stroke="url(#dwRm)" stroke-width="3"/>`,tip="";
+ for(let i=0;i<5;i++){const d0=A0+i*(seg+GAP),d1=d0+seg,done=!before&&i<cur;
+  s+=`<path d="${arc(R,d0,d1)}" fill="none" stroke="${done?"#8a6b32":"#1d2c31"}" stroke-width="${W}" stroke-linecap="round"/>`;
+  if(i===cur){const e=pt(R,d0+seg*k);s+=`<path d="${arc(R,d0,d0+seg*k)}" fill="none" stroke="#f2bc57" stroke-opacity=".16" stroke-width="${W*1.9}" stroke-linecap="round"/><path d="${arc(R,d0,d0+seg*k)}" fill="none" stroke="#f2bc57" stroke-width="${W}" stroke-linecap="round"/>`;tip=`<circle cx="${e[0]}" cy="${e[1]}" r="6.200" fill="#fff"/>`}}
+ // each name stands where its prayer begins; the next one is lit
+ P.forEach((p,i)=>{if(!i&&q.next.n===p.n)return;const d=i?A0+i*(seg+GAP)-GAP/2:A0+13,sd=Math.abs(Math.sin(d*Math.PI/180))>.7,a=pt(sd?163:142,d),an=!sd?"middle":+a[0]>C?"end":"start";s+=`<text class="${p.n===q.next.n?"nx":""}" x="${a[0]}" y="${(+a[1]+(Math.abs(d)<100&&sd?17:8)).toFixed(1)}" text-anchor="${an}" direction="ltr">${escT(p.n)}</text>`});
+ $("#dwDial").innerHTML=s+tip;
+}
+function dwTick(){
+ let q=null;try{q=prayNow()}catch(e){}
+ const t=txtOf("#clkT");sv($("#dwT"),t);sv($("#dwAp"),txtOf("#clkA"));sv($("#dwD"),txtOf("#gDate"));sv($("#dwHj"),txtOf("#hDate"));
+ if(q){dwDial(q);const L=q.left;sv($("#dwN"),`<b>${escT(q.next.n)}</b> ${L<1?"الحين":"بعد "+(L<60?`${AR(L)} د`:`${AR(Math.floor(L/60))}:${AR2(L%60)}`)}`,true);sv($("#dwAd"),"الأذان "+fmtT(q.next.t))}
+ const wk=wxKind(true),wt=txtOf("#wxT");$("#dwWx").hidden=!wt||wt==="—";sv($("#dwWx"),($("#wxI").innerHTML||"")+`<span>${escT(wt)}</span><small>${wxNow.code!=null?escT(WX_NAME[wk]||""):""}</small>`,true);
+ const an=$("#dwRail [data-s='ai'] span");if(an)sv(an,aiName());
+ if(Date.now()-dwAt>4600){dwAt=Date.now();dwNowRow();if(!layers.length&&$("#iptv").hidden)dwFocus()}
+}
+function dwStart(){dwAt=0;dwKeys="";dwDk="";dwPicK="";dwTick();dwFocus()}
+
+/* ----- moving about: up and down in the list, left into the page, right from a row's first card back to the list ----- */
+function dwNav(dir){
+ const el=document.activeElement,rail=$("#dwRail"),home=$("#home");
+ if(rail.contains(el)){
+  const L=rowItems(rail),i=L.indexOf(el);
+  if(dir==="up"||dir==="down"){const n=L[i+(dir==="down"?1:-1)];if(n)focusEl(n)}
+  else if(dir==="left"){const b=dwBackTo;focusEl(b&&b.isConnected&&vis(b)?b:$("#dwNow .sg"))}
+  return}
+ const rows=$$("#home [data-row]").filter(r=>vis(r)&&rowItems(r).length).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top),ri=rows.findIndex(r=>r.contains(el));
+ if(ri<0){focusEl($("#dwNow .sg")||rail.querySelector(".dw-it"));return}
+ const items=rowItems(rows[ri]),i=items.indexOf(el);
+ if(dir==="left"){if(items[i+1])focusEl(items[i+1]);return}
+ if(dir==="right"){if(i>0)focusEl(items[i-1]);else{dwBackTo=el;focusEl(rail.querySelector(".dw-it.on"))}return}
+ const nr=rows[ri+(dir==="down"?1:-1)];if(!nr)return;
+ const r0=el.getBoundingClientRect(),cx=r0.left+r0.width/2;let best=null,bd=1e9;
+ rowItems(nr).forEach(e=>{const r=e.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cx);if(r.right>0&&r.left<innerWidth&&d<bd){bd=d;best=e}});
+ focusEl(best||rowItems(nr)[0]);if(nr.closest("#dw,.top,#appsSec"))home.scrollTop=0;
+}
+document.addEventListener("focusin",e=>{if(!isDw()||!e.target.closest||!e.target.closest("#dwRail,#dwNow,#appsRow,#dwWx"))return;dwFocus()});
+
 function applyLayout(){
- const dk=LAYOUT!=="glass",lg=LAYOUT==="lg",pr=$(".w-prayer"),vs=$("#wVerse"),b=document.body;
- b.classList.toggle("atv",dk);LOOKS.forEach(k=>b.classList.toggle(k,LAYOUT===k));
+ const dk=LAYOUT!=="glass"&&!isDw(),was=document.body.classList.contains("dw"),lg=LAYOUT==="lg",pr=$(".w-prayer"),vs=$("#wVerse"),b=document.body;
+ b.classList.toggle("dw",isDw());b.classList.toggle("atv",dk);LOOKS.forEach(k=>b.classList.toggle(k,LAYOUT===k));
  if(dk){$("#shPr").append(pr,vs)}else{$(".widgets").prepend(pr);$(".widgets2").prepend(vs);shelfBg(null,null)}
  [$("#stNow"),...$$("#dock .tv-a")].forEach(e=>{e.classList.toggle("lq",lg);e.classList.toggle("glass",lg)});
  $$(".top .round,.top .netchip").forEach(e=>e.classList.toggle("lq",lg));
@@ -3850,9 +4270,11 @@ function applyLayout(){
  requestAnimationFrame(()=>{spreadArcLabels();glassSync();dockWhole()});
  if(dk){setShelf(shelfMode);syncTop()}
  try{syncLooks()}catch(e){}
+ if(isDw())try{dwStart()}catch(e){}
+ if(was&&!isDw())try{sugSig="";sugKeys="";redrawWall();glassSync();renderSug();dockLive()}catch(e){}
 }
-function renderLayoutBtns(){$$("#lyBtns .btn").forEach(b=>b.classList.toggle("pri",b.dataset.ly===LAYOUT))}
-$$("#lyBtns .btn").forEach(b=>b.onclick=()=>{if(LAYOUT===b.dataset.ly)return;LAYOUT=b.dataset.ly;store.set("abudana_layout",LAYOUT);applyLayout();renderLayoutBtns();
+function renderLayoutBtns(){$$("#lyBtns [data-ly]").forEach(b=>b.classList.toggle("pri",b.dataset.ly===LAYOUT))}
+$$("#lyBtns [data-ly]").forEach(b=>b.onclick=()=>{if(LAYOUT===b.dataset.ly)return;LAYOUT=b.dataset.ly;store.set("abudana_layout",LAYOUT);applyLayout();renderLayoutBtns();
  toast(LAYOUT==="glass"?"رجعت لوحة الأدوات الزجاجية":"صارت الواجهة: "+LY_NAME[LAYOUT])});
 $("#dock").addEventListener("scroll",()=>{if(LAYOUT==="lg")glassSync($("#dock"));dockWhole()},{passive:true});
 function dockWhole(){try{const d=$("#dock");if(!d||!d.offsetWidth)return;
@@ -3863,7 +4285,7 @@ $("#lgWin").onclick=$("#xpArch").onclick=$("#cnWatch").onclick=()=>$("#cHaram").
 $("#lgM").onclick=$("#xpM").onclick=()=>openMatches(0);
 $("#cnPray").onclick=openPray;
 // this update brings the new looks: open on the first of them once, the others are in the settings
-if(store.get("abudana_ly12")!=="1"){store.set("abudana_ly12","1");LAYOUT="lg";store.set("abudana_layout","lg")}
+if(store.get("abudana_ly21")!=="1"){store.set("abudana_ly21","1");store.set("abudana_ly12","1");LAYOUT="dw";store.set("abudana_layout","dw")}
 applyLayout();
 
 /* ---------- from the phone: photos and videos shared from the phone show on the TV at once ----------
@@ -3935,7 +4357,7 @@ function tickerItems(){
   return out;
 }
 function syncTicker(){try{
-  const tk=$("#ticker");if(!tk)return;
+  const tk=$("#ticker");if(!tk)return;if(isDw()){tk.hidden=true;document.body.classList.remove("has-tk");return}
   const items=tickerItems(),show=items.length>0;
   tk.hidden=!show;document.body.classList.toggle("has-tk",show);if(!show){tkSig="";return}
   tk.classList.toggle("off",layers.length>0||!$("#iptv").hidden);
@@ -4021,7 +4443,7 @@ function setLive(sel,html){
   pics.forEach(im=>im.onerror=()=>{(im.closest(".tv-chs span")||im).remove();if(!box.querySelector(".tv-ps img,.tv-chs img"))t.classList.remove("has-live")});
 }
 function dockLive(){
-  if(LAYOUT==="glass")return;
+  if(LAYOUT==="glass"||isDw())return;
   // the game on now (my teams first), else the next one today
   const D=sp.days[0],L=D&&D.list?D.list:[],now=Date.now();
   const live=L.filter(m=>m.state==="in"),soon=L.filter(m=>m.state==="pre"&&m.t&&m.t>now-6e5&&m.t-now<4*3600e3&&!/POSTPONED|CANCEL/.test(m.status||"")).sort((a,b)=>a.t-b.t);
@@ -4037,7 +4459,7 @@ function dockLive(){
 }
 
 let tkN=0;
-setInterval(()=>{syncTop();try{syncLooks()}catch(e){}syncTicker();try{ambIdle()}catch(e){}if(++tkN%5===1){renderSug();try{dockLive()}catch(e){}fetchNewMovies();fetchNewSeries()}},1000);
+setInterval(()=>{syncTop();try{syncLooks()}catch(e){}syncTicker();try{ambIdle()}catch(e){}try{v21Tick()}catch(e){}if(++tkN%5===1){if(!isDw())renderSug();try{dockLive()}catch(e){}fetchNewMovies();fetchNewSeries()}},1000);
 document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),2600);
 $("#cHaram").onclick=openLive;
 $("#cLive").onclick=()=>openIptv("live");
@@ -4096,7 +4518,7 @@ $("#sTv").onclick=()=>A("openSettings");
 $("#sNet").onclick=()=>A("openNetSettings");
 $$("#ovSet .tg").forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(v));A("setPref",{tgBoot:"on_boot",tgHome:"on_home",tgInput:"on_input"}[b.id],v)});
 /* the Home button (or the auto-launch) brings the home screen back, with nothing left open */
-window.abuDanaHome=()=>{try{hideGl();hideAmbient();while(layers.length)closeOv();if(!$("#iptv").hidden){$("#ivSeries").hidden=true;closeIptv()}$("#home").scrollTop=0;focusDefault()}catch(e){}};
+window.abuDanaHome=()=>{try{if(KS){hideGl();hideAmbient();while(layers.length&&layers[layers.length-1].el.id!=="ovKids")closeOv();if($("#ovKids").hidden)openKids();return}hideGl();hideAmbient();while(layers.length)closeOv();if(!$("#iptv").hidden){$("#ivSeries").hidden=true;closeIptv()}$("#home").scrollTop=0;focusDefault()}catch(e){}};
 
 
 /* ---------- say it: the remote's mic key, the mic button, or the phone's keyboard ----------
@@ -4187,6 +4609,8 @@ function runCommand(raw){
    if(am&&!aiActing){const q=x.slice(am[0].length).trim();ui(()=>{if(!aiOpen())clearUi();openAi(q)});return}}
   {const ak=/(?:^|\s)(?:ال)?اذكار(?:\s|$)/.test(x);
    if(ak){const st=/صباح/.test(x)?"m":/مسا/.test(x)?"e":/نوم/.test(x)?"s":/صلا/.test(x)?"p":undefined;ui(()=>{clearUi();adkOpen(st)});return}}
+  if(saySleep(x))return;
+  if(/ركن الاطفال|وضع الاطفال|^(?:افتح |شغل )?للاطفال$/.test(x)){ui(()=>{clearUi();openKids()});return}
   if(/^(?:افتح |شغل )?(?:المتصفح|متصفح|الانترنت)$/.test(b0)){openBrowser("");return}
   {const w=/^(?:افتح |ادخل |روح )?(?:موقع|الموقع)\s+(.+)$/.exec(b0);if(w){openBrowser(siteOf(w[1]));return}}
   {const g=/^(?:ابحث|دور|بحث)\s+(?:في|ب|على)\s*(?:جوجل|قوقل|غوغل|google|النت|الانترنت)\s+(?:عن\s+)?(.+)$/.exec(b0);if(g){openBrowser(g[1]);return}}
@@ -4246,7 +4670,7 @@ function runCommand(raw){
 }
 /* from the phone: into the focused box (the IPTV search, the login), else as a request */
 function sayText(t){
-  t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();
+  t=String(t||"").replace(/\s+/g," ").trim();if(!t)return;lastAct=Date.now();if(kdSay(t,true))return;
   for(const p of["gemini","adv","openai"])if(AI_P[p].rx.test(t)){AIC.k[p]=t;AIC.p=p;aiSave();A("front");toast(`حفظت مفتاح ${AI_P[p].n} ✓ · ${aiName()} جاهز`);if(aiOpen()){if(!$("#aiSet").hidden)aiCfgFill();else openAi()}return}
   if(/username=/i.test(t)&&/password=/i.test(t)){const r=parseServer(t);if(r&&r.fromLink){A("front");xtLoginWith(r);return}}
   {const mc=/(?:^|[^0-9a-f])((?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2})(?![0-9a-f])/i.exec(t),u=/(https?:\/\/\S+)/i.exec(t);
@@ -4257,7 +4681,7 @@ function sayText(t){
   if(!ambOn&&ae&&ae.tagName==="INPUT"&&vis(ae)&&document.visibilityState!=="hidden"){ae.value=t;ae.dispatchEvent(new Event("input",{bubbles:true}));toast("«"+t+"»");return}
   runCommand(t);
 }
-window.abuDanaVoice=t=>{rdUnduck();if(aiTop())aiAsk(t);else runCommand(t)};
+window.abuDanaVoice=t=>{rdUnduck();if(kdSay(t))return;if(aiTop())aiAsk(t);else runCommand(t)};
 window.abuDanaVoiceFail=()=>{rdUnduck();toast("البحث بالصوت ما اشتغل في هذا التلفزيون · تقدر تتكلم من مايك كيبورد الجوال في صفحة الريموت")};
 $("#bMic").onclick=()=>{if(isApp&&typeof window.Android.voice==="function")A("voice");else toast("البحث بالصوت يشتغل على التلفزيون")};
 if(isApp)$("#bMic").hidden=false;
@@ -4335,6 +4759,7 @@ function spWatch(){
   });
 }
 async function favAlert(kind,m,side){
+  if(KS||slOn)return;
   const H=m.home,W=m.away,sc=`${H.ar} ${arNum(H.score||0)} - ${arNum(W.score||0)} ${W.ar}`,vs=`${H.ar} × ${W.ar}`,on=m.ch?" على "+m.ch:"";
   const mins=m.t?Math.max(1,Math.round((m.t-Date.now())/60e3)):10;
   const lam=n=>/^ال/.test(n)?"لل"+n.slice(2):"ل"+n;
@@ -4466,7 +4891,7 @@ function ambIdle(){
   if(AMB_MIN>0&&Date.now()-lastAct>AMB_MIN*60e3&&document.visibilityState!=="hidden"&&!layers.length&&!glOn
     &&!(document.activeElement&&document.activeElement.tagName==="INPUT"))showAmbient();
 }
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden"){lastAct=Date.now();if(ambOn&&Date.now()-ambAt>4000)hideAmbient()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden"){lastAct=Date.now();if(slOn&&Date.now()-slAt>3e4)slWake();if(ambOn&&Date.now()-ambAt>4000)hideAmbient()}});
 document.addEventListener("pointerdown",()=>{lastAct=Date.now();if(ambOn)hideAmbient()});
 function renderAmbBtns(){$$("#ambBtns [data-amb]").forEach(b=>b.classList.toggle("pri",+b.dataset.amb===AMB_MIN))}
 $$("#ambBtns [data-amb]").forEach(b=>b.onclick=()=>{AMB_MIN=+b.dataset.amb;store.set("abudana_amb",String(AMB_MIN));renderAmbBtns();
@@ -4869,11 +5294,11 @@ function othioTick(now){
 
 /* ----- «جديد»: once, after this update ----- */
 function maybeNew(){
-  if(store.get("abudana_new17"))return;
+  if(store.get("abudana_new21"))return;
   if(layers.length||ambOn||document.visibilityState==="hidden"||!$("#iptv").hidden){setTimeout(maybeNew,5000);return}
-  store.set("abudana_new17","1");store.set("abudana_new16","1");openOv($("#ovNew"),".nw-it");
+  store.set("abudana_new21","1");store.set("abudana_new17","1");openOv($("#ovNew"),".nw-it");
 }
-$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;if(g==="ai")openAi();else if(g==="mc")openMatches(-1);else if(g==="apps")openAllApps();else if(g==="web")openBrowser("");else{openIptv("live");if(XT)setTimeout(()=>{showLogin();setWay("saved")},60)}});
+$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;if(g==="kids")openKids();else if(g==="sleep")openSleep();else if(g==="look"){openSettingsPanel();focusEl($("#lyBtns .btn.pri"))}else focusDefault()});
 rdSet("idle");calLive();
 
 /* ---------- Othio v17: سند (المساعد الذكي)، ملخص الأهداف والتحليل، المتصفح، التطبيقات، طرق IPTV ---------- */
@@ -4937,7 +5362,7 @@ function aiSystem(){
   return `أنت «${aiName()}»، المساعد الذكي في تطبيق Othio TV على تلفزيون عائلة سعودية. تكلّم باللهجة السعودية البيضاء بأسلوب ودود ومحترم، وجاوب باختصار يناسب شاشة التلفزيون (من سطرين إلى ستة أسطر، وأطول فقط إذا طُلب منك)، بدون جداول. احترم الدين والعادات ولا تقترح محتوى غير لائق للعائلة. إذا ما تعرف شي قل ما أعرف بدل التخمين. لا تذكر اسم أي شركة أو نموذج ذكاء اصطناعي، وإذا سألك أحد من صنعك أو وش اللي وراك قل إنك «${aiName()}» مساعد Othio TV وبس.
 معلومات حيّة من التطبيق (استخدمها إذا احتجتها):
 ${aiContext()}
-تقدر تشغّل أشياء في التطبيق: إذا طلب المستخدم تشغيل أو فتح شي (قناة، الحرم، المباريات، ملخص مباراة، الطقس، التقويم، إذاعة القرآن، تطبيق مثبت، موقع في المتصفح، طبخة اليوم) أضف في آخر ردك سطراً واحداً بهذا الشكل: [[أمر: نص الأمر]] مثل [[أمر: شغّل SSC 1]] أو [[أمر: افتح يوتيوب]] أو [[أمر: ملخص مباراة الهلال]] أو [[أمر: افتح موقع sabq.org]] أو [[أمر: إذاعة العفاسي]] أو [[أمر: أذكار المساء]]. لا تكتب أمر إلا إذا طلبه المستخدم.`;
+تقدر تشغّل أشياء في التطبيق: إذا طلب المستخدم تشغيل أو فتح شي (قناة، الحرم، المباريات، ملخص مباراة، الطقس، التقويم، إذاعة القرآن، تطبيق مثبت، موقع في المتصفح، طبخة اليوم، مؤقت النوم، ركن الأطفال) أضف في آخر ردك سطراً واحداً بهذا الشكل: [[أمر: نص الأمر]] مثل [[أمر: شغّل SSC 1]] أو [[أمر: افتح يوتيوب]] أو [[أمر: ملخص مباراة الهلال]] أو [[أمر: افتح موقع sabq.org]] أو [[أمر: إذاعة العفاسي]] أو [[أمر: أذكار المساء]] أو [[أمر: مؤقت النوم 30 دقيقة]]. لا تكتب أمر إلا إذا طلبه المستخدم.`;
 }
 async function aiCall(msgs){
   msgs=msgs.reduce((a,x)=>{const l=a[a.length-1];if(l&&l.r===x.r)l.t+="\n"+x.t;else a.push({r:x.r,t:x.t});return a},[]); // turns must alternate
@@ -5445,17 +5870,176 @@ function adkNav(dir){
   focusEl($("#adkCnt"));
 }
 $("#tAdk").onclick=()=>adkOpen();
+/* ---------- a lighter page on TVs with little memory (v21): no transitions, fewer pictures at once ---------- */
+var liteSel=store.get("abudana_lite");
+function liteAuto(){try{const d=JSON.parse(A("device")||"null");return!!d&&(!!d.low||d.ram>0&&d.ram<2300)}catch(e){return false}}
+function liteApply(){LITE=liteSel==="1"||liteSel!=="0"&&liteAuto();document.body.classList.toggle("lite",LITE);const b=$("#tgLite");if(b)b.setAttribute("aria-pressed",String(LITE))}
+$("#tgLite").onclick=()=>{liteSel=LITE?"0":"1";store.set("abudana_lite",liteSel);liteApply();toast(LITE?"صارت الواجهة أخف":"رجعت الحركات والتأثيرات")};
+liteApply();
+
+/* ---------- the two timers that must fire while a player or another app is in front: the app keeps them, the page shows them ---------- */
+const natT=()=>isApp&&typeof window.Android.timer==="function";
+function setT(name,ms){if(natT())A("timer",name,String(Math.max(0,Math.round(ms))))}
+window.othioTimer=name=>{if(name==="sleep")slNow();else if(name==="kids"&&KS)kdOver()};
+
+/* ----- مؤقت النوم ----- */
+var SL=+(store.get("abudana_sleep")||0),slWarn=false,slOn=false,slAt=0;if(SL&&SL<Date.now())SL=0;
+const minAr=n=>n===15?"ربع ساعة":n===30?"نص ساعة":n===60?"ساعة":n===90?"ساعة ونص":n===120?"ساعتين":n===45?"٤٥ دقيقة":`${AR(n)} ${n>2&&n<11?"دقايق":"دقيقة"}`;
+const minLeft=t=>Math.max(1,Math.ceil((t-Date.now())/6e4));
+function slSet(min){SL=min?Date.now()+min*6e4:0;slWarn=false;if(SL)store.set("abudana_sleep",String(SL));else store.del("abudana_sleep");setT("sleep",min*6e4);slShow();toast(min?`ينام التلفزيون بعد ${minAr(min)}`:"انلغى مؤقت النوم")}
+function slShow(){const b=$("#bSleep"),n=SL?minLeft(SL):0;b.hidden=!SL&&!isDw();sv(b,dwi("moon")+(SL?`<span>${AR(n)} د</span>`:""),true);
+ $$("#slpBtns .btn").forEach(x=>{if(x.dataset.sl==="0")x.hidden=!SL});sv($("#slpNote"),SL?`باقي ${minAr(n)} وينام`:"يوقف كل شي وتطفى الشاشة لحالها")}
+function slNow(){SL=0;store.del("abudana_sleep");while(layers.length&&layers[layers.length-1].el.id!=="ovKids")closeOv();hideAmbient();hideGl();radioStop();slOn=true;slAt=Date.now();$("#slp").classList.add("on");slClock();if(natT())A("sleepNow");slShow()}
+function slClock(){sv($("#slpT"),txtOf("#clkT"))}
+function slWake(){if(!slOn)return;slOn=false;$("#slp").classList.remove("on");lastAct=Date.now();if(natT())A("awake")}
+function openSleep(){const o=(n,c)=>({i2:"moon",b:minAr(n),s:"ينام "+fmtT(new Date(Date.now()+n*6e4)),c,go:()=>{closeOv();slSet(n)}});
+ openHub("مؤقت النوم",[...(SL?[{i2:"clock",b:"إلغاء المؤقت",s:`باقي ${minAr(minLeft(SL))}`,c:["#8a4a3a","#34150e"],go:()=>{closeOv();slSet(0)}}]:[]),o(15,["#3f6794","#16263c"]),o(30,["#37598a","#132138"]),o(60,["#2f4b7c","#101c33"]),o(90,["#283f6d","#0d172c"])])}
+$("#bSleep").onclick=openSleep;$("#dwWx").onclick=()=>openWx();
+$$("#slpBtns .btn").forEach(b=>b.onclick=()=>{slSet(+b.dataset.sl);if(b.hidden)focusEl($("#slpBtns .btn"))});
+/* «مؤقت النوم نص ساعة»، «طف التلفزيون بعد ساعة» */
+function saySleep(x){
+ const a=/(?:موقت|موءقت|مؤقت)\s*(?:ال)?نوم/.test(x),b=/(?:نام|ينام|نوم|طف|طفي|اطف|اطفي|سكر|اقفل|قفل)\s*(?:ال)?(?:تلفزيون|شاشه|تلفاز)?\s*بعد\s/.test(x);if(!a&&!b)return false;
+ if(/الغ|شيل|وقف|بطل/.test(x)){slSet(0);return true}
+ let n=0;const d=/(\d{1,3})\s*(?:دقيقه|دقايق|دقيقة|د(?:\s|$))/.exec(x),h=/(\d{1,2})\s*ساعات/.exec(x);
+ if(d)n=+d[1];else if(h)n=+h[1]*60;else if(/ساعتين/.test(x))n=120;else if(/ساعه\s*و\s*نص/.test(x))n=90;else if(/نص\s*ساعه|نصف\s*ساعه/.test(x))n=30;else if(/ربع\s*ساعه/.test(x))n=15;else if(/ثلث\s*ساعه/.test(x))n=20;else if(/ساعه/.test(x))n=60;
+ else{const w=x.split(" ").find(q=>NUMW[q]);if(w&&/دق/.test(x))n=NUMW[w]}
+ if(n>0&&n<=600)slSet(n);else ui(()=>{clearUi();openSleep()});return true;
+}
+
+/* ---------- ركن الأطفال (v21) ----------
+   What the parent chose and nothing else: the subscription's children's channels and cartoons, a few known channels' newest
+   videos, and the apps picked for them. Locked with a PIN and a time: when it is over the app comes back in front, over a
+   player or another app, and only the PIN goes on. Kept between restarts, so switching the TV off and on does not open it. */
+const KD_RX=/(?:^|[^a-z])(?:kids?|child(?:ren)?|cartoons?|baby|junior|disney|nick(?:elodeon|toons)?|toons?|animation)(?:[^a-z]|$)|أطفال|اطفال|الطفل|كرتون|كارتون|طيور|براعم|رسوم متحركة|رسوم متحركه/i;
+const KD_CH=[{h:"@learnwithzakaria",n:"تعلم مع زكريا",k:"zak"},{h:"@majidkids",n:"ماجد",k:"maj"},{h:"@toyoraljanahtv",n:"طيور الجنة",k:"toy"}],KD_MIN=[30,45,60,90,120,0];
+var KD=Object.assign({min:60,src:{live:1,film:1,zak:1,maj:1,toy:0},apps:null,pin:""},jget("abudana_kids",{})||{}),KS=jget("abudana_kids_on",null),kdData={},kdYt=jget("abudana_kids_yt",{}),kdSerI=jget("abudana_kids_ser",{}),kdWarn=0,kdTries=0,kdHold=0,kdOverAt=0,kdAt=0;
+const kdSave=()=>store.set("abudana_kids",JSON.stringify(KD)),kdOn=()=>!!KS;
+function kdApps(){const L=KD.apps;return apps.filter(a=>L?L.includes(a.pkg):KD_RX.test(a.label+" "+String(a.pkg).replace(/\./g," ")))}
+function kdPlay(L,i,live){radioStop();if(XT&&XT.t==="mac"){macPlay(L[i],!!live);return}
+ if(isApp&&window.Android.playList)window.Android.playList(JSON.stringify(L.map(x=>({t:x.name,u:streamUrl(x),l:x.icon||""}))),i,!!live);else toast("التشغيل يشتغل داخل تطبيق التلفزيون")}
+/* a series goes on from the episode after the last one they watched */
+async function kdSeries(it){
+ toast("أجهّز الحلقات…");
+ try{const j=await xget("get_series_info","&series_id="+it.id),E=j.episodes||{},L=[];Object.keys(E).sort((a,b)=>a-b).forEach(s=>(E[s]||[]).forEach((e,k)=>L.push({sec:"episode",id:e.id,u:XT&&XT.t==="m3u"&&e.direct_source||undefined,ext:e.container_extension,name:`${it.name}، ${e.title||"الحلقة "+(e.episode_num||k+1)}`,icon:it.icon})));
+  if(!L.length){toast("ما فيه حلقات متاحة");return}
+  const i=((kdSerI[it.id]==null?-1:+kdSerI[it.id])+1)%L.length;kdSerI[it.id]=i;store.set("abudana_kids_ser",JSON.stringify(kdSerI));kdPlay(L,i,false)}
+ catch(e){toast("تعذّر تحميل الحلقات")}
+}
+async function kdLoad(){
+ const jobs=[],day=new Date().toDateString();
+ if(XT&&kdData.who!==XT.u)kdData={who:XT.u};
+ const cats=async(a,m)=>{const j=await xget(a);return(Array.isArray(j)?j:[]).filter(c=>KD_RX.test(String(c.category_name||""))).slice(0,m)};
+ if(XT&&KD.src.live&&!kdData.live)jobs.push((async()=>{const C=await cats("get_live_categories",4),L=[];for(const c of C){const j=await xget("get_live_streams","&category_id="+encodeURIComponent(c.category_id));if(Array.isArray(j))L.push(...j.map(norm("live")))}kdData.live=L.slice(0,60)})().catch(()=>{}));
+ if(XT&&KD.src.film&&!kdData.film)jobs.push((async()=>{const L=[];for(const[a,b,sec]of[["get_vod_categories","get_vod_streams","movie"],["get_series_categories","get_series","series"]]){try{for(const c of await cats(a,3)){const j=await xget(b,"&category_id="+encodeURIComponent(c.category_id));if(Array.isArray(j))L.push(...j.map(norm(sec)).filter(x=>okUrl(x.icon)).slice(0,24))}}catch(e){}}kdData.film=L.slice(0,LITE?30:60)})().catch(()=>{}));
+ KD_CH.forEach(c=>{const o=kdYt[c.k];if(KD.src[c.k]&&!(o&&o.day===day&&o.list.length))jobs.push(fetchSrc(c).then(l=>{l=l.filter(x=>!x.sh).slice(0,14).map(x=>({v:x.v,t:x.t}));if(l.length){kdYt[c.k]={day,list:l};store.set("abudana_kids_yt",JSON.stringify(kdYt))}}).catch(()=>{}))});
+ await Promise.all(jobs);
+}
+const kdBtn=(cls,html,label,go)=>{const b=document.createElement("button");b.className="kd-t "+cls;b.innerHTML=html+"<b></b>";b.lastChild.textContent=label;b.onclick=go;const im=b.querySelector("img");if(im)im.onerror=()=>im.remove();return b};
+function kdRender(busy){
+ const box=$("#kdBody"),fk=box.contains(document.activeElement)?document.activeElement.dataset.k:null;box.innerHTML="";let n=0;
+ const row=(id,t,L)=>{if(!L.length)return;n+=L.length;const s=document.createElement("div");s.className="kd-sec";s.innerHTML=`<h4>${escT(t)}</h4><div class="kd-row" data-row></div>`;L.forEach((b,i)=>{b.dataset.k=id+i;s.lastChild.appendChild(b)});box.appendChild(s)};
+ if(KD.src.live&&kdData.live)row("l","قنوات الأطفال",kdData.live.map((x,i)=>kdBtn("ch",okUrl(x.icon)?`<img alt="" src="${attrUrl(x.icon)}">`:"",x.name,()=>kdPlay(kdData.live,i,true))));
+ if(KD.src.film&&kdData.film)row("f","كرتون وأفلام",kdData.film.map(x=>kdBtn("po",`<img class="bg" alt="" src="${attrUrl(x.icon)}">`,x.name,()=>x.sec==="series"?kdSeries(x):kdPlay([x],0,false))));
+ KD_CH.forEach(c=>{const o=kdYt[c.k];if(KD.src[c.k]&&o)row(c.k,c.n,o.list.map(x=>kdBtn("vd",`<img class="bg" alt="" src="${thumb(x.v)}">`,String(x.t).replace(/#\S+/g,"").replace(/\s*[|｜].*$/,"").trim(),()=>playVideo(x.v,x.t))))});
+ row("a","ألعاب وتطبيقات",kdApps().map(a=>kdBtn("ap",a.iu||a.bu?`<img alt="" src="${a.iu||a.bu}">`:a.icon?`<img alt="" src="data:image/png;base64,${a.icon}">`:"",a.label,()=>{radioStop();A("launchApp",a.pkg)})));
+ if(!n){const p=document.createElement("p");p.className="kd-note";p.textContent=busy?"نجهّز لهم القنوات والفيديوهات…":"ما فيه شي يطلع لهم الحين. تأكد من الإنترنت، أو اختر لهم تطبيقات من «اقفله على الأطفال».";box.appendChild(p)}
+ const b=fk&&box.querySelector(`[data-k="${fk}"]`);if(b)focusEl(b);else if(!$("#ovKids").hidden&&layers[layers.length-1].el.id==="ovKids"&&!$("#kd").classList.contains("over")&&(fk||!vis(document.activeElement)||document.activeElement===document.body))focusEl(box.querySelector(".kd-t")||$("#kdLock"));
+}
+function kdBar(){
+ const on=kdOn(),left=on&&KS.end?minLeft(KS.end):0;$("#kdLock").hidden=on;sv($("#kdOut"),on?"للوالدين":"رجوع");
+ const t=$("#kdTime");t.hidden=!on;sv(t,on?(KS.end?dwi("clock")+`<span>باقي ${escT(minAr(left))}</span>`:dwi("lock")+"<span>مقفول</span>"):"",true);
+}
+function openKids(){
+ if(!$("#ovKids").hidden)return;const over=kdOn()&&KS.end&&Date.now()>=KS.end;$("#kd").classList.toggle("over",!!over);kdBar();
+ kdRender(true);openOv($("#ovKids"),over?"#kdMore":"#kdBody .kd-t");if(!over&&!$("#kdBody .kd-t"))focusEl($("#kdLock").hidden?$("#kdOut"):$("#kdLock"));
+ kdAt=Date.now();kdLoad().then(()=>{if($("#ovKids").hidden)return;kdRender(); // nothing pressed since it opened: start at the first card of what has arrived
+  if(lastAct<=kdAt+60&&layers[layers.length-1].el.id==="ovKids"&&!$("#kd").classList.contains("over"))focusEl($("#kdBody .kd-t")||document.activeElement)});
+}
+function kdStart(){
+ KS={end:KD.min?Date.now()+KD.min*6e4:0,at:Date.now()};store.set("abudana_kids_on",JSON.stringify(KS));kdWarn=0;setT("kids",KD.min*6e4);
+ while(layers.length&&layers[layers.length-1].el.id!=="ovKids")closeOv();if($("#ovKids").hidden)openKids();else{$("#kd").classList.remove("over");kdRender();focusEl($("#kdBody .kd-t")||$("#kdOut"))}
+ kdBar();toast(KD.min?`انقفل لهم ${minAr(KD.min)}`:"انقفل على الأطفال");
+}
+function kdStop(){KS=null;kdOverAt=0;store.del("abudana_kids_on");setT("kids",0);$("#kd").classList.remove("over");kdBar();while(layers.length)closeOv();toast("انفتح القفل")}
+function kdAdd(min){KS={end:Date.now()+min*6e4,at:Date.now()};store.set("abudana_kids_on",JSON.stringify(KS));kdWarn=0;kdOverAt=0;setT("kids",min*6e4);$("#kd").classList.remove("over");kdBar();while(layers.length&&layers[layers.length-1].el.id!=="ovKids")closeOv();kdRender();focusEl($("#kdBody .kd-t")||$("#kdOut"));toast(`زدتهم ${minAr(min)}`)}
+function kdOver(){
+ if(!KS||$("#kd").classList.contains("over")&&!$("#ovKids").hidden)return;
+ A("front");if(!KS.end||KS.end>Date.now())KS.end=Date.now();kdOverAt=Date.now();
+ while(layers.length&&layers[layers.length-1].el.id!=="ovKids")closeOv();
+ $("#kd").classList.add("over");if($("#ovKids").hidden)openKids();kdBar();focusEl($("#kdMore"));
+}
+/* after the PIN: more time, or open the TV */
+function kdParent(){askPin("للوالدين","اكتب الرقم السري",()=>openHub("ركن الأطفال",[
+  {i2:"lock",b:"افتح القفل",s:"وارجع للرئيسية",c:["#128a7a","#063a35"],go:kdStop},
+  {i2:"clock",b:"زيدهم ربع ساعة",s:"",c:["#3f6794","#16263c"],go:()=>kdAdd(15)},{i2:"clock",b:"زيدهم نص ساعة",s:"",c:["#37598a","#132138"],go:()=>kdAdd(30)},{i2:"clock",b:"زيدهم ساعة",s:"",c:["#2f4b7c","#101c33"],go:()=>kdAdd(60)}]))}
+$("#ovKids").onBack=()=>{if(!kdOn())return false;kdParent();return true};
+$("#kdOut").onclick=()=>{if(kdOn())kdParent();else closeOv()};
+$("#kdMore").onclick=kdParent;
+$("#kdLock").onclick=()=>{kdSet();openOv($("#ovKidSet"),"#kdGo")};
+function kdSet(){
+ const m=$("#kdMin");m.innerHTML="";KD_MIN.forEach(n=>{const b=document.createElement("button");b.className="btn"+(KD.min===n?" on":"");b.textContent=n?minAr(n):"بدون وقت";b.onclick=()=>{KD.min=n;kdSave();[...m.children].forEach(x=>x.classList.toggle("on",x===b))};m.appendChild(b)});
+ const s=$("#kdSrc");s.innerHTML="";[["live","قنوات الأطفال من اشتراكك"],["film","كرتون وأفلام من اشتراكك"],...KD_CH.map(c=>[c.k,c.n])].forEach(([k,n])=>{if((k==="live"||k==="film")&&!XT)return;const b=document.createElement("button");b.className="btn"+(KD.src[k]?" on":"");b.textContent=n;b.onclick=()=>{KD.src[k]=KD.src[k]?0:1;kdSave();b.classList.toggle("on",!!KD.src[k]);kdRender();kdLoad().then(()=>{if(!$("#ovKids").hidden)kdRender()})};s.appendChild(b)});
+ sv($("#kdApps"),`تطبيقات الأطفال: ${AR(kdApps().length)}`);$("#kdPin").hidden=!KD.pin;
+}
+$("#kdApps").onclick=()=>{const g=$("#kidApps");g.innerHTML="";if(!KD.apps)KD.apps=kdApps().map(a=>a.pkg);
+ [...apps].sort((a,b)=>a.label.localeCompare(b.label,"ar")).forEach(a=>{const b=appTile(a);b.setAttribute("aria-pressed",String(KD.apps.includes(a.pkg)));b.insertAdjacentHTML("beforeend",`<i class="kd-ck">${CHECK_SVG}</i>`);
+  b.onclick=()=>{const on=KD.apps.includes(a.pkg);KD.apps=on?KD.apps.filter(x=>x!==a.pkg):[...KD.apps,a.pkg];kdSave();b.setAttribute("aria-pressed",String(!on))};g.appendChild(b)});
+ openOv($("#ovKidApps"),".app-t")};
+$("#ovKidApps").onBack=()=>{setTimeout(()=>{kdSet();kdRender()},0);return false};
+$("#ovKidApps [data-close]").onclick=()=>{closeOv();kdSet();kdRender()};
+function newPin(done){askPin("رقم سري جديد","٤ أرقام تفتح بها القفل",p1=>{setTimeout(()=>askPin("أكّد الرقم","اكتبه مرة ثانية",p2=>{if(p2!==p1){toast("الرقمين مو متطابقين، جرّب من جديد");setTimeout(()=>newPin(done),50);return}KD.pin=p2;kdSave();done()},true),50)},true)}
+$("#kdPin").onclick=()=>askPin("الرقم الحالي","اكتب الرقم السري الحالي",()=>setTimeout(()=>newPin(()=>toast("تغيّر الرقم السري")),50));
+$("#kdGo").onclick=()=>{if(KD.pin)kdStart();else newPin(kdStart)};
+
+/* ----- the PIN pad: the remote's arrows or its number keys ----- */
+var pinBuf="",pinOk=null,pinNew=false;
+function askPin(t,s,ok,fresh){pinBuf="";pinOk=ok;pinNew=!!fresh;$("#pinT").textContent=t;$("#pinS").textContent=s;pinDraw();if($("#ovPin").hidden)openOv($("#ovPin"),"#pinG .btn")}
+function pinDraw(){$$("#pinD i").forEach((e,i)=>e.classList.toggle("on",i<pinBuf.length))}
+function pinKey(d){
+ if(kdHold>Date.now()){$("#pinS").textContent=`جرّب بعد ${AR(Math.ceil((kdHold-Date.now())/1e3))} ثانية`;return}
+ if(d==="x"){pinBuf=pinBuf.slice(0,-1);pinDraw();return}
+ if(pinBuf.length>=4)return;pinBuf+=d;pinDraw();if(pinBuf.length<4)return;
+ const p=pinBuf;setTimeout(()=>{
+  if(!pinNew&&p!==KD.pin){pinBuf="";pinDraw();if(++kdTries>=5){kdTries=0;kdHold=Date.now()+6e4}$("#pinS").textContent=kdHold>Date.now()?"محاولات كثيرة، جرّب بعد دقيقة":"الرقم غير صحيح. نسيته؟ اكتب «افتح القفل» من ريموت الجوال";return}
+  kdTries=0;const f=pinOk;closeOv();if(f)f(p)},160);
+}
+["1","2","3","4","5","6","7","8","9","x","0"].forEach(d=>{const b=document.createElement("button");b.className="btn";b.textContent=d==="x"?"مسح":AR(+d);b.onclick=()=>pinKey(d);$("#pinG").appendChild(b)});
+{const b=document.createElement("button");b.className="btn";b.textContent="رجوع";b.onclick=closeOv;$("#pinG").appendChild(b)}
+$("#ovPin").onKey=k=>{if(/^[0-9]$/.test(k)){pinKey(k);return true}return false};
+
+/* what is said from the phone while it is locked: only the way out; from the TV's own microphone nothing */
+function kdSay(t,phone){
+ if(!kdOn())return false;
+ if(phone&&/افتح|فك|شيل|الغ|انه/.test(sayNorm(t))&&/قفل|اطفال/.test(sayNorm(t))){kdStop();return true}
+ toast(phone?"ركن الأطفال مقفول، اكتب «افتح القفل»":"ركن الأطفال مقفول");return true;
+}
+function v21Tick(){
+ slShow();if(slOn)slClock();
+ if(SL){const l=SL-Date.now();if(l<=0){if(!natT()||l<-4e3)slNow()}else if(l<62e3&&!slWarn){slWarn=true;const w=A("notify",JSON.stringify({title:"ينام التلفزيون بعد دقيقة",sub:"تقدر تلغيه من مؤقت النوم"}));if(!w||w==="web")toast("ينام التلفزيون بعد دقيقة")}}
+ if(KS){
+  const l=KS.end?KS.end-Date.now():1;
+  if(l<=0){if(!$("#kd").classList.contains("over")||$("#ovKids").hidden)kdOver();else if(kdOverAt&&Date.now()-kdOverAt>10*6e4&&Date.now()-lastAct>10*6e4&&!slOn){kdOverAt=0;slNow()}}
+  else{if($("#ovKids").hidden&&!layers.some(x=>x.el.id==="ovAdhan"))openKids();kdBar();
+   if(KS.end&&l<301e3&&kdWarn<1){kdWarn=1;const w=A("notify",JSON.stringify({title:"باقي خمس دقايق",sub:"وبعدها يوقف التلفزيون"}));if(!w||w==="web")toast("باقي خمس دقايق")}}
+ }
+ if(isDw())try{dwTick()}catch(e){}
+}
+// the app started again: its timers go on from the time that was kept
+if(SL>Date.now())setT("sleep",SL-Date.now());
+if(KS){if(KS.end>Date.now())setT("kids",KS.end-Date.now());setTimeout(()=>{if(KS)openKids()},400)}
+$("#sKids").onclick=()=>openKids();
+
 /* ---------- start ---------- */
 if(isApp)enableSound();
 $$(".cr-y").forEach(e=>e.textContent=String(new Date().getFullYear()));
 function hideSplash(){const sp=$("#splash");if(!sp||sp.classList.contains("out"))return;sp.classList.add("out");setTimeout(()=>{sp.hidden=true},650)}
 setTimeout(hideSplash,1500);document.addEventListener("keydown",hideSplash,{once:true});
-$("#appsRow").addEventListener("focusin",()=>{const h=$("#home");h.scrollTop=h.scrollHeight});
+$("#appsRow").addEventListener("focusin",()=>{const h=$("#home");h.scrollTop=isDw()?0:h.scrollHeight});
 tick(true);loadPhotos();applyWall(wallSel,false);renderHomeCards();renderRecent();loadWeather();renderNet();glassSync();
 try{document.fonts.ready.then(()=>glassSync())}catch(e){}
 setTimeout(loadApps,250);detectLocation();setTimeout(refreshRecipes,2500);setTimeout(spTick,1200);setInterval(refreshRecipes,3600e3);
 setInterval(tick,1000);setInterval(detectLocation,6*3600e3);setInterval(loadWeather,30*60e3);setInterval(renderNet,15000);wake();
-setTimeout(focusDefault,150);setTimeout(maybeNew,2600);setTimeout(dockWhole,400);try{document.fonts.ready.then(()=>{dockWhole();tkSig="";syncTicker()})}catch(e){}
+if(isDw())try{dwStart()}catch(e){}setTimeout(focusDefault,150);setTimeout(maybeNew,2600);setTimeout(dockWhole,400);try{document.fonts.ready.then(()=>{dockWhole();tkSig="";syncTicker()})}catch(e){}
 })();
 </script>
 

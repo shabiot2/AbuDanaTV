@@ -325,6 +325,17 @@ public class HomeWatchService extends AccessibilityService {
         }
     }
 
+    /** Puts the TV in standby (Android 9 and later, while the service is on). */
+    static boolean standby() {
+        HomeWatchService s = instance;
+        if (s == null || Build.VERSION.SDK_INT < 28) return false;
+        try {
+            return s.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** Brings the launcher to the front (through the service when it is on, which is allowed from the background). */
     static void openLauncher(Context c, String why) {
         HomeWatchService s = instance;
