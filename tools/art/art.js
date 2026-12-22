@@ -200,9 +200,10 @@ function halo(c,W,H,pal){
   const t=r/690,w=.5+.5*Math.sin(a*8+r*.018),s=(1.6+4.8*Math.exp(-t*1.9)*(.55+.6*w)),al=Math.max(.05,(1-t*.9)*(.35+.65*w)),mixv=Math.min(1,t*1.4),col=pal[1].map((v,j)=>Math.round(v+(pal[2][j]-v)*mixv));
   c.fillStyle=`rgba(${col},${al.toFixed(3)})`;c.beginPath();c.arc(x,y,s,0,7);c.fill()}
  glow(c,K.x,K.y,330,pal[1].join(),.5);
- // the four-point star at its heart
- const st=(x,y,R,q)=>{c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,r=i%2?R*q:R;i?c.lineTo(x+r*Math.cos(a),y+r*Math.sin(a)):c.moveTo(x+r*Math.cos(a),y+r*Math.sin(a))}c.closePath()};
- if(pal[3]){c.save();c.shadowColor=`rgba(${pal[1]},.9)`;c.shadowBlur=60*u;c.fillStyle="#fff";c.beginPath();c.moveTo(K.x,K.y-104);c.quadraticCurveTo(K.x+16,K.y-16,K.x+104,K.y);c.quadraticCurveTo(K.x+16,K.y+16,K.x,K.y+104);c.quadraticCurveTo(K.x-16,K.y+16,K.x-104,K.y);c.quadraticCurveTo(K.x-16,K.y-16,K.x,K.y-104);c.fill();c.restore()}
+ // the assistant's own mark at its heart: a speech bubble with three points
+ if(pal[3]){c.save();c.translate(K.x,K.y-4);c.shadowColor=`rgba(${pal[1]},.85)`;c.shadowBlur=70*u;c.fillStyle="#fff";c.beginPath();
+  c.moveTo(-84,-72);c.lineTo(84,-72);c.quadraticCurveTo(116,-72,116,-40);c.lineTo(116,30);c.quadraticCurveTo(116,62,84,62);c.lineTo(-10,62);c.lineTo(-62,102);c.lineTo(-62,62);c.lineTo(-84,62);c.quadraticCurveTo(-116,62,-116,30);c.lineTo(-116,-40);c.quadraticCurveTo(-116,-72,-84,-72);c.closePath();c.fill();
+  c.shadowBlur=0;c.fillStyle="#0f6f66";[-50,0,50].forEach(x=>{c.beginPath();c.arc(x,-5,13,0,7);c.fill()});c.restore()}
  c.setTransform(1,0,0,1,0,0);vignette(c,W,H,.7);
 }
 /* ---- a thing drawn with points of light: the shape filled with small lamps, brighter towards the top ---- */
