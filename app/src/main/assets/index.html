@@ -2151,10 +2151,9 @@ body.lite *,body.lite *::before,body.lite *::after{transition:none!important;ani
   <div class="panel glass nw">
     <div class="rec-top"><h3 class="pt">جديد في Othio TV</h3></div>
     <div class="nw-list">
-      <button class="nw-it" data-go="home"><span class="nw-ic" style="background:linear-gradient(150deg,#128a7a,#063a35)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22L24 8l16 14v16a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path d="M19 42V30h10v12"/></svg></span><span><b>شكل جديد: ديوان</b><small>الأقسام على اليمين، والوقت والصلاة على اليسار، وكل شي أكبر وأوضح</small></span></button>
-      <button class="nw-it" data-go="kids"><span class="nw-ic" style="background:linear-gradient(150deg,#2f8fd0,#0e4a86)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="19" r="14.500"/><path d="M24 33.500c-3 3.500 3 5.500 0 9.500M18.700 16h.01M29.300 16h.01"/><path d="M17.800 22c3 4.400 9.400 4.400 12.400 0"/></svg></span><span><b>ركن الأطفال</b><small>اللي تختاره لهم وبس، بوقت محدد ورقم سري</small></span></button>
-      <button class="nw-it" data-go="sleep"><span class="nw-ic" style="background:linear-gradient(150deg,#3f6794,#16263c)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40.500 28.500A17.300 17.300 0 1 1 19.500 7.500a13.600 13.600 0 0 0 21 21z"/></svg></span><span><b>مؤقت النوم</b><small>يوقف كل شي ويطفي الشاشة لحاله</small></span></button>
-      <button class="nw-it" data-go="look"><span class="nw-ic" style="background:linear-gradient(150deg,#c98a2b,#4a2f0c)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="26" rx="5"/><path d="M15 42h18M24 35v7"/></svg></span><span><b>تبي الشكل القديم؟</b><small>كل الأشكال السابقة موجودة في الإعدادات</small></span></button>
+      <button class="nw-it" data-go="match"><span class="nw-ic" style="background:linear-gradient(150deg,#128a7a,#063a35)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="m24 16 7.600 5.500-2.900 9h-9.400l-2.900-9z"/><path d="M24 16V6.500M31.600 21.500l8.900-2.900M28.700 30.500l5.500 7.600M19.300 30.500l-5.500 7.600M16.400 21.500l-8.900-2.900"/></svg></span><span><b>قنوات المباريات صارت أدق</b><small>يفهم اسم القناة ورقمها، وإذا طاح البث ينتقل لبث ثاني لنفس القناة</small></span></button>
+      <button class="nw-it" data-go="fix"><span class="nw-ic" style="background:linear-gradient(150deg,#2f8fd0,#0e4a86)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="14" width="38" height="26" rx="5"/><path d="m16 5 8 9 8-9M17 27l5 5 10-10"/></svg></span><span><b>صحّح القناة</b><small>فتح قناة غلط؟ اختر الصحيحة مرة وحدة ويحفظها، من صفحة المباريات</small></span></button>
+      <button class="nw-it" data-go="past"><span class="nw-ic" style="background:linear-gradient(150deg,#c98a2b,#4a2f0c)"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="6"/><path d="M20 17.500v13l11-6.500z"/></svg></span><span><b>الملخصات داخل التطبيق</b><small>اضغط على أي مباراة منتهية، وملخص أهدافها يشتغل هنا</small></span></button>
     </div>
     <div class="nw-ft"><button class="btn pri" data-close>تمام</button></div>
   </div>
@@ -2931,6 +2930,7 @@ function mState(m){
   if(m.t)return[fmtT(new Date(m.t)),m.t>Date.now()||m.state==="pre"?"pre":"end"];
   return["",""];
 }
+const isOver=m=>m.state==="post"||m.state!=="in"&&!m.live&&!!m.t&&Date.now()-m.t>130*60e3; // no source gives its score: over by the clock
 const played=m=>m.state==="in"||m.state==="post"&&!/POSTPONED|CANCEL/.test(m.status||"");
 const loses=(m,t)=>m.state==="post"&&(m.home.winner||m.away.winner)&&!t.winner;
 function logoHtml(t){
@@ -2973,7 +2973,7 @@ function renderStrip(){
   const add=(k,cls,html,fn)=>{const b=document.createElement("button");b.className="mt "+cls;b.dataset.k=k;b._h=html;b.innerHTML=html;b.onclick=fn;row.appendChild(b);wireLogos(b);return b};
   add("sum","sum",sum,()=>openMatches(0));
   if(items.length)items.forEach(m=>add(m.key,(m.state==="in"?"live":"")+(favOf(m)?" fav":""),tileHtml(m),()=>{
-    if(m.state==="in"||(m.t&&m.state!=="post"&&m.t-Date.now()<30*60e3))watchMatch(m);else if(m.state==="post")openMc(m);else openMatches(0,m.key)}));
+    if(isOver(m))openMc(m);else if(m.state==="in"||(m.t&&m.t-Date.now()<30*60e3))watchMatch(m);else openMatches(0,m.key)}));
   else add("msg","msg",escT(msg),()=>openMatches(0));
   if(fk){const b=[...row.children].find(x=>x.dataset.k===fk)||row.children[0];focusEl(b)}
 }
@@ -3059,7 +3059,7 @@ const gdC={};
 function guideFind(list,m,ms){
   if(!m.t||(XT.t&&XT.t!=="xt"))return Promise.resolve(-1);
   const c=gdC[m.key];if(c&&Date.now()-c.at<(c.id==null?10:240)*60e3)return Promise.resolve(c.id==null?-1:list.findIndex(x=>x.id===c.id));
-  const past=m.state==="post",a=m.t/1000,L=list.slice(0,14);
+  const past=isOver(m),a=m.t/1000,L=list.slice(0,14);
   return new Promise(done=>{
     let left=L.length,over=false;const end=i=>{if(over)return;over=true;gdC[m.key]={at:Date.now(),id:i<0?null:list[i].id};done(i)};
     setTimeout(()=>end(-1),ms||6000);
@@ -3077,10 +3077,11 @@ function rivals(m){
 }
 async function matchChannel(m,ms){
   const qs=SP?SP.channelQueries(m.ch):[],own=chFix["m|"+m.key];
-  if(!qs.length&&own==null)return{err:m.ch?"تنقل على "+m.ch:"القناة الناقلة غير معروفة",fix:!!XT};
+  if(!qs.length&&own==null&&!(m.ch&&XT))return{err:m.ch?"تنقل على "+m.ch:"القناة الناقلة غير معروفة",fix:!!XT};
   if(!XT)return{err:"تنقل على "+m.ch+" · سجّل اشتراك IPTV لتشغيلها من هنا"};
   let all;try{all=await iptvLive()}catch(e){return{err:"تعذّر الوصول لقنوات اشتراكك"}}
   if(own!=null){const it=all.find(x=>String(x.id)===String(own));if(it){const c=SP.chanOf(it);return lineAt(c.b?chanLine(SP.iptvPick(all,{brand:c.b,num:null,sub:c.sub,fo:c.fo})):[],it,m.ch||it.name)}}
+  if(!qs.length){const L=SP.textPick(all,m.ch);if(L.length)return L.length===1?{fam:L,idx:0,label:m.ch}:{pick:L,label:m.ch}}
   const r=chanFor(qs,all);
   if(!r)return{err:"ما لقيت "+(qs[0]?qs[0].label:m.ch)+" في اشتراكك",fix:true};
   if(!r.pick)return r;
@@ -3092,8 +3093,8 @@ async function matchChannel(m,ms){
 }
 const plItem=x=>({t:x.name,u:streamUrl(x),l:x.icon||"",a:(ALT.get(x)||[]).map(streamUrl)});
 const famOut=r=>r&&r.fam?r.fam.map(plItem):[];
-async function watchMatch(m){
-  if(m.state==="post"){openMc(m);return}
+async function watchMatch(m,now){
+  if(m.state==="post"||!now&&isOver(m)){openMc(m);return}
   const qs=SP?SP.channelQueries(m.ch):[];
   if(qs.length&&XT)toast("أدوّر على "+qs[0].label+" في اشتراكك…");
   const r=await matchChannel(m);
@@ -5365,11 +5366,11 @@ function othioTick(now){
 
 /* ----- «جديد»: once, after this update ----- */
 function maybeNew(){
-  if(store.get("abudana_new21"))return;
+  if(store.get("abudana_new22"))return;
   if(layers.length||ambOn||document.visibilityState==="hidden"||!$("#iptv").hidden){setTimeout(maybeNew,5000);return}
-  store.set("abudana_new21","1");store.set("abudana_new17","1");openOv($("#ovNew"),".nw-it");
+  store.set("abudana_new22","1");store.set("abudana_new21","1");store.set("abudana_new17","1");openOv($("#ovNew"),".nw-it");
 }
-$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;if(g==="kids")openKids();else if(g==="sleep")openSleep();else if(g==="look"){openSettingsPanel();focusEl($("#lyBtns .btn.pri"))}else focusDefault()});
+$$("#ovNew .nw-it").forEach(b=>b.onclick=()=>{closeOv();const g=b.dataset.go;openMatches(g==="past"&&!(((sp.days[0]||{}).list)||[]).some(isOver)?-1:0);if(g==="fix")focusEl($("#mFix"))});
 rdSet("idle");calLive();
 
 /* ---------- Othio v17: سند (المساعد الذكي)، ملخص الأهداف والتحليل، المتصفح، التطبيقات، طرق IPTV ---------- */
@@ -5772,7 +5773,7 @@ function mcAnalysis(m,d){
   const H=m.home.ar,W=m.away.ar,hs=+m.home.score||0,as=+m.away.score||0,S=d?d.stat:{},v=(k,s)=>S[k]&&S[k][s]!=null?S[k][s]:null,out=[];
   if(m.state==="post")out.push(hs===as?`تعادل ${H} و${W} ${AR(hs)}-${AR(as)}.`:`فاز ${hs>as?H:W} على ${hs>as?W:H} بنتيجة ${AR(Math.max(hs,as))}-${AR(Math.min(hs,as))}.`);
   else if(m.state==="in")out.push(`المباراة جارية: ${H} ${AR(hs)}-${AR(as)} ${W}.`);
-  else out.push(`المباراة ما بدأت. ${mState(m)[0]}`.trim());
+  else out.push(isOver(m)?"المباراة خلصت، ونتيجتها ما هي متوفرة عندنا.":`المباراة ما بدأت. ${mState(m)[0]}`.trim());
   const ph=v("possessionPct","h"),pa=v("possessionPct","a");
   if(ph!=null&&pa!=null)out.push(Math.abs(ph-pa)<6?"الاستحواذ كان متقارب بين الفريقين.":`سيطر ${ph>pa?H:W} على الكرة بنسبة ${AR(Math.round(Math.max(ph,pa)))}٪.`);
   const sh=v("totalShots","h"),sa=v("totalShots","a"),th=v("shotsOnTarget","h"),ta=v("shotsOnTarget","a");
@@ -5805,7 +5806,7 @@ async function openMc(m){
   $("#mcWatch").hidden=!(m.ch&&m.state!=="post");$("#mcEspn").hidden=$("#mcFull").hidden=true;mcArc=null;
   setTimeout(()=>{if(mcM===m&&!$("#ovMc").hidden)arcFind(m).then(a=>{if(a&&mcM===m){mcArc=a;$("#mcFull").hidden=false}}).catch(()=>{})},1500);
   $("#mcGoals").innerHTML='<div class="mc-na">جاري جلب التفاصيل…</div>';$("#mcStats").innerHTML="";$("#mcAn").textContent=mcAnalysis(m,null);
-  if($("#ovMc").hidden)openOv($("#ovMc"),m.state==="post"?"#mcRecap":"#mcAsk");
+  if($("#ovMc").hidden)openOv($("#ovMc"),isOver(m)?"#mcRecap":"#mcAsk");
   try{const d=await mcLoad(m);if(mcM!==m)return;mcData=d;mcFill(m,d)}
   catch(e){if(mcM===m)$("#mcGoals").innerHTML='<div class="mc-na">تعذّر جلب التفاصيل الحين</div>'}
 }
@@ -5823,13 +5824,13 @@ async function recapFind(m){
   return L.filter(v=>v.e!==-1).map(v=>({v:v.v,e:v.e,s:v.s+(v.e===1?5:0),t:v.t})).sort((a,b)=>b.s-a.s);
 }
 async function playRecap(m){
-  if(m.state!=="post"){toast("ملخص الأهداف يكون بعد نهاية المباراة");return}
+  if(!isOver(m)){toast("ملخص الأهداف يكون بعد نهاية المباراة");return}
   if(recapBusy)return;recapBusy=true;toast("جاري جلب ملخص الأهداف…");
   try{
     const c=ytHi[m.key];let L=c&&c.L&&Date.now()-c.at<6*36e5?c.L:null;
     if(!L){L=await recapFind(m);if(!L.length)throw new Error("none");
       ytHi[m.key]={L,at:Date.now()};const K=Object.keys(ytHi);if(K.length>40)delete ytHi[K[0]];store.set("abudana_ythi",JSON.stringify(ytHi))}
-    playClips(L,`${m.home.ar} ${arNum(m.home.score||0)} - ${arNum(m.away.score||0)} ${m.away.ar}`);
+    playClips(L,played(m)?`${m.home.ar} ${arNum(m.home.score||0)} - ${arNum(m.away.score||0)} ${m.away.ar}`:`${m.home.ar} × ${m.away.ar}`);
   }catch(e){
     if(mcM===m&&mcData&&mcData.vids.length&&isApp)$("#mcEspn").click();
     else toast(e.message==="none"?"ما نزل ملخص هذي المباراة للحين، جرّب بعد شوي":"تعذّر الوصول ليوتيوب الحين")}
@@ -5846,7 +5847,7 @@ function srvOff(si){
   try{const d=new Date();return Math.round((Date.parse(d.toLocaleString("sv-SE",{timeZone:si.timezone||"Asia/Riyadh"}).replace(" ","T")+"Z")-d)/9e5)*900}catch(e){return 10800}
 }
 async function arcFind(m){
-  if(!XT||(XT.t&&XT.t!=="xt")||m.state!=="post"||!m.t)return null;
+  if(!XT||(XT.t&&XT.t!=="xt")||!isOver(m)||!m.t)return null;
   if(!(await iptvLive()).some(x=>x.arc)||mcM!==m)return null;
   const r=await matchChannel(m),it=r&&r.fam?r.fam[r.idx]:null;if(!it||!it.arc||Date.now()-m.t>it.arc*864e5)return null;
   const j=await xget(""),off=srvOff((j&&j.server_info)||{});
@@ -5855,7 +5856,7 @@ async function arcFind(m){
 }
 $("#mcFull").onclick=()=>{if(mcArc&&isApp&&window.Android.playList){radioStop();window.Android.playList(JSON.stringify([mcArc]),0,false)}};
 $("#mcRecap").onclick=()=>{if(mcM)playRecap(mcM)};
-$("#mcWatch").onclick=()=>{if(mcM)watchMatch(mcM)};
+$("#mcWatch").onclick=()=>{if(mcM)watchMatch(mcM,1)};
 $("#mcEspn").onclick=()=>{const d=mcData;if(d&&d.vids.length&&isApp&&window.Android.playList){radioStop();window.Android.playList(JSON.stringify(d.vids.slice(0,8).map(v=>({t:v.t,u:v.u,l:""}))),0,false)}};
 $("#mcAsk").onclick=()=>{
   const m=mcM,d=mcData;if(!m)return;

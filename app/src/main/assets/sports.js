@@ -269,7 +269,7 @@
     ["mbc", `mbc|ام ?بي ?سي`],
     ["kuwait", `kuwait${SP_EN}|الكويت${SP_AR}`], ["oman", `oman${SP_EN}|عمان${SP_AR}`], ["bahrain", `bahrain${SP_EN}|البحرين${SP_AR}`],
     ["sharjah", `sharjah${SP_EN}|الشارقه${SP_AR}`], ["jordan", `jordan${SP_EN}|الاردن${SP_AR}`], ["iraq", `iraq(?:ia|iya)?${SP_EN}|العراقيه${SP_AR}`],
-    ["arryadia", `ar+[iy]yadi?a|المغربيه${SP_AR}|الرياضيه المغربيه`], ["nile", `nile${SP_EN}|نايل${SP_AR}|النيل للرياضه`], ["dazn", `dazn|دازن`]
+    ["arryadia", `(?:al )?ar+[iy]{1,2}adi?y?a|المغربيه${SP_AR}|الرياضيه المغربيه`], ["nile", `nile${SP_EN}|نايل${SP_AR}|النيل للرياضه`], ["dazn", `dazn|دازن`]
   ];
   const ANY = new RegExp(` (?:${BRANDS.map(b => b[1]).join("|")})`);     // most of a big list is none of these: out at once
   BRANDS.forEach(b => { b[1] = new RegExp(` (?:${b[1]})(?= )`, "g"); });
@@ -353,6 +353,11 @@
     });
     return out.sort((a, b) => (q.num == null ? a.n - b.n : 0) || b.s - a.s).map(x => x.it);
   }
+  /* a channel this file has no name for: the ones in the list that say the same words */
+  function textPick(list, label) {
+    const w = plain(label).trim().split(" ").filter(x => x.length > 2 && !/^(?:قناه|الرياضيه|الرياضه|sports?|channel)$/.test(x));
+    return w.length ? (list || []).filter(it => { const c = chanOf(it); return !c.b && w.every(t => c.x.includes(t)); }).slice(0, 24) : [];
+  }
   /* does a programme's title (Arabic or English) name this team? */
   function saysTeam(title, ar) {
     const t = " " + fold(title).toLowerCase().replace(/[^a-z0-9ء-ي]+/g, " ").trim() + " ", f = fold(ar), bare = w => w.replace(/^ال/, "");
@@ -422,10 +427,10 @@
       if (v.len) s += v.len < 40 ? -6 : v.len < 75 ? -2 : v.len <= 15 * 60 ? 2 : v.len <= 25 * 60 ? 0 : v.len <= 50 * 60 ? -3 : -6;
       const age = agoMs(v.ago);
       if (age != null && over && now - age < over - 20 * 60e3) s -= 12;                              // put up before the final whistle: another game of theirs
-      return Object.assign({}, v, { s, ok: ((h && a) || ((h || a) && sum && score)) && s >= 9 });
+      return Object.assign({}, v, { s, ok: (h && a ? sum || score || OFFICIAL.test(by) : (h || a) && sum && score) && s >= 9 });
     }).filter(v => v.ok).sort((x, y) => y.s - x.s);
   }
 
   root.SPORTS = { LIST_URL, MONTHS, KEY_SLUGS, fold, text, dayOf, riyadhMinutes, espnUrl, logoUrl, findDayLink, parseDay, parseEspn, merge,
-    fromEspn, compOf, slugOf, labelOf, broadcasterOf, skelAr, skelLa, dice, teamSim, chanOf, readChan, channelQueries, iptvPick, saysTeam, parseYt, rankRecaps, agoMs };
+    fromEspn, compOf, slugOf, labelOf, broadcasterOf, skelAr, skelLa, dice, teamSim, chanOf, readChan, channelQueries, iptvPick, textPick, saysTeam, parseYt, rankRecaps, agoMs };
 })(typeof window !== "undefined" ? window : globalThis);
