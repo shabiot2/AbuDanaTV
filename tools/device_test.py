@@ -315,7 +315,7 @@ def stand_in():
             print('\n'.join('    ' + x for x in tube.log[n:])); print('   ', [(x['id'][:6], x['url']) for x in pages()], front(), told())
     if os.environ.get('LOOP'):
         key('BACK', 2); play({'v': 'with_advert', 'e': False}); until(running)
-     time.sleep(2); shot('page-advert')
+    time.sleep(2); shot('page-advert')
     key('DPAD_CENTER', 2); a = see(); ok('OK presses Skip on an advert', a.get('skipped') == 1 and a.get('paused') is False, a); key('BACK', 2)
 
     play({'v': 'refused_one', 'e': False})
