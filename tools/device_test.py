@@ -90,8 +90,11 @@ def settle():
 
 
 HOME = r'index\.html'
-PROBE = ("(function(){var p=document.getElementById('movie_player'),v=document.querySelector('video');return JSON.stringify({url:location.href.slice(0,60),player:!!p,t:v?Math.round(v.currentTime*10)/10:null,"
-         "paused:v?v.paused:null,full:!!document.fullscreenElement,ad:!!(p&&p.classList.contains('ad-showing')),err:(function(){var e=document.querySelector('.ytp-error,yt-player-error-message-renderer');return e&&e.offsetParent?e.innerText.slice(0,120):''})(),title:document.title.slice(0,80)})})()")
+PROBE = """(function(){var p=document.getElementById('movie_player'),v=document.querySelector('video'),e=document.querySelector('.ytp-error,yt-player-error-message-renderer');
+  return JSON.stringify({url:location.href.slice(0,60),player:!!p,t:v?Math.round(v.currentTime*10)/10:null,paused:v?v.paused:null,full:!!document.fullscreenElement,ad:!!(p&&p.classList.contains('ad-showing')),
+  err:e&&e.offsetParent?e.innerText.slice(0,160):'',title:document.title.slice(0,80),st:p&&p.getPlayerState?p.getPlayerState():null,
+  ok:(function(){try{var r=p.getPlayerResponse().playabilityStatus;return r.status+' '+(r.reason||'')}catch(x){return ''+x}})(),
+  rs:v?v.readyState:null,ve:v&&v.error?v.error.code+' '+v.error.message:'',vis:document.visibilityState,foc:document.hasFocus(),said:(p||document.body).innerText.replace(/\\s+/g,' ').slice(0,160)})})()"""
 
 
 def clip(name, items, page):
@@ -124,6 +127,8 @@ def clip(name, items, page):
         adb('shell', 'input', 'keyevent', 'KEYCODE_DPAD_RIGHT'); time.sleep(2)
         b = json.loads(js(r'youtube\.com/watch', PROBE) or '{}')
         ok(name + ': right skips on', b.get('ad') or (b.get('t') or 0) > (a.get('t') or 0) + 8, (a.get('t'), b.get('t')))
+    for l in adb('logcat', '-d', '-s', 'OthioTV').splitlines()[-4:]:
+        print('  log', l[:200])
     f = front()
     ok(name + ': never left the app', f.startswith(APP + '/'), f)
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
@@ -135,6 +140,8 @@ def main():
     print('Android', adb('shell', 'getprop', 'ro.build.version.release'))
     adb('root'); adb('wait-for-device')
     adb('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+    adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed')   # a tablet's "viewing full screen" box; TVs have none
+    print('WebView', re.findall(r'Current WebView package[^\n]*', adb('shell', 'dumpsys', 'webviewupdate')))
     adb('shell', 'wm', 'size', '1920x1080'); adb('shell', 'wm', 'density', '320')
     time.sleep(10); settle()
     ok('installs', 'Success' in adb('install', '-r', sys.argv[1], t=300))
@@ -161,18 +168,19 @@ def main():
     # a channel whose first stream is dead: the next one, by itself
     os.makedirs('/tmp/hls', exist_ok=True); os.chdir('/tmp/hls')
     subprocess.run('ffmpeg -loglevel error -y -f lavfi -i testsrc=size=640x360:rate=25 -f lavfi -i sine -t 60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -g 50 -c:a aac -f hls -hls_time 4 -hls_list_size 0 ok.m3u8', shell=True)
-    asked = []
+    asked, when = [], []
 
     class Q(SimpleHTTPRequestHandler):
         def log_message(self, *a):
-            asked.append(self.path)
+            asked.append(self.path); when.append(time.time())
     threading.Thread(target=ThreadingHTTPServer(('0.0.0.0', 8099), Q).serve_forever, daemon=True).start()
     js(HOME, 'window.Android.playList(%s,0,true)' % json.dumps(json.dumps([{'t': 'beIN SPORTS 1', 'u': 'http://10.0.2.2:8099/dead.m3u8', 'l': '', 'a': ['http://10.0.2.2:8099/dead2.m3u8', 'http://10.0.2.2:8099/ok.m3u8']}])))
     t0 = time.time()
     while time.time() - t0 < 40 and not any(x.endswith('.ts') and 'ok' in x for x in asked):
         time.sleep(1)
     time.sleep(3); im = shot('spare-stream')
-    ok('a dead stream goes on to the next one', any('ok' in x and x.endswith('.ts') for x in asked), ' '.join(asked)[:300])
+    k = next((i for i, x in enumerate(asked) if 'ok' in x and x.endswith('.ts')), None)
+    ok('two dead streams, then the one that works, in under 12 s', k is not None and when[k] - when[0] < 12, ('%.1f s ' % (when[k] - when[0]) if k is not None else '') + ' '.join(asked[:20]))
     ok('and shows a picture', im is not None and len(set(im.resize((16, 9)).getdata())) > 20 and 'PlayerActivity' in front(), front())
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(1)
     log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'FATAL EXCEPTION|Process: %s' % APP, x)]

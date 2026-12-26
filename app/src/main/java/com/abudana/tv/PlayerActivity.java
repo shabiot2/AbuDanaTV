@@ -18,6 +18,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
@@ -25,6 +26,7 @@ import androidx.media3.common.Player;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy;
 import androidx.media3.ui.PlayerView;
 
 import java.lang.ref.WeakReference;
@@ -55,6 +57,7 @@ public class PlayerActivity extends Activity {
     private boolean triedTs;
     private String[] spare = new String[0]; // other addresses of what is playing (the same channel in another quality)
     private int spareAt;
+    private boolean started; // this stream has shown a picture
     private String currentUrl = "";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable hideOsd = () -> { if (osd != null) osd.animate().alpha(0f).setDuration(350).start(); };
@@ -106,7 +109,13 @@ public class PlayerActivity extends Activity {
                 .setConnectTimeoutMs(15000)
                 .setReadTimeoutMs(30000);
         player = new ExoPlayer.Builder(this)
-                .setMediaSourceFactory(new DefaultMediaSourceFactory(http))
+                .setMediaSourceFactory(new DefaultMediaSourceFactory(http).setLoadErrorHandlingPolicy(new DefaultLoadErrorHandlingPolicy() {
+                    @Override
+                    public long getRetryDelayMsFor(LoadErrorInfo info) {
+                        // a stream that never started, with another one to go to: don't keep asking for it
+                        return !started && spareAt < spare.length ? C.TIME_UNSET : super.getRetryDelayMsFor(info);
+                    }
+                }))
                 .build();
         view.setPlayer(player);
         player.addListener(new Player.Listener() {
@@ -136,7 +145,10 @@ public class PlayerActivity extends Activity {
 
             @Override
             public void onPlaybackStateChanged(int state) {
-                if (state == Player.STATE_READY) retries = 0;
+                if (state == Player.STATE_READY) {
+                    retries = 0;
+                    started = true;
+                }
                 if (state == Player.STATE_ENDED && !live && index < items.size() - 1) play(index + 1);
             }
         });
@@ -242,6 +254,7 @@ public class PlayerActivity extends Activity {
     private void load(String url) {
         if (player == null) return;
         currentUrl = url == null ? "" : url;
+        started = false;
         MediaItem.Builder b = new MediaItem.Builder().setUri(currentUrl);
         if (currentUrl.toLowerCase(Locale.ROOT).contains(".m3u8")) b.setMimeType(MimeTypes.APPLICATION_M3U8);
         player.setMediaItem(b.build());

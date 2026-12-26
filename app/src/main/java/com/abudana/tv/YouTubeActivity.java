@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.InputDevice;
@@ -210,6 +211,7 @@ public class YouTubeActivity extends Activity {
     /** This one cannot play: the next way, or say so and close. code: the player's own (2, 100 gone; 101, 150… not in apps), -1 no connection. */
     private void next(int code) {
         if (isFinishing()) return;
+        Log.w("OthioTV", "video " + tries.get(at).v + (page ? " (its page)" : " (embedded)") + " did not play: " + code);
         String gone = code == 2 || code == 100 ? tries.get(at).v : "";
         at++;
         while (at < tries.size() && !gone.isEmpty() && gone.equals(tries.get(at).v)) at++;
