@@ -42,11 +42,16 @@ def shot(name):
     return im
 
 
+FWD = ['']
+
+
 def pages():
     pid = adb('shell', 'pidof', APP)
     if not pid.isdigit():
         return []
-    adb('forward', 'tcp:9333', 'localabstract:webview_devtools_remote_' + pid)
+    if FWD[0] != pid:   # once: setting it again cuts the connections that are open
+        adb('forward', 'tcp:9333', 'localabstract:webview_devtools_remote_' + pid)
+        FWD[0] = pid
     try:
         return json.load(urllib.request.urlopen('http://127.0.0.1:9333/json', timeout=5))
     except Exception:
@@ -118,7 +123,12 @@ class Tube(threading.Thread):
             time.sleep(.3)
 
     def hold(self, p, v):
-        ws = websocket.create_connection(p['webSocketDebuggerUrl'], suppress_origin=True, timeout=120)
+        try:
+            ws = websocket.create_connection(p['webSocketDebuggerUrl'], suppress_origin=True, timeout=120)
+        except Exception as x:
+            print('  stand-in: could not attach to', p['id'], x)
+            self.seen.discard(p['id'])
+            return
         n = [0]
 
         def send(m, **a):
@@ -137,8 +147,9 @@ class Tube(threading.Thread):
                          body=base64.b64encode(self.html[v].encode()).decode())
                 else:
                     send('Fetch.failRequest', requestId=r['requestId'], errorReason='ConnectionRefused')
-        except Exception:
-            pass
+        except Exception as x:
+            if self.on and 'lost' not in str(x) and 'closed' not in str(x):
+                print('  stand-in:', v, x)
 
 
 def watch_page(video, status='OK', ad=False):
@@ -191,6 +202,7 @@ def stand_in():
         js(HOME, 'window.Android.playClips(%s,%s,%s)' % (json.dumps(json.dumps(items)), json.dumps('الهلال ٤ - ٠ الرياض'), json.dumps('ملخص المباراة')))
         time.sleep(1)
     ours = lambda: 'YouTubeActivity' in front()
+    told = lambda: ' | '.join(l[33:140] for l in adb('logcat', '-d', '-s', 'OthioTV').splitlines()[-3:])
     running = lambda: (lambda x: x.get('full') and not x.get('paused') and (x.get('t') or 0) > 1)(see())
 
     play({'v': 'aaaaaaaaaaa', 'e': False})
@@ -214,11 +226,11 @@ def stand_in():
     play({'v': 'aaaaaaaaaaa', 'e': True})
     t = until(running, 60); ok('not playable embedded: its own page, in the app', t is not None and ours(), '%.0f s %s' % (t or -1, see())); key('BACK', 2)
 
-    play({'v': 'with_advert', 'e': False}); until(running); time.sleep(2); shot('page-advert')
+    play({'v': 'with_advert', 'e': False}); t = until(running); ok('an advert plays', t is not None, '%.0f s %s %s' % (t or -1, see(), told())); time.sleep(2); shot('page-advert')
     key('DPAD_CENTER', 2); a = see(); ok('OK presses Skip on an advert', a.get('skipped') == 1 and a.get('paused') is False, a); key('BACK', 2)
 
     play({'v': 'refused_one', 'e': False})
-    t = until(lambda: 'MainActivity' in front(), 40); shot('nothing-plays'); ok('nothing plays: back in the app with a message, nothing else opens', t is not None, '%.0f s %s' % (t or -1, front()))
+    t = until(lambda: 'MainActivity' in front(), 40); time.sleep(1); shot('nothing-plays'); ok('nothing plays: back in the app with a message, nothing else opens', t is not None, '%.0f s %s' % (t or -1, front()))
     tube.on = False
     adb('shell', 'settings', 'put', 'global', 'http_proxy', ':0'); adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable'); time.sleep(5)
     play({'v': 'aaaaaaaaaaa', 'e': True}, {'v': 'with_advert', 'e': True})
@@ -302,7 +314,7 @@ def main():
     # a channel whose first stream is dead: the next one, by itself
     spare()
     stand_in()
-    log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'FATAL EXCEPTION|Process: %s' % APP, x)]
+    log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'Process: %s|ANR in %s' % (APP, APP), x)]
     ok('no crash', not log and adb('shell', 'pidof', APP).isdigit(), log[:4])
     print('FAILED: %s' % bad if bad else 'ALL OK')
     sys.exit(1 if bad else 0)
