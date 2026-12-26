@@ -79,7 +79,7 @@ public class YouTubeActivity extends Activity {
     private boolean live;
     private long lastSeek;
     // the page that is open now
-    private boolean page, moved;
+    private boolean page, moved, arrived; // its own page; the picture is on; the page's player is there
     private long pageAt, askedFull;
     private int fullTries, errors;
     private float skipX = -1, skipY = -1;
@@ -171,7 +171,7 @@ public class YouTubeActivity extends Activity {
     private void open() {
         Try t = tries.get(at);
         page = t.url != null;
-        moved = false;
+        moved = arrived = false;
         errors = fullTries = 0;
         askedFull = 0;
         skipX = skipY = -1;
@@ -256,7 +256,10 @@ public class YouTubeActivity extends Activity {
 
         @Override
         public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError error) {
-            if (view == web && page && !moved && req.isForMainFrame()) next(-1); // no connection: say so now, not after a long wait
+            if (view != web || !page || moved || !req.isForMainFrame()) return;
+            Log.w("OthioTV", "page error " + error.getErrorCode() + " " + error.getDescription());
+            // no connection: say so soon, not after the long wait. A load that another one replaced reports an error too: then the player turns up
+            ui.postDelayed(() -> { if (view == web && page && !arrived) next(-1); }, 3000);
         }
 
         @Override
@@ -345,6 +348,7 @@ public class YouTubeActivity extends Activity {
             return;
         }
         boolean player = x[0].equals("1"), playing = x[1].equals("1"), full = x[4].equals("1") || custom != null, ad = x[5].equals("1"), bad = x[6].equals("1");
+        if (player) arrived = true;
         float time = num(x[2]), length = num(x[3]);
         skipX = ad ? num(x[7]) : -1;
         skipY = ad ? num(x[8]) : -1;
