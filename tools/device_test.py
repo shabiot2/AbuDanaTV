@@ -6,7 +6,7 @@ the app cannot play its videos: there the same screens are driven on a stand-in 
     python3 tools/device_test.py OthioTV.apk recaps.json      # needs adb, ffmpeg and: pip install websocket-client pillow
 """
 import base64, io, json, os, re, socket, subprocess, sys, tempfile, threading, time, urllib.request
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import websocket
 from PIL import Image
@@ -190,6 +190,81 @@ def key(k, wait=1.2):
     time.sleep(wait)
 
 
+CHANNELS = ['##### BEIN SPORTS #####', '|AR| beIN SPORTS NEWS HD', '|AR| beIN SPORTS 1 4K', '|AR| beIN SPORTS 1 FHD', '|AR| beIN SPORTS 1 HD', '|AR| beIN SPORTS 2 FHD', '|AR| beIN SPORTS 2 HD',
+            '|AR| beIN SPORTS 3 FHD', '|AR| beIN SPORTS 4 FHD', '|AR| beIN SPORTS 5 FHD', '|AR| beIN SPORTS 6 FHD', '|AR| beIN SPORTS 7 HD', '|AR| beIN SPORTS 8 HD', '|AR| beIN SPORTS MAX 1 FHD', '|AR| beIN SPORTS MAX 2 FHD',
+            '|AR| beIN SPORTS MAX 3 HD', '|AR| beIN SPORTS XTRA 1 HD', '|AR| beIN SPORTS EN 1 HD', 'beIN SPORTS 1 FRENCH FHD', 'SSC1 HD', 'SSC2 HD', 'SSC EXTRA 1 HD', 'Thmanyah 1 HD', 'Thmanyah 2 HD', 'Thmanyah 3 HD', 'AR: ON SPORT MAX HD',
+            'MBC 1 HD', 'MBC MASR 2', 'AD SPORTS 1 4K', 'AD SPORTS 2 HD', 'DUBAI SPORTS 1 HD', 'ALKASS 1 HD', 'KSA QURAN HD']
+
+
+def whole():
+    """The matches of the day from their live sources, on a subscription of made-up channels: a finished one opens its recap in the app, one still to be played opens its channel."""
+    print('\n--- the matches of the day')
+    asked = []
+
+    class Q(BaseHTTPRequestHandler):
+        def do_GET(self):
+            a = (re.search(r'action=(\w+)', self.path) or [None, ''])[1]
+            m = re.search(r'/live/demo/demo/(\d+)\.', self.path)
+            if m:
+                asked.append(CHANNELS[int(m[1]) - 1000])
+                self.send_response(302); self.send_header('Location', 'http://10.0.2.2:8099/ok.m3u8'); self.end_headers()
+                return
+            out = {'user_info': {'auth': 1, 'status': 'Active', 'exp_date': str(int(time.time()) + 86400 * 200), 'max_connections': '1', 'active_cons': '0', 'allowed_output_formats': ['m3u8', 'ts']},
+                   'server_info': {'url': '10.0.2.2', 'port': '8097', 'server_protocol': 'http', 'timezone': 'Asia/Riyadh'}} if not a else \
+                [{'category_id': '1', 'category_name': 'SPORTS', 'parent_id': 0}] if a == 'get_live_categories' else \
+                [{'num': i + 1, 'name': c, 'stream_id': 1000 + i, 'stream_icon': '', 'category_id': '1', 'epg_channel_id': None, 'tv_archive': 0} for i, c in enumerate(CHANNELS)] if a == 'get_live_streams' else []
+            b = json.dumps(out).encode()
+            self.send_response(200); self.send_header('Content-Type', 'application/json'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+
+        def log_message(self, *a):
+            pass
+    threading.Thread(target=ThreadingHTTPServer(('0.0.0.0', 8097), Q).serve_forever, daemon=True).start()
+    js(HOME, "localStorage.setItem('abudana_xt',JSON.stringify({s:'http://10.0.2.2:8097',u:'demo',p:'demo',name:'demo'}));localStorage.setItem('abudana_layout','dw');location.reload()"); time.sleep(12)
+    rows = "JSON.stringify([...document.querySelectorAll('#mList .mr')].map(b=>({k:b.dataset.k,ok:b.dataset.ok,t:b.innerText.replace(/\\s+/g,' ')})))"
+    shown = "JSON.stringify([...document.querySelectorAll('.ov')].filter(o=>!o.hidden).map(o=>o.id))"
+    for _ in range(4):   # the what's-new card
+        key('BACK', 1)
+    js(HOME, "document.querySelector('#dwRail [data-s=match]').click()")
+    until(lambda: len(json.loads(js(HOME, rows) or '[]')) > 0, 45); time.sleep(4)
+    R = json.loads(js(HOME, rows) or '[]')
+    for r in R:
+        print('  ', r)
+    shot('matches')
+    done = [r for r in R if 'انتهت' in r['t']]
+    click = lambda k: js(HOME, "[...document.querySelectorAll('#mList .mr')].find(b=>b.dataset.k===%s).click()" % json.dumps(k))
+    if done:
+        adb('logcat', '-c')
+        click(done[-1]['k']); time.sleep(3); shot('finished-match')
+        ok('a finished match opens its page', 'ovMc' in (js(HOME, shown) or ''), js(HOME, shown))
+        js(HOME, "document.querySelector('#mcRecap').click()")
+        t = until(lambda: 'YouTubeActivity' in front(), 45)
+        ok('its recap opens in the app', t is not None, '%.0f s, %s, "%s"' % (t or -1, done[-1]['t'], js(HOME, "document.querySelector('#toast').textContent")))
+        time.sleep(3); shot('recap-opening')
+        L = json.loads(js(HOME, "localStorage.getItem('abudana_ythi')") or '{}')
+        for v in (list(L.values()) or [{'L': []}])[-1]['L']:
+            print('    ', v)
+        until(lambda: 'MainActivity' in front(), 60)
+        ok('and never leaves it', front().startswith(APP + '/'), front())
+        print('   ', ' | '.join(l[33:140] for l in adb('logcat', '-d', '-s', 'OthioTV').splitlines()[-6:]))
+        if 'YouTubeActivity' in front():
+            key('BACK', 2)
+        key('BACK', 1.5)
+    todo = [r for r in R if r['ok'] == '1']
+    if not todo:
+        js(HOME, "[...document.querySelectorAll('#mTabs .tab')].find(t=>t.dataset.d==='1').click()"); time.sleep(8)
+        todo = [r for r in json.loads(js(HOME, rows) or '[]') if r['ok'] == '1']
+    for r in todo[:6]:
+        n = len(asked)
+        click(r['k'])
+        until(lambda: 'PlayerActivity' in front() or 'ovPick' in (js(HOME, shown) or ''), 25); time.sleep(2)
+        print('  %s\n      -> %s' % (r['t'], asked[n] if len(asked) > n else 'asks: ' + str(js(HOME, "document.querySelector('#pickT').textContent"))))
+        shot('channel-%d' % todo.index(r)); key('BACK', 2)
+    if not todo:
+        print('   no match with a channel still to be played at this hour')
+    for _ in range(3):
+        key('BACK', 1)
+
+
 def stand_in():
     """The app's side of playing a video on its own page: full screen by itself, the remote, an advert, the end, a refusal."""
     d = tempfile.mkdtemp()
@@ -313,6 +388,7 @@ def main():
         real(inapp, own)
     # a channel whose first stream is dead: the next one, by itself
     spare()
+    whole()
     stand_in()
     log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'Process: %s|ANR in %s' % (APP, APP), x)]
     ok('no crash', not log and adb('shell', 'pidof', APP).isdigit(), log[:4])
