@@ -22,6 +22,7 @@ import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -133,7 +134,7 @@ public class YouTubeActivity extends Activity {
             }
         } catch (Exception ignored) { }
         own.addAll(rest);
-        for (int i = 0; i < own.size() && i < 4; i++) list.add(new Try(own.get(i), "https://www.youtube.com/watch?v=" + own.get(i)));
+        for (int i = 0; i < own.size() && i < 3; i++) list.add(new Try(own.get(i), "https://www.youtube.com/watch?v=" + own.get(i)));
         if (list.isEmpty()) return false;
         tries.clear();
         tries.addAll(list);
@@ -213,9 +214,10 @@ public class YouTubeActivity extends Activity {
         if (isFinishing()) return;
         Log.w("OthioTV", "video " + tries.get(at).v + (page ? " (its page)" : " (embedded)") + " did not play: " + code);
         String gone = code == 2 || code == 100 ? tries.get(at).v : "";
+        boolean unreachable = code < 0 && page; // YouTube's own page does not open either: no use trying the others
         at++;
-        while (at < tries.size() && !gone.isEmpty() && gone.equals(tries.get(at).v)) at++;
-        if (at < tries.size()) { open(); return; }
+        while (at < tries.size() && (!gone.isEmpty() && gone.equals(tries.get(at).v) || code < 0 && tries.get(at).url == null)) at++;
+        if (at < tries.size() && !unreachable) { open(); return; }
         Toast.makeText(this, code < 0 ? "تعذّر الاتصال بيوتيوب — تأكد من الإنترنت" : live ? "البث ما يشتغل الحين، جرّب بعد شوي" : "هذا الفيديو ما يشتغل الحين، جرّب بعد شوي",
                 Toast.LENGTH_LONG).show();
         finish();
@@ -239,6 +241,11 @@ public class YouTubeActivity extends Activity {
             } catch (Exception e) {
                 return missing();
             }
+        }
+
+        @Override
+        public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError error) {
+            if (view == web && page && !moved && req.isForMainFrame()) next(-1); // no connection: say so now, not after a long wait
         }
 
         @Override
@@ -304,9 +311,10 @@ public class YouTubeActivity extends Activity {
     /** player there, playing, time, length, full screen, advert, error, the skip button, the full-screen button, the page's video */
     private static final String PROBE = "(function(){try{var d=document,p=d.getElementById('movie_player'),v=d.querySelector('#movie_player video')||d.querySelector('video'),"
             + "at=function(q){var e=d.querySelector(q),r=e&&e.offsetParent?e.getBoundingClientRect():null;return r&&r.width?((r.left+r.width/2)/innerWidth)+','+((r.top+r.height/2)/innerHeight):'-1,-1'},"
-            + "er=d.querySelector('.ytp-error,yt-player-error-message-renderer,yt-playability-error-supported-renderers');"
+            + "er=d.querySelector('.ytp-error,yt-player-error-message-renderer,yt-playability-error-supported-renderers'),"
+            + "no=function(){try{var s=p.getPlayerResponse().playabilityStatus.status;return !!s&&s!='OK'}catch(e){return false}};"
             + "return [p?1:0,v&&!v.paused&&v.readyState>2?1:0,v?v.currentTime:0,v&&isFinite(v.duration)?v.duration:0,d.fullscreenElement?1:0,"
-            + "p&&p.classList.contains('ad-showing')?1:0,er&&er.offsetParent?1:0,at('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button'),"
+            + "p&&p.classList.contains('ad-showing')?1:0,(er&&er.offsetParent)||no()?1:0,at('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button'),"
             + "at('.ytp-fullscreen-button'),new URLSearchParams(location.search).get('v')||''].join(',')}catch(e){return ''}})()";
 
     private final Runnable watch = new Runnable() {

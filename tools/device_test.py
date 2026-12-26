@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The app on a real Android (an emulator, over adb): a match's recap plays inside it, whether or not it may be embedded, and
-a channel whose first stream is dead goes on to the next one.
+a channel whose first stream is dead goes on to the next one. YouTube asks data centres to sign in, so the machine that builds
+the app cannot play its videos: there the same screens are driven on a stand-in for YouTube's page (see Tube below).
 
     python3 tools/device_test.py OthioTV.apk recaps.json      # needs adb, ffmpeg and: pip install websocket-client pillow
 """
-import base64, io, json, os, re, subprocess, sys, threading, time, urllib.request
+import base64, io, json, os, re, socket, subprocess, sys, tempfile, threading, time, urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import websocket
@@ -97,6 +98,134 @@ PROBE = """(function(){var p=document.getElementById('movie_player'),v=document.
   rs:v?v.readyState:null,ve:v&&v.error?v.error.code+' '+v.error.message:'',vis:document.visibilityState,foc:document.hasFocus(),said:(p||document.body).innerText.replace(/\\s+/g,' ').slice(0,160)})})()"""
 
 
+class Tube(threading.Thread):
+    """A stand-in for YouTube's video pages: {video id: html}. The emulator is pointed at a proxy that never answers, and
+    whatever video page the app opens is answered from here over the WebView's debugging port."""
+    def __init__(self, html):
+        super().__init__(daemon=True)
+        self.html, self.seen, self.on = html, set(), True
+        self.mute = socket.socket(); self.mute.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); self.mute.bind(('0.0.0.0', 8098)); self.mute.listen(64)
+        adb('shell', 'settings', 'put', 'global', 'http_proxy', '10.0.2.2:8098'); time.sleep(3)
+        self.start()
+
+    def run(self):
+        while self.on:
+            for p in pages():
+                v = re.search(r'youtube\.com/watch\?v=([\w-]{11})', p.get('url', ''))
+                if v and p['id'] not in self.seen:
+                    self.seen.add(p['id'])
+                    threading.Thread(target=self.hold, args=(p, v.group(1)), daemon=True).start()
+            time.sleep(.3)
+
+    def hold(self, p, v):
+        ws = websocket.create_connection(p['webSocketDebuggerUrl'], suppress_origin=True, timeout=120)
+        n = [0]
+
+        def send(m, **a):
+            n[0] += 1
+            ws.send(json.dumps({'id': n[0], 'method': m, 'params': a}))
+        send('Fetch.enable', patterns=[{'urlPattern': '*'}])
+        send('Page.navigate', url='https://www.youtube.com/watch?v=' + v)
+        try:
+            while self.on:
+                m = json.loads(ws.recv())
+                if m.get('method') != 'Fetch.requestPaused':
+                    continue
+                r = m['params']
+                if '/watch?v=' + v in r['request']['url'] and v in self.html:
+                    send('Fetch.fulfillRequest', requestId=r['requestId'], responseCode=200, responseHeaders=[{'name': 'Content-Type', 'value': 'text/html; charset=utf-8'}],
+                         body=base64.b64encode(self.html[v].encode()).decode())
+                else:
+                    send('Fetch.failRequest', requestId=r['requestId'], errorReason='ConnectionRefused')
+        except Exception:
+            pass
+
+
+def watch_page(video, status='OK', ad=False):
+    """The parts of YouTube's watch page the app works with: the player and its functions, its full-screen key and button, an advert with Skip."""
+    return """<!doctype html><title>stand-in</title><body style="margin:0;background:#fff;color:#000;font:30px sans-serif">a page around the player
+<div id="movie_player" class="%s" style="position:relative;width:640px;height:360px;background:#333"><video style="width:100%%;height:100%%;object-fit:contain"></video>
+<button class="ytp-skip-ad-button" style="position:absolute;right:4%%;bottom:22%%;width:15%%;height:9%%;display:%s">Skip</button>
+<button class="ytp-fullscreen-button" style="position:absolute;right:0;bottom:0;width:48px;height:48px">F</button></div>
+<script>var p=document.getElementById('movie_player'),v=p.querySelector('video'),b=p.querySelectorAll('button'),ST='%s';
+v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob('%s'),function(c){return c.charCodeAt(0)})],{type:'video/webm'}));
+p.playVideo=function(){if(ST=='OK')v.play()};p.pauseVideo=function(){v.pause()};p.getPlayerState=function(){return v.ended?0:v.paused?2:1};p.getCurrentTime=function(){return v.currentTime};
+p.seekTo=function(t){v.currentTime=t};p.getPlayerResponse=function(){return {playabilityStatus:{status:ST}}};
+function full(){window.asked=(window.asked||0)+1;if(document.fullscreenElement)document.exitFullscreen();else p.requestFullscreen().then(function(){p.style.width=p.style.height='100%%'},function(e){window.fullErr=''+e})}
+document.addEventListener('keydown',function(e){if(e.key=='f')full()});b[1].onclick=full;b[0].onclick=function(){window.skipped=1;b[0].style.display='none';p.classList.remove('ad-showing')};p.playVideo()</script>""" % (
+        'ad-showing' if ad else '', 'block' if ad else 'none', status, video)
+
+
+SEE = """(function(){var v=document.querySelector('video');return JSON.stringify({t:v?Math.round(v.currentTime*10)/10:null,paused:v?v.paused:null,full:!!document.fullscreenElement,asked:window.asked||0,
+  err:window.fullErr||'',skipped:window.skipped||0,w:innerWidth,vw:v?Math.round(v.getBoundingClientRect().width):0,id:new URLSearchParams(location.search).get('v')})})()"""
+
+
+def see():
+    r = js(r'youtube\.com/watch', SEE)
+    return json.loads(r) if r and r.startswith('{') else {}
+
+
+def until(what, t=40):
+    t0 = time.time()
+    while time.time() - t0 < t:
+        if what():
+            return time.time() - t0
+        time.sleep(.7)
+    return None
+
+
+def key(k, wait=1.2):
+    adb('shell', 'input', 'keyevent', 'KEYCODE_' + k)
+    time.sleep(wait)
+
+
+def stand_in():
+    """The app's side of playing a video on its own page: full screen by itself, the remote, an advert, the end, a refusal."""
+    d = tempfile.mkdtemp()
+    subprocess.run('ffmpeg -loglevel error -y -f lavfi -i testsrc=size=640x360:rate=12 -f lavfi -i sine -t 60 -c:v libvpx -b:v 90k -deadline realtime -c:a libvorbis -b:a 32k %s/v.webm' % d, shell=True)
+    video = base64.b64encode(open(d + '/v.webm', 'rb').read()).decode()
+    print('\n--- a stand-in for the video page, %d kB' % (len(video) // 1365))
+    tube = Tube({'aaaaaaaaaaa': watch_page(video), 'refused_one': watch_page(video, 'UNPLAYABLE'), 'with_advert': watch_page(video, ad=True)})
+
+    def play(*items):
+        js(HOME, 'window.Android.playClips(%s,%s,%s)' % (json.dumps(json.dumps(items)), json.dumps('الهلال ٤ - ٠ الرياض'), json.dumps('ملخص المباراة')))
+        time.sleep(1)
+    ours = lambda: 'YouTubeActivity' in front()
+    running = lambda: (lambda x: x.get('full') and not x.get('paused') and (x.get('t') or 0) > 1)(see())
+
+    play({'v': 'aaaaaaaaaaa', 'e': False})
+    shot('page-loading')
+    t = until(running)
+    ok('its own page: plays full screen by itself', t is not None, '%.0f s %s' % (t or -1, see()))
+    time.sleep(2); im = shot('page-playing')
+    ok('the picture fills the screen', im is not None and len(set(im.resize((16, 9)).getdata())) > 20 and see().get('vw', 0) > .95 * see().get('w', 1e9), see())
+    key('DPAD_CENTER'); a = see(); ok('OK pauses', a.get('paused') is True, a)
+    key('DPAD_CENTER'); b = see(); ok('OK plays on', b.get('paused') is False, b)
+    key('DPAD_RIGHT'); c = see(); ok('right: 10 seconds on', c.get('t', 0) > b.get('t', 99) + 9, (b.get('t'), c.get('t')))
+    key('DPAD_LEFT'); e = see(); ok('left: 10 seconds back', e.get('t', 99) < c.get('t', 0) - 6, (c.get('t'), e.get('t')))
+    key('BACK', 2); ok('Back returns to the app', 'MainActivity' in front(), front())
+
+    play({'v': 'aaaaaaaaaaa', 'e': False}); until(running); js(r'youtube\.com/watch', "document.querySelector('video').currentTime=55")
+    ok('closes by itself at the end', until(lambda: 'MainActivity' in front(), 20) is not None, front())
+
+    play({'v': 'refused_one', 'e': False}, {'v': 'aaaaaaaaaaa', 'e': False})
+    t = until(running); ok('a refused video: on to the next one', t is not None and see().get('id') == 'aaaaaaaaaaa', '%.0f s %s' % (t or -1, see())); key('BACK', 2)
+
+    play({'v': 'aaaaaaaaaaa', 'e': True})
+    t = until(running, 60); ok('not playable embedded: its own page, in the app', t is not None and ours(), '%.0f s %s' % (t or -1, see())); key('BACK', 2)
+
+    play({'v': 'with_advert', 'e': False}); until(running); time.sleep(2); shot('page-advert')
+    key('DPAD_CENTER', 2); a = see(); ok('OK presses Skip on an advert', a.get('skipped') == 1 and a.get('paused') is False, a); key('BACK', 2)
+
+    play({'v': 'refused_one', 'e': False})
+    t = until(lambda: 'MainActivity' in front(), 40); shot('nothing-plays'); ok('nothing plays: back in the app with a message, nothing else opens', t is not None, '%.0f s %s' % (t or -1, front()))
+    tube.on = False
+    adb('shell', 'settings', 'put', 'global', 'http_proxy', ':0'); adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable'); time.sleep(5)
+    play({'v': 'aaaaaaaaaaa', 'e': True}, {'v': 'with_advert', 'e': True})
+    t = until(lambda: 'MainActivity' in front(), 40); shot('offline'); ok('no internet: says so within seconds', t is not None and t < 12, '%.0f s %s' % (t or -1, front()))
+    adb('shell', 'svc', 'wifi', 'enable'); adb('shell', 'svc', 'data', 'enable'); time.sleep(5)
+
+
 def clip(name, items, page):
     print('\n---', name, items)
     js(HOME, 'window.Android.playClips(%s,%s,%s)' % (json.dumps(json.dumps(items)), json.dumps('الهلال ٤ - ٠ الرياض'), json.dumps('ملخص المباراة')))
@@ -157,15 +286,38 @@ def main():
     ok('the page is up', js(HOME, 'typeof window.Android.playClips') == 'function', [p.get('url') for p in pages()])
     shot('home')
     R = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else []
+    js(HOME, 'window.Android.playClips(%s,"",%s)' % (json.dumps(json.dumps([{'v': 'M7lc1UVf-VE', 'e': False}])), json.dumps('ملخص المباراة')))
+    said = ''
+    for _ in range(12):
+        time.sleep(1.5)
+        said = json.loads(next((r for r in [js(r'youtube\.com/watch', PROBE)] if r and r.startswith('{')), '{}')).get('ok') or said
+        if re.match(r'[A-Z_]+ ', said):
+            break
+    key('BACK', 2)
+    print("YouTube's answer to this machine:", said)
     inapp = next(([x for x in r['L'] if x['e']] for r in R if any(x['e'] for x in r['L'])), None)
     own = next(([x for x in r['L'] if not x['e']] for r in R if any(not x['e'] for x in r['L'])), None)
+    if not said.startswith('LOGIN_REQUIRED'):
+        real(inapp, own)
+    # a channel whose first stream is dead: the next one, by itself
+    spare()
+    stand_in()
+    log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'FATAL EXCEPTION|Process: %s' % APP, x)]
+    ok('no crash', not log and adb('shell', 'pidof', APP).isdigit(), log[:4])
+    print('FAILED: %s' % bad if bad else 'ALL OK')
+    sys.exit(1 if bad else 0)
+
+
+def real(inapp, own):
     clip('embedded', [{'v': x['v'], 'e': True} for x in inapp][:3] if inapp else [{'v': 'M7lc1UVf-VE', 'e': True}], False)
     if own:
         clip('own page', [{'v': own[0]['v'], 'e': False}], True)
         clip('refused then own page', [{'v': own[0]['v'], 'e': True}], True)
     else:
         clip('own page', [{'v': 'M7lc1UVf-VE', 'e': False}], True)
-    # a channel whose first stream is dead: the next one, by itself
+
+
+def spare():
     os.makedirs('/tmp/hls', exist_ok=True); os.chdir('/tmp/hls')
     subprocess.run('ffmpeg -loglevel error -y -f lavfi -i testsrc=size=640x360:rate=25 -f lavfi -i sine -t 60 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -g 50 -c:a aac -f hls -hls_time 4 -hls_list_size 0 ok.m3u8', shell=True)
     asked, when = [], []
@@ -182,11 +334,7 @@ def main():
     k = next((i for i, x in enumerate(asked) if 'ok' in x and x.endswith('.ts')), None)
     ok('two dead streams, then the one that works, in under 12 s', k is not None and when[k] - when[0] < 12, ('%.1f s ' % (when[k] - when[0]) if k is not None else '') + ' '.join(asked[:20]))
     ok('and shows a picture', im is not None and len(set(im.resize((16, 9)).getdata())) > 20 and 'PlayerActivity' in front(), front())
-    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK'); time.sleep(1)
-    log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'FATAL EXCEPTION|Process: %s' % APP, x)]
-    ok('no crash', not log and adb('shell', 'pidof', APP).isdigit(), log[:4])
-    print('FAILED: %s' % bad if bad else 'ALL OK')
-    sys.exit(1 if bad else 0)
+    key('BACK')
 
 
 main()
