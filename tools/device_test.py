@@ -108,7 +108,7 @@ class Tube(threading.Thread):
     whatever video page the app opens is answered from here over the WebView's debugging port."""
     def __init__(self, html):
         super().__init__(daemon=True)
-        self.html, self.seen, self.on = html, set(), True
+        self.html, self.seen, self.on, self.log = html, set(), True, []
         self.mute = socket.socket(); self.mute.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); self.mute.bind(('0.0.0.0', 8098)); self.mute.listen(64)
         adb('shell', 'settings', 'put', 'global', 'http_proxy', '10.0.2.2:8098'); time.sleep(3)
         self.start()
@@ -122,7 +122,11 @@ class Tube(threading.Thread):
                     threading.Thread(target=self.hold, args=(p, v.group(1)), daemon=True).start()
             time.sleep(.3)
 
+    def note(self, *a):
+        self.log.append('%.1f %s' % (time.time() % 1000, ' '.join(str(x) for x in a)))
+
     def hold(self, p, v):
+        self.note('page', p['id'][:6], p['url'])
         try:
             ws = websocket.create_connection(p['webSocketDebuggerUrl'], suppress_origin=True, timeout=120)
         except Exception as x:
@@ -140,16 +144,17 @@ class Tube(threading.Thread):
             while self.on:
                 m = json.loads(ws.recv())
                 if m.get('method') != 'Fetch.requestPaused':
+                    self.note(p['id'][:6], json.dumps(m)[:160])
                     continue
                 r = m['params']
+                self.note(p['id'][:6], 'asks for', r['request']['url'][:70])
                 if '/watch?v=' + v in r['request']['url'] and v in self.html:
                     send('Fetch.fulfillRequest', requestId=r['requestId'], responseCode=200, responseHeaders=[{'name': 'Content-Type', 'value': 'text/html; charset=utf-8'}],
                          body=base64.b64encode(self.html[v].encode()).decode())
                 else:
                     send('Fetch.failRequest', requestId=r['requestId'], errorReason='ConnectionRefused')
         except Exception as x:
-            if self.on and 'lost' not in str(x) and 'closed' not in str(x):
-                print('  stand-in:', v, x)
+            self.note(p['id'][:6], 'over:', x)
 
 
 def watch_page(video, status='OK', ad=False):
@@ -301,7 +306,16 @@ def stand_in():
     play({'v': 'aaaaaaaaaaa', 'e': True})
     t = until(running, 60); ok('not playable embedded: its own page, in the app', t is not None and ours(), '%.0f s %s' % (t or -1, see())); key('BACK', 2)
 
-    play({'v': 'with_advert', 'e': False}); t = until(running); ok('an advert plays', t is not None, '%.0f s %s %s' % (t or -1, see(), told())); time.sleep(2); shot('page-advert')
+    play({'v': 'with_advert', 'e': False}); t = until(running); ok('an advert plays', t is not None, '%.0f s %s %s' % (t or -1, see(), told()))
+    if t is None:
+        print('\n'.join('    ' + x for x in tube.log[-30:])); print('   ', [(x['id'][:6], x['url']) for x in pages()])
+    for i in range(int(os.environ.get('LOOP') or 0)):   # opened again and again, quickly: every time it must play
+        key('BACK', .5 if i % 2 else 2); n = len(tube.log); w = ['aaaaaaaaaaa', 'with_advert'][i % 2]; play({'v': w, 'e': i % 3 == 0}); t = until(running, 50); ok('again %d %s' % (i, w), t is not None and see().get('id') == w, '%.0f s' % (t or -1))
+        if t is None:
+            print('\n'.join('    ' + x for x in tube.log[n:])); print('   ', [(x['id'][:6], x['url']) for x in pages()], front(), told())
+    if os.environ.get('LOOP'):
+        key('BACK', 2); play({'v': 'with_advert', 'e': False}); until(running)
+     time.sleep(2); shot('page-advert')
     key('DPAD_CENTER', 2); a = see(); ok('OK presses Skip on an advert', a.get('skipped') == 1 and a.get('paused') is False, a); key('BACK', 2)
 
     play({'v': 'refused_one', 'e': False})
