@@ -312,7 +312,7 @@ public class YouTubeActivity extends Activity {
         public void run() {
             if (web == null || !page || isFinishing()) return;
             final WebView w = web;
-            w.evaluateJavascript(PROBE, r -> { if (w == web && page && !isFinishing()) seen(r == null ? "" : r.replace("\"", "").split(",")); });
+            w.evaluateJavascript(PROBE, r -> { if (w == web && page && !isFinishing()) seen((r == null ? "" : r.replace("\"", "")).split(",")); });
             ui.postDelayed(this, 700);
         }
     };

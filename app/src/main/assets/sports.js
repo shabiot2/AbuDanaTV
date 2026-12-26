@@ -417,7 +417,9 @@
       const sum = /ملخص|اهداف|highlights?|\bgoals\b|extended|لقطات/.test(t), score = hs !== "" && as !== "" && new RegExp(`(?:^|\\D)(?:${hs}\\s*[-–:xX×]\\s*${as}|${as}\\s*[-–:xX×]\\s*${hs})(?!\\d)`).test(t);
       let s = (h ? 5 : 0) + (a ? 5 : 0) + (sum ? 4 : 0) + (score ? 3 : 0) + (OFFICIAL.test(by) ? 4 : 0);
       if (NOT_IT.test(t)) s -= 10;
-      if (v.len) s += v.len < 40 ? -6 : v.len < 75 ? -2 : v.len <= 25 * 60 ? 2 : v.len > 50 * 60 ? -6 : 0;
+      if (/بالرسوم|رسوم متحركه|كرتون|animat|cartoon/.test(t)) s -= 6;                               // drawn, not filmed: only when there is nothing else
+      if (/تم البث|streamed/i.test(v.ago || "")) s -= 5;                                             // was a live talk about the game
+      if (v.len) s += v.len < 40 ? -6 : v.len < 75 ? -2 : v.len <= 15 * 60 ? 2 : v.len <= 25 * 60 ? 0 : v.len <= 50 * 60 ? -3 : -6;
       const age = agoMs(v.ago);
       if (age != null && over && now - age < over - 20 * 60e3) s -= 12;                              // put up before the final whistle: another game of theirs
       return Object.assign({}, v, { s, ok: ((h && a) || ((h || a) && sum && score)) && s >= 9 });
