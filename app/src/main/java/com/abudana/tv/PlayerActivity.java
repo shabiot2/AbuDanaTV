@@ -53,6 +53,8 @@ public class PlayerActivity extends Activity {
     private int index;
     private int retries;
     private boolean triedTs;
+    private String[] spare = new String[0]; // other addresses of what is playing (the same channel in another quality)
+    private int spareAt;
     private String currentUrl = "";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable hideOsd = () -> { if (osd != null) osd.animate().alpha(0f).setDuration(350).start(); };
@@ -120,6 +122,13 @@ public class PlayerActivity extends Activity {
                 if (live && !triedTs && currentUrl.toLowerCase(Locale.ROOT).contains(".m3u8")) {
                     triedTs = true;
                     load(currentUrl.replace(".m3u8", ".ts"));
+                    return;
+                }
+                if (spareAt < spare.length) {
+                    retries = 0;
+                    triedTs = false;
+                    load(spare[spareAt++]);
+                    showOsd(null, live ? "البث الأول ما اشتغل · أجرّب بث ثاني لنفس القناة" : "أجرّب رابط ثاني…", true);
                     return;
                 }
                 showOsd(null, live ? "تعذّر تشغيل القناة · جرّب قناة ثانية بـ ▲ ▼" : "تعذّر تشغيل هذا المحتوى", false);
@@ -223,6 +232,8 @@ public class PlayerActivity extends Activity {
         retries = 0;
         triedTs = false;
         String[] it = items.get(index);
+        spare = it.length > 3 && it[3] != null && !it[3].isEmpty() ? it[3].split("\n") : new String[0];
+        spareAt = 0;
         load(it[1]);
         osdNum.setText(live ? String.format(new Locale("ar"), "%d", index + 1) : "");
         showOsd(it[0], live ? "▲ ▼ لتغيير القناة · رجوع للقائمة" : "OK للتحكم · رجوع للقائمة", true);

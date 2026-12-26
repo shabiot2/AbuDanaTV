@@ -46,10 +46,11 @@ html,body{margin:0;height:100%;background:#000;color:var(--text);overflow:hidden
 <script>
 (function(){
 "use strict";
-var q=new URLSearchParams(location.search),VID=q.get("v")||"",TITLE=q.get("t")||"",LIVE=q.get("live")==="1";
+var q=new URLSearchParams(location.search),VID=q.get("v")||"",TITLE=q.get("t")||"",LIVE=q.get("live")==="1",KIND=q.get("k")||"";
 var $=function(id){return document.getElementById(id)};
 var H=function(){return window.Host||{}};
 $("t").textContent=TITLE;
+if(KIND){document.title=KIND;$("k").textContent=KIND}
 /* the Haram's live stream: no clock to show and nothing to seek */
 if(LIVE){document.title="بث مباشر";$("k").textContent="بث مباشر من المسجد الحرام";$("bar").style.display=$("kSeek").style.display="none";$("tm").style.visibility="hidden";
   document.querySelector(".load").textContent="جاري تشغيل البث…"}

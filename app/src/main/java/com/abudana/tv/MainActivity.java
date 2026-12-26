@@ -218,7 +218,11 @@ public class MainActivity extends Activity {
         if (arr == null) return list;
         for (int i = 0; i < arr.length(); i++) {
             JSONObject o = arr.optJSONObject(i);
-            if (o != null) list.add(new String[]{o.optString("t"), o.optString("u"), o.optString("l")});
+            if (o == null) continue;
+            JSONArray a = o.optJSONArray("a");
+            StringBuilder more = new StringBuilder();
+            for (int k = 0; a != null && k < a.length(); k++) if (!a.optString(k).isEmpty()) more.append(more.length() > 0 ? "\n" : "").append(a.optString(k));
+            list.add(new String[]{o.optString("t"), o.optString("u"), o.optString("l"), more.toString()});
         }
         return list;
     }
@@ -398,16 +402,11 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** Opens the native player with a list of {t: title, u: url, l: logo}. */
+        /** Opens the native player with a list of {t: title, u: url, l: logo, a: [other addresses of the same thing]}. */
         @JavascriptInterface
         public void playList(String json, int index, boolean live) {
             try {
-                JSONArray arr = new JSONArray(json);
-                ArrayList<String[]> list = new ArrayList<>();
-                for (int i = 0; i < arr.length(); i++) {
-                    JSONObject o = arr.getJSONObject(i);
-                    list.add(new String[]{o.optString("t"), o.optString("u"), o.optString("l")});
-                }
+                ArrayList<String[]> list = parseList(new JSONArray(json));
                 if (list.isEmpty()) return;
                 PlayerActivity.items = list;
                 PlayerActivity.startIndex = Math.max(0, Math.min(index, list.size() - 1));
@@ -503,7 +502,20 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** The Haram's live stream inside the app (YouTube's embedded player); the YouTube app if it may not play here. */
+        /** A finished match's recap: the videos found for it [{v, e: may be embedded}] or a YouTube page [{u}]; the first that plays, plays here. */
+        @JavascriptInterface
+        public void playClips(final String json, final String title, final String kind) {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(MainActivity.this, YouTubeActivity.class).putExtra("list", json)
+                            .putExtra("t", title == null ? "" : title).putExtra("k", kind == null ? "" : kind).putExtra("live", "live".equals(kind)));
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "تعذّر تشغيل الفيديو", Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        /** The Haram's live stream inside the app: YouTube's embedded player, or its own page when that is not allowed. */
         @JavascriptInterface
         public void playLive(final String id, final String title) {
             if (id == null || !id.matches("[A-Za-z0-9_-]{11}")) return;

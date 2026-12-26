@@ -225,6 +225,9 @@ img.lb:not(.sh){object-view-box:inset(12.5% 0)}
 .panel.pick{width:880px;display:flex;flex-direction:column}
 .pick-l{display:grid;gap:10px;overflow-y:auto;scrollbar-width:none;margin:18px -10px 0;padding:8px 10px}
 .pick-l .btn{justify-content:flex-start}
+/* the channel chooser: names as the subscription writes them (left to right), room for the focus ring, a title that fits */
+#ovPick .pick{width:1040px}#ovPick .m-top{gap:28px}#ovPick h3.pt{font-size:38px!important;line-height:1.4;min-width:0}#ovPick .m-top .btn{flex:none}
+#ovPick .pick-l{margin:14px -28px 0;padding:14px 28px}#ovPick bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note{color:var(--muted);font-size:22px;padding:24px 28px;border-radius:var(--r-md);background:var(--glass);border:1px solid var(--edge)}
 
 /* ---------- overlays ---------- */
@@ -1916,7 +1919,7 @@ body.lite *,body.lite *::before,body.lite *::after{transition:none!important;ani
   <div class="panel glass mpanel">
     <div class="m-top">
       <div class="tabs" id="mTabs"><button class="tab" data-d="-1">أمس</button><button class="tab" data-d="0">اليوم</button><button class="tab" data-d="1">بكرة</button></div>
-      <div class="row-g" style="align-items:center"><span class="m-upd" id="mUpd"></span><button class="btn" id="mMulti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="13" height="10" rx="1.8"/><rect x="11" y="10.5" width="10.5" height="8.5" rx="1.8"/></svg><span>مباراتين مع بعض</span></button><button class="btn" data-close>رجوع</button></div>
+      <div class="row-g" style="align-items:center"><span class="m-upd" id="mUpd"></span><button class="btn" id="mMulti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="13" height="10" rx="1.8"/><rect x="11" y="10.5" width="10.5" height="8.5" rx="1.8"/></svg><span>مباراتين مع بعض</span></button><button class="btn" id="mFix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="13" rx="2.2"/><path d="M8 2.500l4 4 4-4M8.500 13l2.500 2.500 4.500-5"/></svg><span>صحّح القناة</span></button><button class="btn" data-close>رجوع</button></div>
     </div>
     <div class="mlist" id="mList"></div>
     <div class="m-foot" id="mFoot">القنوات والمعلّقون من كووورة · النتائج من ESPN · OK على المباراة: قناتها من اشتراك IPTV، والمنتهية: ملخص الأهداف والتحليل</div>
@@ -2119,7 +2122,7 @@ body.lite *,body.lite *::before,body.lite *::after{transition:none!important;ani
   <div class="panel glass mc">
     <div class="mc-top"><span class="mc-comp" id="mcComp"></span><button class="btn" data-close>رجوع</button></div>
     <div class="mc-score" id="mcScore"></div>
-    <div class="mc-act" id="mcAct"><button class="btn pri" id="mcRecap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>ملخص الأهداف</span></button><button class="btn" id="mcEspn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>لقطات ESPN</span></button><button class="btn" id="mcAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4.5 3.5V16H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/></svg><span>تحليل سند</span></button><button class="btn" id="mcWatch" hidden><span>شغّل القناة</span></button></div>
+    <div class="mc-act" id="mcAct"><button class="btn pri" id="mcRecap"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>ملخص الأهداف</span></button><button class="btn" id="mcFull" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 2.600-6.100M3.500 3.500v4.200h4.200"/><path d="M10 8.800v6.400l5-3.200z"/></svg><span>المباراة كاملة</span></button><button class="btn" id="mcEspn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>لقطات ESPN</span></button><button class="btn" id="mcAsk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4.5 3.5V16H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="3"/></svg><span>تحليل سند</span></button><button class="btn" id="mcWatch" hidden><span>شغّل القناة</span></button></div>
     <div class="mc-body">
       <div class="mc-col"><h4>الأهداف</h4><div class="mc-goals" id="mcGoals"></div></div>
       <div class="mc-col"><h4>الإحصائيات</h4><div class="mc-stats" id="mcStats"></div></div>
@@ -3006,11 +3009,12 @@ function renderMatches(focusKey){
     const h=document.createElement("div");h.className="m-g";h.textContent=arD(g.comp);
     if(g.round){const s=document.createElement("small");s.textContent=arD(g.round);h.appendChild(s)}box.appendChild(h);
     g.items.sort((a,b)=>(a.t||0)-(b.t||0)).forEach(m=>{const b=document.createElement("button");b.className="mr"+(m.state==="in"?" live":"");
-      b.dataset.k=m.key;b.dataset.ok=m.ch&&m.state!=="post"?"1":"0";if(favOf(m))b.classList.add("fav");if(mvFirst&&mvFirst.key===m.key)b.classList.add("mv1");b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>{const x=curMatch(b.dataset.k)||m;if(mvMode)mvPick(x,b);else if(x.state==="post")openMc(x);else watchMatch(x)};box.appendChild(b);wireLogos(b)});
+      b.dataset.k=m.key;b.dataset.ok=m.ch&&m.state!=="post"?"1":"0";if(favOf(m))b.classList.add("fav");if(mvFirst&&mvFirst.key===m.key)b.classList.add("mv1");b._h=rowHtml(m);b.innerHTML=b._h;b.onclick=()=>{const x=curMatch(b.dataset.k)||m;if(fxMode){fxSet(false);fixChannel(x)}else if(mvMode)mvPick(x,b);else if(x.state==="post")openMc(x);else watchMatch(x)};box.appendChild(b);wireLogos(b)});
   });
   if(fk){const b=$$("#mList .mr").find(x=>x.dataset.k===fk);if(b)focusEl(b)}
 }
 function openMatches(off,key){
+  if(fxMode)fxSet(false);
   mDay=off;renderMatches();openOv($("#ovMatch"),"#mTabs .tab[aria-selected='true']");
   const go=()=>{if(!$("#ovMatch").hidden&&mDay===off){renderMatches(key);if(key&&$$("#mList .mr").some(b=>b.dataset.k===key))key=null}};
   go();spLoad(off).then(go).catch(()=>{});
@@ -3018,42 +3022,102 @@ function openMatches(off,key){
 $$("#mTabs .tab").forEach(t=>t.onclick=()=>{const d=+t.dataset.d;if(d===mDay)return;mDay=d;$("#mList").scrollTop=0;renderMatches();spLoad(d).then(()=>{if(mDay===d&&!$("#ovMatch").hidden)renderMatches()}).catch(()=>{})});
 
 /* OK on a match: its channel from the IPTV subscription (beIN Sports 3 -> that channel, ▲▼ for its neighbours) */
-async function iptvLive(){if(!allBy.live){const j=await xget("get_live_streams");allBy.live=(Array.isArray(j)?j:[]).map(norm("live"))}return allBy.live}
-const chNum=it=>{const m=SP.fold(it.name).match(/(?:^|\D)(\d{1,2})(?!\d)/);return m?+m[1]:99};
-/* a match's channel in the subscription: the family in channel order and this one's place ({fam,idx}), a list to choose from ({pick}), or why not ({err}) */
+async function iptvLive(){
+  if(!allBy.live){
+    const[j,c]=await Promise.all([xget("get_live_streams"),catsBy.live?null:xget("get_live_categories").catch(()=>null)]),nm={};
+    (catsBy.live||(Array.isArray(c)?c:[]).map(x=>({id:x.category_id,name:x.category_name}))).forEach(x=>{nm[String(x.id)]=String(x.name||"")});
+    allBy.live=(Array.isArray(j)?j:[]).map(x=>{const it=norm("live")(x);it.cat=nm[String(x.category_id)]||"";if(+x.tv_archive)it.arc=+x.tv_archive_duration||1;return it});
+  }
+  return allBy.live;
+}
+const chNum=it=>{const n=SP.chanOf(it).n;return n==null?99:n};
+const ALT=new WeakMap();      // the same channel's other streams, tried by the player when the first one is dead
+/* a brand's streams in channel order, one per number: the best picture, the others standing by */
+function chanLine(hits){
+  const by=new Map();hits.forEach(it=>{const n=chNum(it);if(!by.has(n))by.set(n,[]);by.get(n).push(it)});
+  return[...by.entries()].sort((a,b)=>a[0]-b[0]).map(([,L])=>{L.sort((a,b)=>SP.chanOf(b).q-SP.chanOf(a).q);if(L.length>1)ALT.set(L[0],L.slice(1,5));return L[0]});
+}
+/* channels set by hand (beIN 1 is this one): by the channel, or by the match where the table names the network only */
+var chFix=jget("abudana_chfix",{});
+const fixKey=q=>[q.brand,q.num==null?"":q.num,q.sub||""].join("|");
+function setFix(k,id){chFix[k]=id;const K=Object.keys(chFix).filter(x=>x.startsWith("m|"));while(K.length>60)delete chFix[K.shift()];store.set("abudana_chfix",JSON.stringify(chFix))}
+function lineAt(line,it,label){const i=line.indexOf(it);return i>=0?{fam:line,idx:i,label}:{fam:[it,...line],idx:0,label}}
+/* a match's channel in the subscription: the brand's line and this one's place ({fam,idx}), channels to choose from ({pick}), or nothing */
 function chanFor(qs,all){
   for(const q of qs){
-    const hit=SP.iptvPick(all,q);if(!hit.length)continue;
-    if(q.num==null)return{pick:hit.slice(0,40),label:q.label};
-    // the family in channel order, one per number (the best version of each), starting at this match's channel
-    const fam=[],seen=new Set();
-    [hit[0],...SP.iptvPick(all,{brand:q.brand,num:null})].forEach(it=>{const n=chNum(it);if(!seen.has(n)){seen.add(n);fam.push(it)}});
-    fam.sort((a,b)=>chNum(a)-chNum(b));
-    return{fam,idx:Math.max(0,fam.indexOf(hit[0])),label:q.label};
+    const line=chanLine(SP.iptvPick(all,{brand:q.brand,num:null,sub:q.sub,fo:q.fo})),id=chFix[fixKey(q)],own=id==null?null:all.find(x=>String(x.id)===String(id));
+    if(own)return lineAt(line,own,q.label);
+    if(!line.length)continue;
+    if(q.num==null)return line.length===1?{fam:line,idx:0,label:q.label}:{pick:line,label:q.label};
+    const it=line.find(x=>chNum(x)===q.num);if(it)return lineAt(line,it,q.label);
   }
   return null;
 }
-async function matchChannel(m){
-  const qs=SP?SP.channelQueries(m.ch):[];
-  if(!qs.length)return{err:m.ch?"تنقل على "+m.ch:"القناة الناقلة غير معروفة"};
+/* the subscription's own guide: which of these channels has this game at its hour (-1: it does not say) */
+const b64t=x=>{try{return decodeURIComponent(escape(atob(x)))}catch(e){return String(x||"")}};
+const gdC={};
+function guideFind(list,m,ms){
+  if(!m.t||(XT.t&&XT.t!=="xt"))return Promise.resolve(-1);
+  const c=gdC[m.key];if(c&&Date.now()-c.at<(c.id==null?10:240)*60e3)return Promise.resolve(c.id==null?-1:list.findIndex(x=>x.id===c.id));
+  const past=m.state==="post",a=m.t/1000,L=list.slice(0,14);
+  return new Promise(done=>{
+    let left=L.length,over=false;const end=i=>{if(over)return;over=true;gdC[m.key]={at:Date.now(),id:i<0?null:list[i].id};done(i)};
+    setTimeout(()=>end(-1),ms||6000);
+    L.forEach(async(it,i)=>{
+      try{const j=await xget(past?"get_simple_data_table":"get_short_epg","&stream_id="+it.id+(past?"":"&limit=14"));
+        if(((j&&j.epg_listings)||[]).some(e=>{const b=+e.start_timestamp,f=+e.stop_timestamp;if(!(b<a+45*60&&f>a+15*60))return false;
+          const t=b64t(e.title)+" · "+b64t(e.description);return SP.saysTeam(t,m.home.ar)&&SP.saysTeam(t,m.away.ar)}))end(i)}catch(e){}
+      if(--left<=0)end(-1)});
+  });
+}
+/* other games at the same hour on the same network, with no channel number either */
+function rivals(m){
+  const q=SP.channelQueries(m.ch)[0],D=Object.values(sp.days).find(d=>d&&d.list&&d.list.some(x=>x.key===m.key));if(!q||!D||!m.t)return[];
+  return D.list.filter(x=>{if(x.key===m.key||!x.t||Math.abs(x.t-m.t)>110*60e3)return false;const k=SP.channelQueries(x.ch)[0];return!!k&&k.brand===q.brand&&k.num==null&&(k.sub||"")===(q.sub||"")});
+}
+async function matchChannel(m,ms){
+  const qs=SP?SP.channelQueries(m.ch):[],own=chFix["m|"+m.key];
+  if(!qs.length&&own==null)return{err:m.ch?"تنقل على "+m.ch:"القناة الناقلة غير معروفة",fix:!!XT};
   if(!XT)return{err:"تنقل على "+m.ch+" · سجّل اشتراك IPTV لتشغيلها من هنا"};
   let all;try{all=await iptvLive()}catch(e){return{err:"تعذّر الوصول لقنوات اشتراكك"}}
-  return chanFor(qs,all)||{err:"ما لقيت "+qs[0].label+" في اشتراكك"};
+  if(own!=null){const it=all.find(x=>String(x.id)===String(own));if(it){const c=SP.chanOf(it);return lineAt(c.b?chanLine(SP.iptvPick(all,{brand:c.b,num:null,sub:c.sub,fo:c.fo})):[],it,m.ch||it.name)}}
+  const r=chanFor(qs,all);
+  if(!r)return{err:"ما لقيت "+(qs[0]?qs[0].label:m.ch)+" في اشتراكك",fix:true};
+  if(!r.pick)return r;
+  // the table names the network only (ثمانية): the guide says which channel; else its only game at that hour is on the first one
+  const g=await guideFind(r.pick,m,ms);
+  if(g>=0)return{fam:r.pick,idx:g,label:r.label};
+  if(r.pick.length<=5&&qs[0].brand!=="bein"&&!rivals(m).length)return{fam:r.pick,idx:0,label:r.label,guess:true};
+  return r;
 }
-const famOut=r=>r&&r.fam?r.fam.map(x=>({t:x.name,u:streamUrl(x),l:x.icon||""})):[];
+const plItem=x=>({t:x.name,u:streamUrl(x),l:x.icon||"",a:(ALT.get(x)||[]).map(streamUrl)});
+const famOut=r=>r&&r.fam?r.fam.map(plItem):[];
 async function watchMatch(m){
-  if(m.state==="post"){toast("انتهت المباراة"+(m.ch?" · كانت على "+m.ch:""));return}
+  if(m.state==="post"){openMc(m);return}
   const qs=SP?SP.channelQueries(m.ch):[];
   if(qs.length&&XT)toast("أدوّر على "+qs[0].label+" في اشتراكك…");
   const r=await matchChannel(m);
-  if(r.err){toast(r.err);return}
-  if(r.pick){pickChannel(r.label,r.pick);return}
+  if(r.err){if(r.fix)fixChannel(m,m.ch?`وين ${qs[0]?qs[0].label:m.ch} في اشتراكك؟`:`وش قناة ${m.home.ar} × ${m.away.ar}؟`);else toast(r.err);return}
+  if(r.pick){pickChannel(`${r.label}: أي قناة عليها ${m.home.ar} × ${m.away.ar}؟`,r.pick,(L,i)=>{setFix("m|"+m.key,L[i].id);playList(L,i,true)});return}
+  if(r.guess)toast(r.fam.length>1?`أشغّل ${r.fam[r.idx].name} · إذا ما هي مباراتك اضغط ▼`:"أشغّل "+r.fam[r.idx].name);
   playList(r.fam,r.idx,true);
 }
 function pickChannel(title,list,onPick){
   $("#pickT").textContent=title;const box=$("#pickL");box.innerHTML="";
-  list.forEach((it,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=it.name;b.onclick=()=>{closeOv();if(onPick)onPick(list,i);else playList(list,i,true)};box.appendChild(b)});
+  list.forEach((it,i)=>{const b=document.createElement("button");b.className="btn";b.appendChild(document.createElement("bdi")).textContent=it.name;b.onclick=()=>{closeOv();if(onPick)onPick(list,i);else playList(list,i,true)};box.appendChild(b)});
   openOv($("#ovPick"),"#pickL .btn");
+}
+/* the wrong channel, or none found: choose it once, and every match on it opens there from then on */
+async function fixChannel(m,title){
+  if(!XT){toast("سجّل اشتراك IPTV أول");return}
+  let all;try{all=await iptvLive()}catch(e){toast("تعذّر الوصول لقنوات اشتراكك");return}
+  const q=SP.channelQueries(m.ch)[0]||null,rank=it=>{const c=SP.chanOf(it);if(q&&c.b===q.brand)return(c.sub===(q.sub||"")?0:1)*100+(c.fo?300:0)+(q.num!=null&&c.n===q.num?0:c.n==null?60:c.n);return c.b?1000:2000};
+  const L=all.filter(it=>{const c=SP.chanOf(it);return c.b?!c.junk&&c.b!=="mbc"&&!/^(?:movies|series|kids|food)$/.test(c.sub):/sport|football|soccer|رياض|سبورت|كور[هة]/i.test(it.name+" "+it.cat)})
+    .map((it,i)=>({it,r:rank(it),i})).sort((a,b)=>a.r-b.r||a.i-b.i).slice(0,240).map(x=>x.it);
+  if(!L.length){toast("ما لقيت قنوات رياضية في اشتراكك");return}
+  pickChannel(title||`وش القناة الصحيحة لـ «${m.ch||m.home.ar+" × "+m.away.ar}»؟`,L,(list,i)=>{
+    const it=list[i];setFix(q&&q.num!=null?fixKey(q):"m|"+m.key,it.id);toast("حفظتها، وبتفتح عليها من الحين");
+    if(m.state==="post")return;const c=SP.chanOf(it),r=lineAt(c.b?chanLine(SP.iptvPick(all,{brand:c.b,num:null,sub:c.sub,fo:c.fo})):[],it,"");playList(r.fam,r.idx,true)});
 }
 
 /* keep it fresh: every 30 s while a game is on or about to start, every 2 min otherwise; never while hidden */
@@ -3359,7 +3423,7 @@ function openLive(){
   radioStop();
   if(isApp&&typeof window.Android.playLive==="function"){
     if(!(liveVid&&Date.now()-liveVidAt<15*60e3))toast("جاري فتح بث الحرم…");
-    haramVid().then(v=>window.Android.playLive(v,"الحرم المكي")).catch(()=>viaBack(()=>window.Android.openUrl(LIVE_URL),"يوتيوب"));
+    haramVid().then(v=>window.Android.playLive(v,"الحرم المكي")).catch(()=>window.Android.playClips?window.Android.playClips(JSON.stringify([{u:LIVE_URL,e:false}]),"الحرم المكي","live"):viaBack(()=>window.Android.openUrl(LIVE_URL),"يوتيوب"));
     return}
   if(isApp){window.Android.openUrl(LIVE_URL);return}
   const a=document.createElement("a");a.href=LIVE_URL;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
@@ -3448,7 +3512,7 @@ function addRecent(it){recent=[it,...recent.filter(x=>keyOf(x)!==keyOf(it))].sli
 function playList(list,idx,live){
   if(!XT||!list.length)return;radioStop();addRecent(list[idx]);
   if(XT.t==="mac"){macPlay(list[idx],!!live);return}
-  if(isApp&&window.Android.playList){window.Android.playList(JSON.stringify(list.map(x=>({t:x.name,u:streamUrl(x),l:x.icon||""}))),idx,!!live);return}
+  if(isApp&&window.Android.playList){window.Android.playList(JSON.stringify(list.map(plItem)),idx,!!live);return}
   toast("التشغيل يشتغل داخل تطبيق التلفزيون");
 }
 
@@ -3623,9 +3687,11 @@ async function runSearch(){
   if(curSec==="fav"){items=favs.filter(f=>fname(f).includes(fq));renderItems(false,"ما فيه نتائج");return}
   gridMsg("جاري البحث…");const sec=curSec;
   try{
-    if(!allBy[sec]){const j=await xget({live:"get_live_streams",movie:"get_vod_streams",series:"get_series"}[sec]);allBy[sec]=(Array.isArray(j)?j:[]).map(norm(sec))}
+    if(sec==="live")await iptvLive();
+    if(!allBy[sec]){const j=await xget({movie:"get_vod_streams",series:"get_series"}[sec]);allBy[sec]=(Array.isArray(j)?j:[]).map(norm(sec))}
     if(sec!==curSec||$("#ivSearch").value.trim().toLowerCase()!==q)return;
-    items=allBy[sec].filter(x=>fname(x).includes(fq)).slice(0,400);renderItems(false,"ما فيه نتائج لـ «"+q+"»");
+    const cq=sec==="live"&&SP?SP.channelQueries(sayBrand(q))[0]:null,own=cq?SP.iptvPick(allBy.live,cq):[],in1=new Set(own);
+    items=own.concat(allBy[sec].filter(x=>!in1.has(x)&&fname(x).includes(fq))).slice(0,400);renderItems(false,"ما فيه نتائج لـ «"+q+"»");
   }catch(e){gridMsg("تعذّر البحث. جرّب مرة ثانية.",true)}
 }
 
@@ -4539,6 +4605,7 @@ const SAY_FILL=/^(?:يا ابو دانه|ابو دانه|يا تلفزيون|ل�
 const APP_SAY={"يوتيوب":"youtube","يو تيوب":"youtube","نتفلكس":"netflix","نتفليكس":"netflix","شاهد":"shahid","انغامي":"anghami","سبوتيفاي":"spotify","ديزني":"disney",
   "برايم":"prime","امازون":"prime","جوجل بلاي":"play","المتجر":"play","كروم":"chrome","داونلودر":"downloader","تيك توك":"tiktok","تويتش":"twitch"};
 const BR_NAME={bein:"beIN SPORTS",ssc:"SSC",thmanyah:"ثمانية",shahid:"شاهد",ad:"أبوظبي الرياضية",onsport:"أون سبورت",alkass:"الكأس",dubai:"دبي الرياضية",starz:"STARZ",ksa:"السعودية الرياضية",stc:"stc tv",mbc:"MBC"};
+const sayBrand=t=>{let b=sayNorm(t);SAY_BR.forEach(([re,to])=>{b=b.replace(re,to)});return b};
 function sayNorm(t){return foldA(t).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
   .replace(/[؟?!.,،:؛"'«»()]/g," ").replace(/\s+/g," ").trim()}
 function sayBody(x){let b=x;for(let i=0;i<6;i++){const n=b.replace(SAY_FILL,"");if(n===b)break;b=n}
@@ -4571,7 +4638,7 @@ function sayWeather(){const t=txtOf("#wxT"),d=txtOf("#wxD");toast(t&&t!=="—"?`
 const ui=fn=>{A("front");try{fn()}catch(e){}};          // something to look at: the home screen comes in front first
 const clearUi=()=>{while(layers.length)closeOv()};
 async function playChannelQ(qs){
-  const nm=(BR_NAME[qs[0].brand]||qs[0].label)+(qs[0].num!=null?" "+qs[0].num:"");
+  const nm=(BR_NAME[qs[0].brand]||qs[0].label)+(qs[0].sub?" "+qs[0].sub.toUpperCase():"")+(qs[0].num!=null?" "+qs[0].num:"");
   if(!XT){ui(()=>openIptv("live"));toast("سجّل اشتراك IPTV عشان أشغّل "+nm);return}
   toast("أدوّر على "+nm+"…");
   let all;try{all=await iptvLive()}catch(e){toast("تعذّر الوصول لقنوات اشتراكك");return}
@@ -4768,7 +4835,7 @@ async function favAlert(kind,m,side){
   const scH=`${esc(H.ar)} <b>${arNum(H.score||0)} – ${arNum(W.score||0)}</b> ${esc(W.ar)}`,minH=m.state==="in"&&mState(m)[0]?` <i>${esc(mState(m)[0])}</i>`:"";
   const subHtml={goal:scH+minH,start:esc(vs+on),end:scH,remind:esc(vs+on)}[kind];
   const can=kind!=="end"&&!!m.ch;
-  let r=null;if(can&&XT&&SP){try{r=await matchChannel(m)}catch(e){}}
+  let r=null;if(can&&XT&&SP){try{r=await matchChannel(m,1500)}catch(e){}}   // an alert does not wait for a slow guide
   let where="web";
   if(isApp&&typeof window.Android.notify==="function")where=A("notify",JSON.stringify({title,sub,fam:famOut(r),idx:r&&r.fam?r.idx:0}))||"web";
   if(where!=="web")return;  // shown over the player, or as a note over another app
@@ -4798,6 +4865,10 @@ function hideGl(){if(!glOn)return;glOn=false;glGo=null;clearTimeout(glT);clearIn
 var mvMode=false,mvFirst=null;
 const M_FOOT=$("#mFoot").textContent;
 function curMatch(k){const D=sp.days[mDay];return D&&D.list?D.list.find(x=>x.key===k)||null:null}
+var fxMode=false;
+function fxSet(on){fxMode=!!on;if(on&&mvMode)mvSet(false);$("#mFix").classList.toggle("pri",fxMode);$("#mFix").lastChild.textContent=fxMode?"إلغاء":"صحّح القناة";
+  const f=$("#mFoot");f.classList.toggle("hl",fxMode);f.textContent=fxMode?"اختر المباراة اللي قناتها غلط":M_FOOT;if(fxMode){const r=$("#mList .mr");if(r)focusEl(r)}}
+$("#mFix").onclick=()=>{if(!XT){toast("سجّل اشتراك IPTV أول");return}fxSet(!fxMode)};
 function mvFoot(){const f=$("#mFoot");f.classList.toggle("hl",mvMode);
   f.textContent=!mvMode?M_FOOT:mvFirst?`الأولى: ${mvFirst.home.ar} × ${mvFirst.away.ar} · اختر المباراة الثانية`:"اختر المباراة الأولى · صوتها هو اللي يطلع، وتبدّله بعدين بالأسهم"}
 function mvSet(on){
@@ -4805,8 +4876,8 @@ function mvSet(on){
   const btn=$("#mMulti");btn.classList.toggle("pri",mvMode);btn.lastChild.textContent=mvMode?"إلغاء الاختيار":"مباراتين مع بعض";mvFoot();
   if(mvMode&&!$("#ovMatch").hidden){const r=$("#mList .mr[data-ok='1']");if(r)focusEl(r)}
 }
-$("#mMulti").onclick=()=>{mvSet(!mvMode);if(mvMode&&!$("#mList .mr[data-ok='1']"))toast("ما فيه مباريات لها قنوات في هذا اليوم")};
-$("#ovMatch").onBack=()=>{if(!mvMode)return false;if(mvFirst){mvFirst=null;$$("#mList .mr.mv1").forEach(b=>b.classList.remove("mv1"));mvFoot()}else mvSet(false);return true};
+$("#mMulti").onclick=()=>{if(fxMode)fxSet(false);mvSet(!mvMode);if(mvMode&&!$("#mList .mr[data-ok='1']"))toast("ما فيه مباريات لها قنوات في هذا اليوم")};
+$("#ovMatch").onBack=()=>{if(fxMode){fxSet(false);return true}if(!mvMode)return false;if(mvFirst){mvFirst=null;$$("#mList .mr.mv1").forEach(b=>b.classList.remove("mv1"));mvFoot()}else mvSet(false);return true};
 function mvPick(m,b){
   if(m.state==="post"){toast("انتهت المباراة");return}
   if(!m.ch){toast("قناة هذي المباراة غير معروفة");return}
@@ -5731,29 +5802,58 @@ async function openMc(m){
   $("#mcComp").textContent=[arD(m.comp),m.round?arD(m.round):""].filter(Boolean).join(" · ");
   $("#mcScore").innerHTML=`<span class="mc-t h">${logoHtml(m.home)}<b>${escT(m.home.ar)}</b></span><span class="mc-sc">${played(m)?`${arNum(m.home.score||0)} - ${arNum(m.away.score||0)}`:"–"}<small>${escT(mState(m)[0])}</small></span><span class="mc-t a"><b>${escT(m.away.ar)}</b>${logoHtml(m.away)}</span>`;
   wireLogos($("#mcScore"));
-  $("#mcWatch").hidden=!(m.ch&&m.state!=="post");$("#mcEspn").hidden=true;
+  $("#mcWatch").hidden=!(m.ch&&m.state!=="post");$("#mcEspn").hidden=$("#mcFull").hidden=true;mcArc=null;
+  setTimeout(()=>{if(mcM===m&&!$("#ovMc").hidden)arcFind(m).then(a=>{if(a&&mcM===m){mcArc=a;$("#mcFull").hidden=false}}).catch(()=>{})},1500);
   $("#mcGoals").innerHTML='<div class="mc-na">جاري جلب التفاصيل…</div>';$("#mcStats").innerHTML="";$("#mcAn").textContent=mcAnalysis(m,null);
   if($("#ovMc").hidden)openOv($("#ovMc"),m.state==="post"?"#mcRecap":"#mcAsk");
   try{const d=await mcLoad(m);if(mcM!==m)return;mcData=d;mcFill(m,d)}
   catch(e){if(mcM===m)$("#mcGoals").innerHTML='<div class="mc-na">تعذّر جلب التفاصيل الحين</div>'}
 }
 const ytHi=jget("abudana_ythi",{});
-async function ytFirst(q,sp){
-  const html=await httpText("https://www.youtube.com/results?hl=ar&gl=SA&sp="+sp+"&search_query="+encodeURIComponent(q),25000);
-  const m=html.match(YT_RX)||html.match(/"contentId"\s*:\s*"([\w-]{11})"\s*,\s*"contentType"\s*:\s*"LOCKUP_CONTENT_TYPE_VIDEO"/);return m?m[1]:null;
-}
 let recapBusy=false;
+const ytSearch=(q,sp)=>httpText("https://www.youtube.com/results?hl=ar&gl=SA&sp="+sp+"&search_query="+encodeURIComponent(q),25000);
+/* the videos that are this match's recap, the ones that may play in an app first (e: 1 may, 0 may not, null unknown) */
+async function recapFind(m){
+  const by=new Map(),take=h=>SP.parseYt(h).forEach(v=>{if(!by.has(v.v))by.set(v.v,v)}),rank=()=>SP.rankRecaps([...by.values()],m,Date.now());
+  take(await ytSearch(`ملخص مباراة ${m.home.ar} و${m.away.ar} ${arD(m.comp)}`,"EgQIAxAB"));
+  if(rank().length<3){try{take(await ytSearch(`اهداف ${m.home.ar} ${m.away.ar} ملخص`,"EgQIAxAB"))}catch(e){}}
+  const L=rank().slice(0,9);
+  await Promise.all(L.map(async v=>{try{await httpText("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+v.v),9000);v.e=1}
+    catch(e){v.e=/http 40[13]/.test(e.message)?0:/http 4/.test(e.message)?-1:null}}));
+  return L.filter(v=>v.e!==-1).map(v=>({v:v.v,e:v.e,s:v.s+(v.e===1?5:0),t:v.t})).sort((a,b)=>b.s-a.s);
+}
 async function playRecap(m){
   if(m.state!=="post"){toast("ملخص الأهداف يكون بعد نهاية المباراة");return}
   if(recapBusy)return;recapBusy=true;toast("جاري جلب ملخص الأهداف…");
   try{
-    const c=ytHi[m.key];let v=c&&Date.now()-c.at<4*864e5?c.v:null;
-    if(!v){v=await ytFirst(`ملخص مباراة ${m.home.ar} و${m.away.ar} ${arD(m.comp)}`,"EgQIAxAB");if(!v)throw new Error("none");
-      ytHi[m.key]={v,at:Date.now()};const K=Object.keys(ytHi);if(K.length>40)delete ytHi[K[0]];store.set("abudana_ythi",JSON.stringify(ytHi))}
-    playVideo(v,`ملخص ${m.home.ar} و${m.away.ar}`);
-  }catch(e){toast("ما لقيت ملخص لهذي المباراة الحين، جرّب بعد شوي")}
+    const c=ytHi[m.key];let L=c&&c.L&&Date.now()-c.at<6*36e5?c.L:null;
+    if(!L){L=await recapFind(m);if(!L.length)throw new Error("none");
+      ytHi[m.key]={L,at:Date.now()};const K=Object.keys(ytHi);if(K.length>40)delete ytHi[K[0]];store.set("abudana_ythi",JSON.stringify(ytHi))}
+    playClips(L,`${m.home.ar} ${arNum(m.home.score||0)} - ${arNum(m.away.score||0)} ${m.away.ar}`);
+  }catch(e){
+    if(mcM===m&&mcData&&mcData.vids.length&&isApp)$("#mcEspn").click();
+    else toast(e.message==="none"?"ما نزل ملخص هذي المباراة للحين، جرّب بعد شوي":"تعذّر الوصول ليوتيوب الحين")}
   finally{recapBusy=false}
 }
+function playClips(L,title){
+  if(isApp&&window.Android.playClips){radioStop();window.Android.playClips(JSON.stringify(L.map(x=>({v:x.v,e:x.e!==0}))),title||"","ملخص المباراة");return}
+  playVideo(L[0].v,title);
+}
+/* the whole game again, from the archive some subscriptions keep for a channel (its hours are the server's own clock) */
+let mcArc=null;
+function srvOff(si){
+  const n=Date.parse(String(si.time_now||"").replace(" ","T")+"Z")/1000;if(n&&+si.timestamp_now)return Math.round((n-si.timestamp_now)/900)*900;
+  try{const d=new Date();return Math.round((Date.parse(d.toLocaleString("sv-SE",{timeZone:si.timezone||"Asia/Riyadh"}).replace(" ","T")+"Z")-d)/9e5)*900}catch(e){return 10800}
+}
+async function arcFind(m){
+  if(!XT||(XT.t&&XT.t!=="xt")||m.state!=="post"||!m.t)return null;
+  if(!(await iptvLive()).some(x=>x.arc)||mcM!==m)return null;
+  const r=await matchChannel(m),it=r&&r.fam?r.fam[r.idx]:null;if(!it||!it.arc||Date.now()-m.t>it.arc*864e5)return null;
+  const j=await xget(""),off=srvOff((j&&j.server_info)||{});
+  const d=new Date(m.t-10*60e3+off*1000).toISOString(),at=d.slice(0,10)+":"+d.slice(11,13)+"-"+d.slice(14,16),u=x=>`${XT.s}/timeshift/${seg(XT.u)}/${seg(XT.p)}/140/${at}/${it.id}.${x}`;
+  return{t:`${m.home.ar} × ${m.away.ar} · المباراة كاملة`,u:u(liveExt()),l:it.icon||"",a:[u(liveExt()==="ts"?"m3u8":"ts")]};
+}
+$("#mcFull").onclick=()=>{if(mcArc&&isApp&&window.Android.playList){radioStop();window.Android.playList(JSON.stringify([mcArc]),0,false)}};
 $("#mcRecap").onclick=()=>{if(mcM)playRecap(mcM)};
 $("#mcWatch").onclick=()=>{if(mcM)watchMatch(mcM)};
 $("#mcEspn").onclick=()=>{const d=mcData;if(d&&d.vids.length&&isApp&&window.Android.playList){radioStop();window.Android.playList(JSON.stringify(d.vids.slice(0,8).map(v=>({t:v.t,u:v.u,l:""}))),0,false)}};

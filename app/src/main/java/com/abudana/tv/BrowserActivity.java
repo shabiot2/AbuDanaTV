@@ -50,7 +50,7 @@ import java.util.ArrayList;
  */
 public class BrowserActivity extends Activity {
     private static final int REQ_VOICE = 47;
-    private static final String UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+    static final String UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
     private static final int ACCENT = 0xFF56D8C6;
 
     private FrameLayout root, stage;

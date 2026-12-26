@@ -248,38 +248,182 @@
     }));
   }
 
-  /* ---- a channel name from the table -> what to look for in an IPTV list ---- */
+  /* ---- a channel's name, read the way a person reads it ----
+     Lists write one channel in many ways: |AR| beIN SPORTS 1 ᶠᴴᴰ, AR_BEIN_SPORTS_1_HD, BEIN1 4K, بي ان سبورت ١, SSC2.
+     chanOf() says the brand (b), the number (n), which of the brand's lines it is (sub: max, xtra, news, movies…), whether
+     it is another country's edition (fo), how good the picture is (q) and whether it is only a heading in the list (junk).
+     A number that belongs to the picture (4K, 1080p, H265, 50fps) is never the channel's number. */
+  const SP_EN = "(?: ?sports?| ?sprots?| ?sprts?)", SP_AR = "(?: ?سبورتس?| ?سبورتز| ?الرياضيه)";
   const BRANDS = [
-    ["bein", /bein|بي ان/i], ["thmanyah", /thmanyah|thamaniya|thmanya|thamanya|ثمانيه/i], ["ssc", /\bssc\b/i],
-    ["shahid", /shahid|شاهد/i], ["ad", /abu ?dhabi|ابو ?ظبي|\bad ?sports?\b/i], ["onsport", /\bon ?(?:time ?)?sports?\b/i],
-    ["alkass", /alkass|al kass|الكاس/i], ["dubai", /dubai ?sports?|دبي الرياضيه/i], ["starz", /starz/i],
-    ["ksa", /ksa ?sports?|السعوديه الرياضيه/i], ["stc", /\bstc ?tv\b|jawwy/i], ["mbc", /\bmbc\b/i]
+    ["bein", `b ?e ?i ?n${SP_EN}?|bien${SP_EN}|bn${SP_EN}|بي ان${SP_AR}?|بيان${SP_AR}|بين${SP_AR}`],
+    ["thmanyah", `t+h*[ae]*m+[ae]*n+(?:i+y*|y+)[ae]+h?${SP_EN}?|ثماني(?:ه|ا)${SP_AR}?`],
+    ["ssc", `s ?s ?c${SP_EN}?|اس ?اس ?سي${SP_AR}?`],
+    ["shahid", `shahid(?: ?vip)?${SP_EN}?|شاهد${SP_AR}?`],
+    ["ad", `(?:abu ?dh?abi|ad)${SP_EN}|ابو ?ظبي${SP_AR}`],
+    ["onsport", `on ?(?:time ?)?${SP_EN}|اون ?(?:تايم ?)?${SP_AR}`],
+    ["alkass", `al ?kass?|الكاس`],
+    ["dubai", `dubai${SP_EN}|دبي${SP_AR}`],
+    ["starz", `starz ?play${SP_EN}?|starz${SP_EN}|ستارز ?بلاي${SP_AR}?`],
+    ["ksa", `(?:ksa|saudi)${SP_EN}|السعوديه${SP_AR}`],
+    ["stc", `stc(?: ?tv)?${SP_EN}?|اس ?تي ?سي(?: ?تي ?في)?|jawwy(?: ?tv)?`],
+    ["mbc", `mbc|ام ?بي ?سي`],
+    ["kuwait", `kuwait${SP_EN}|الكويت${SP_AR}`], ["oman", `oman${SP_EN}|عمان${SP_AR}`], ["bahrain", `bahrain${SP_EN}|البحرين${SP_AR}`],
+    ["sharjah", `sharjah${SP_EN}|الشارقه${SP_AR}`], ["jordan", `jordan${SP_EN}|الاردن${SP_AR}`], ["iraq", `iraq(?:ia|iya)?${SP_EN}|العراقيه${SP_AR}`],
+    ["arryadia", `ar+[iy]yadi?a|المغربيه${SP_AR}|الرياضيه المغربيه`], ["nile", `nile${SP_EN}|نايل${SP_AR}|النيل للرياضه`], ["dazn", `dazn|دازن`]
   ];
+  const ANY = new RegExp(` (?:${BRANDS.map(b => b[1]).join("|")})`);     // most of a big list is none of these: out at once
+  BRANDS.forEach(b => { b[1] = new RegExp(` (?:${b[1]})(?= )`, "g"); });
+  const CAPS = { "ᴀ": "a", "ʙ": "b", "ᴄ": "c", "ᴅ": "d", "ᴇ": "e", "ꜰ": "f", "ɢ": "g", "ʜ": "h", "ɪ": "i", "ᴊ": "j", "ᴋ": "k", "ʟ": "l", "ᴍ": "m",
+    "ɴ": "n", "ᴏ": "o", "ᴘ": "p", "ǫ": "q", "ʀ": "r", "ꜱ": "s", "ᴛ": "t", "ᴜ": "u", "ᴠ": "v", "ᴡ": "w", "ʏ": "y", "ᴢ": "z" };
+  const set = t => new Set(t.split(" "));
+  const NUMS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, "الاول": 1, "الاولي": 1, "الثاني": 2, "الثانيه": 2,
+    "الثالث": 3, "الثالثه": 3, "الرابع": 4, "الرابعه": 4, "واحد": 1, "اثنين": 2, "ثلاثه": 3, "اربعه": 4, "خمسه": 5, "سته": 6 };
+  const SUBS = [["max", set("max ماكس")], ["xtra", set("xtra extra اكسترا")], ["news", set("news اخبار الاخباريه الاخبار")],
+    ["movies", set("movie movies film films cinema premiere افلام سينما")], ["series", set("series drama مسلسلات دراما")], ["kids", set("kids junior jeem baraem اطفال جيم براعم")],
+    ["food", set("gourmet food fatafeat فتافيت")], ["afc", set("afc")], ["nba", set("nba")], ["asia", set("asia اسيا")], ["event", set("event events ppv")],
+    ["premium", set("premium prem بريميوم بريميم")], ["plus", set("plus بلس")]];
+  const LOOSE = set("premium plus event");      // behind the number these only praise the picture: beIN SPORTS 1 PREMIUM
+  const MBCS = { "اكشن": "action", "دراما": "drama", "مصر": "masr", "العراق": "iraq", "ماكس": "max", "بوليوود": "bollywood", "فور": "4" };
+  const HOME = set("ar ara arab arabic عربي عربيه العربيه mena ksa sa saudi السعوديه uae ae qa qatar kw eg egypt مصر");
+  const AWAY = set("en eng english انجليزي uk gb us usa ca can canada fr fra french france فرنسي فرنسا tr tur turk turkey turkish turkiye spor تركي تركيا " +
+    "es esp spanish spain pt por portugal br de ger german germany ita italy nl ned au aus australia nz indo indonesia th thai thailand malaysia singapore hk ph philippines india pk gr pl ro bg ru");
+  function plain(name) {
+    let x = String(name || "");
+    if (!/^[ -~؀-ۿ]*$/.test(x)) x = x
+      .replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, f => " " + [...f].map(c => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 97)).join("") + " ") // a flag: its country's letters
+      .normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[ᴀ-ᴢʀʙɢɪɴʜʟʏǫꜰꜱ]/g, c => CAPS[c] || c);
+    x = x.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    return " " + fold(x).toLowerCase().replace(/[^a-z0-9ء-ي]+/g, " ").trim() + " ";
+  }
+  function readChan(name, cat) {
+    let x = plain(name), q = 3;
+    if (!ANY.test(x)) return { b: "", n: null, sub: "", fo: false, q, junk: false, x };
+    // the picture first, so its numbers are out of the way
+    const pic = (re, v) => { x = x.replace(re, () => { if (v != null) q = Math.max(q === 3 ? -9 : q, v); return " "; }); };
+    x = x.replace(/ [hx] ?26[45](?=[ a-z])/g, " ").replace(/ (?:hevc|avc)(?= )/g, " ").replace(/ (?:24|25|30|50|60) ?fps(?= )/g, " ");
+    pic(/ (?:2160|1440) ?[pi]?(?= )/g, 3.4); pic(/ 1080 ?[pi]?(?= )/g, 5); pic(/ 720 ?[pi]?(?= )/g, 4); pic(/ (?:576|540|480|360|240) ?[pi]?(?= )/g, 1);
+    x = x.replace(/(\d)(uhd|fhd|qhd|hd|sd|hq|lq|[48]k)(?= )/g, "$1 $2").replace(/ (uhd|fhd|qhd|hd|sd)(\d{1,2})(?= )/g, " $1 $2");
+    pic(/ (?:uhd|[48] ?k|hdr ?(?:10)?|dolby)(?= )/g, 3.4); pic(/ (?:fhd|full ?hd)(?= )/g, 5); pic(/ (?:qhd|hd|hq)(?= )/g, 4); pic(/ (?:sd|lq|low)(?= )/g, 1);
+    if (/ (?:backup|bk|test|اختبار|احتياط) /.test(x)) { q -= 3; x = x.replace(/ (?:backup|bk|test|اختبار|احتياط)(?= )/g, " "); }
+    x = x.replace(/([a-zء-ي])(\d)/g, "$1 $2").replace(/(\d)([a-zء-ي])/g, "$1 $2").replace(/ (?:vip|raw|live|high|multi|sat|قناه|قنوات)(?= )/g, " ").replace(/ +/g, " ");
+    let b = "", end = 0, start = 0;
+    for (const [k, re] of BRANDS) {
+      re.lastIndex = 0;
+      let m; while ((m = re.exec(x))) { b = k; start = m.index; end = re.lastIndex; }    // the last mention: |AR.BEIN| BEIN SPORTS 3
+      if (b) break;
+    }
+    if (!b) return { b: "", n: null, sub: "", fo: false, q, junk: false, x };
+    const before = x.slice(0, start).trim().split(" ").filter(Boolean), rest = x.slice(end).trim().split(" ").filter(Boolean);
+    let n = null, at = rest.findIndex(w => /^\d{1,2}$/.test(w) || NUMS[w]);
+    if (at >= 0) n = NUMS[rest[at]] || +rest[at];
+    else { at = 99; const w = before[before.length - 1]; if (/^\d{1,2}$/.test(w || "")) n = +w; }           // 1 BEIN SPORTS
+    if (n === 0) n = null;
+    const cw = plain(cat).trim().split(" ");
+    let sub = "";
+    for (const [k, words] of SUBS) if (rest.some((w, i) => words.has(w) && (i < at || !LOOSE.has(k)))) { sub = k; break; }
+    if (!sub && b !== "mbc") for (const k of ["movies", "series", "kids"]) if (cw.some(w => SUBS.find(s => s[0] === k)[1].has(w))) sub = k;
+    if (b === "mbc" && n == null) { const w = rest.find(w => MBCS[w] || !HOME.has(w)); sub = w ? MBCS[w] || w : ""; if (sub === "4") { n = 4; sub = ""; } }
+    // whose edition: the name says it, or else the group it sits in
+    const names = before.concat(rest), fo = names.some(w => AWAY.has(w)) || (!names.some(w => HOME.has(w)) && cw.some(w => AWAY.has(w)) && !cw.some(w => HOME.has(w)));
+    const junk = n == null && /[#=*~▬▂▃━═─★☆●■◆►◄]{2,}/.test(String(name));
+    return { b, n, sub, fo, q, junk, x };
+  }
+  const READ = new WeakMap();
+  function chanOf(it) { let c = READ.get(it); if (!c) { c = readChan(it.name, it.cat); READ.set(it, c); } return c; }
+
+  /* ---- a channel name from the table -> what to look for in an IPTV list ---- */
   function channelQueries(ch) {
-    return String(ch || "").split(/[،,\/|+]|\s[-–]\s|\sو(?=\s)/).map(p => {
-      const f = fold(p).toLowerCase(), b = BRANDS.find(x => x[1].test(f)), n = f.match(/(?:^|\D)(\d{1,2})(?!\d)/);
-      return b ? { brand: b[0], num: n ? +n[1] : null, label: p.trim() } : null;
+    let last = null;
+    return String(ch || "").split(/[،,\/|+&]|\s[-–]\s|\sو(?=\s|\d)/).map(p => {
+      const label = p.trim(); if (!label) return null;
+      const c = readChan(label, "");
+      if (c.b) return (last = { brand: c.b, num: c.n, sub: c.sub, fo: c.fo, label });
+      const m = last && /^(?:(max|xtra|extra) ?)?(\d{1,2})$/.exec(c.x.trim());                       // beIN Sports 1 / 2
+      return m ? { brand: last.brand, num: +m[2], sub: m[1] ? (m[1] === "max" ? "max" : "xtra") : last.sub, fo: last.fo, label: last.label.replace(/\s*\d+\s*$/, "") + " " + label } : null;
     }).filter(Boolean);
   }
+  /* that channel's streams in the list, the best picture first; without a number, the whole line in channel order */
   function iptvPick(list, q) {
-    const re = (BRANDS.find(b => b[0] === q.brand) || [])[1];
-    if (!re) return [];
     const out = [];
     (list || []).forEach(it => {
-      const n = fold(it.name).toLowerCase();
-      if (!re.test(n)) return;
-      const nums = (n.match(/\d+/g) || []).map(Number);
-      let s = 0;
-      if (q.num != null) { if (!nums.includes(q.num)) return; s += 10; }
-      if (/(?:^|\W)(?:ar|arab|arabic|mena|ksa|sa)(?:\W|$)|عربي|[ء-ي]/.test(n)) s += 3;
-      if (/(?:^|\W)(?:en|eng|english|fr|french|tr|turk|turkey|usa|us|uk|au|es|max|xtra|xtra|premium|nba|plus)(?:\W|$)/.test(n)) s -= 4;
-      if (/(?:^|\W)(?:hd|fhd)(?:\W|$)/.test(n)) s += 1;
-      if (/(?:^|\W)(?:sd|low|backup)(?:\W|$)/.test(n)) s -= 1;
-      out.push({ it, s });
+      const c = chanOf(it);
+      if (c.b !== q.brand || c.junk || c.sub !== (q.sub || "") || (c.fo && !q.fo)) return;             // beIN MAX 1 is not beIN 1, nor is the French one
+      if (q.num != null && c.n !== q.num) return;
+      out.push({ it, n: c.n == null ? 99 : c.n, s: c.q + (q.fo && c.fo ? 4 : 0) });
     });
-    return out.sort((a, b) => b.s - a.s).map(x => x.it);
+    return out.sort((a, b) => (q.num == null ? a.n - b.n : 0) || b.s - a.s).map(x => x.it);
+  }
+  /* does a programme's title (Arabic or English) name this team? */
+  function saysTeam(title, ar) {
+    const t = " " + fold(title).toLowerCase().replace(/[^a-z0-9ء-ي]+/g, " ").trim() + " ", f = fold(ar), bare = w => w.replace(/^ال/, "");
+    if (t.includes(" " + f + " ")) return true;
+    const loose = t.replace(/ (?:وال|بال|لل|ال|و)(?=[ء-ي]{3})/g, " ");                                    // والرياض، للهلال، وبيتيس
+    if (f.length > 4 && loose.includes(" " + f.split(" ").map(bare).join(" ") + " ")) return true;
+    // the longer word alone will do (بيتيس for ريال بيتيس), but not one that several clubs share
+    const long = f.includes(" ") ? f.split(" ").map(bare).filter(w => w.length >= 5 && !/^(?:يونايتد|سيتي|مدريد|رياضي|اتلتيك|اتلتيكو|سبورتينج|سبورتنج|دينامو)$/.test(w)) : [];
+    if (long.some(w => loose.includes(" " + w + " "))) return true;
+    const la = t.replace(/[^a-z ]/g, " ").trim().split(/ +/).filter(Boolean), sk = [skelAr(ar), skelAr(ar, true)].filter(k => k.length >= 2).concat(long.map(w => skelAr(w, true)).filter(k => k.length >= 3));
+    for (let n = 1; n <= 3; n++) for (let i = 0; i + n <= la.length; i++) {
+      const g = la.slice(i, i + n).join(" "), k = skelLa(g);
+      if (g.replace(/ /g, "").length >= 4 && k.length >= 2 && sk.some(s => s === k || (Math.min(s.length, k.length) >= 4 && dice(s, k) >= 0.85))) return true;
+    }
+    return false;
+  }
+
+  /* ---- a finished match's recap: YouTube's results page -> its videos -> the ones that are this match ---- */
+  function parseYt(html) {
+    const h = String(html), out = [], seen = new Set();
+    let j = null, i = h.indexOf("ytInitialData");
+    for (; i >= 0 && !j; i = h.indexOf("ytInitialData", i + 13)) {
+      const m = /^ytInitialData["'\]]*\s*=\s*(['"{])/.exec(h.slice(i, i + 40)); if (!m) continue;
+      const at = i + m[0].length - 1, end = h.indexOf("</script>", at);
+      let t = h.slice(at, end < 0 ? undefined : end).trim().replace(/;\s*$/, "");
+      if (m[1] !== "{") t = t.slice(1, t.lastIndexOf(m[1])).replace(/\\x([0-9a-f]{2})/gi, (x, c) => String.fromCharCode(parseInt(c, 16))).replace(/\\\\/g, "\\");
+      try { j = JSON.parse(t); } catch (e) { const k = t.lastIndexOf("}"); try { j = JSON.parse(t.slice(0, k + 1)); } catch (x) { j = null; } }
+    }
+    const txt = o => !o ? "" : typeof o === "string" ? o : o.simpleText || o.content || (o.runs || []).map(r => r.text).join("");
+    const add = v => { if (/^[\w-]{11}$/.test(v.v || "") && !seen.has(v.v)) { seen.add(v.v); out.push(v); } };
+    const all = o => { const r = []; (function w(x) { if (typeof x === "string") r.push(x); else if (x && typeof x === "object") Object.values(x).forEach(w); })(o); return r; };
+    (function walk(o) {
+      if (!o || typeof o !== "object") return;
+      const r = o.videoRenderer || o.videoWithContextRenderer || o.compactVideoRenderer;
+      if (r && r.videoId) add({ v: r.videoId, t: txt(r.title) || txt(r.headline), by: txt(r.ownerText) || txt(r.longBylineText) || txt(r.shortBylineText), len: secs(txt(r.lengthText)), ago: txt(r.publishedTimeText) });
+      const l = o.lockupViewModel;
+      if (l && l.contentId && /VIDEO/.test(l.contentType || "VIDEO")) {
+        const w = all(l), d = w.find(x => /^\d{1,2}(?::\d{2}){1,2}$/.test(x)), md = ((l.metadata || {}).lockupMetadataViewModel) || {};
+        const rows = all(md.metadata || {}).filter(x => x.length < 60 && !/^[A-Z_]+$|^https?:|^\//.test(x));
+        add({ v: l.contentId, t: txt(md.title), by: rows[0] || "", len: secs(d), ago: w.find(x => AGO.test(x)) || "" });
+      }
+      Object.values(o).forEach(walk);
+    })(j);
+    return out;
+  }
+  const secs = t => { const p = String(t || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).match(/^\d{1,2}(?::\d{2}){1,2}$/); return p ? p[0].split(":").reduce((a, b) => a * 60 + +b, 0) : 0; };
+  const AGO = /(?:قبل|منذ)\s+\S+|\bago\b/;
+  /* the least time since it was put up, in ms ("قبل يومين" is two days or more); null when the page does not say */
+  function agoMs(t) {
+    const x = fold(String(t || "")).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).toLowerCase(); if (!x || !AGO.test(x)) return null;
+    const U = [[/ثاني|ثواني|second/, 1e3], [/دقيق|دقايق|دقائق|minute/, 6e4], [/ساع|hour/, 36e5], [/يوم|ايام|day/, 864e5], [/اسبوع|اسابيع|week/, 6048e5], [/شهر|اشهر|شهور|month/, 2592e6], [/سنه|سنوات|عام|اعوام|year/, 31536e6]].find(u => u[0].test(x));
+    if (!U) return null;
+    const n = /(\d+)/.exec(x), two = /تين|ان\b|ين(?=\s|$)|يومين|شهرين|عامين/.test(x);
+    return (n ? +n[1] : two ? 2 : 1) * U[1];
+  }
+  const NOT_IT = /بث مباشر|مباشر الان|مشاهده مباراه|\blive\b|توقع|تشكيل|موعد|قبل (?:ال)?مباراه|قبل المواجهه|محاكاه|بلايستيشن|e ?football|\bpes\b|\bfifa\b|\bfc ?2\d\b|gameplay|simulation|\bps ?[45]\b|مؤتمر|تصريح|رده? فعل|ردود|reaction|preview|prediction|lineup|press conference|تحليل|استوديو|كواليس|راديو|تعليق صوتي/;
+  const OFFICIAL = /ثماني[هة]|thmanyah|bein ?sports|\bssc\b|roshn|روشن|الدوري السعودي|\bspl\b|laliga|la liga|premier league|\buefa\b|serie a|bundesliga|ligue 1|saudi league|abu ?dhabi sports|ابوظبي الرياضيه|dubai sports|on ?(?:time )?sports|الكاس|alkass|\bafc\b|\bcaf\b|\bfifa\b/;
+  function rankRecaps(list, m, now) {
+    const hs = String(m.home.score || ""), as = String(m.away.score || ""), over = m.t ? m.t + 95 * 60e3 : 0;
+    return (list || []).map(v => {
+      const t = fold(v.t).toLowerCase().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)), by = fold(v.by).toLowerCase(), h = saysTeam(v.t, m.home.ar), a = saysTeam(v.t, m.away.ar);
+      const sum = /ملخص|اهداف|highlights?|\bgoals\b|extended|لقطات/.test(t), score = hs !== "" && as !== "" && new RegExp(`(?:^|\\D)(?:${hs}\\s*[-–:xX×]\\s*${as}|${as}\\s*[-–:xX×]\\s*${hs})(?!\\d)`).test(t);
+      let s = (h ? 5 : 0) + (a ? 5 : 0) + (sum ? 4 : 0) + (score ? 3 : 0) + (OFFICIAL.test(by) ? 4 : 0);
+      if (NOT_IT.test(t)) s -= 10;
+      if (v.len) s += v.len < 40 ? -6 : v.len < 75 ? -2 : v.len <= 25 * 60 ? 2 : v.len > 50 * 60 ? -6 : 0;
+      const age = agoMs(v.ago);
+      if (age != null && over && now - age < over - 20 * 60e3) s -= 12;                              // put up before the final whistle: another game of theirs
+      return Object.assign({}, v, { s, ok: ((h && a) || ((h || a) && sum && score)) && s >= 9 });
+    }).filter(v => v.ok).sort((x, y) => y.s - x.s);
   }
 
   root.SPORTS = { LIST_URL, MONTHS, KEY_SLUGS, fold, text, dayOf, riyadhMinutes, espnUrl, logoUrl, findDayLink, parseDay, parseEspn, merge,
-    fromEspn, compOf, slugOf, labelOf, broadcasterOf, skelAr, skelLa, dice, teamSim, channelQueries, iptvPick };
+    fromEspn, compOf, slugOf, labelOf, broadcasterOf, skelAr, skelLa, dice, teamSim, chanOf, readChan, channelQueries, iptvPick, saysTeam, parseYt, rankRecaps, agoMs };
 })(typeof window !== "undefined" ? window : globalThis);
