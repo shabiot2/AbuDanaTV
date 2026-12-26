@@ -28,6 +28,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.webkit.CookieManager;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -151,6 +152,14 @@ public class BrowserActivity extends Activity {
                 home = url == null || !url.startsWith("http");
                 if (!address.hasFocus()) address.setText(home ? "" : url);
                 if (!home) say("جاري التحميل…", 2500);
+            }
+
+            /** The page took more memory than the TV has: close the browser, the app stays. */
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                Toast.makeText(BrowserActivity.this, "الصفحة ثقيلة على ذاكرة التلفزيون، وانقفلت", Toast.LENGTH_LONG).show();
+                finish();
+                return true;
             }
         });
         chrome = new WebChromeClient() {

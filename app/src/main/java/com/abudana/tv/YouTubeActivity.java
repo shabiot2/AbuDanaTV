@@ -21,6 +21,7 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -241,6 +242,16 @@ public class YouTubeActivity extends Activity {
             } catch (Exception e) {
                 return missing();
             }
+        }
+
+        /** The video took more memory than the TV has: back to the app, which stays. */
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            if (view == web && !isFinishing()) {
+                Toast.makeText(YouTubeActivity.this, "ذاكرة التلفزيون ما كفت الفيديو، جرّبه مرة ثانية", Toast.LENGTH_LONG).show();
+                finish();
+            }
+            return true;
         }
 
         @Override

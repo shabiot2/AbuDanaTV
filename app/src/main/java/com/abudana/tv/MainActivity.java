@@ -48,7 +48,9 @@ import java.util.Map;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -94,6 +96,17 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
                 if (url.startsWith("file:")) return false;
                 openExternal(url);
+                return true;
+            }
+
+            /** Short of memory, the system closed the page: start the page again. Without this the whole app goes down with it. */
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                if (view != web) return true;
+                web = null;
+                if (view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).removeView(view);
+                view.destroy();
+                if (!isFinishing()) recreate();
                 return true;
             }
         });
@@ -1141,7 +1154,7 @@ public class MainActivity extends Activity {
         }
         if (event.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             // Back closes the open panel inside the page; on the home screen it does nothing (launcher behaviour)
-            if (event.getAction() == KeyEvent.ACTION_UP) {
+            if (event.getAction() == KeyEvent.ACTION_UP && web != null) {
                 web.evaluateJavascript("window.abuDanaBack && window.abuDanaBack()", null);
             }
             return true;
@@ -1157,6 +1170,7 @@ public class MainActivity extends Activity {
         HomeWatchService.clearWatch(this);
         ReturnService.start(this);
         autoStartRemote();
+        if (web == null) return;
         web.onResume();
         web.evaluateJavascript("document.dispatchEvent(new Event('visibilitychange'));window.abuDanaAppsChanged&&window.abuDanaAppsChanged();"
                 + "window.abuDanaSettingsRefresh&&window.abuDanaSettingsRefresh()", null);

@@ -306,6 +306,16 @@ def stand_in():
 
     play({'v': 'refused_one', 'e': False})
     t = until(lambda: 'MainActivity' in front(), 40); time.sleep(1); shot('nothing-plays'); ok('nothing plays: back in the app with a message, nothing else opens', t is not None, '%.0f s %s' % (t or -1, front()))
+    # a TV short of memory closes the pages behind the app: the video closes, the app starts its page again and stays up
+    def starve():
+        for l in adb('shell', 'ps', '-A', '-o', 'PID,NAME').splitlines():
+            if 'webview' in l and 'sandboxed_process' in l:
+                adb('shell', 'kill', '-9', l.split()[0])
+    page_up = lambda: js(HOME, 'typeof window.Android.playClips') == 'function'
+    pid = adb('shell', 'pidof', APP); play({'v': 'aaaaaaaaaaa', 'e': False}); until(running); starve()
+    t = until(lambda: 'MainActivity' in front() and page_up(), 40); ok('short of memory during a video: back in the app, same run', t is not None and adb('shell', 'pidof', APP) == pid, '%.0f s, %s, %s -> %s' % (t or -1, front(), pid, adb('shell', 'pidof', APP)))
+    time.sleep(6); starve(); time.sleep(2)
+    t = until(lambda: 'MainActivity' in front() and page_up(), 40); ok('short of memory on the home: the page starts again', t is not None and adb('shell', 'pidof', APP) == pid, '%.0f s, %s' % (t or -1, front())); time.sleep(4); shot('after-memory')
     tube.on = False
     adb('shell', 'settings', 'put', 'global', 'http_proxy', ':0'); adb('shell', 'svc', 'wifi', 'disable'); adb('shell', 'svc', 'data', 'disable'); time.sleep(5)
     play({'v': 'aaaaaaaaaaa', 'e': True}, {'v': 'with_advert', 'e': True})
@@ -384,7 +394,7 @@ def main():
     print("YouTube's answer to this machine:", said)
     inapp = next(([x for x in r['L'] if x['e']] for r in R if any(x['e'] for x in r['L'])), None)
     own = next(([x for x in r['L'] if not x['e']] for r in R if any(not x['e'] for x in r['L'])), None)
-    if not said.startswith('LOGIN_REQUIRED'):
+    if said.startswith('OK'):   # it lets this machine watch
         real(inapp, own)
     # a channel whose first stream is dead: the next one, by itself
     spare()
