@@ -308,6 +308,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void awake() { runOnUiThread(MainActivity.this::wakeUp); }
 
+        /** A number that stays the same for this app on this TV, for tying an activation code to one screen. */
+        @JavascriptInterface
+        public String deviceId() {
+            try { return android.provider.Settings.Secure.getString(getContentResolver(), android.provider.Settings.Secure.ANDROID_ID); }
+            catch (Exception e) { return ""; }
+        }
+
         /** What the TV has: its memory in MB and whether Android counts it as a low-memory device. */
         @JavascriptInterface
         public String device() {
