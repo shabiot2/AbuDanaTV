@@ -47,8 +47,11 @@ async function day(offset) {
     console.log("rows:", rows.length);
     rows.forEach(r => console.log(`  ${r.hm == null ? "--:--" : String(Math.floor(r.hm / 60)).padStart(2, "0") + ":" + String(r.hm % 60).padStart(2, "0")} [${r.slug || "?"}] ${r.comp} | ${r.round} | ${r.home} - ${r.away} | ${r.ch} | ${r.com}`));
   }
-  const slugs = [...new Set(rows.map(r => r.slug).filter(Boolean))];
-  const wanted = slugs.length ? slugs : S.KEY_SLUGS;
+  const wanted = S.slugsFor(rows);
+  if (link && rows.some(r => !r.comp)) { // a table without its heading: what stands before it
+    const html = (await get(link)).body, i = html.search(/<table\b/i);
+    console.log("no heading before the first table:", html.slice(Math.max(0, i - 9000), i).replace(/<(script|style|svg)[\s\S]*?<\/\1>/gi, "").replace(/\s(?:class|style|data-[\w-]+|href|src|srcset|id|aria-[\w-]+)="[^"]*"/g, "").replace(/\s+/g, " ").slice(-2200));
+  }
   let events = [];
   for (const slug of wanted) {
     const r = await get(S.espnUrl(slug, d.y, d.m, d.d));

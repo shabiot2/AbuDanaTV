@@ -13,7 +13,7 @@ const search = async q => { const r = await get("https://www.youtube.com/results
   const out = [], list = await get(S.LIST_URL);
   for (const off of [-1, 0]) {
     const d = S.dayOf(Date.now(), off), link = S.findDayLink(list.body, d); if (!link) { console.log("no table for day", off); continue; }
-    const rows = S.parseDay((await get(link)).body), slugs = [...new Set(rows.map(r => r.slug).filter(Boolean))]; let ev = [];
+    const rows = S.parseDay((await get(link)).body), slugs = S.slugsFor(rows); let ev = [];
     for (const s of slugs) { const r = await get(S.espnUrl(s, d.y, d.m, d.d)); try { ev = ev.concat(S.parseEspn(r.body, s)); } catch (e) { /* not JSON */ } }
     const done = S.merge(rows, ev, d).filter(m => m.state === "post").sort((a, b) => /ثمانية|beIN/.test(b.ch) - /ثمانية|beIN/.test(a.ch));
     console.log(`day ${off}: ${rows.length} matches, ${done.length} finished`);

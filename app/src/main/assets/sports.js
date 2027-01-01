@@ -142,6 +142,13 @@
   // what to show when kooora's table is not available
   const KEY_SLUGS = ["ksa.1", "ksa.kings.cup", "afc.champions", "uefa.champions", "uefa.europa", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
 
+  /* the leagues to ask for scores: each table's own. A table kooora left without its name is looked for by its channel */
+  function slugsFor(rows) {
+    const L = rows.map(r => r.slug).filter(Boolean);
+    rows.forEach(r => { if (!r.comp) L.push(...(/ثمانيه/.test(fold(r.ch)) ? ["ksa.1", "ksa.kings.cup"] : KEY_SLUGS)); });
+    return L.length || rows.length ? [...new Set(L)] : KEY_SLUGS;
+  }
+
   /* ---- ESPN scoreboard -> events ---- */
   function parseEspn(json, slug) {
     const j = typeof json === "string" ? JSON.parse(json) : json;
@@ -231,7 +238,7 @@
     const H = e ? (swap ? e.away : e.home) : null, A = e ? (swap ? e.home : e.away) : null;
     return {
       key: e ? e.id : "k:" + day.y + day.m + day.d + ":" + i + ":" + r.home + "-" + r.away,
-      comp: labelOf(r.slug) || r.comp, round: r.round, slug: r.slug, t,
+      comp: labelOf(r.slug) || r.comp || (e ? labelOf(e.slug) : ""), round: r.round, slug: r.slug || (e ? e.slug : ""), t,
       home: { ar: r.home, logo: H ? H.logo : "", score: H ? H.score : "", pen: H ? H.pen : "", winner: H ? H.winner : false },
       away: { ar: r.away, logo: A ? A.logo : "", score: A ? A.score : "", pen: A ? A.pen : "", winner: A ? A.winner : false },
       state: e ? e.state : "", status: e ? e.status : "", detail: e ? e.detail : "", clock: e ? e.clock : "",
@@ -431,6 +438,6 @@
     }).filter(v => v.ok).sort((x, y) => y.s - x.s);
   }
 
-  root.SPORTS = { LIST_URL, MONTHS, KEY_SLUGS, fold, text, dayOf, riyadhMinutes, espnUrl, logoUrl, findDayLink, parseDay, parseEspn, merge,
+  root.SPORTS = { LIST_URL, MONTHS, KEY_SLUGS, slugsFor, fold, text, dayOf, riyadhMinutes, espnUrl, logoUrl, findDayLink, parseDay, parseEspn, merge,
     fromEspn, compOf, slugOf, labelOf, broadcasterOf, skelAr, skelLa, dice, teamSim, chanOf, readChan, channelQueries, iptvPick, textPick, saysTeam, parseYt, rankRecaps, agoMs };
 })(typeof window !== "undefined" ? window : globalThis);

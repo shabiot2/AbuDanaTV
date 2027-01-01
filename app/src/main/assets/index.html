@@ -2906,7 +2906,7 @@ async function spRows(D){
 /* a day's matches; ESPN is asked every 25 s while a game in that league is on or about to start, else every 5 min */
 async function spLoad(off){
   const D=spDay(off),day=D.day,rows=await spRows(D),now=Date.now();
-  const slugs=rows.length?[...new Set(rows.map(r=>r.slug).filter(Boolean))]:SP.KEY_SLUGS;
+  const slugs=SP.slugsFor(rows);
   const due=s=>{const ev=D.ev[s],at=D.evAt[s]||0;if(!ev)return true;if(off<0)return now-at>30*60e3;
     const hot=ev.some(e=>e.state==="in"||(e.state==="pre"&&e.t-now<15*60e3));return now-at>(hot?25e3:5*60e3)};
   await Promise.all(slugs.filter(due).map(async s=>{
