@@ -63,6 +63,10 @@ jobs:
       - name: Recipes
         run: python3 tools/build_recipes.py app/src/main/assets/recipes_seed.js app/src/main/assets/index.html
 
+      # the page once more in the CSS an older TV browser knows: Android 11 TVs that never updated theirs
+      - name: The page for older TVs
+        run: python3 tools/old_tv.py app/src/main/assets/index.html app/src/main/assets/index_old.html
+
       # small video stills in the log, only when the commit message asks for them with [stills]
       - name: Stills for checking the screens
         if: contains(github.event.head_commit.message, '[stills]')

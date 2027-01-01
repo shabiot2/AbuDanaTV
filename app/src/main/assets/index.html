@@ -564,8 +564,8 @@ body.atv .mt.live{border-color:rgba(239,75,82,.55)}
 .vw-cap b{font-size:28px;color:#fff}
 .vw-f{all:unset;position:absolute;inset:0}
 /* ---------- results ticker ---------- */
-.ticker{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:6;display:flex;align-items:stretch;background:linear-gradient(180deg,rgba(6,8,16,.8),rgba(6,8,16,.94));border-top:1px solid rgba(255,255,255,.12);transition:opacity .4s ease,translate .4s ease}
-.ticker.off{opacity:0;translate:0 100%;pointer-events:none}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:62px;z-index:6;display:flex;align-items:stretch;background:linear-gradient(180deg,rgba(6,8,16,.8),rgba(6,8,16,.94));border-top:1px solid rgba(255,255,255,.12);transition:opacity .4s ease,transform .4s ease}
+.ticker.off{opacity:0;transform:translateY(100%);pointer-events:none}
 .ticker.off .tk-t{animation-play-state:paused}
 .tk-l{flex:none;display:flex;align-items:center;gap:10px;padding:0 26px 0 30px;background:var(--live);color:#fff;font-size:22px;font-weight:600}
 .tk-l i{width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.4s ease-in-out infinite}
@@ -1464,7 +1464,7 @@ body.dw :is(.st-now,#bPhone,#bXbox,#bDish,#bAi,#bRadio,#bCal,#bWxD,#bWall,#bSett
 body.dw .top :is(.round,.netchip).glass{height:60px;padding:0 22px;background:rgba(20,34,38,.82);border:0;box-shadow:none;color:#fff;font-size:25px}body.dw .top .round.glass{width:60px;padding:0}body.dw .top .round svg{width:29px;height:29px;color:#fff}
 body.dw .top :is(.round,.netchip).glass::before{display:none}
 body.dw .top :is(.round,.netchip).glass:focus,body.dw .top :is(.round,.netchip).glass:focus :is(svg,small,span){background:#fff;color:#0a1619;box-shadow:none}body.dw .top .netchip.warn{color:#ffd27a}
-body.dw #bSleep:not(:has(span)){width:60px;padding:0;justify-content:center}
+body.dw #bSleep:not(.on){width:60px;padding:0;justify-content:center}
 body.dw .top #dwWx:focus small{color:#44575c}
 body.dw #dwWx:not([hidden]){display:flex;align-items:center;gap:12px;order:-1}#dwWx svg{width:36px;height:36px}#dwWx span{font-size:30px;font-weight:600}#dwWx small{font-size:25px;color:var(--muted)}#dwWx small:empty{display:none}
 
@@ -1990,7 +1990,7 @@ body.lite *,body.lite *::before,body.lite *::after{transition:none!important;ani
           <li>اختر «Othio TV» وشغّله</li>
           <li>ارجع بزر الرجوع، وتتغيّر الحالة هنا إلى «مفعّل»</li>
         </ol>
-        <div class="row-g"><button class="btn pri" id="sEnable">تفعيل</button><button class="btn" id="sAcc">من «سهولة الاستخدام»</button><button class="btn" id="sAppInfo">معلومات التطبيق</button></div>
+        <div class="row-g"><button class="btn pri" id="sEnable">تفعيل</button><button class="btn" id="sAppInfo">معلومات التطبيق</button></div>
         <p class="set-note">إذا ما انفتحت الصفحة: الإعدادات ← التطبيقات ← الوصول الخاص للتطبيقات (Special app access) ← الظهور فوق التطبيقات الأخرى (Display over other apps) ← Othio TV.</p>
       </div>
       <div class="set-sub" id="autoOn" hidden>
@@ -4539,11 +4539,10 @@ $$("#ovRec .scr").forEach(e=>e.addEventListener("scroll",()=>markMore(e),{passiv
 $("#recLib").onclick=()=>{const k=($("#recTabs .tab[aria-selected='true']")||{dataset:{m:"l"}}).dataset.m;closeOv();renderLib(k);openOv($("#ovLib"),"#libTabs .tab[aria-selected='true']")};
 $$("#libTabs .tab").forEach(t=>t.onclick=()=>renderLib(t.dataset.m));
 
-/* ---------- settings: auto-launch, through the TV's accessibility service ---------- */
+/* ---------- settings: auto-launch ---------- */
 const A=(fn,...a)=>{try{if(isApp&&typeof window.Android[fn]==="function")return window.Android[fn](...a)}catch(e){}return null};
-/* the way back: the accessibility service where the TV allows it; otherwise "display over other apps" (Android 14 lets
-   any app have it), plus "usage access" for coming back after other apps */
-function autoMode(st){return !st?"off":st.on?"acc":st.overlay?(st.usage?"full":"overlay"):"off"}
+/* the way back: "display over other apps", plus "usage access" for coming back after other apps */
+function autoMode(st){return !st||!st.overlay?"off":st.usage?"full":"overlay"}
 function renderSettings(){
   let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}
   const mode=autoMode(st),on=mode!=="off";
@@ -4559,8 +4558,7 @@ function renderSettings(){
 }
 function openSettingsPanel(){renderSettings();openOv($("#ovSet"),$("#autoOn").hidden?"#sEnable":"#tgBoot")}
 window.abuDanaSettingsRefresh=()=>{if(!$("#ovSet").hidden)renderSettings()};
-$("#sEnable").onclick=()=>{if(typeof (window.Android||{}).openOverlaySettings==="function")A("openOverlaySettings");else A("openAccessibility",true)};
-$("#sAcc").onclick=()=>A("openAccessibility",true);
+$("#sEnable").onclick=()=>A("openOverlaySettings");
 $("#sUsage").onclick=()=>A("openUsageSettings");
 let backGo=null;
 /* another app: the TV only brings you back afterwards when the auto-launch is on, so offer it first (once a day) */
@@ -4569,16 +4567,16 @@ function viaBack(go,what){
   let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}
   const asked=store.get("abudana_backask"),today=new Date().toDateString();
   const mode=autoMode(st);
-  if(!isApp||!st||mode==="acc"||mode==="full"||asked==="never"||asked===today){go();return}
+  if(!isApp||!st||mode==="full"||asked==="never"||asked===today){go();return}
   $("#bkNeed").textContent=mode==="overlay"?"فعّلت له «الوصول إلى بيانات الاستخدام»":"فعّلت «التشغيل التلقائي»";
   store.set("abudana_backask",today);backGo=go;$("#bkWhat").textContent=what||"التطبيق";openOv($("#ovBack"),"#bkOn");
 }
 const backThen=()=>{const g=backGo;backGo=null;closeOv();if(g)g()};
 $("#bkOn").onclick=()=>{backGo=null;closeOv();let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}
-  const m=autoMode(st);if(m==="overlay")A("openUsageSettings");else if(typeof (window.Android||{}).openOverlaySettings==="function")A("openOverlaySettings");else A("openAccessibility",true)};
+  const m=autoMode(st);A(m==="overlay"?"openUsageSettings":"openOverlaySettings")};
 $("#bkGo").onclick=backThen;
 $("#bkNever").onclick=()=>{store.set("abudana_backask","never");backThen()};
-$("#sDisable").onclick=()=>{let st=null;try{st=JSON.parse(A("getAutoStatus")||"null")}catch(e){}if(st&&st.on)A("openAccessibility",false);else A("openOverlaySettings")};
+$("#sDisable").onclick=()=>A("openOverlaySettings");
 $("#sAppInfo").onclick=()=>A("openAppInfo");
 $("#sStock").onclick=()=>A("openStockHome");
 $("#sTv").onclick=()=>A("openSettings");
@@ -5988,7 +5986,7 @@ var SL=+(store.get("abudana_sleep")||0),slWarn=false,slOn=false,slAt=0;if(SL&&SL
 const minAr=n=>n===15?"ربع ساعة":n===30?"نص ساعة":n===60?"ساعة":n===90?"ساعة ونص":n===120?"ساعتين":n===45?"٤٥ دقيقة":`${AR(n)} ${n>2&&n<11?"دقايق":"دقيقة"}`;
 const minLeft=t=>Math.max(1,Math.ceil((t-Date.now())/6e4));
 function slSet(min){SL=min?Date.now()+min*6e4:0;slWarn=false;if(SL)store.set("abudana_sleep",String(SL));else store.del("abudana_sleep");setT("sleep",min*6e4);slShow();toast(min?`ينام التلفزيون بعد ${minAr(min)}`:"انلغى مؤقت النوم")}
-function slShow(){const b=$("#bSleep"),n=SL?minLeft(SL):0;b.hidden=!SL&&!isDw();sv(b,dwi("moon")+(SL?`<span>${AR(n)} د</span>`:""),true);
+function slShow(){const b=$("#bSleep"),n=SL?minLeft(SL):0;b.hidden=!SL&&!isDw();b.classList.toggle("on",!!SL);sv(b,dwi("moon")+(SL?`<span>${AR(n)} د</span>`:""),true);
  $$("#slpBtns .btn").forEach(x=>{if(x.dataset.sl==="0")x.hidden=!SL});sv($("#slpNote"),SL?`باقي ${minAr(n)} وينام`:"يوقف كل شي وتطفى الشاشة لحالها")}
 function slNow(){SL=0;store.del("abudana_sleep");while(layers.length&&layers[layers.length-1].el.id!=="ovKids")closeOv();hideAmbient();hideGl();radioStop();slOn=true;slAt=Date.now();$("#slp").classList.add("on");slClock();if(natT())A("sleepNow");slShow()}
 function slClock(){sv($("#slpT"),txtOf("#clkT"))}

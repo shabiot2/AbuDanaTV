@@ -5,8 +5,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <!-- coming back to the launcher on TVs that block the accessibility service for apps from outside Google Play:
-         "Display over other apps" lets it open its screen from the background, a foreground service watches -->
+    <!-- coming back to the launcher by itself: "Display over other apps" lets it open its screen from the background,
+         a foreground service watches. The user switches it on in the TV's settings; no accessibility service -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -112,7 +112,7 @@
             android:screenOrientation="landscape"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation" />
 
-        <!-- the way back without the accessibility service (needs "Display over other apps") -->
+        <!-- the way back (needs "Display over other apps") -->
         <service
             android:name=".ReturnService"
             android:exported="false"
@@ -130,18 +130,5 @@
             </intent-filter>
         </receiver>
 
-        <!-- auto-launch: switched on by the user under Settings > Accessibility -->
-        <service
-            android:name=".HomeWatchService"
-            android:label="@string/acc_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/home_watch" />
-        </service>
     </application>
 </manifest>

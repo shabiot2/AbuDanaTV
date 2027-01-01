@@ -45,6 +45,8 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
@@ -114,7 +116,17 @@ public class MainActivity extends Activity {
         web.setFocusable(true);
         web.requestFocus();
         setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
+        web.loadUrl("file:///android_asset/" + (browserAge() < 88 ? "index_old.html" : "index.html"));
+    }
+
+    /** The version of the TV's WebView. An Android 11 TV that never updated it still has the one from 2020 (83), which does not
+     *  know much of the page's style sheet: it gets the copy written in older words (tools/old_tv.py). */
+    private int browserAge() {
+        try {
+            Matcher m = Pattern.compile("Chrome/(\\d+)").matcher(WebSettings.getDefaultUserAgent(this));
+            if (m.find()) return Integer.parseInt(m.group(1));
+        } catch (Exception ignored) { }
+        return 999;
     }
 
     /** The phone page's server: the same address every time (kept in prefs), so the phone's bookmark keeps working. */
@@ -162,11 +174,11 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
     }
 
-    /** A key from the phone: to whichever screen of this app is in front, else to the TV through the accessibility service. */
+    /** A key from the phone: to whichever screen of this app is in front; play/pause also reaches another app. */
     private void remoteKey(final String k) {
         runOnUiThread(() -> {
             if ("home".equals(k)) {
-                HomeWatchService.openLauncher(this, "remote");
+                Auto.openLauncher(this, "remote");
                 return;
             }
             int code;
@@ -187,7 +199,12 @@ public class MainActivity extends Activity {
                 a.dispatchKeyEvent(new KeyEvent(t, t + 30, KeyEvent.ACTION_UP, code, 0));
                 return;
             }
-            HomeWatchService.global(k);
+            if (code == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) {
+                AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+                if (am == null) return;
+                am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, code));
+                am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, code));
+            }
         });
     }
 
@@ -267,7 +284,7 @@ public class MainActivity extends Activity {
         m.web.evaluateJavascript("window.othioTimer&&window.othioTimer(" + JSONObject.quote(name) + ")", null);
     }
 
-    /** Everything stops, the screen goes dark, and the TV goes to standby where the accessibility service may ask for it. */
+    /** Everything stops and the screen goes dark; nothing keeps the TV awake, so it goes to standby by its own timer. */
     private void goSleep() {
         asleepAt = SystemClock.elapsedRealtime();
         Timers.closePlayers();
@@ -275,10 +292,9 @@ public class MainActivity extends Activity {
             AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
             if (am != null) am.requestAudioFocus(f -> { }, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
         } catch (Exception ignored) { }
-        if (Front.get() != this) HomeWatchService.openLauncher(this, "cmd");
+        if (Front.get() != this) Auto.openLauncher(this, "cmd");
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         dim(0f);
-        iconUi.postDelayed(() -> { if (asleepAt > 0) HomeWatchService.standby(); }, 2500);
     }
 
     private void wakeUp() {
@@ -487,7 +503,7 @@ public class MainActivity extends Activity {
         public void front() {
             runOnUiThread(() -> {
                 if (Front.get() == MainActivity.this) return;
-                HomeWatchService.openLauncher(MainActivity.this, "cmd");
+                Auto.openLauncher(MainActivity.this, "cmd");
             });
         }
 
@@ -542,13 +558,12 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** Auto-launch state for the settings screen: {on, boot, home, input, ver}. */
+        /** Auto-launch state for the settings screen: {overlay, usage, boot, home, input, ver}. */
         @JavascriptInterface
         public String getAutoStatus() {
             JSONObject o = new JSONObject();
             try {
-                SharedPreferences p = HomeWatchService.prefs(MainActivity.this);
-                o.put("on", HomeWatchService.isEnabled(MainActivity.this));
+                SharedPreferences p = Auto.prefs(MainActivity.this);
                 o.put("overlay", ReturnService.canReturn(MainActivity.this));
                 o.put("usage", ReturnService.hasUsage(MainActivity.this));
                 o.put("boot", p.getBoolean("on_boot", true));
@@ -562,31 +577,13 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void setPref(String key, boolean value) {
             if (!"on_boot".equals(key) && !"on_home".equals(key) && !"on_input".equals(key)) return;
-            HomeWatchService.prefs(MainActivity.this).edit().putBoolean(key, value).apply();
+            Auto.prefs(MainActivity.this).edit().putBoolean(key, value).apply();
         }
 
-        /** The TV's accessibility settings, where the auto-launch service is switched on or off. */
-        @JavascriptInterface
-        public void openAccessibility(boolean enabling) {
-            SharedPreferences.Editor e = HomeWatchService.prefs(MainActivity.this).edit();
-            if (enabling) e.putLong("await_enable", System.currentTimeMillis()); else e.remove("await_enable");
-            e.apply();
-            runOnUiThread(() -> {
-                String[] actions = {Settings.ACTION_ACCESSIBILITY_SETTINGS, Settings.ACTION_SETTINGS};
-                for (String a : actions) {
-                    try {
-                        startActivity(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                        return;
-                    } catch (Exception ignored) { }
-                }
-            });
-        }
-
-        /** "Display over other apps" for this app (lets it come back by itself on TVs that block the accessibility
-         *  service); falls back to the list of special app access, then this app's page. */
+        /** "Display over other apps" for this app (lets it come back by itself); falls back to the list of special app access, then this app's page. */
         @JavascriptInterface
         public void openOverlaySettings() {
-            HomeWatchService.prefs(MainActivity.this).edit().putLong("await_overlay", System.currentTimeMillis()).apply();
+            Auto.prefs(MainActivity.this).edit().putLong("await_overlay", System.currentTimeMillis()).apply();
             runOnUiThread(() -> {
                 Uri me = Uri.parse("package:" + getPackageName());
                 Intent[] tries = {
@@ -637,10 +634,10 @@ public class MainActivity extends Activity {
         /** The TV's original home screen; the auto-launch leaves it alone for three minutes. */
         @JavascriptInterface
         public void openStockHome() {
-            HomeWatchService.prefs(MainActivity.this).edit()
+            Auto.prefs(MainActivity.this).edit()
                     .putLong("pause_until", System.currentTimeMillis() + 3 * 60_000L).apply();
             runOnUiThread(() -> {
-                ComponentName c = HomeWatchService.stockHome(MainActivity.this);
+                ComponentName c = Auto.stockHome(MainActivity.this);
                 if (c == null) return;
                 try {
                     startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
@@ -1167,7 +1164,7 @@ public class MainActivity extends Activity {
         super.onResume();
         Front.set(this);
         if (asleepAt > 0 && SystemClock.elapsedRealtime() - asleepAt > 15_000L) wakeUp();
-        HomeWatchService.clearWatch(this);
+        Auto.clearWatch(this);
         ReturnService.start(this);
         autoStartRemote();
         if (web == null) return;

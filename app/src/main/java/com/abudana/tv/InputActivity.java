@@ -77,7 +77,7 @@ public class InputActivity extends Activity {
         for (Uri u : tries) {
             try {
                 a.startActivity(new Intent(Intent.ACTION_VIEW, u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                if (pass) HomeWatchService.watchInput(a, id);
+                if (pass) Auto.watchInput(a, id);
                 return;
             } catch (Exception ignored) { }
         }
@@ -87,7 +87,7 @@ public class InputActivity extends Activity {
     /** The TV's own live-TV app (MediaTek/TCL TV center, Google Live Channels…). */
     static void openTvApp(Activity a) {
         PackageManager pm = a.getPackageManager();
-        for (String p : HomeWatchService.TV_APPS) {
+        for (String p : Auto.TV_APPS) {
             try {
                 Intent i = pm.getLeanbackLaunchIntentForPackage(p);
                 if (i == null) i = pm.getLaunchIntentForPackage(p);

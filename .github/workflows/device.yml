@@ -23,10 +23,19 @@ jobs:
         with: { gradle-version: '8.7' }
       - name: Recaps of the day
         run: SHOW_FIRST=1 node tools/recap_check.js /tmp/recaps.json
+      - name: Fonts and data
+        run: |
+          d=app/src/main/assets/fonts; mkdir -p $d; base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          get() { curl -fsSL --retry 3 "$base/$1" -o $d/$2 || echo "$2 not found"; }
+          get readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf ReadexPro.ttf; get reemkufi/ReemKufi%5Bwght%5D.ttf ReemKufi.ttf; get arefruqaa/ArefRuqaa-Bold.ttf ArefRuqaa-Bold.ttf
+          get quicksand/Quicksand%5Bwght%5D.ttf Quicksand.ttf; get baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf BalooBhaijaan2.ttf; get amiriquran/AmiriQuran-Regular.ttf AmiriQuran.ttf; get amiri/Amiri-Regular.ttf Amiri-Regular.ttf
+          python3 tools/build_quran.py app/src/main/assets/quran.js || true
+          python3 tools/build_recipes.py app/src/main/assets/recipes_seed.js app/src/main/assets/index.html || true
+      # the page once more in the CSS an older TV browser knows: Android 11 TVs that never updated theirs
+      - name: The page for older TVs
+        run: python3 tools/old_tv.py app/src/main/assets/index.html app/src/main/assets/index_old.html
       - name: Build with a throw-away key
         run: |
-          mkdir -p app/src/main/assets/fonts
-          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf" -o app/src/main/assets/fonts/ReadexPro.ttf || true
           keytool -genkeypair -keystore /tmp/t.p12 -storetype PKCS12 -storepass abudana-tv -keypass abudana-tv -alias abudana -keyalg RSA -keysize 2048 -validity 100 -dname "CN=Test"
           ABU_KEYSTORE=/tmp/t.p12 gradle assembleRelease --no-daemon -q
           cp app/build/outputs/apk/release/app-release.apk /tmp/OthioTV.apk

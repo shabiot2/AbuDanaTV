@@ -1,0 +1,15 @@
+/* What tools/old_tv.py cannot work out by itself (added at the end of index_old.html's style sheet). */
+/* left-to-right items in a right-to-left row: their own "start" is the other side */
+.mt-h>.mst,.credit>.cr-wm{margin-inline-start:0!important}.mt-h>.mst{margin-right:10px}.credit>.cr-wm{margin-right:12px}
+/* pushed to the bottom, and never closer than the spacing */
+.mt>.mt-ch{padding-top:6px}
+/* its own margins are written on its id */
+.kd>#kdBody{margin-top:26px}
+/* the heading and the button are laid over the page, not in its column */
+.vb>*{margin-top:0!important}.vb>.vb-r{margin-top:30px!important}
+/* the button under a row that wraps: that row's own space below is taken back */
+.rec-side>.btn.pri{margin-top:20px}
+/* the channel's number is laid over its card */
+.it.ch>img,.it.ch>.ph{margin-top:0!important}
+/* 16:9 pictures */
+.lib-it .th::before{content:"";display:block;padding-top:56.25%}

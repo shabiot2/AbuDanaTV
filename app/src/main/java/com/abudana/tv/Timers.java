@@ -28,7 +28,7 @@ final class Timers {
             Runnable r = () -> {
                 SET.remove(name);
                 closePlayers();
-                HomeWatchService.openLauncher(app, "cmd");
+                Auto.openLauncher(app, "cmd");
                 MainActivity.timer(name);
             };
             SET.put(name, r);

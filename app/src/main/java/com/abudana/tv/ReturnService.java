@@ -33,14 +33,12 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Brings the launcher back on TVs that block the accessibility service for apps from outside Google Play
- * (Android 13 and 14 "restricted settings": the switch shows "restricted setting" or turns itself off).
+ * Brings the launcher back by itself on TVs that do not let you pick another Home app (Google TV and most Android TV builds).
  * It needs "Display over other apps", which Android 14 still lets the user grant to any app, and which allows an
  * app to open its screen from the background. While it runs it:
  *  - watches the HDMI device the launcher opened (the Xbox, the receiver) and comes back when it is switched off,
  *  - comes back when the TV wakes from standby, and
  *  - with "Usage access" granted, comes back when the TV's own home screen shows up after another app.
- * When the accessibility service is on it does nothing: that service already does all of this.
  */
 public class ReturnService extends Service {
     private static final String CH = "back";
@@ -147,10 +145,10 @@ public class ReturnService extends Service {
     private void loadPkgs() {
         homePkgs.clear();
         try {
-            for (ResolveInfo ri : HomeWatchService.homes(this)) homePkgs.add(ri.activityInfo.packageName);
+            for (ResolveInfo ri : Auto.homes(this)) homePkgs.add(ri.activityInfo.packageName);
         } catch (Exception ignored) { }
         tvPkgs.clear();
-        tvPkgs.addAll(Arrays.asList(HomeWatchService.TV_APPS));
+        tvPkgs.addAll(Arrays.asList(Auto.TV_APPS));
         try {
             Intent q = new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput("x"));
             for (ResolveInfo ri : getPackageManager().queryIntentActivities(q, 0)) {
@@ -162,14 +160,14 @@ public class ReturnService extends Service {
     // ---- the HDMI device the launcher opened: back home when it is switched off ----
 
     private String watched() {
-        SharedPreferences p = HomeWatchService.prefs(this);
+        SharedPreferences p = Auto.prefs(this);
         String w = p.getString("in_id", null);
         if (w == null || System.currentTimeMillis() - p.getLong("in_at", 0) > 12 * 3600_000L) return null;
         return w;
     }
 
     private boolean related(String w, String id) {
-        if (w.equals(id) || id.equals(HomeWatchService.prefs(this).getString("in_parent", ""))) return true;
+        if (w.equals(id) || id.equals(Auto.prefs(this).getString("in_parent", ""))) return true;
         try {
             TvInputInfo info = tim != null ? tim.getTvInputInfo(id) : null;
             return info != null && w.equals(info.getParentId());
@@ -181,8 +179,8 @@ public class ReturnService extends Service {
     /** The TV woke up: open the launcher, unless a device on HDMI woke it (the Xbox switched on): then leave the
      *  device in front and come back when it is switched off. */
     private final Runnable wake = () -> {
-        if (HomeWatchService.connected || Front.get() != null) return;
-        SharedPreferences p = HomeWatchService.prefs(this);
+        if (Front.get() != null) return;
+        SharedPreferences p = Auto.prefs(this);
         if (!p.getBoolean("on_boot", true)) return;
         long now = SystemClock.elapsedRealtime(), best = 0;
         String dev = null;
@@ -193,7 +191,7 @@ public class ReturnService extends Service {
             }
         }
         if (dev != null) {
-            if (p.getBoolean("on_input", true)) HomeWatchService.watchInput(this, dev);
+            if (p.getBoolean("on_input", true)) Auto.watchInput(this, dev);
             return;
         }
         launch("wake");
@@ -201,7 +199,7 @@ public class ReturnService extends Service {
 
     private void inputState(String id, int state) {
         if (id != null && state == TvInputManager.INPUT_STATE_CONNECTED) onAt.put(id, SystemClock.elapsedRealtime());
-        if (id == null || HomeWatchService.connected) return;
+        if (id == null) return;
         String w = watched();
         if (w == null || !related(w, id)) return;
         h.removeCallbacks(offCheck);
@@ -214,18 +212,18 @@ public class ReturnService extends Service {
     /** Still off four seconds later and the launcher not in front: bring it back (unless another app took over). */
     private final Runnable offCheck = () -> {
         String w = watched(), off = offId;
-        if (w == null || off == null || HomeWatchService.connected) return;
+        if (w == null || off == null) return;
         if (InputActivity.stateOf(this, off) == TvInputManager.INPUT_STATE_CONNECTED) return;
         if (Front.get() != null) {
-            HomeWatchService.clearWatch(this);
+            Auto.clearWatch(this);
             return;
         }
-        if (!HomeWatchService.prefs(this).getBoolean("on_input", true)) return;
+        if (!Auto.prefs(this).getBoolean("on_input", true)) return;
         if (hasUsage(this)) {
             readForeground();
             if (!fgPkg.isEmpty() && !tvPkgs.contains(fgPkg)) return; // the user already went on to something else
         }
-        HomeWatchService.clearWatch(this);
+        Auto.clearWatch(this);
         lastLaunch = 0;
         launch("input-off");
     };
@@ -237,11 +235,11 @@ public class ReturnService extends Service {
         public void run() {
             try {
                 PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-                if (!HomeWatchService.connected && hasUsage(ReturnService.this) && (pm == null || pm.isInteractive())) {
+                if (hasUsage(ReturnService.this) && (pm == null || pm.isInteractive())) {
                     String prev = fgPkg;
                     readForeground();
                     if (!fgPkg.equals(prev) && homePkgs.contains(fgPkg) && !prev.isEmpty() && Front.get() == null) {
-                        SharedPreferences p = HomeWatchService.prefs(ReturnService.this);
+                        SharedPreferences p = Auto.prefs(ReturnService.this);
                         if (p.getBoolean("on_home", true) && System.currentTimeMillis() >= p.getLong("pause_until", 0)) launch("home");
                     }
                 }

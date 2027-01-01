@@ -95,7 +95,7 @@ def settle():
         time.sleep(5)
 
 
-HOME = r'index\.html'
+HOME = r'android_asset/index'   # index.html, or index_old.html where the TV's browser is older
 PROBE = """(function(){var p=document.getElementById('movie_player'),v=document.querySelector('video'),e=document.querySelector('.ytp-error,yt-player-error-message-renderer');
   return JSON.stringify({url:location.href.slice(0,60),player:!!p,t:v?Math.round(v.currentTime*10)/10:null,paused:v?v.paused:null,full:!!document.fullscreenElement,ad:!!(p&&p.classList.contains('ad-showing')),
   err:e&&e.offsetParent?e.innerText.slice(0,160):'',title:document.title.slice(0,80),st:p&&p.getPlayerState?p.getPlayerState():null,
@@ -270,6 +270,32 @@ def whole():
         key('BACK', 1)
 
 
+def screens():
+    """A picture of every page, and nothing of it outside the screen or on top of its neighbour."""
+    print('\n--- every page')
+    rail = lambda s: "document.querySelector('#dwRail [data-s=%s]').click()" % s
+    SP = """(function(){var W=innerWidth,bad=[],L=document.querySelectorAll('#dwRail .dw-it,.top .netchip,.top .round,.ov:not([hidden]) .btn,.ov:not([hidden]) .tab,#dwNow .sg');
+      function box(e){return e.getBoundingClientRect()} for(var i=0;i<L.length;i++){var r=box(L[i]);if(!r.width||getComputedStyle(L[i]).visibility==='hidden')continue;
+      if(r.left<-2&&!L[i].closest('[class*=row],#dwNow,.apps'))bad.push('outside: '+(L[i].id||L[i].innerText.slice(0,20)));
+      var n=L[i].nextElementSibling;if(n&&n.matches('.dw-it,.netchip,.round,.btn,.tab,.sg')&&box(n).width){var q=box(n);if(Math.min(r.right,q.right)-Math.max(r.left,q.left)>3&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>3&&n!==document.activeElement&&L[i]!==document.activeElement)bad.push('over its neighbour: '+(L[i].id||L[i].innerText.slice(0,20)))}}
+      return bad.slice(0,6).join(' | ')})()"""
+    bad_ = {}
+    for n, c, w in (('p-home', '0', 1), ('p-live', rail('live'), 6), ('p-match', rail('match'), 5), ('p-pray', rail('pray'), 2), ('p-food', rail('food'), 4), ('p-apps', rail('apps'), 2), ('p-kids', rail('kids'), 4), ('p-src', rail('src'), 2), ('p-ai', rail('ai'), 2), ('p-set', rail('set'), 2),
+                    ('p-wx', "document.querySelector('#dwWx').click()", 3), ('p-cal', "document.querySelector('#tCal').click()", 2), ('p-radio', "document.querySelector('#tRadio').click()", 2), ('p-adk', "document.querySelector('#tAdk').click()", 2)):
+        js(HOME, c); time.sleep(w); shot(n)
+        b = js(HOME, SP)
+        if b:
+            bad_[n] = b
+        for _ in range(0 if n == 'p-home' else 2):
+            key('BACK', .8)
+        if 'MainActivity' not in front():
+            bad_[n] = (bad_.get(n) or '') + ' left the page: ' + front()
+    for _ in range(3):
+        key('DPAD_DOWN', .8)
+    shot('p-home-down')
+    ok('every page in its place', not bad_, bad_)
+
+
 def stand_in():
     """The app's side of playing a video on its own page: full screen by itself, the remote, an advert, the end, a refusal."""
     d = tempfile.mkdtemp()
@@ -396,6 +422,10 @@ def main():
         time.sleep(2)
     ok('the page is up', js(HOME, 'typeof window.Android.playClips') == 'function', [p.get('url') for p in pages()])
     shot('home')
+    age = int((re.search(r'Chrome/(\d+)', js(HOME, 'navigator.userAgent') or '') or [0, 0])[1]); page = js(HOME, "location.pathname.split('/').pop()")
+    ok('the page for this browser (%d)' % age, page == ('index_old.html' if age < 88 else 'index.html'), page)
+    asks = adb('shell', 'dumpsys', 'package', APP)
+    ok('asks for no accessibility', 'BIND_ACCESSIBILITY_SERVICE' not in asks and 'AccessibilityService' not in asks)
     R = json.load(open(sys.argv[2])) if len(sys.argv) > 2 and os.path.exists(sys.argv[2]) else []
     js(HOME, 'window.Android.playClips(%s,"",%s)' % (json.dumps(json.dumps([{'v': 'M7lc1UVf-VE', 'e': False}])), json.dumps('ملخص المباراة')))
     said = ''
@@ -413,6 +443,7 @@ def main():
     # a channel whose first stream is dead: the next one, by itself
     spare()
     whole()
+    screens()
     stand_in()
     log = [x for x in adb('logcat', '-d').splitlines() if re.search(r'Process: %s|ANR in %s' % (APP, APP), x)]
     ok('no crash', not log and adb('shell', 'pidof', APP).isdigit(), log[:4])
