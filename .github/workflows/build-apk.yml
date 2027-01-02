@@ -116,6 +116,9 @@ jobs:
           fi
           echo "ABU_KEYSTORE=$k" >> "$GITHUB_ENV"
           keytool -list -v -keystore $k -storepass abudana-tv | grep -m1 "SHA256"
+          if [ "$GITHUB_REF" = "refs/heads/release" ] && [ -z "$KEY_PASS" ]; then
+            echo "::warning::OTHIO_KEY_PASS is not set, so the signing key lives only in the Actions cache."
+          fi
           # first release build after the secret is added: lock a copy of the key into the repo
           if [ "$GITHUB_REF" = "refs/heads/release" ] && [ -n "$KEY_PASS" ] && [ ! -f $enc ]; then
             mkdir -p signing
