@@ -85,8 +85,9 @@ jobs:
         continue-on-error: true
         run: node tools/sports_check.js ${{ contains(github.event.head_commit.message, '[samples]') && '--samples' || '' }}
 
-      # one signing key from build to build (kept in the Actions cache while builds are less than a week
-      # apart), so an update installs over the app on the TV and keeps its settings
+      # one signing key from build to build, so an update installs over the app on the TV and keeps its settings.
+      # The key lives in the Actions cache, and a copy is kept in the repo locked with the owner's secret
+      # OTHIO_KEY_PASS (set once in Settings > Secrets and variables > Actions), so it never expires.
       - uses: actions/cache@v4
         with:
           path: ~/.abudana-key
@@ -94,14 +95,37 @@ jobs:
 
       - name: Signing key
         if: ${{ !contains(github.event.head_commit.message, '[probe]') }}
+        env:
+          KEY_PASS: ${{ secrets.OTHIO_KEY_PASS }}
         run: |
           mkdir -p ~/.abudana-key
-          if [ ! -f ~/.abudana-key/release.p12 ]; then
-            keytool -genkeypair -keystore ~/.abudana-key/release.p12 -storetype PKCS12 -storepass abudana-tv \
+          k=~/.abudana-key/release.p12
+          enc=signing/release.p12.enc
+          # the locked copy in the repo, when the cache has lost the key
+          if [ ! -f $k ] && [ -f $enc ] && [ -n "$KEY_PASS" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 1000000 -md sha256 -in $enc -out $k -pass env:KEY_PASS
+          fi
+          if [ ! -f $k ]; then
+            # on the release branch a new key would stop updates from installing over the TV's app: stop instead
+            if [ "$GITHUB_REF" = "refs/heads/release" ]; then
+              echo "::error::The signing key is missing. Add the OTHIO_KEY_PASS secret (the locked copy needs it)."
+              exit 1
+            fi
+            keytool -genkeypair -keystore $k -storetype PKCS12 -storepass abudana-tv \
               -keypass abudana-tv -alias abudana -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Abu Dana TV"
           fi
-          echo "ABU_KEYSTORE=$HOME/.abudana-key/release.p12" >> "$GITHUB_ENV"
-          keytool -list -v -keystore ~/.abudana-key/release.p12 -storepass abudana-tv | grep -m1 "SHA256"
+          echo "ABU_KEYSTORE=$k" >> "$GITHUB_ENV"
+          keytool -list -v -keystore $k -storepass abudana-tv | grep -m1 "SHA256"
+          # first release build after the secret is added: lock a copy of the key into the repo
+          if [ "$GITHUB_REF" = "refs/heads/release" ] && [ -n "$KEY_PASS" ] && [ ! -f $enc ]; then
+            mkdir -p signing
+            openssl enc -aes-256-cbc -salt -pbkdf2 -iter 1000000 -md sha256 -in $k -out $enc -pass env:KEY_PASS
+            git config user.name "Othio"
+            git config user.email "${{ github.repository_owner }}@users.noreply.github.com"
+            git add $enc
+            git commit -m "Othio TV: keep the signing key locked in the repo"
+            git push origin HEAD:release
+          fi
 
       # a commit marked [probe] only runs the checks above: no APK, no release
       - name: Build
