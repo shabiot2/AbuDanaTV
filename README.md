@@ -32,3 +32,7 @@
 الواجهة كلها في `app/src/main/assets/index.html`، والخلفيات مرسومة بالكود في `tools/art` (شغّل `python3 tools/art/make.py` بعد أي تعديل عليها).
 
 التلفزيونات اللي متصفح النظام فيها قديم (أندرويد 11 بدون تحديث) تفتح نسخة من نفس الصفحة مكتوبة لمتصفحها. البناء يسوّيها بنفسه من `index.html` عن طريق `tools/old_tv.py`، ولا تحتاج تعديل يدوي.
+
+## Signing key
+
+Release builds sign with one key, kept in the Actions cache and as a locked copy in `signing/release.p12.enc` (unlocked with the `OTHIO_KEY_PASS` secret), so every update installs over the app on the TV.
