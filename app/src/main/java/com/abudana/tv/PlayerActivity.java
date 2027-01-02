@@ -56,6 +56,14 @@ public class PlayerActivity extends Activity {
     private String currentUrl = "";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable hideOsd = () -> { if (osd != null) osd.animate().alpha(0f).setDuration(350).start(); };
+    private LinearLayout alert;
+    private TextView alertTitle, alertSub;
+    private List<String[]> pendingOffer;
+    private int offerIdx;
+    private final Runnable hideAlert = () -> {
+        pendingOffer = null;
+        if (alert != null) alert.animate().alpha(0f).setDuration(350).start();
+    };
 
     /** Called when the adhan alert needs the main screen in front. */
     static void closeIfOpen() {
@@ -86,6 +94,8 @@ public class PlayerActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         root.addView(buildOsd(), new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
+        root.addView(buildAlert(), new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
         setContentView(root);
 
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
@@ -163,6 +173,49 @@ public class PlayerActivity extends Activity {
         return osd;
     }
 
+    private View buildAlert() {
+        alert = new LinearLayout(this);
+        alert.setOrientation(LinearLayout.VERTICAL);
+        alert.setGravity(Gravity.CENTER_HORIZONTAL);
+        alert.setPadding(dp(28), dp(14), dp(28), dp(14));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xE60B0F1C);
+        bg.setCornerRadius(dp(14));
+        bg.setStroke(dp(1), 0x66F6C76E);
+        alert.setBackground(bg);
+        Typeface tf = null;
+        try { tf = Typeface.createFromAsset(getAssets(), "fonts/ReadexPro.ttf"); } catch (Exception ignored) { }
+        alertTitle = new TextView(this);
+        alertTitle.setTextColor(0xFFF6C76E);
+        alertTitle.setTextSize(22);
+        alertSub = new TextView(this);
+        alertSub.setTextColor(0xE6FFFFFF);
+        alertSub.setTextSize(16);
+        if (tf != null) { alertTitle.setTypeface(tf, Typeface.BOLD); alertSub.setTypeface(tf); }
+        alert.addView(alertTitle);
+        alert.addView(alertSub);
+        alert.setAlpha(0f);
+        alert.setTranslationY(dp(28));
+        return alert;
+    }
+
+    /** A goal or kick-off of a followed team over the picture; with an offer, OK switches to that match's channel. */
+    void showAlert(String title, String sub, List<String[]> offer, int idx) {
+        if (alert == null) return;
+        pendingOffer = offer != null && !offer.isEmpty() ? offer : null;
+        offerIdx = idx;
+        alertTitle.setText(title);
+        String s = sub == null ? "" : sub;
+        if (pendingOffer != null) s = s.isEmpty() ? "اضغط OK للتحويل" : s + " · اضغط OK للتحويل";
+        alertSub.setText(s);
+        alertSub.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE);
+        alert.animate().cancel();
+        alert.setAlpha(0f);
+        alert.animate().alpha(1f).setDuration(300).start();
+        handler.removeCallbacks(hideAlert);
+        handler.postDelayed(hideAlert, pendingOffer != null ? 12000 : 7000);
+    }
+
     private void play(int i) {
         if (player == null) return;
         int n = items.size();
@@ -198,6 +251,18 @@ public class PlayerActivity extends Activity {
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
         int k = e.getKeyCode();
+        if (pendingOffer != null && (k == KeyEvent.KEYCODE_DPAD_CENTER || k == KeyEvent.KEYCODE_ENTER)) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                List<String[]> o = pendingOffer;
+                handler.removeCallbacks(hideAlert);
+                hideAlert.run();
+                items = o;
+                live = true;
+                if (view != null) view.setUseController(false);
+                play(offerIdx);
+            }
+            return true;
+        }
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) {
                 if (!live && view != null && view.isControllerFullyVisible()) view.hideController();
@@ -230,6 +295,18 @@ public class PlayerActivity extends Activity {
             return super.dispatchKeyEvent(e);
         }
         return (view != null && view.dispatchKeyEvent(e)) || super.dispatchKeyEvent(e);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Front.set(this);
+    }
+
+    @Override
+    protected void onPause() {
+        Front.clear(this);
+        super.onPause();
     }
 
     private void release() {
