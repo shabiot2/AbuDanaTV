@@ -2213,6 +2213,7 @@ body.lite *,body.lite *::before,body.lite *::after{transition:none!important;ani
 <div id="toast" role="status"></div>
 </div></div>
 
+<script src="kit.js"></script><script src="othio-gate.js"></script>
 <script src="quran.js"></script>
 <script src="recipes_seed.js"></script>
 <script src="sports.js"></script>
@@ -3014,6 +3015,7 @@ function renderMatches(focusKey){
   if(fk){const b=$$("#mList .mr").find(x=>x.dataset.k===fk);if(b)focusEl(b)}
 }
 function openMatches(off,key){
+  if(!window.__og)return OthioGate.gate(()=>{window.__og=1;try{openMatches(off,key)}finally{window.__og=0}});
   if(fxMode)fxSet(false);
   mDay=off;renderMatches();openOv($("#ovMatch"),"#mTabs .tab[aria-selected='true']");
   const go=()=>{if(!$("#ovMatch").hidden&&mDay===off){renderMatches(key);if(key&&$$("#mList .mr").some(b=>b.dataset.k===key))key=null}};
@@ -3518,6 +3520,7 @@ function playList(list,idx,live){
 }
 
 function openIptv(sec){
+  if(!window.__og)return OthioGate.gate(()=>{window.__og=1;try{openIptv(sec)}finally{window.__og=0}});
   ivReturn=document.activeElement;$("#iptv").hidden=false;requestAnimationFrame(()=>glassSync($("#iptv")));$("#home").style.visibility="hidden";$("#ivSeries").hidden=true;
   if(!XT){showLogin();return}
   $("#ivLogin").hidden=true;$("#ivWrap").hidden=false;renderAcc();
